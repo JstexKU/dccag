@@ -70,19 +70,8 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 
 	case MenuTickMsg:
-		// Тики устаревшего таймера меню (после входа в создание героя) отбрасываются.
-		if msg.Gen != m.MenuGen {
-			return m, nil
-		}
-		if m.State == StateMenu {
-			m.MenuCountdown--
-			if m.MenuCountdown <= 0 {
-				m.State = StatePlaying
-				cmd := m.restartTicks(m.SpeedMs)
-				return m, cmd
-			}
-			return m, menuTickCmd(m.MenuGen)
-		}
+		result := m.advanceMenuTick(msg.Gen)
+		return m.applyTickResult(result)
 
 	case tea.KeyMsg:
 		key := msg.String()
@@ -333,50 +322,38 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.SpeedMs += 40
 			}
 		case "n":
-			if m.State == StatePlaying && !m.AutoMode && !m.awaitingCommand() {
-				// Ручной режим не должен запускать автопилот по N.
-				if m.ManualMode && (m.InTown || m.Combat == nil) {
-					return m, nil
-				}
-				m.step()
-				if m.State == StateDefeat {
-					return m, restartTickCmd()
-				}
-			}
+			result := m.advancePausedStep()
+			return m.applyTickResult(result)
 		}
 
 	case RestartTickMsg:
-		if m.State == StateDefeat {
-			m.RestartCountdown--
-			if m.RestartCountdown <= 0 {
-				return m.resetGame()
-			}
-			return m, restartTickCmd()
-		}
+		result := m.advanceDefeatTick()
+		return m.applyTickResult(result)
 
 	case TickMsg:
-		// Тики устаревших цепочек (см. restartTicks) молча отбрасываются.
-		if msg.Gen != m.TickGen {
-			return m, nil
-		}
-		if m.State == StatePlaying && m.AutoMode {
-			// Ручной режим: ход в подземелье делает игрок.
-			if m.manualDungeon() && (m.Combat == nil || m.awaitingCommand()) {
-				return m, tickCmd(m.SpeedMs, m.TickGen)
-			}
-			// В ручном режиме город не прокручивается по таймеру сам — ждём решений игрока.
-			if m.ManualMode && m.InTown && !m.manualDungeon() {
-				return m, tickCmd(m.tickDelay(), m.TickGen)
-			}
-			m.step()
-			if m.State == StateDefeat {
-				return m, restartTickCmd()
-			}
-			delay := m.tickDelay()
-			return m, tickCmd(delay, m.TickGen)
-		}
+		result := m.advanceAutomaticTick(msg.Gen)
+		return m.applyTickResult(result)
 	}
 	return m, nil
+}
+
+// applyTickResult translates engine decisions into Bubble Tea commands.
+func (m Model) applyTickResult(result tickResult) (tea.Model, tea.Cmd) {
+	switch result.action {
+	case tickContinue:
+		return m, tickCmd(result.delayMS, m.TickGen)
+	case tickDefeat:
+		return m, restartTickCmd()
+	case tickMenu:
+		return m, menuTickCmd(m.MenuGen)
+	case tickStartGame:
+		cmd := m.restartTicks(result.delayMS)
+		return m, cmd
+	case tickReset:
+		return m.resetGame()
+	default:
+		return m, nil
+	}
 }
 
 func (m *Model) handleLibraryKey(key string) (tea.Cmd, bool) {
