@@ -106,7 +106,7 @@ func (m *Model) performManualAction(a actionInput) (tickResult, bool) {
 		c.Cmd = ManualCmd{Kind: CmdGuard}
 	case actionPotionMenu:
 		if len(hero.Potions) == 0 {
-			m.addLog(subtleStyle.Render(T(m.Lang, "ctl.potion_none", hero.DisplayName(m.Lang))))
+			m.addEvent(logSubtle, "ctl.potion_none", hero.DisplayName(m.Lang))
 		} else {
 			c.PotionMenu = true
 			c.PotionTo = hero
