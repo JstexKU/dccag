@@ -21,6 +21,7 @@ jobs:
     if: ${{ !cancelled() && (needs.checks.result == 'success' || (needs.checks.result == 'skipped' && github.event_name != 'push')) }}
     name: Build for ${{ matrix.os }} / ${{ matrix.arch }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     strategy:
       fail-fast: false
@@ -84,6 +85,7 @@ jobs:
         with:
           name: binary-${{ matrix.os }}-${{ matrix.arch }}
           path: dccag-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.ext }}
+          if-no-files-found: error
 
   package:
     name: Verify release artifacts
