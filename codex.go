@@ -11,22 +11,23 @@ import (
 // Стили Кодекса (единый источник правды)
 // ============================================================
 
+// Classic aliases remain available for existing package callers.
 var (
-	codexHeaderStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("220")).Bold(true)
-	codexSecStyle    = lipgloss.NewStyle().Foreground(lipgloss.Color("51")).Bold(true)
-	codexSubStyle    = lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true)
-	codexMobStyle    = lipgloss.NewStyle().Foreground(lipgloss.Color("203")).Bold(true)
-	codexBossStyle   = lipgloss.NewStyle().Foreground(lipgloss.Color("196")).Bold(true)
-	codexHpStyle     = lipgloss.NewStyle().Foreground(lipgloss.Color("82"))
-	codexAtkStyle    = lipgloss.NewStyle().Foreground(lipgloss.Color("208"))
-	codexDefStyle    = lipgloss.NewStyle().Foreground(lipgloss.Color("39"))
-	codexSpdStyle    = lipgloss.NewStyle().Foreground(lipgloss.Color("226"))
-	codexTierStyle   = lipgloss.NewStyle().Foreground(lipgloss.Color("141")).Bold(true)
-	codexItemStyle   = lipgloss.NewStyle().Foreground(lipgloss.Color("222"))
-	codexNoteStyle   = lipgloss.NewStyle().Foreground(lipgloss.Color("244"))
-	codexValStyle    = lipgloss.NewStyle().Foreground(lipgloss.Color("252"))
-	codexTabActive   = lipgloss.NewStyle().Foreground(lipgloss.Color("226")).Bold(true).Reverse(true)
-	codexTabIdle     = lipgloss.NewStyle().Foreground(lipgloss.Color("244"))
+	codexHeaderStyle = classicStyles.Title
+	codexSecStyle = classicStyles.Quest
+	codexSubStyle = classicStyles.Gold
+	codexMobStyle = classicStyles.MobName
+	codexBossStyle = classicStyles.Danger
+	codexHpStyle = classicStyles.Heal.Bold(false)
+	codexAtkStyle = classicStyles.TrappedChest.Bold(false)
+	codexDefStyle = classicStyles.Fount.Bold(false)
+	codexSpdStyle = classicStyles.Party.Bold(false)
+	codexTierStyle = classicStyles.EventTile
+	codexItemStyle = classicStyles.ReferenceItem
+	codexNoteStyle = classicStyles.MutedText
+	codexValStyle = classicStyles.StatText
+	codexTabActive = classicStyles.Party.Reverse(true)
+	codexTabIdle = classicStyles.MutedText
 )
 
 const (
@@ -51,18 +52,34 @@ func codexTabNames(lang Language) []string {
 
 func (m Model) renderCodexTabBar(innerW int) string {
 	names := codexTabNames(m.Lang)
-
-	var parts []string
+	labels := make([]string, len(names))
 	for i, name := range names {
-		label := fmt.Sprintf(" %d.%s ", i+1, name)
+		labels[i] = fmt.Sprintf(" %d.%s ", i+1, name)
+	}
+	// Truncate visible text before styling. Keep the existing label order,
+	// separators and ellipsis, including a partially visible final label.
+	remaining := shortenItemName(strings.Join(labels, " "), innerW)
+	var out strings.Builder
+	for i, label := range labels {
+		if remaining == "" {
+			break
+		}
+		style := m.themeStyles().MutedText
 		if i == m.CodexTab {
-			parts = append(parts, codexTabActive.Render(label))
-		} else {
-			parts = append(parts, codexTabIdle.Render(label))
+			style = m.themeStyles().Party.Reverse(true)
+		}
+		if !strings.HasPrefix(remaining, label) {
+			out.WriteString(style.Render(remaining))
+			break
+		}
+		out.WriteString(style.Render(label))
+		remaining = strings.TrimPrefix(remaining, label)
+		if strings.HasPrefix(remaining, " ") {
+			out.WriteByte(' ')
+			remaining = remaining[1:]
 		}
 	}
-	joined := strings.Join(parts, " ")
-	return shortenItemName(joined, innerW)
+	return out.String()
 }
 
 // ============================================================
@@ -73,23 +90,23 @@ func (m Model) renderCodexTabWorld() string {
 	var sb strings.Builder
 
 	// Биомы
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.1")) + "\n")
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.1")) + "\n")
 	for i := 1; i <= 11; i++ {
 		tKey := fmt.Sprintf("codex.biome.%d.title", i)
 		dKey := fmt.Sprintf("codex.biome.%d.desc", i)
-		sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexSubStyle.Render(T(m.Lang, tKey)), T(m.Lang, dKey)))
+		sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Gold.Render(T(m.Lang, tKey)), T(m.Lang, dKey)))
 	}
 	sb.WriteString("\n")
 
 	// Расы (7 рас с врождёнными дарами)
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.races")) + "\n")
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexSubStyle.Render(T(m.Lang, "race.human.name")), T(m.Lang, "codex.race.human.desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexSubStyle.Render(T(m.Lang, "race.elf.name")), T(m.Lang, "codex.race.elf.desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexSubStyle.Render(T(m.Lang, "race.beastman.name")), T(m.Lang, "codex.race.beastman.desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexSubStyle.Render(T(m.Lang, "race.olongr.name")), T(m.Lang, "codex.race.olongr.desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexSubStyle.Render(T(m.Lang, "race.dwarf.name")), T(m.Lang, "codex.race.dwarf.desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexSubStyle.Render(T(m.Lang, "race.demonkin.name")), T(m.Lang, "codex.race.demonkin.desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexSubStyle.Render(T(m.Lang, "race.dragonkin.name")), T(m.Lang, "codex.race.dragonkin.desc")))
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.races")) + "\n")
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Gold.Render(T(m.Lang, "race.human.name")), T(m.Lang, "codex.race.human.desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Gold.Render(T(m.Lang, "race.elf.name")), T(m.Lang, "codex.race.elf.desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Gold.Render(T(m.Lang, "race.beastman.name")), T(m.Lang, "codex.race.beastman.desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Gold.Render(T(m.Lang, "race.olongr.name")), T(m.Lang, "codex.race.olongr.desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Gold.Render(T(m.Lang, "race.dwarf.name")), T(m.Lang, "codex.race.dwarf.desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Gold.Render(T(m.Lang, "race.demonkin.name")), T(m.Lang, "codex.race.demonkin.desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Gold.Render(T(m.Lang, "race.dragonkin.name")), T(m.Lang, "codex.race.dragonkin.desc")))
 
 	return sb.String()
 }
@@ -101,7 +118,7 @@ func (m Model) renderCodexTabWorld() string {
 func (m Model) renderCodexTabClasses() string {
 	var sb strings.Builder
 
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.spells")) + "\n")
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.spells")) + "\n")
 	classes := []struct {
 		nameKey string
 		prefix  string
@@ -119,14 +136,14 @@ func (m Model) renderCodexTabClasses() string {
 	}
 	for _, c := range classes {
 		sb.WriteString(fmt.Sprintf(" • %s: %s | %s | %s\n",
-			codexSubStyle.Render(T(m.Lang, c.nameKey)),
+			m.themeStyles().Gold.Render(T(m.Lang, c.nameKey)),
 			T(m.Lang, "codex.spell."+c.prefix+".major"),
 			T(m.Lang, "codex.spell."+c.prefix+".med"),
 			T(m.Lang, "codex.spell."+c.prefix+".minor")))
 	}
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.5")) + "\n")
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.5")) + "\n")
 	sb.WriteString(T(m.Lang, "codex.xp.1") + "\n")
 	sb.WriteString(T(m.Lang, "codex.xp.2") + "\n")
 	sb.WriteString(T(m.Lang, "codex.xp.3") + "\n")
@@ -145,108 +162,108 @@ func (m Model) renderCodexTabBestiary() string {
 	var sb strings.Builder
 
 	fmtMob := func(name string, hp, atk, def, spd int, extra string) string {
-		nameStr := codexMobStyle.Render(padRight(name, 18))
+		nameStr := m.themeStyles().MobName.Render(padRight(name, 18))
 		statsStr := fmt.Sprintf("%s%s %s%s %s%s %s%s",
-			codexHpStyle.Render("H:"), codexValStyle.Render(fmt.Sprintf("%-3d", hp)),
-			codexAtkStyle.Render("A:"), codexValStyle.Render(fmt.Sprintf("%-3d", atk)),
-			codexDefStyle.Render("D:"), codexValStyle.Render(fmt.Sprintf("%-2d", def)),
-			codexSpdStyle.Render("S:"), codexValStyle.Render(fmt.Sprintf("%-2d", spd)))
+			m.themeStyles().Heal.Bold(false).Render("H:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-3d", hp)),
+			m.themeStyles().TrappedChest.Bold(false).Render("A:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-3d", atk)),
+			m.themeStyles().Fount.Bold(false).Render("D:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-2d", def)),
+			m.themeStyles().Party.Bold(false).Render("S:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-2d", spd)))
 		if extra != "" {
 			statsStr += " " + extra
 		}
 		return fmt.Sprintf(" • %s %s\n", nameStr, statsStr)
 	}
 
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.2")) + "\n\n")
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.2")) + "\n\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.catacombs_header")) + "\n")
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.catacombs_header")) + "\n")
 	sb.WriteString(fmtMob(T(m.Lang, "mob.rat"), 15, 6, 0, 8, ""))
 	sb.WriteString(fmtMob(T(m.Lang, "mob.goblin"), 19, 8, 1, 8, ""))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.skeleton"), 25, 10, 3, 8, subtleStyle.Render(T(m.Lang, "codex.mob_block"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.skeleton"), 25, 10, 3, 8, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_block"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.grotto_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.slime"), 30, 11, 1, 9, stressStyle.Render(T(m.Lang, "codex.mob_stress_10"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.drowned"), 38, 13, 2, 9, stressStyle.Render(T(m.Lang, "codex.mob_stress_10"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.lizard"), 34, 14, 3, 9, accentStyle.Render(T(m.Lang, "codex.mob_crits"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.grotto_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.slime"), 30, 11, 1, 9, m.themeStyles().Stress.Render(T(m.Lang, "codex.mob_stress_10"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.drowned"), 38, 13, 2, 9, m.themeStyles().Stress.Render(T(m.Lang, "codex.mob_stress_10"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.lizard"), 34, 14, 3, 9, m.themeStyles().Accent.Render(T(m.Lang, "codex.mob_crits"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.inferno_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.imp"), 40, 15, 2, 10, fireStyle.Render(T(m.Lang, "codex.mob_scorch"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.orc"), 52, 17, 4, 10, fireStyle.Render(T(m.Lang, "codex.mob_rage"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.salamander"), 46, 18, 3, 10, fireStyle.Render(T(m.Lang, "codex.mob_rage"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.inferno_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.imp"), 40, 15, 2, 10, m.themeStyles().Fire.Render(T(m.Lang, "codex.mob_scorch"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.orc"), 52, 17, 4, 10, m.themeStyles().Fire.Render(T(m.Lang, "codex.mob_rage"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.salamander"), 46, 18, 3, 10, m.themeStyles().Fire.Render(T(m.Lang, "codex.mob_rage"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.crystal_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.gargoyle"), 58, 19, 6, 11, subtleStyle.Render(T(m.Lang, "codex.mob_block"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.golem"), 68, 20, 7, 11, subtleStyle.Render(T(m.Lang, "codex.mob_block"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.phantom"), 50, 22, 2, 11, stressStyle.Render(T(m.Lang, "codex.mob_stress_18"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.crystal_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.gargoyle"), 58, 19, 6, 11, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_block"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.golem"), 68, 20, 7, 11, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_block"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.phantom"), 50, 22, 2, 11, m.themeStyles().Stress.Render(T(m.Lang, "codex.mob_stress_18"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.deadwood_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.sprout_skeleton"), 28, 12, 3, 8, subtleStyle.Render(T(m.Lang, "codex.mob_block"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.dryad"), 38, 16, 1, 10, stressStyle.Render(T(m.Lang, "codex.mob_poison"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.blight_ent"), 56, 18, 6, 7, subtleStyle.Render(T(m.Lang, "codex.mob_stun"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.deadwood_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.sprout_skeleton"), 28, 12, 3, 8, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_block"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.dryad"), 38, 16, 1, 10, m.themeStyles().Stress.Render(T(m.Lang, "codex.mob_poison"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.blight_ent"), 56, 18, 6, 7, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_stun"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.fungal_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.sporling"), 32, 13, 2, 9, stressStyle.Render(T(m.Lang, "codex.mob_poison"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.tentacle"), 42, 15, 3, 8, subtleStyle.Render(T(m.Lang, "codex.mob_slow"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.toxic_basil"), 48, 19, 4, 10, accentStyle.Render(T(m.Lang, "codex.mob_crits"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.fungal_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.sporling"), 32, 13, 2, 9, m.themeStyles().Stress.Render(T(m.Lang, "codex.mob_poison"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.tentacle"), 42, 15, 3, 8, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_slow"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.toxic_basil"), 48, 19, 4, 10, m.themeStyles().Accent.Render(T(m.Lang, "codex.mob_crits"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.archives_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.tome_book"), 35, 16, 1, 11, fountStyle.Render(T(m.Lang, "codex.mob_mana_drain"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.scroll_mimic"), 44, 18, 4, 10, subtleStyle.Render(T(m.Lang, "codex.mob_block"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.archive_keeper"), 54, 21, 5, 9, stressStyle.Render(T(m.Lang, "codex.mob_stress_18"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.archives_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.tome_book"), 35, 16, 1, 11, m.themeStyles().Fount.Render(T(m.Lang, "codex.mob_mana_drain"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.scroll_mimic"), 44, 18, 4, 10, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_block"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.archive_keeper"), 54, 21, 5, 9, m.themeStyles().Stress.Render(T(m.Lang, "codex.mob_stress_18"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.mines_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.obsidian_beetle"), 45, 17, 8, 8, subtleStyle.Render(T(m.Lang, "codex.mob_block"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.miner_ghoul"), 48, 20, 3, 10, dangerStyle.Render(T(m.Lang, "codex.mob_vamp"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.deep_troll"), 65, 23, 6, 7, fireStyle.Render(T(m.Lang, "codex.mob_rage"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.mines_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.obsidian_beetle"), 45, 17, 8, 8, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_block"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.miner_ghoul"), 48, 20, 3, 10, m.themeStyles().Danger.Render(T(m.Lang, "codex.mob_vamp"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.deep_troll"), 65, 23, 6, 7, m.themeStyles().Fire.Render(T(m.Lang, "codex.mob_rage"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.sanctuary_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.blood_cultist"), 42, 19, 2, 11, stressStyle.Render(T(m.Lang, "codex.mob_stress_18"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.shadow_inquisitor"), 52, 22, 5, 10, accentStyle.Render(T(m.Lang, "codex.mob_crits"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.fallen_crusader"), 68, 24, 7, 9, subtleStyle.Render(T(m.Lang, "codex.mob_block"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.sanctuary_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.blood_cultist"), 42, 19, 2, 11, m.themeStyles().Stress.Render(T(m.Lang, "codex.mob_stress_18"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.shadow_inquisitor"), 52, 22, 5, 10, m.themeStyles().Accent.Render(T(m.Lang, "codex.mob_crits"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.fallen_crusader"), 68, 24, 7, 9, m.themeStyles().Subtle.Render(T(m.Lang, "codex.mob_block"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.astral_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.astral_weaver"), 46, 20, 3, 10, accentStyle.Render(T(m.Lang, "codex.mob_crits"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.chrono_phantom"), 50, 22, 2, 12, fountStyle.Render(T(m.Lang, "codex.mob_mana_drain"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.essence_devourer"), 60, 25, 4, 9, dangerStyle.Render(T(m.Lang, "codex.mob_vamp"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.astral_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.astral_weaver"), 46, 20, 3, 10, m.themeStyles().Accent.Render(T(m.Lang, "codex.mob_crits"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.chrono_phantom"), 50, 22, 2, 12, m.themeStyles().Fount.Render(T(m.Lang, "codex.mob_mana_drain"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.essence_devourer"), 60, 25, 4, 9, m.themeStyles().Danger.Render(T(m.Lang, "codex.mob_vamp"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.abyss_header")) + "\n")
-	sb.WriteString(fmtMob(T(m.Lang, "mob.void_demon"), 75, 24, 5, 12, stressStyle.Render(T(m.Lang, "codex.mob_stress_18"))))
-	sb.WriteString(fmtMob(T(m.Lang, "mob.death_knight"), 85, 26, 7, 12, dangerStyle.Render(T(m.Lang, "codex.mob_vamp"))))
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.abyss_header")) + "\n")
+	sb.WriteString(fmtMob(T(m.Lang, "mob.void_demon"), 75, 24, 5, 12, m.themeStyles().Stress.Render(T(m.Lang, "codex.mob_stress_18"))))
+	sb.WriteString(fmtMob(T(m.Lang, "mob.death_knight"), 85, 26, 7, 12, m.themeStyles().Danger.Render(T(m.Lang, "codex.mob_vamp"))))
 
 	// Боссы
 	fmtBoss := func(name string, hp, atk, def, spd int, extra string) string {
-		nameStr := codexBossStyle.Render(padRight(name, 18))
+		nameStr := m.themeStyles().Danger.Render(padRight(name, 18))
 		statsStr := fmt.Sprintf("%s%s %s%s %s%s %s%s",
-			codexHpStyle.Render("H:"), codexValStyle.Render(fmt.Sprintf("%-3d", hp)),
-			codexAtkStyle.Render("A:"), codexValStyle.Render(fmt.Sprintf("%-3d", atk)),
-			codexDefStyle.Render("D:"), codexValStyle.Render(fmt.Sprintf("%-2d", def)),
-			codexSpdStyle.Render("S:"), codexValStyle.Render(fmt.Sprintf("%-2d", spd)))
+			m.themeStyles().Heal.Bold(false).Render("H:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-3d", hp)),
+			m.themeStyles().TrappedChest.Bold(false).Render("A:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-3d", atk)),
+			m.themeStyles().Fount.Bold(false).Render("D:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-2d", def)),
+			m.themeStyles().Party.Bold(false).Render("S:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-2d", spd)))
 		if extra != "" {
 			statsStr += " " + extra
 		}
 		return fmt.Sprintf(" • %s %s\n", nameStr, statsStr)
 	}
 	sb.WriteString("\n")
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.bosses_header")) + "\n")
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.bosses_header")) + "\n")
 	sb.WriteString(fmtBoss(T(m.Lang, "mob.boss_orc"), 90, 16, 5, 10, ""))
 	sb.WriteString(fmtBoss(T(m.Lang, "mob.boss_golem"), 130, 18, 9, 10, ""))
 	sb.WriteString(fmtBoss(T(m.Lang, "mob.boss_leviathan"), 115, 20, 7, 10, ""))
 	sb.WriteString(fmtBoss(T(m.Lang, "mob.boss_dragon"), 300, 30, 10, 12,
-		fireStyle.Render(T(m.Lang, "codex.mob_dragon_breath"))+
-			" "+codexHpStyle.Render(T(m.Lang, "codex.dragon_hp_formula"))))
+		m.themeStyles().Fire.Render(T(m.Lang, "codex.mob_dragon_breath"))+
+			" "+m.themeStyles().Heal.Bold(false).Render(T(m.Lang, "codex.dragon_hp_formula"))))
 	sb.WriteString("\n")
 
-	sb.WriteString(codexNoteStyle.Render(T(m.Lang, "codex.bestiary_note")) + "\n")
+	sb.WriteString(m.themeStyles().MutedText.Render(T(m.Lang, "codex.bestiary_note")) + "\n")
 
 	return sb.String()
 }
@@ -258,12 +275,12 @@ func (m Model) renderCodexTabBestiary() string {
 func (m Model) renderCodexTabAffixes() string {
 	var sb strings.Builder
 
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.3")) + "\n")
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", fireStyle.Render(T(m.Lang, "codex.affix.1.title")), codexNoteStyle.Render(T(m.Lang, "codex.affix.1.desc"))))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", stressStyle.Render(T(m.Lang, "codex.affix.2.title")), codexNoteStyle.Render(T(m.Lang, "codex.affix.2.desc"))))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", fountStyle.Render(T(m.Lang, "codex.affix.3.title")), codexNoteStyle.Render(T(m.Lang, "codex.affix.3.desc"))))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", subtleStyle.Render(T(m.Lang, "codex.affix.4.title")), codexNoteStyle.Render(T(m.Lang, "codex.affix.4.desc"))))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", dangerStyle.Render(T(m.Lang, "codex.affix.5.title")), codexNoteStyle.Render(T(m.Lang, "codex.affix.5.desc"))))
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.3")) + "\n")
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Fire.Render(T(m.Lang, "codex.affix.1.title")), m.themeStyles().MutedText.Render(T(m.Lang, "codex.affix.1.desc"))))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Stress.Render(T(m.Lang, "codex.affix.2.title")), m.themeStyles().MutedText.Render(T(m.Lang, "codex.affix.2.desc"))))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Fount.Render(T(m.Lang, "codex.affix.3.title")), m.themeStyles().MutedText.Render(T(m.Lang, "codex.affix.3.desc"))))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Subtle.Render(T(m.Lang, "codex.affix.4.title")), m.themeStyles().MutedText.Render(T(m.Lang, "codex.affix.4.desc"))))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Danger.Render(T(m.Lang, "codex.affix.5.title")), m.themeStyles().MutedText.Render(T(m.Lang, "codex.affix.5.desc"))))
 
 	return sb.String()
 }
@@ -275,35 +292,35 @@ func (m Model) renderCodexTabAffixes() string {
 func (m Model) renderCodexTabCrafts() string {
 	var sb strings.Builder
 
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.4")) + "\n")
-	sb.WriteString(codexNoteStyle.Render("   "+T(m.Lang, "codex.forge_note")) + "\n")
-	sb.WriteString(codexNoteStyle.Render("   "+T(m.Lang, "codex.tanner_note")) + "\n\n")
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.4")) + "\n")
+	sb.WriteString(m.themeStyles().MutedText.Render("   "+T(m.Lang, "codex.forge_note")) + "\n")
+	sb.WriteString(m.themeStyles().MutedText.Render("   "+T(m.Lang, "codex.tanner_note")) + "\n\n")
 
 	weapons := []struct {
 		clsNameKey string
 		itemPrefix string
 		statLabel  string
 	}{
-		{"class.tank.name", "item.tank.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.paladin.name", "item.paladin.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.warrior.name", "item.warrior.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.monk.name", "item.monk.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.rogue.name", "item.rogue.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.ranger.name", "item.ranger.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.mage.name", "item.mage.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.warlock.name", "item.warlock.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.cleric.name", "item.cleric.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
-		{"class.bard.name", "item.bard.weapon", codexAtkStyle.Render(T(m.Lang, "ui.atk_short"))},
+		{"class.tank.name", "item.tank.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.paladin.name", "item.paladin.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.warrior.name", "item.warrior.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.monk.name", "item.monk.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.rogue.name", "item.rogue.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.ranger.name", "item.ranger.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.mage.name", "item.mage.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.warlock.name", "item.warlock.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.cleric.name", "item.cleric.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
+		{"class.bard.name", "item.bard.weapon", m.themeStyles().TrappedChest.Bold(false).Render(T(m.Lang, "ui.atk_short"))},
 	}
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.craft_header_weapons")) + "\n")
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.craft_header_weapons")) + "\n")
 	for _, w := range weapons {
 		sb.WriteString(fmt.Sprintf(" • %-12s: %s %s %s %s %s %s %s %s %s %s %s (%s)\n",
 			T(m.Lang, w.clsNameKey),
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, w.itemPrefix+".1"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, w.itemPrefix+".2"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, w.itemPrefix+".3"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 4)), T(m.Lang, w.itemPrefix+".4"),
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, w.itemPrefix+".1"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, w.itemPrefix+".2"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, w.itemPrefix+".3"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 4)), T(m.Lang, w.itemPrefix+".4"),
 			w.statLabel))
 	}
 	sb.WriteString("\n")
@@ -313,44 +330,44 @@ func (m Model) renderCodexTabCrafts() string {
 		itemPrefix string
 		statLabel  string
 	}{
-		{"class.tank.name", "item.tank", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.paladin.name", "item.paladin", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.warrior.name", "item.warrior", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.monk.name", "item.monk", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.rogue.name", "item.rogue", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.ranger.name", "item.ranger", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.mage.name", "item.mage", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.warlock.name", "item.warlock", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.cleric.name", "item.cleric", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
-		{"class.bard.name", "item.bard", codexDefStyle.Render(T(m.Lang, "ui.def_short"))},
+		{"class.tank.name", "item.tank", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.paladin.name", "item.paladin", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.warrior.name", "item.warrior", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.monk.name", "item.monk", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.rogue.name", "item.rogue", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.ranger.name", "item.ranger", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.mage.name", "item.mage", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.warlock.name", "item.warlock", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.cleric.name", "item.cleric", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
+		{"class.bard.name", "item.bard", m.themeStyles().Fount.Bold(false).Render(T(m.Lang, "ui.def_short"))},
 	}
 
-	sb.WriteString(codexSubStyle.Render(T(m.Lang, "codex.craft_header_armor")) + "\n")
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.craft_header_armor")) + "\n")
 	for _, a := range armorClasses {
 		sb.WriteString(fmt.Sprintf(" • %-12s:\n", T(m.Lang, a.clsNameKey)))
 
 		sb.WriteString(fmt.Sprintf("     %s %s %s %s %s %s %s %s %s %s %s %s (%s)\n",
-			codexSubStyle.Render(T(m.Lang, "slot.chest")),
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, a.itemPrefix+".chest.1"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, a.itemPrefix+".chest.2"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, a.itemPrefix+".chest.3"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 4)), T(m.Lang, a.itemPrefix+".chest.4"),
+			m.themeStyles().Gold.Render(T(m.Lang, "slot.chest")),
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, a.itemPrefix+".chest.1"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, a.itemPrefix+".chest.2"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, a.itemPrefix+".chest.3"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 4)), T(m.Lang, a.itemPrefix+".chest.4"),
 			a.statLabel))
 
 		sb.WriteString(fmt.Sprintf("     %s  %s %s %s %s %s %s %s %s %s %s %s (%s)\n",
-			codexSubStyle.Render(T(m.Lang, "slot.head")),
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, a.itemPrefix+".head.1"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, a.itemPrefix+".head.2"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, a.itemPrefix+".head.3"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 4)), T(m.Lang, a.itemPrefix+".head.4"),
+			m.themeStyles().Gold.Render(T(m.Lang, "slot.head")),
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, a.itemPrefix+".head.1"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, a.itemPrefix+".head.2"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, a.itemPrefix+".head.3"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 4)), T(m.Lang, a.itemPrefix+".head.4"),
 			a.statLabel))
 
 		sb.WriteString(fmt.Sprintf("     %s  %s %s %s %s %s %s %s %s %s %s %s (%s)\n",
-			codexSubStyle.Render(T(m.Lang, "slot.legs")),
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, a.itemPrefix+".legs.1"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, a.itemPrefix+".legs.2"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, a.itemPrefix+".legs.3"), codexArrow,
-			codexTierStyle.Render(T(m.Lang, "codex.tier", 4)), T(m.Lang, a.itemPrefix+".legs.4"),
+			m.themeStyles().Gold.Render(T(m.Lang, "slot.legs")),
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, a.itemPrefix+".legs.1"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, a.itemPrefix+".legs.2"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, a.itemPrefix+".legs.3"), codexArrow,
+			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 4)), T(m.Lang, a.itemPrefix+".legs.4"),
 			a.statLabel))
 	}
 
@@ -375,25 +392,25 @@ func (m Model) renderCodexTabCrafts() string {
 func (m Model) renderCodexTabAlchemy() string {
 	var sb strings.Builder
 
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.6")) + "\n")
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", accentStyle.Render(T(m.Lang, "mut.chimera.name")), T(m.Lang, "codex.mut_chimera_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", fireStyle.Render(T(m.Lang, "mut.fury.name")), T(m.Lang, "codex.mut_fury_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", healStyle.Render(T(m.Lang, "mut.titan.name")), T(m.Lang, "codex.mut_titan_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", fountStyle.Render(T(m.Lang, "mut.aether.name")), T(m.Lang, "codex.mut_aether_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", healStyle.Render(T(m.Lang, "mut.bastion.name")), T(m.Lang, "codex.mut_bastion_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n\n", potionStyle.Render(T(m.Lang, "elixir.exp.name")), T(m.Lang, "codex.elixir_desc")))
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.6")) + "\n")
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Accent.Render(T(m.Lang, "mut.chimera.name")), T(m.Lang, "codex.mut_chimera_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Fire.Render(T(m.Lang, "mut.fury.name")), T(m.Lang, "codex.mut_fury_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Heal.Render(T(m.Lang, "mut.titan.name")), T(m.Lang, "codex.mut_titan_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Fount.Render(T(m.Lang, "mut.aether.name")), T(m.Lang, "codex.mut_aether_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().Heal.Render(T(m.Lang, "mut.bastion.name")), T(m.Lang, "codex.mut_bastion_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n\n", m.themeStyles().Potion.Render(T(m.Lang, "elixir.exp.name")), T(m.Lang, "codex.elixir_desc")))
 
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.7")) + "\n")
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.greed_compass.name.1")), T(m.Lang, "codex.relic_greed_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.martyr_crown.name.1")), T(m.Lang, "codex.relic_martyr_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.holy_grail.name.1")), T(m.Lang, "codex.relic_grail_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.pioneer_eye.name.1")), T(m.Lang, "codex.relic_pioneer_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.quicksilver_vial.name.1")), T(m.Lang, "codex.relic_quicksilver_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.obsidian_anvil.name.1")), T(m.Lang, "codex.relic_anvil_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.whispering_skull.name.1")), T(m.Lang, "codex.relic_skull_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.phoenix_core.name.1")), T(m.Lang, "codex.relic_phoenix_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.horn_of_plenty.name.1")), T(m.Lang, "codex.relic_horn_desc")))
-	sb.WriteString(fmt.Sprintf(" • %s: %s\n", codexItemStyle.Render(T(m.Lang, "relic.inquisitor_seal.name.1")), T(m.Lang, "codex.relic_inquisitor_desc")))
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.7")) + "\n")
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.greed_compass.name.1")), T(m.Lang, "codex.relic_greed_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.martyr_crown.name.1")), T(m.Lang, "codex.relic_martyr_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.holy_grail.name.1")), T(m.Lang, "codex.relic_grail_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.pioneer_eye.name.1")), T(m.Lang, "codex.relic_pioneer_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.quicksilver_vial.name.1")), T(m.Lang, "codex.relic_quicksilver_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.obsidian_anvil.name.1")), T(m.Lang, "codex.relic_anvil_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.whispering_skull.name.1")), T(m.Lang, "codex.relic_skull_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.phoenix_core.name.1")), T(m.Lang, "codex.relic_phoenix_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.horn_of_plenty.name.1")), T(m.Lang, "codex.relic_horn_desc")))
+	sb.WriteString(fmt.Sprintf(" • %s: %s\n", m.themeStyles().ReferenceItem.Render(T(m.Lang, "relic.inquisitor_seal.name.1")), T(m.Lang, "codex.relic_inquisitor_desc")))
 
 	return sb.String()
 }
@@ -405,7 +422,7 @@ func (m Model) renderCodexTabAlchemy() string {
 func (m Model) renderCodexTabTitles() string {
 	var sb strings.Builder
 
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.titles")) + "\n\n")
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.titles")) + "\n\n")
 
 	titles := []struct {
 		clsNameKey string
@@ -469,23 +486,23 @@ func (m Model) renderCodexTabTitles() string {
 	}
 
 	for _, t := range titles {
-		sb.WriteString(codexSubStyle.Render("["+T(m.Lang, t.clsNameKey)+"]") + "\n")
+		sb.WriteString(m.themeStyles().Gold.Render("["+T(m.Lang, t.clsNameKey)+"]") + "\n")
 		for _, e := range t.entries {
 			sb.WriteString(fmt.Sprintf("   • %s — %s\n",
-				titleStyle.Render(T(m.Lang, e.nameKey)),
+				m.themeStyles().Title.Render(T(m.Lang, e.nameKey)),
 				T(m.Lang, e.condKey)))
 		}
 		sb.WriteString("\n")
 	}
 
 	// Общие титулы
-	sb.WriteString(codexSecStyle.Render(T(m.Lang, "codex.sec.common_titles")) + "\n")
-	sb.WriteString(fmt.Sprintf("   • %s — %s\n", titleStyle.Render(T(m.Lang, "title.slayer_of_beasts")), T(m.Lang, "codex.title_cond.boss_kills_3")))
-	sb.WriteString(fmt.Sprintf("   • %s — %s\n", titleStyle.Render(T(m.Lang, "title.dragonslayer")), T(m.Lang, "codex.title_cond.boss_kills_1")))
-	sb.WriteString(fmt.Sprintf("   • %s — %s\n", titleStyle.Render(T(m.Lang, "title.luck_cursed")), T(m.Lang, "codex.title_cond.near_death_6")))
-	sb.WriteString(fmt.Sprintf("   • %s — %s\n", titleStyle.Render(T(m.Lang, "title.immortal")), T(m.Lang, "codex.title_cond.near_death_3")))
-	sb.WriteString(fmt.Sprintf("   • %s — %s\n", titleStyle.Render(T(m.Lang, "title.treasure_seeker")), T(m.Lang, "codex.title_cond.treasures_5")))
-	sb.WriteString(fmt.Sprintf("   • %s — %s\n", titleStyle.Render(T(m.Lang, "title.secret_keeper")), T(m.Lang, "codex.title_cond.secrets_4")))
+	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.common_titles")) + "\n")
+	sb.WriteString(fmt.Sprintf("   • %s — %s\n", m.themeStyles().Title.Render(T(m.Lang, "title.slayer_of_beasts")), T(m.Lang, "codex.title_cond.boss_kills_3")))
+	sb.WriteString(fmt.Sprintf("   • %s — %s\n", m.themeStyles().Title.Render(T(m.Lang, "title.dragonslayer")), T(m.Lang, "codex.title_cond.boss_kills_1")))
+	sb.WriteString(fmt.Sprintf("   • %s — %s\n", m.themeStyles().Title.Render(T(m.Lang, "title.luck_cursed")), T(m.Lang, "codex.title_cond.near_death_6")))
+	sb.WriteString(fmt.Sprintf("   • %s — %s\n", m.themeStyles().Title.Render(T(m.Lang, "title.immortal")), T(m.Lang, "codex.title_cond.near_death_3")))
+	sb.WriteString(fmt.Sprintf("   • %s — %s\n", m.themeStyles().Title.Render(T(m.Lang, "title.treasure_seeker")), T(m.Lang, "codex.title_cond.treasures_5")))
+	sb.WriteString(fmt.Sprintf("   • %s — %s\n", m.themeStyles().Title.Render(T(m.Lang, "title.secret_keeper")), T(m.Lang, "codex.title_cond.secrets_4")))
 
 	return sb.String()
 }
@@ -499,9 +516,9 @@ func (m Model) renderInfoBookScreen() string {
 	innerW := max(32, boxW-4)
 
 	var sb strings.Builder
-	sb.WriteString(codexHeaderStyle.Render(T(m.Lang, "codex.header")) + "\n")
+	sb.WriteString(m.themeStyles().Title.Render(T(m.Lang, "codex.header")) + "\n")
 	sb.WriteString(m.renderCodexTabBar(innerW) + "\n")
-	sb.WriteString(subtleStyle.Render(strings.Repeat("─", innerW)) + "\n\n")
+	sb.WriteString(m.themeStyles().Subtle.Render(strings.Repeat("─", innerW)) + "\n\n")
 
 	switch m.CodexTab {
 	case 0:
@@ -520,7 +537,7 @@ func (m Model) renderInfoBookScreen() string {
 		sb.WriteString(m.renderCodexTabTitles())
 	}
 
-	sb.WriteString("\n" + subtleStyle.Render(fmt.Sprintf("[Tab/Shift+Tab] %s | [1-7] %s | [↑/↓/PgUp/PgDn] %s | [I/Esc] %s",
+	sb.WriteString("\n" + m.themeStyles().Subtle.Render(fmt.Sprintf("[Tab/Shift+Tab] %s | [1-7] %s | [↑/↓/PgUp/PgDn] %s | [I/Esc] %s",
 		T(m.Lang, "codex.tab.switch"),
 		T(m.Lang, "codex.tab.jump"),
 		T(m.Lang, "ui.scroll"),
@@ -541,6 +558,6 @@ func (m Model) renderInfoBookScreen() string {
 	endIdx := min(len(lines), m.StatsScroll+maxVisibleLines)
 	visibleLines := lines[m.StatsScroll:endIdx]
 
-	box := statsBoxStyle.Width(boxW).Render(strings.Join(visibleLines, "\n"))
+	box := m.themeStyles().StatsBox.Width(boxW).Render(strings.Join(visibleLines, "\n"))
 	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
 }

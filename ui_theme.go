@@ -39,6 +39,11 @@ type ThemePalette struct {
 	SheetHP      lipgloss.Color
 	SheetStress  lipgloss.Color
 	Experience   lipgloss.Color
+	MobName        lipgloss.Color
+	ReferenceItem  lipgloss.Color
+	MutedText      lipgloss.Color
+	SelectedText   lipgloss.Color
+	LoreQuote      lipgloss.Color
 }
 
 func classicPalette() ThemePalette {
@@ -76,6 +81,11 @@ func classicPalette() ThemePalette {
 		Experience:   "177",
 		SheetStress:  "214",
 		SheetHP:      "46",
+		MobName:        "203",
+		ReferenceItem:  "222",
+		MutedText:      "244",
+		SelectedText:   "255",
+		LoreQuote:      "216",
 	}
 }
 
@@ -114,6 +124,11 @@ func darkFantasyPalette() ThemePalette {
 		Experience:   "#C9AD74",
 		SheetStress:  "#AE8ABD",
 		SheetHP:      "#80AC83",
+		MobName:        "#D7796D",
+		ReferenceItem:  "#DFC18A",
+		MutedText:      "#A0A59B",
+		SelectedText:   "#D4CABB",
+		LoreQuote:      "#D4A163",
 	}
 }
 
@@ -150,6 +165,12 @@ type ThemeStyles struct {
 	SheetHPColor lipgloss.Color
 	SheetStressColor lipgloss.Color
 	ExperienceColor lipgloss.Color
+	GoldColor lipgloss.Color
+	MobName        lipgloss.Style
+	ReferenceItem  lipgloss.Style
+	MutedText      lipgloss.Style
+	SelectedText   lipgloss.Style
+	LoreQuote      lipgloss.Style
 	StatText     lipgloss.Style
 	Lore         lipgloss.Style
 	Passage      lipgloss.Style
@@ -200,6 +221,12 @@ func newThemeStyles(p ThemePalette) ThemeStyles {
 		SheetHPColor: p.SheetHP,
 		SheetStressColor: p.SheetStress,
 		ExperienceColor: p.Experience,
+		GoldColor: p.Gold,
+		MobName: bold(p.MobName),
+		ReferenceItem: lipgloss.NewStyle().Foreground(p.ReferenceItem),
+		MutedText: lipgloss.NewStyle().Foreground(p.MutedText),
+		SelectedText: lipgloss.NewStyle().Foreground(p.SelectedText),
+		LoreQuote: lipgloss.NewStyle().Foreground(p.LoreQuote).Italic(true),
 		StatText:   lipgloss.NewStyle().Foreground(p.StatText),
 		Lore:       bold(p.Lore),
 		Passage:    bold(p.Passage),

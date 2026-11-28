@@ -43,6 +43,11 @@ func TestClassicThemePreservesLegacyStyles(t *testing.T) {
 		Experience:   "177",
 		SheetStress:  "214",
 		SheetHP:      "46",
+		MobName:        "203",
+		ReferenceItem:  "222",
+		MutedText:      "244",
+		SelectedText:   "255",
+		LoreQuote:      "216",
 	}
 	if p != want {
 		t.Fatalf("classic palette changed: %+v", p)

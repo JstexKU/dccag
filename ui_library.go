@@ -16,20 +16,20 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 	var sb strings.Builder
 
 	// 1. Верхний заголовок и счетчик коллекции
-	titleStr := lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true).Render("📖 " + T(m.Lang, "library.header"))
+	titleStr := m.themeStyles().Gold.Render("📖 " + T(m.Lang, "library.header"))
 	unlockedCount := 0
 	if m.Legacy.UnlockedLore != nil {
 		unlockedCount = m.Legacy.UnlockedLore.TotalUnlocked()
 	}
 	totalCount := len(AllLoreVolumes)
-	progressStr := goldStyle.Render(fmt.Sprintf("%s: %d / %d", T(m.Lang, "library.progress"), unlockedCount, totalCount))
+	progressStr := m.themeStyles().Gold.Render(fmt.Sprintf("%s: %d / %d", T(m.Lang, "library.progress"), unlockedCount, totalCount))
 
 	sb.WriteString(fmt.Sprintf("%s  |  %s\n", titleStr, progressStr))
 
 	// 2. Подсказка по клавишам управления
 	controlsStr := T(m.Lang, "library.controls")
-	sb.WriteString(subtleStyle.Render(shortenItemName(controlsStr, innerW)) + "\n")
-	sb.WriteString(subtleStyle.Render(strings.Repeat("─", innerW)) + "\n")
+	sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(controlsStr, innerW)) + "\n")
+	sb.WriteString(m.themeStyles().Subtle.Render(strings.Repeat("─", innerW)) + "\n")
 
 	// 3. Таб-бар 6 разделов библиотеки
 	catNames := []string{
@@ -44,13 +44,13 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 	for i, name := range catNames {
 		tabNum := fmt.Sprintf("[%d]", i+1)
 		if LoreCategory(i) == m.LibraryState.ActiveCategory {
-			tabs = append(tabs, accentStyle.Render(tabNum+" "+name))
+			tabs = append(tabs, m.themeStyles().Accent.Render(tabNum+" "+name))
 		} else {
-			tabs = append(tabs, subtleStyle.Render(tabNum+" "+name))
+			tabs = append(tabs, m.themeStyles().Subtle.Render(tabNum+" "+name))
 		}
 	}
 	sb.WriteString(strings.Join(tabs, "  ") + "\n")
-	sb.WriteString(subtleStyle.Render(strings.Repeat("─", innerW)) + "\n")
+	sb.WriteString(m.themeStyles().Subtle.Render(strings.Repeat("─", innerW)) + "\n")
 
 	// 4. Формирование списков
 	availRows := max(6, viewH-8)
@@ -60,18 +60,18 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 	var leftLines []string
 	leftHeader := lipgloss.NewStyle().Bold(true).Render("📜 " + T(m.Lang, "library.volumes_title"))
 	if !m.LibraryState.ViewingDetails {
-		leftHeader = accentStyle.Render("▶ 📜 " + T(m.Lang, "library.volumes_title"))
+		leftHeader = m.themeStyles().Accent.Render("▶ 📜 " + T(m.Lang, "library.volumes_title"))
 	}
-	leftLines = append(leftLines, leftHeader, subtleStyle.Render(strings.Repeat("─", halfW)))
+	leftLines = append(leftLines, leftHeader, m.themeStyles().Subtle.Render(strings.Repeat("─", halfW)))
 
 	if len(volumes) == 0 {
-		leftLines = append(leftLines, subtleStyle.Render("  ("+T(m.Lang, "ui.none")+")"))
+		leftLines = append(leftLines, m.themeStyles().Subtle.Render("  ("+T(m.Lang, "ui.none")+")"))
 	} else {
 		pageSize := max(3, availRows-3)
 		m.LibraryState.AdjustScroll(len(volumes), pageSize)
 
 		if m.LibraryState.ScrollOffset > 0 {
-			leftLines = append(leftLines, subtleStyle.Render(T(m.Lang, "ui.scroll_more_above", m.LibraryState.ScrollOffset)))
+			leftLines = append(leftLines, m.themeStyles().Subtle.Render(T(m.Lang, "ui.scroll_more_above", m.LibraryState.ScrollOffset)))
 		}
 
 		endIdx := min(len(volumes), m.LibraryState.ScrollOffset+pageSize)
@@ -80,17 +80,17 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 			isUnlocked := m.Legacy.UnlockedLore != nil && m.Legacy.UnlockedLore.IsUnlocked(vol.ID)
 
 			marker := "  "
-			itemStyle := subtleStyle
+			itemStyle := m.themeStyles().Subtle
 			if m.LibraryState.Cursor == i {
-				marker = accentStyle.Render("▶ ")
-				itemStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("255")).Bold(true)
+				marker = m.themeStyles().Accent.Render("▶ ")
+				itemStyle = m.themeStyles().SelectedText.Bold(true)
 			}
 
 			titleDisplay := T(m.Lang, "library.locked_tome")
-			statusTag := subtleStyle.Render("[?]")
+			statusTag := m.themeStyles().Subtle.Render("[?]")
 			if isUnlocked {
 				titleDisplay = T(m.Lang, vol.TitleKey)
-				statusTag = healStyle.Render("[✓]")
+				statusTag = m.themeStyles().Heal.Render("[✓]")
 			}
 
 			cleanTitle := shortenItemName(titleDisplay, max(8, halfW-9))
@@ -98,7 +98,7 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 		}
 
 		if endIdx < len(volumes) {
-			leftLines = append(leftLines, subtleStyle.Render(T(m.Lang, "ui.scroll_more_below", len(volumes)-endIdx)))
+			leftLines = append(leftLines, m.themeStyles().Subtle.Render(T(m.Lang, "ui.scroll_more_below", len(volumes)-endIdx)))
 		}
 	}
 
@@ -106,9 +106,9 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 	var rightLines []string
 	rightHeader := lipgloss.NewStyle().Bold(true).Render("📖 " + T(m.Lang, "library.reading_room"))
 	if m.LibraryState.ViewingDetails {
-		rightHeader = accentStyle.Render("▶ 📖 " + T(m.Lang, "library.reading_room"))
+		rightHeader = m.themeStyles().Accent.Render("▶ 📖 " + T(m.Lang, "library.reading_room"))
 	}
-	rightLines = append(rightLines, rightHeader, subtleStyle.Render(strings.Repeat("─", rightW)))
+	rightLines = append(rightLines, rightHeader, m.themeStyles().Subtle.Render(strings.Repeat("─", rightW)))
 
 	if len(volumes) > 0 && m.LibraryState.Cursor >= 0 && m.LibraryState.Cursor < len(volumes) {
 		curVol := volumes[m.LibraryState.Cursor]
@@ -117,17 +117,17 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 		if !isUnlocked {
 			rightLines = append(rightLines,
 				"",
-				subtleStyle.Render("  "+T(m.Lang, "library.not_yet_found")),
-				subtleStyle.Render("  "+T(m.Lang, "library.explore_hint")),
+				m.themeStyles().Subtle.Render("  "+T(m.Lang, "library.not_yet_found")),
+				m.themeStyles().Subtle.Render("  "+T(m.Lang, "library.explore_hint")),
 			)
 		} else {
 			// Название и автор
-			titleLine := lipgloss.NewStyle().Foreground(lipgloss.Color("221")).Bold(true).Render(T(m.Lang, curVol.TitleKey))
-			authorLine := subtleStyle.Render(T(m.Lang, "library.author_prefix") + ": " + T(m.Lang, curVol.AuthorKey))
-			rightLines = append(rightLines, titleLine, authorLine, subtleStyle.Render(strings.Repeat("┄", rightW)))
+			titleLine := m.themeStyles().TownArt.Render(T(m.Lang, curVol.TitleKey))
+			authorLine := m.themeStyles().Subtle.Render(T(m.Lang, "library.author_prefix") + ": " + T(m.Lang, curVol.AuthorKey))
+			rightLines = append(rightLines, titleLine, authorLine, m.themeStyles().Subtle.Render(strings.Repeat("┄", rightW)))
 
 			// Цитата курсивом / акцентом
-			excerptLine := lipgloss.NewStyle().Foreground(lipgloss.Color("216")).Italic(true).Render("\"" + T(m.Lang, curVol.ExcerptKey) + "\"")
+			excerptLine := m.themeStyles().LoreQuote.Render("\"" + T(m.Lang, curVol.ExcerptKey) + "\"")
 			rightLines = append(rightLines, excerptLine, "")
 
 			// Полный текст с учетом TextScrollY
@@ -142,7 +142,7 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 
 			// Индикатор бонуса тома
 			if curVol.Bonus.Type != LoreBonusNone && curVol.Bonus.DescKey != "" {
-				rightLines = append(rightLines, "", healStyle.Render("★ "+T(m.Lang, curVol.Bonus.DescKey)))
+				rightLines = append(rightLines, "", m.themeStyles().Heal.Render("★ "+T(m.Lang, curVol.Bonus.DescKey)))
 			}
 		}
 	}
