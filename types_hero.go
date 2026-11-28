@@ -417,6 +417,7 @@ type Hero struct {
 	IsAura         bool
 	ReviveCooldown int
 	CauseOfDeath   string
+	DeathCauseCode string // Stable identifier for telemetry; CauseOfDeath is display text.
 	SkillNameKey   string
 	SkillCost      int
 	Mutations      HeroMutations
