@@ -67,6 +67,7 @@ func (m *Model) handleAltar() {
 		hName := target.DisplayName(m.Lang)
 		if target.HP <= 0 {
 			target.HP = 0
+			target.DeathCauseCode = "dungeon.death.altar"
 			target.CauseOfDeath = T(m.Lang, "dungeon.death.altar")
 			m.hazardDeath(target)
 			verb := TVerb(m.Lang, target.Gender, "fall")
@@ -148,6 +149,7 @@ func (m *Model) handleTrappedChest() {
 				m.addStress(h, 25)
 				if h.HP <= 0 {
 					h.HP = 0
+					h.DeathCauseCode = "dungeon.death.trap"
 					h.CauseOfDeath = T(m.Lang, "dungeon.death.trap")
 					m.hazardDeath(h)
 				}
