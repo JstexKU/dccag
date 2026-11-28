@@ -3,8 +3,6 @@ package main
 import (
 	"fmt"
 	"strings"
-
-	"github.com/charmbracelet/lipgloss"
 )
 
 type townDisplayMode int
@@ -95,16 +93,12 @@ func (m Model) renderTownAction(action townAction, width int, detail bool) strin
 
 	label = padRightTruncate(label, max(1, width-2))
 	if active {
-		return lipgloss.NewStyle().
+		return m.townThemeStyles().ActionSelected.
 			Width(width).
-			Foreground(lipgloss.Color("226")).
-			Background(lipgloss.Color("236")).
-			Bold(true).
 			Render("► " + label)
 	}
-	return lipgloss.NewStyle().
+	return m.townThemeStyles().Muted.
 		Width(width).
-		Foreground(lipgloss.Color("244")).
 		Render("  " + label)
 }
 
@@ -113,7 +107,7 @@ func (m Model) renderTownHistory(width, maxLines int) []string {
 		return nil
 	}
 	lines := []string{
-		subtleStyle.Render(padRightTruncate("── "+T(m.Lang, "town.management")+" ──", width)),
+		m.themeStyles().Subtle.Render(padRightTruncate("── "+T(m.Lang, "town.management")+" ──", width)),
 	}
 	for _, act := range m.TownHistory {
 		if len(lines) >= maxLines {
@@ -125,12 +119,12 @@ func (m Model) renderTownHistory(width, maxLines int) []string {
 }
 
 func (m Model) renderTownHubWide(viewW, viewH int) string {
-	header := lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true)
+	header := m.themeStyles().Gold
 	actionW := max(16, (viewW-8)/3)
 
 	var sb strings.Builder
 	sb.WriteString(header.Render(padRightTruncate(T(m.Lang, "town.hub_title"), viewW)) + "\n")
-	sb.WriteString(subtleStyle.Render(padRightTruncate(
+	sb.WriteString(m.themeStyles().Subtle.Render(padRightTruncate(
 		T(m.Lang, "town.hub_status",
 			len(m.Bag), m.currentBagCapacity(),
 			m.Legacy.SmithyLevel, m.Legacy.TanneryLevel,
@@ -159,7 +153,7 @@ func (m Model) renderTownHubWide(viewW, viewH int) string {
 }
 
 func (m Model) renderTownHubMedium(viewW, viewH int) string {
-	header := lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true)
+	header := m.themeStyles().Gold
 	actionW := max(18, (viewW-4)/2)
 
 	var sb strings.Builder
@@ -184,7 +178,7 @@ func (m Model) renderTownHubMedium(viewW, viewH int) string {
 }
 
 func (m Model) renderTownHubCompact(viewW, viewH int) string {
-	header := lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true)
+	header := m.themeStyles().Gold
 	var sb strings.Builder
 	sb.WriteString(header.Render(padRightTruncate(T(m.Lang, "town.hub_title"), viewW)) + "\n")
 
@@ -195,10 +189,10 @@ func (m Model) renderTownHubCompact(viewW, viewH int) string {
 			level = fmt.Sprintf(" %d", action.level)
 		}
 		active := " "
-		style := lipgloss.NewStyle().Foreground(lipgloss.Color("244"))
+		style := m.townThemeStyles().Muted
 		if m.TownPhase == action.phase {
 			active = "►"
-			style = style.Foreground(lipgloss.Color("226")).Bold(true)
+			style = m.themeStyles().Party
 		}
 		line := fmt.Sprintf("%s %s%s", active, action.icon, name+level)
 		sb.WriteString(style.Render(padRightTruncate(line, viewW)) + "\n")

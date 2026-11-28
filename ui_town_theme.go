@@ -1,0 +1,83 @@
+package main
+
+import "github.com/charmbracelet/lipgloss"
+
+// Town-specific foreground/background pairs are kept together so selection and
+// autopilot labels remain legible. Only existing local highlights use a
+// background; the terminal and map terrain are not filled by the theme.
+type townThemeStyles struct {
+	RowText        lipgloss.Style
+	Muted          lipgloss.Style
+	Success        lipgloss.Style
+	AutoTag        lipgloss.Style
+	AutoSummary    lipgloss.Style
+	ActionSelected lipgloss.Style
+	SignSelected   lipgloss.Style
+	SignNormal     lipgloss.Style
+	SignPlaque     lipgloss.Style
+}
+
+func newTownThemeStyles(dark bool) townThemeStyles {
+	fg := func(c lipgloss.Color) lipgloss.Style {
+		return lipgloss.NewStyle().Foreground(c)
+	}
+	pair := func(front, back lipgloss.Color, bold bool) lipgloss.Style {
+		return fg(front).Background(back).Bold(bold)
+	}
+	if dark {
+		p := darkFantasyPalette()
+		return townThemeStyles{
+			RowText:        fg(p.StatText),
+			Muted:          fg(p.Subtle),
+			Success:        fg(p.Heal).Bold(true),
+			AutoTag:        pair("#111416", p.Heal, true),
+			AutoSummary:    fg(p.Gold),
+			ActionSelected: pair(p.Party, "#34342E", true),
+			SignSelected:   pair("#111416", p.Gold, true),
+			SignNormal:     pair(p.StatText, "#34342E", true),
+			SignPlaque:     pair(p.Subtle, "#34342E", false),
+		}
+	}
+	return townThemeStyles{
+		RowText:        fg("255"),
+		Muted:          fg("244"),
+		Success:        fg("46").Bold(true),
+		AutoTag:        pair("16", "35", true),
+		AutoSummary:    fg("229"),
+		ActionSelected: pair("226", "236", true),
+		SignSelected:   pair("16", "220", true),
+		SignNormal:     pair("255", "238", true),
+		SignPlaque:     pair("244", "238", false),
+	}
+}
+
+var (
+	classicTownStyles = newTownThemeStyles(false)
+	darkTownStyles = newTownThemeStyles(true)
+)
+
+func (m Model) townThemeStyles() *townThemeStyles {
+	if m.Theme.normalized() == ThemeDarkFantasy {
+		return &darkTownStyles
+	}
+	return &classicTownStyles
+}
+
+// The map's existing geometry, roof colors and terrain remain untouched.
+// Only party and sign styles are presentation overrides.
+func (m Model) townMapStyle(g townGlyph) lipgloss.Style {
+	if m.Theme.normalized() == ThemeDarkFantasy {
+		s := m.townThemeStyles()
+		switch {
+		case g.r == '@':
+			return m.themeStyles().Party
+		case g.bg == 220 && g.fg == 16:
+			return s.SignSelected
+		case g.bg == 238 && g.fg == 255:
+			return s.SignNormal
+		case g.bg == 238 && g.fg == 244:
+			return s.SignPlaque
+		}
+	}
+	return townStyle(g)
+}

@@ -11,8 +11,8 @@ func (m Model) renderAutoBanner(summary string, width int) string {
 	if summary == "" {
 		summary = T(m.Lang, "shop.auto_idle")
 	}
-	tag := lipgloss.NewStyle().Background(lipgloss.Color("35")).Foreground(lipgloss.Color("16")).Bold(true).Render(" ⚙️ " + T(m.Lang, "shop.autopilot_tag") + " ")
-	text := lipgloss.NewStyle().Foreground(lipgloss.Color("229")).Render(" " + summary)
+	tag := m.townThemeStyles().AutoTag.Render(" ⚙️ " + T(m.Lang, "shop.autopilot_tag") + " ")
+	text := m.townThemeStyles().AutoSummary.Render(" " + summary)
 	return lipgloss.NewStyle().Width(width).Render(tag + text)
 }
 
@@ -22,7 +22,7 @@ func (m Model) renderMarketScreen(state MarketServiceState, viewW, viewH int) st
 	halfW := (innerW - 3) / 2
 
 	var sb strings.Builder
-	bagStr := subtleStyle.Render(fmt.Sprintf("%s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity()))
+	bagStr := m.themeStyles().Subtle.Render(fmt.Sprintf("%s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity()))
 	sb.WriteString(m.renderShopTop("⚖ "+T(m.Lang, "town.market"), "shop.market.controls", state.ActionSummary, innerW, "🎒 "+bagStr))
 
 	availRows := max(5, viewH-6)
@@ -35,12 +35,12 @@ func (m Model) renderMarketScreen(state MarketServiceState, viewW, viewH int) st
 	}
 	leftHeader := lipgloss.NewStyle().Bold(true).Render(bagHeaderTitle)
 	if state.Section == MarketSectionLoot {
-		leftHeader = accentStyle.Render("▶ " + bagHeaderTitle)
+		leftHeader = m.themeStyles().Accent.Render("▶ " + bagHeaderTitle)
 	}
-	leftLines = append(leftLines, leftHeader, subtleStyle.Render(strings.Repeat("─", halfW)))
+	leftLines = append(leftLines, leftHeader, m.themeStyles().Subtle.Render(strings.Repeat("─", halfW)))
 
 	if len(m.Bag) == 0 {
-		leftLines = append(leftLines, subtleStyle.Render("  ("+T(m.Lang, "ui.none")+")"))
+		leftLines = append(leftLines, m.themeStyles().Subtle.Render("  ("+T(m.Lang, "ui.none")+")"))
 	} else {
 		reservedBottom := 1 // место под кнопку [ СДАТЬ ]
 		availForItems := max(2, availRows-2-reservedBottom)
@@ -79,32 +79,32 @@ func (m Model) renderMarketScreen(state MarketServiceState, viewW, viewH int) st
 		endIdx := min(len(m.Bag), state.LootScrollOffset+pageSize)
 
 		if state.LootScrollOffset > 0 {
-			leftLines = append(leftLines, subtleStyle.Render(T(m.Lang, "ui.scroll_more_above", state.LootScrollOffset)))
+			leftLines = append(leftLines, m.themeStyles().Subtle.Render(T(m.Lang, "ui.scroll_more_above", state.LootScrollOffset)))
 		}
 
 		for i := state.LootScrollOffset; i < endIdx; i++ {
 			it := m.Bag[i]
 			val := it.Value * 2
 			marker := "  "
-			nameStyle := subtleStyle
+			nameStyle := m.themeStyles().Subtle
 			if state.Section == MarketSectionLoot && state.LootIdx == i {
-				marker = accentStyle.Render("▶ ")
-				nameStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("255")).Bold(true)
+				marker = m.themeStyles().Accent.Render("▶ ")
+				nameStyle = m.townThemeStyles().RowText.Bold(true)
 			}
 			name := shortenItemName(it.DisplayName(m.Lang), max(4, halfW-11))
 			leftLines = append(leftLines, fmt.Sprintf("%s%s +%dG", marker, nameStyle.Render(padRight(name, halfW-11)), val))
 		}
 
 		if endIdx < len(m.Bag) {
-			leftLines = append(leftLines, subtleStyle.Render(T(m.Lang, "ui.scroll_more_below", len(m.Bag)-endIdx)))
+			leftLines = append(leftLines, m.themeStyles().Subtle.Render(T(m.Lang, "ui.scroll_more_below", len(m.Bag)-endIdx)))
 		}
 	}
 
 	sellAllMarker := "  "
-	sellAllStyle := healStyle
+	sellAllStyle := m.themeStyles().Heal
 	if state.Section == MarketSectionLoot && state.LootIdx == len(m.Bag) {
-		sellAllMarker = accentStyle.Render("▶ ")
-		sellAllStyle = healStyle.Copy().Bold(true).Underline(true)
+		sellAllMarker = m.themeStyles().Accent.Render("▶ ")
+		sellAllStyle = m.themeStyles().Heal.Copy().Bold(true).Underline(true)
 	}
 	leftLines = append(leftLines, sellAllMarker+sellAllStyle.Render(fmt.Sprintf("[ %s ]", T(m.Lang, "ui.turn_in"))))
 
@@ -112,12 +112,12 @@ func (m Model) renderMarketScreen(state MarketServiceState, viewW, viewH int) st
 	var rightLines []string
 	rightHeader := lipgloss.NewStyle().Bold(true).Render("🛒 " + T(m.Lang, "town.hub_title"))
 	if state.Section == MarketSectionShop {
-		rightHeader = accentStyle.Render("▶ 🛒 " + T(m.Lang, "town.hub_title"))
+		rightHeader = m.themeStyles().Accent.Render("▶ 🛒 " + T(m.Lang, "town.hub_title"))
 	}
-	rightLines = append(rightLines, rightHeader, subtleStyle.Render(strings.Repeat("─", halfW)))
+	rightLines = append(rightLines, rightHeader, m.themeStyles().Subtle.Render(strings.Repeat("─", halfW)))
 
 	if len(state.Offers) == 0 {
-		rightLines = append(rightLines, subtleStyle.Render("  ("+T(m.Lang, "ui.none")+")"))
+		rightLines = append(rightLines, m.themeStyles().Subtle.Render("  ("+T(m.Lang, "ui.none")+")"))
 	} else {
 		availForOffers := max(2, availRows-2)
 		shopPageSize := availForOffers
@@ -134,17 +134,17 @@ func (m Model) renderMarketScreen(state MarketServiceState, viewW, viewH int) st
 		endShop := min(len(state.Offers), shopOffset+shopPageSize)
 
 		if shopOffset > 0 {
-			rightLines = append(rightLines, subtleStyle.Render(T(m.Lang, "ui.scroll_more_above", shopOffset)))
+			rightLines = append(rightLines, m.themeStyles().Subtle.Render(T(m.Lang, "ui.scroll_more_above", shopOffset)))
 		}
 
 		for i := shopOffset; i < endShop; i++ {
 			off := state.Offers[i]
 			marker := "  "
-			itemStyle := goldStyle
+			itemStyle := m.themeStyles().Gold
 			isChosen := (!m.ManualMode && state.Section == MarketSectionShop && state.ShopIdx == i)
 			if state.Section == MarketSectionShop && state.ShopIdx == i {
-				marker = accentStyle.Render("▶ ")
-				itemStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("226")).Bold(true)
+				marker = m.themeStyles().Accent.Render("▶ ")
+				itemStyle = m.themeStyles().Party
 			}
 			heroName := "-"
 			if off.HeroIdx >= 0 && off.HeroIdx < len(m.Party) {
@@ -152,20 +152,20 @@ func (m Model) renderMarketScreen(state MarketServiceState, viewW, viewH int) st
 			}
 			statDiffStr := fmt.Sprintf("+%d", off.StatDiff)
 			if off.IsMissing {
-				statDiffStr = subtleStyle.Render(T(m.Lang, "ui.none"))
+				statDiffStr = m.themeStyles().Subtle.Render(T(m.Lang, "ui.none"))
 			} else {
-				statDiffStr = healStyle.Render(statDiffStr)
+				statDiffStr = m.themeStyles().Heal.Render(statDiffStr)
 			}
 			badge := ""
 			if isChosen {
-				badge = " " + lipgloss.NewStyle().Foreground(lipgloss.Color("46")).Bold(true).Render("✓")
+				badge = " " + m.townThemeStyles().Success.Render("✓")
 			}
 			name := shortenItemName(off.Item.DisplayName(m.Lang), max(4, halfW-20))
-			rightLines = append(rightLines, fmt.Sprintf("%s%s (%s) %sG [%s]%s", marker, itemStyle.Render(name), heroName, goldStyle.Render(fmt.Sprintf("%d", off.Cost)), statDiffStr, badge))
+			rightLines = append(rightLines, fmt.Sprintf("%s%s (%s) %sG [%s]%s", marker, itemStyle.Render(name), heroName, m.themeStyles().Gold.Render(fmt.Sprintf("%d", off.Cost)), statDiffStr, badge))
 		}
 
 		if endShop < len(state.Offers) {
-			rightLines = append(rightLines, subtleStyle.Render(T(m.Lang, "ui.scroll_more_below", len(state.Offers)-endShop)))
+			rightLines = append(rightLines, m.themeStyles().Subtle.Render(T(m.Lang, "ui.scroll_more_below", len(state.Offers)-endShop)))
 		}
 	}
 
@@ -194,7 +194,7 @@ func (m Model) renderMagistrateScreen(state MagistrateServiceState, viewW, viewH
 	sb.WriteString(m.renderShopTop("🏛 " + T(m.Lang, "town.magistrate"), "shop.magistrate.controls", state.ActionSummary, innerW))
 
 	currentTier := militiaTierForInvestment(m.Legacy.TotalInvested)
-	militiaStatus := fmt.Sprintf("🎖 %s: %s (%dG)", T(m.Lang, "stats.militia_tier"), titleStyle.Render(T(m.Lang, currentTier.TitleKey)), m.Legacy.TotalInvested)
+	militiaStatus := fmt.Sprintf("🎖 %s: %s (%dG)", T(m.Lang, "stats.militia_tier"), m.themeStyles().Title.Render(T(m.Lang, currentTier.TitleKey)), m.Legacy.TotalInvested)
 	if nxt := nextMilitiaTier(m.Legacy.TotalInvested); nxt != nil {
 		militiaStatus += fmt.Sprintf(" → %s (%dG)", T(m.Lang, nxt.TitleKey), nxt.InvestFloor)
 	}
@@ -209,10 +209,10 @@ func (m Model) renderMagistrateScreen(state MagistrateServiceState, viewW, viewH
 		}
 		isChosen := m.autoPicked(state.Cursor, i, state.ActionSummary)
 
-		marker, nameStyle := shopRowStyle(state.Cursor == i)
-		costStyle := goldStyle
+		marker, nameStyle := m.shopRowStyle(state.Cursor == i)
+		costStyle := m.themeStyles().Gold
 		if !off.CanAfford {
-			costStyle = subtleStyle
+			costStyle = m.themeStyles().Subtle
 		}
 		targetName := T(m.Lang, off.NameKey)
 		typeLabel := T(m.Lang, off.DescKey)
@@ -224,7 +224,7 @@ func (m Model) renderMagistrateScreen(state MagistrateServiceState, viewW, viewH
 
 		var line string
 		if off.Target == MagistrateTreasuryGrant {
-			line = fmt.Sprintf("%s%s — %s (%s)%s", marker, nameStyle.Render(cleanType), costStyle.Render(fmt.Sprintf("%dG", off.Cost)), subtleStyle.Render(T(m.Lang, "shop.treasury_plus", 100)), badge)
+			line = fmt.Sprintf("%s%s — %s (%s)%s", marker, nameStyle.Render(cleanType), costStyle.Render(fmt.Sprintf("%dG", off.Cost)), m.themeStyles().Subtle.Render(T(m.Lang, "shop.treasury_plus", 100)), badge)
 		} else {
 			line = fmt.Sprintf("%s%s «%s» (%s.%d) — %s%s", marker, nameStyle.Render(cleanType), cleanTarget, T(m.Lang, "ui.level_short"), off.Level, costStyle.Render(fmt.Sprintf("%dG", off.Cost)), badge)
 		}
@@ -246,7 +246,7 @@ func (m Model) renderChurchScreen(state ChurchServiceState, viewW, viewH int) st
 	availRows := max(2, viewH-7)
 	displayed := 0
 	if len(state.Offers) == 0 {
-		sb.WriteString(healStyle.Render("  " + T(m.Lang, "shop.church.all_healthy")) + "\n")
+		sb.WriteString(m.themeStyles().Heal.Render("  " + T(m.Lang, "shop.church.all_healthy")) + "\n")
 	} else {
 		for i, off := range state.Offers {
 			if displayed >= availRows {
@@ -254,21 +254,21 @@ func (m Model) renderChurchScreen(state ChurchServiceState, viewW, viewH int) st
 			}
 			isChosen := m.autoPicked(state.Cursor, i, state.ActionSummary)
 
-			marker, nameStyle := shopRowStyle(state.Cursor == i)
-			costStr := goldStyle.Render(fmt.Sprintf("%dG", off.Cost))
+			marker, nameStyle := m.shopRowStyle(state.Cursor == i)
+			costStr := m.themeStyles().Gold.Render(fmt.Sprintf("%dG", off.Cost))
 			if off.Cost == 0 {
-				costStr = fountStyle.Render("[" + T(m.Lang, "shop.free") + "]")
+				costStr = m.themeStyles().Fount.Render("[" + T(m.Lang, "shop.free") + "]")
 			} else if !off.CanAfford {
-				costStr = subtleStyle.Render(fmt.Sprintf("%dG", off.Cost))
+				costStr = m.themeStyles().Subtle.Render(fmt.Sprintf("%dG", off.Cost))
 			}
 			actionLabel := T(m.Lang, "shop.church.cleanse")
 			if off.Type == ChurchActionStabilize {
-				actionLabel = dangerStyle.Render(T(m.Lang, "shop.church.stabilize"))
+				actionLabel = m.themeStyles().Danger.Render(T(m.Lang, "shop.church.stabilize"))
 			}
 			badge := m.badgeIf(isChosen, "shop.badge.healed")
 			cleanHero := shortenItemName(off.HeroName, 18)
 			cleanDesc := shortenItemName(off.Desc, 22)
-			sb.WriteString(fmt.Sprintf("%s%s: %s [%s] — %s%s\n", marker, actionLabel, nameStyle.Render(cleanHero), subtleStyle.Render(cleanDesc), costStr, badge))
+			sb.WriteString(fmt.Sprintf("%s%s: %s [%s] — %s%s\n", marker, actionLabel, nameStyle.Render(cleanHero), m.themeStyles().Subtle.Render(cleanDesc), costStr, badge))
 			displayed++
 		}
 	}
@@ -287,8 +287,8 @@ func (m Model) renderTavernScreen(state TavernServiceState, viewW, viewH int) st
 	for i, off := range state.Offers {
 		isChosen := m.autoPicked(state.Cursor, i, state.ActionSummary)
 
-		marker, nameStyle := shopRowStyle(state.Cursor == i)
-		costStr := costText(off.Cost, off.CanAfford)
+		marker, nameStyle := m.shopRowStyle(state.Cursor == i)
+		costStr := m.costText(off.Cost, off.CanAfford)
 		badge := m.badgeIf(isChosen, "shop.badge.paid")
 		roomDesc := T(m.Lang, "shop.tavern.barn_desc")
 		pctDesc := "(40% HP & MP)"
@@ -313,7 +313,7 @@ func (m Model) renderGuildScreen(state GuildServiceState, viewW, viewH int) stri
 	availRows := max(2, viewH-7)
 	displayed := 0
 	if len(state.Offers) == 0 {
-		sb.WriteString(healStyle.Render("  " + T(m.Lang, "shop.guild.full", partySize)) + "\n")
+		sb.WriteString(m.themeStyles().Heal.Render("  " + T(m.Lang, "shop.guild.full", partySize)) + "\n")
 	} else {
 		for i, off := range state.Offers {
 			if displayed >= availRows {
@@ -321,15 +321,15 @@ func (m Model) renderGuildScreen(state GuildServiceState, viewW, viewH int) stri
 			}
 			isChosen := m.autoPicked(state.Cursor, i, state.ActionSummary)
 
-			marker, nameStyle := shopRowStyle(state.Cursor == i)
+			marker, nameStyle := m.shopRowStyle(state.Cursor == i)
 			clsName := TranslateEnum(m.Lang, "class", string(off.Class)+".short")
-			costStr := goldStyle.Render(fmt.Sprintf("%dG", off.Cost))
+			costStr := m.themeStyles().Gold.Render(fmt.Sprintf("%dG", off.Cost))
 			recType := T(m.Lang, "shop.guild.veteran")
 			if !off.IsVeteran {
 				recType = T(m.Lang, "shop.guild.militia")
-				costStr = fountStyle.Render("[" + T(m.Lang, "shop.free") + "]")
+				costStr = m.themeStyles().Fount.Render("[" + T(m.Lang, "shop.free") + "]")
 			} else if !off.CanAfford {
-				costStr = subtleStyle.Render(fmt.Sprintf("%dG", off.Cost))
+				costStr = m.themeStyles().Subtle.Render(fmt.Sprintf("%dG", off.Cost))
 			}
 			badge := m.badgeIf(isChosen, "shop.badge.recruited")
 			sb.WriteString(T(m.Lang, "shop.guild.row", marker, nameStyle.Render(recType), clsName, off.SlotIdx+1, costStr, badge) + "\n")
@@ -362,7 +362,7 @@ func (m Model) renderForgeScreen(title string, state ForgeServiceState, isTanner
 		if !kindIn(m.enchantKindsAvailable(), kind) {
 			kind = m.enchantKindsAvailable()[0]
 		}
-		sb.WriteString(accentStyle.Render(T(m.Lang, "shop.forge.enchant_pick", enchantLabel(m.Lang, kind), m.enchantLevelCap())) + "\n")
+		sb.WriteString(m.themeStyles().Accent.Render(T(m.Lang, "shop.forge.enchant_pick", enchantLabel(m.Lang, kind), m.enchantLevelCap())) + "\n")
 		availRows = max(2, availRows-1)
 	}
 
@@ -371,8 +371,8 @@ func (m Model) renderForgeScreen(title string, state ForgeServiceState, isTanner
 		nextBag := bagUpgrades[m.BagLevel+1]
 		isChosen := (!m.ManualMode && state.ChosenIdx == 999)
 
-		marker, nameStyle := shopRowStyle(state.Cursor == rowIdx)
-		costStr := goldStyle.Render(fmt.Sprintf("%dG", nextBag.Cost))
+		marker, nameStyle := m.shopRowStyle(state.Cursor == rowIdx)
+		costStr := m.themeStyles().Gold.Render(fmt.Sprintf("%dG", nextBag.Cost))
 		badge := m.badgeIf(isChosen, "shop.badge.stitched")
 		bagName := shortenItemName(T(m.Lang, nextBag.NameKey), 28)
 		sb.WriteString(T(m.Lang, "shop.bag.row", marker, nameStyle.Render(bagName), nextBag.Capacity, costStr, badge) + "\n")
@@ -382,7 +382,7 @@ func (m Model) renderForgeScreen(title string, state ForgeServiceState, isTanner
 
 	// 2. Список заточки и выделки экипировки
 	if len(state.Offers) == 0 && (!isTannery || m.BagLevel >= len(bagUpgrades)-1) {
-		sb.WriteString(subtleStyle.Render("  " + T(m.Lang, "shop.forge.no_items")) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render("  " + T(m.Lang, "shop.forge.no_items")) + "\n")
 	} else {
 		// Окно прокрутки: курсор всегда остаётся на экране, даже если предложений больше строк.
 		avail := max(1, availRows-displayed)
@@ -395,9 +395,9 @@ func (m Model) renderForgeScreen(title string, state ForgeServiceState, isTanner
 			targetIdx := rowIdx + i
 			isChosen := (!m.ManualMode && state.ChosenIdx == targetIdx)
 
-			marker, nameStyle := shopRowStyle(state.Cursor == targetIdx)
+			marker, nameStyle := m.shopRowStyle(state.Cursor == targetIdx)
 			heroName := m.Party[off.HeroIdx].DisplayName(m.Lang)
-			costStr := costText(off.Cost, off.CanAfford)
+			costStr := m.costText(off.Cost, off.CanAfford)
 			cleanItem := shortenItemName(off.ItemName, max(10, innerW-42))
 
 			if off.Enchant {
@@ -405,7 +405,7 @@ func (m Model) renderForgeScreen(title string, state ForgeServiceState, isTanner
 				line := T(m.Lang, "shop.forge.enchant_row", marker, nameStyle.Render(cleanItem),
 					enchantLabel(m.Lang, off.EnchantKind), off.EnchantLevel, heroName, costStr, badge)
 				if off.Replaces != "" {
-					line += subtleStyle.Render(T(m.Lang, "shop.forge.enchant_replaces", off.Replaces))
+					line += m.themeStyles().Subtle.Render(T(m.Lang, "shop.forge.enchant_replaces", off.Replaces))
 				}
 				sb.WriteString(line + "\n")
 				displayed++
@@ -433,7 +433,7 @@ func (m Model) renderAlchemistScreen(state AlchemistServiceState, viewW, viewH i
 	availRows := max(2, viewH-7)
 	displayed := 0
 	if len(state.Offers) == 0 {
-		sb.WriteString(subtleStyle.Render("  " + T(m.Lang, "shop.alchemist.belts_full")) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render("  " + T(m.Lang, "shop.alchemist.belts_full")) + "\n")
 	} else {
 		for i, off := range state.Offers {
 			if displayed >= availRows {
@@ -441,8 +441,8 @@ func (m Model) renderAlchemistScreen(state AlchemistServiceState, viewW, viewH i
 			}
 			isChosen := m.autoPicked(state.Cursor, i, state.ActionSummary)
 
-			marker, nameStyle := shopRowStyle(state.Cursor == i)
-			costStr := costText(off.Cost, off.CanAfford)
+			marker, nameStyle := m.shopRowStyle(state.Cursor == i)
+			costStr := m.costText(off.Cost, off.CanAfford)
 			cat := T(m.Lang, "shop.alchemist.mutation")
 			switch off.Type {
 			case AlchemistActionPotion:
