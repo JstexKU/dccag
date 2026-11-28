@@ -5,8 +5,15 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: read
+
 jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
   build:
+    needs: checks
     name: Build for ${{ matrix.os }} / ${{ matrix.arch }}
     runs-on: ubuntu-latest
 
@@ -55,6 +62,8 @@ jobs:
 
   release:
     name: Publish Release
+    permissions:
+      contents: write
     needs: build
     runs-on: ubuntu-latest
     steps:
