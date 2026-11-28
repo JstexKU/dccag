@@ -87,7 +87,7 @@ func (m *Model) ExecuteChurchAction(offer ChurchOffer) bool {
 			return false
 		}
 		if h.IsLeader {
-			m.addLog(fountStyle.Render(T(m.Lang, "leader.church_free", churchName, h.DisplayName(m.Lang))))
+			m.addEvent(logFount, "leader.church_free", churchName, h.DisplayName(m.Lang))
 		} else {
 			m.Gold -= offer.Cost
 			m.recordSpend(spendChurch, offer.Cost)
@@ -100,7 +100,7 @@ func (m *Model) ExecuteChurchAction(offer ChurchOffer) bool {
 		h.CauseOfDeath = ""
 		m.Stats.Resurrections++
 
-		m.addLog(fountStyle.Render(T(m.Lang, "town.log.church_liturgy", churchName, offer.Cost, 1)))
+		m.addEvent(logFount, "town.log.church_liturgy", churchName, offer.Cost, 1)
 		m.logTownAction("⛪", churchName, T(m.Lang, "town.log.church_hist", 1, offer.Cost))
 		return true
 	}
@@ -113,7 +113,7 @@ func (m *Model) ExecuteChurchAction(offer ChurchOffer) bool {
 		m.recordSpend(spendChurch, offer.Cost)
 		h.Stress = max(0, h.Stress-60)
 		h.Affliction = AfflictionNone
-		m.addLog(fountStyle.Render(T(m.Lang, "town.log.church_liturgy", churchName, offer.Cost, 0)))
+		m.addEvent(logFount, "town.log.church_liturgy", churchName, offer.Cost, 0)
 		return true
 	}
 	return false
