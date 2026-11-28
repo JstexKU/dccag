@@ -155,7 +155,7 @@ func (m *Model) stepPack(pos Point, pack *MonsterPack) {
 		pack.Chasing = true
 		if m.Explored[pos.Y][pos.X] {
 			if first := pack.GetFirstLiving(); first != nil {
-				m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.pack_notice", m.monsterName(first))))
+				m.addEvent(logDanger, "dungeon.log.pack_notice", m.monsterName(first))
 			}
 		}
 	}
@@ -197,7 +197,7 @@ func (m *Model) stepPack(pos Point, pack *MonsterPack) {
 // packCatchesParty — стая настигла отряд и начинает бой с клетки, на которой стоит.
 func (m *Model) packCatchesParty(pos Point, pack *MonsterPack) {
 	if first := pack.GetFirstLiving(); first != nil {
-		m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.pack_caught", m.monsterName(first))))
+		m.addEvent(logDanger, "dungeon.log.pack_caught", m.monsterName(first))
 	}
 	pack.Chasing = false
 	m.RestTurnsLeft = 0
