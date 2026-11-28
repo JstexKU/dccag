@@ -94,46 +94,7 @@ func (m *Model) evaluateHealingUrgency() HealingUrgency {
 
 // distanceToNearest оценивает расстояние только до известных (разведанных) клеток
 func (m *Model) distanceToNearest(cond func(Point, Tile) bool) (int, bool) {
-	if cond(m.PartyPos, m.Grid[m.PartyPos.Y][m.PartyPos.X]) {
-		return 0, true
-	}
-
-	totalCells := m.MapWidth * m.MapHeight
-	visited := make([]bool, totalCells)
-	startIdx := m.PartyPos.Y*m.MapWidth + m.PartyPos.X
-	visited[startIdx] = true
-
-	type entry struct {
-		p    Point
-		dist int
-	}
-	queue := []entry{{m.PartyPos, 0}}
-	dirs := []Point{{0, -1}, {0, 1}, {-1, 0}, {1, 0}}
-
-	for len(queue) > 0 {
-		curr := queue[0]
-		queue = queue[1:]
-		for _, d := range dirs {
-			nx := curr.p.X + d.X
-			ny := curr.p.Y + d.Y
-			if nx < 0 || nx >= m.MapWidth || ny < 0 || ny >= m.MapHeight {
-				continue
-			}
-			idx := ny*m.MapWidth + nx
-			if visited[idx] {
-				continue
-			}
-			if m.Grid[ny][nx] == TileWall {
-				continue
-			}
-			if m.Explored[ny][nx] && cond(Point{nx, ny}, m.Grid[ny][nx]) {
-				return curr.dist + 1, true
-			}
-			visited[idx] = true
-			queue = append(queue, entry{Point{nx, ny}, curr.dist + 1})
-		}
-	}
-	return 0, false
+	return m.nearestDungeonDistance(cond)
 }
 
 func (m *Model) shouldSeekFountain(urgency HealingUrgency) bool {
@@ -186,44 +147,9 @@ func (m *Model) hasUndergearedHeroes() bool {
 }
 
 func (m *Model) findEmergencyStep(targetTile Tile) (Point, bool) {
-	totalCells := m.MapWidth * m.MapHeight
-	visited := make([]bool, totalCells)
-	cameFrom := make([]int, totalCells)
-	for i := range cameFrom {
-		cameFrom[i] = -1
-	}
-
-	startIdx := m.PartyPos.Y*m.MapWidth + m.PartyPos.X
-	visited[startIdx] = true
-	queue := []Point{m.PartyPos}
-	dirs := []Point{{0, -1}, {0, 1}, {-1, 0}, {1, 0}}
-
-	for len(queue) > 0 {
-		curr := queue[0]
-		queue = queue[1:]
-
-		if curr != m.PartyPos && m.Grid[curr.Y][curr.X] == targetTile {
-			currIdx := curr.Y*m.MapWidth + curr.X
-			for cameFrom[currIdx] != startIdx && cameFrom[currIdx] != -1 {
-				currIdx = cameFrom[currIdx]
-			}
-			return Point{X: currIdx % m.MapWidth, Y: currIdx / m.MapWidth}, true
-		}
-
-		for _, d := range dirs {
-			nx := curr.X + d.X
-			ny := curr.Y + d.Y
-			if nx >= 0 && nx < m.MapWidth && ny >= 0 && ny < m.MapHeight {
-				nIdx := ny*m.MapWidth + nx
-				if !visited[nIdx] && m.Grid[ny][nx] != TileWall {
-					visited[nIdx] = true
-					cameFrom[nIdx] = curr.Y*m.MapWidth + curr.X
-					queue = append(queue, Point{nx, ny})
-				}
-			}
-		}
-	}
-	return m.PartyPos, false
+	return m.firstDungeonStep(dungeonBFSDirections[:], false, false, func(_ Point, t Tile) bool {
+		return t == targetTile
+	})
 }
 
 // explorationRatio возвращает процент исследованных проходимых клеток (0.0..1.0)
@@ -277,14 +203,13 @@ func (m *Model) findNextStep() Point {
 	bagFull := len(m.Bag) >= m.currentBagCapacity()
 	needsGear := m.hasUndergearedHeroes()
 
-	totalCells := m.MapWidth * m.MapHeight
 
 	// Вычисляем вектор последнего шага для сохранения инерции (чтобы не вихлять по коридорам)
 	lastDir := m.lastTravelDirection()
 
 	baseDirs := []Point{{0, -1}, {0, 1}, {-1, 0}, {1, 0}}
-	var searchDirs []Point
-	searchDirs = append(searchDirs, lastDir)
+	var ordered [4]Point
+	searchDirs := append(ordered[:0], lastDir)
 	for _, d := range baseDirs {
 		if d != lastDir && (d.X != -lastDir.X || d.Y != -lastDir.Y) {
 			searchDirs = append(searchDirs, d)
@@ -293,50 +218,7 @@ func (m *Model) findNextStep() Point {
 	searchDirs = append(searchDirs, Point{-lastDir.X, -lastDir.Y})
 
 	findPath := func(avoidMonsters bool, targetCondition func(Point, Tile) bool) (Point, bool) {
-		visited := make([]bool, totalCells)
-		cameFrom := make([]int, totalCells)
-		for i := range cameFrom {
-			cameFrom[i] = -1
-		}
-
-		startIdx := m.PartyPos.Y*m.MapWidth + m.PartyPos.X
-		visited[startIdx] = true
-		queue := []Point{m.PartyPos}
-
-		for len(queue) > 0 {
-			curr := queue[0]
-			queue = queue[1:]
-
-			if curr != m.PartyPos && targetCondition(curr, m.Grid[curr.Y][curr.X]) {
-				currIdx := curr.Y*m.MapWidth + curr.X
-				for cameFrom[currIdx] != startIdx && cameFrom[currIdx] != -1 {
-					currIdx = cameFrom[currIdx]
-				}
-				return Point{X: currIdx % m.MapWidth, Y: currIdx / m.MapWidth}, true
-			}
-
-			for _, d := range searchDirs {
-				nx := curr.X + d.X
-				ny := curr.Y + d.Y
-				if nx >= 0 && nx < m.MapWidth && ny >= 0 && ny < m.MapHeight {
-					nIdx := ny*m.MapWidth + nx
-					if !visited[nIdx] && m.Grid[ny][nx] != TileWall {
-						if m.Tactics.SkipTraps && m.Explored[ny][nx] && m.Grid[ny][nx] == TileTrappedChest && m.CurrentQuest.Type != QuestOpenChests {
-							continue
-						}
-						if avoidMonsters && m.Explored[ny][nx] {
-							if _, hasMob := m.Packs[Point{nx, ny}]; hasMob {
-								continue
-							}
-						}
-						visited[nIdx] = true
-						cameFrom[nIdx] = curr.Y*m.MapWidth + curr.X
-						queue = append(queue, Point{nx, ny})
-					}
-				}
-			}
-		}
-		return m.PartyPos, false
+		return m.firstDungeonStep(searchDirs, true, avoidMonsters, targetCondition)
 	}
 
 	// 1. Отступление к выходу при критическом уроне/стрессе/полной сумке

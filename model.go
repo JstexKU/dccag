@@ -37,6 +37,7 @@ const (
 )
 
 type Model struct {
+	pathScratch *bfsWorkspace // Reused by sequential dungeon searches.
 	random *rand.Rand // Session-owned random stream; nil only for legacy test models.
 
 	Lang             Language
