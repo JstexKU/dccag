@@ -26,9 +26,8 @@ func fingerprint(m Model) string {
 	return fmt.Sprintf("%x", sha256.Sum256([]byte(b.String())))[:16] + "\n" + b.String()
 }
 
-// Эталонные отпечатки хранятся в testdata/replay_golden.txt. Если файла нет, тест
-// создаёт его и пропускается. Файл нужно создать ДО рефакторинга и закоммитить;
-// намеренное изменение баланса — удалить файл и перегенерировать.
+// Golden replays are reviewed, committed inputs. A missing or unreadable
+// baseline must fail the test, never silently regenerate or skip it.
 func TestReplayMatchesGolden(t *testing.T) {
 	var got strings.Builder
 	// Забеги длинные: на широких картах один этаж занимает тысячи шагов, а проверять
@@ -38,19 +37,20 @@ func TestReplayMatchesGolden(t *testing.T) {
 	}
 
 	path := filepath.Join("testdata", "replay_golden.txt")
+	if err := compareReplayGolden(path, got.String()); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func compareReplayGolden(path, got string) error {
 	want, err := os.ReadFile(path)
 	if err != nil {
-		if err := os.MkdirAll("testdata", 0o755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(path, []byte(got.String()), 0o644); err != nil {
-			t.Fatal(err)
-		}
-		t.Skipf("создан эталон %s — закоммить его и запусти тест снова", path)
+		return fmt.Errorf("cannot read committed replay baseline %s: %w; review the candidate below before updating the baseline:\n%s", path, err, got)
 	}
-	if string(want) != got.String() {
-		t.Fatalf("забег с зерном разошёлся с эталоном (изменился порядок операций или баланс).\nожидалось:\n%s\nполучено:\n%s", want, got.String())
+	if string(want) != got {
+		return fmt.Errorf("забег с зерном разошёлся с эталоном (изменился порядок операций или баланс).\nожидалось:\n%s\nполучено:\n%s", want, got)
 	}
+	return nil
 }
 
 // Предпросмотр защиты обязан совпадать с TotalDef героя без снаряжения.
