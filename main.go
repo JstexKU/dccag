@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"math/rand"
 	"os"
 	"runtime"
 	"strings"
@@ -32,14 +33,18 @@ var (
 // initialModelFromSave chooses the profile before consuming any randomness.
 // A loaded profile must not generate and discard an entire default expedition.
 func initialModelFromSave() Model {
+	return initialModelFromSaveWithRNG(nil)
+}
+
+func initialModelFromSaveWithRNG(session *rand.Rand) Model {
 	if sd, ok := loadSave(); ok {
-		m := initialModelWith(sd.Legacy, sd.Hero, sd.Companions...)
+		m := initialModelWithRNG(session, sd.Legacy, sd.Hero, sd.Companions...)
 		m.Lang = sd.Lang
 		m.Tactics = sd.Tactics
 		m.relocalizeStart()
 		return m
 	}
-	return initialModel()
+	return initialModelWithRNG(session, TownLegacy{}, nil)
 }
 
 func main() {
@@ -72,11 +77,7 @@ func main() {
 		}
 		return
 	}
-	if *seedFlag != 0 {
-		seedRNG(*seedFlag)
-	}
-
-	m := initialModelFromSave()
+	m := initialModelFromSaveWithRNG(newSessionRNG(*seedFlag))
 	m.ManualMode = *manualFlag
 
 	p := tea.NewProgram(m, tea.WithAltScreen())
