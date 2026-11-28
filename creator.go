@@ -362,7 +362,7 @@ func (m Model) menuHeroKeys() string {
 // suffix and cursor; the stored draft remains complete.
 func creatorNameField(name string, active bool) string {
 	if active {
-		name = truncateStyledLeft(name, creatorNameMax) + "_"
+		name = truncatePlainLeft(name, creatorNameMax) + "_"
 	} else {
 		name = truncateStyledLine(name, creatorNameMax+1)
 	}

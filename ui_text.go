@@ -5,6 +5,7 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
+	"github.com/rivo/uniseg"
 )
 
 // terminalCellWidth measures a single rendered line in terminal cells, using
@@ -95,20 +96,37 @@ func truncateStyledLine(s string, width int) string {
 	return ansi.Truncate(s, width, "…")
 }
 
-// truncateStyledLeft keeps a visible suffix with a leading ellipsis.
-// As with truncateStyledLine, input is complete balanced UI text.
-func truncateStyledLeft(s string, width int) string {
+// truncatePlainLeft keeps the longest complete grapheme suffix that fits
+// after an ellipsis. Unlike ansi.TruncateLeft, a cut inside a wide grapheme
+// excludes that whole grapheme. This is for plain name-field text only.
+func truncatePlainLeft(s string, width int) string {
 	if width <= 0 {
 		return ""
 	}
-	w := terminalCellWidth(s)
-	if w <= width {
+	if terminalCellWidth(s) <= width {
 		return s
 	}
-	if width == 1 {
-		return "…"
+	remaining := width - 1
+	type cluster struct {
+		start int
+		cells int
 	}
-	return ansi.TruncateLeft(s, w-width+1, "…")
+	var clusters []cluster
+	g := uniseg.NewGraphemes(s)
+	for g.Next() {
+		start, _ := g.Positions()
+		clusters = append(clusters, cluster{start, terminalCellWidth(g.Str())})
+	}
+	start := len(s)
+	for i := len(clusters) - 1; i >= 0; i-- {
+		c := clusters[i]
+		if c.cells > remaining {
+			break
+		}
+		remaining -= c.cells
+		start = c.start
+	}
+	return "…" + s[start:]
 }
 
 func shortenItemName(name string, maxLen int) string {

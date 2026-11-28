@@ -125,3 +125,42 @@ func TestLogPrefixFitsAndRetainsTone(t *testing.T) {
 		}
 	}
 }
+
+func TestTruncatePlainLeftWideGraphemeBoundaries(t *testing.T) {
+	for _, tc := range []struct {
+		input string
+		width int
+		want string
+	}{
+		{"ABC", 0, ""},
+		{"ABC", 1, "…"},
+		{"ABC", 2, "…C"},
+		{"ABC", 3, "ABC"},
+		{"漢字漢", 2, "…"},
+		{"漢字漢", 3, "…漢"},
+		{"漢字漢", 4, "…漢"},
+		{"漢字漢", 5, "…字漢"},
+		{"漢字漢", 6, "漢字漢"},
+		{"abc漢z", 4, "…漢z"},
+		{"abce\u0301", 2, "…e\u0301"},
+		{"abc👩‍🚀", 3, "…👩‍🚀"},
+		{"abc🇪🇪", 3, "…🇪🇪"},
+		{"abc⚔️", 2, "…"},
+		{"abc⚔️", 3, "…⚔️"},
+	} {
+		got := truncatePlainLeft(tc.input, tc.width)
+		if got != tc.want || terminalCellWidth(got) > tc.width {
+			t.Errorf("suffix(%q, %d) = %q width=%d, want %q", tc.input, tc.width, got, terminalCellWidth(got), tc.want)
+		}
+	}
+	// Both odd and even budgets must hold for repeated wide graphemes.
+	for _, glyph := range []string{"漢", "👩‍🚀", "🇪🇪", "⚔️", "👍🏽"} {
+		input := strings.Repeat(glyph, 16)
+		for width := 1; width < 32; width++ {
+			want := "…" + strings.Repeat(glyph, (width-1)/2)
+			if got := truncatePlainLeft(input, width); got != want {
+				t.Errorf("%q width=%d: got %q want %q", glyph, width, got, want)
+			}
+		}
+	}
+}
