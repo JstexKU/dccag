@@ -90,6 +90,7 @@ jobs:
   package:
     name: Verify release artifacts
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
