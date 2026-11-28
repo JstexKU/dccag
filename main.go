@@ -29,6 +29,19 @@ var (
 	debugReportFlag = flag.Bool("report", false, "Collect telemetry and write dccag_report.json")
 )
 
+// initialModelFromSave chooses the profile before consuming any randomness.
+// A loaded profile must not generate and discard an entire default expedition.
+func initialModelFromSave() Model {
+	if sd, ok := loadSave(); ok {
+		m := initialModelWith(sd.Legacy, sd.Hero, sd.Companions...)
+		m.Lang = sd.Lang
+		m.Tactics = sd.Tactics
+		m.relocalizeStart()
+		return m
+	}
+	return initialModel()
+}
+
 func main() {
 	// Фиксация 1 потока для стабильной работы на 32-битных архитектурах и в iSH
 	runtime.GOMAXPROCS(1)
@@ -63,13 +76,7 @@ func main() {
 		seedRNG(*seedFlag)
 	}
 
-	m := initialModel()
-	if sd, ok := loadSave(); ok {
-		m = initialModelWith(sd.Legacy, sd.Hero, sd.Companions...)
-		m.Lang = sd.Lang
-		m.Tactics = sd.Tactics
-		m.relocalizeStart()
-	}
+	m := initialModelFromSave()
 	m.ManualMode = *manualFlag
 
 	p := tea.NewProgram(m, tea.WithAltScreen())
