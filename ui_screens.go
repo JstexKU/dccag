@@ -9,11 +9,11 @@ import (
 
 func (m Model) renderMenuModeToggle() string {
 	modeLabel := T(m.Lang, "menu.mode.auto")
-	modeStyle := subtleStyle
+	modeStyle := m.themeStyles().Subtle
 
 	if m.ManualMode {
 		modeLabel = T(m.Lang, "menu.mode.manual")
-		modeStyle = accentStyle.Copy().Bold(true)
+		modeStyle = m.themeStyles().Accent.Copy().Bold(true)
 	}
 
 	prefix := T(m.Lang, "menu.mode.prefix")
@@ -51,27 +51,27 @@ func (m Model) renderMenuScreen() string {
 			`|___|___________|___|      |________|__|_|    |     |___|___________|___|`,
 			`  [═══════════════]           /════════\  |___|       [═══════════════]  `,
 		}
-		sb.WriteString(townArtStyle.Render(strings.Join(castleLines, "\n")) + "\n")
-		sb.WriteString(lipgloss.NewStyle().Align(lipgloss.Center).Render(titleStyle.Render("       "+T(m.Lang, "menu.title")+" "+displayVersion())) + "\n\n")
+		sb.WriteString(m.themeStyles().TownArt.Render(strings.Join(castleLines, "\n")) + "\n")
+		sb.WriteString(lipgloss.NewStyle().Align(lipgloss.Center).Render(m.themeStyles().Title.Render("       "+T(m.Lang, "menu.title")+" "+displayVersion())) + "\n\n")
 
 		textBlock := T(m.Lang, "menu.welcome") + "\n" +
 			T(m.Lang, "menu.goal") + "\n\n" +
-			questStyle.Render(T(m.Lang, "menu.features")) + "\n" +
+			m.themeStyles().Quest.Render(T(m.Lang, "menu.features")) + "\n" +
 			" • " + T(m.Lang, "menu.feature.lang") + "\n" +
 			" • " + T(m.Lang, "menu.feature.classes") + "\n" +
 			" • " + T(m.Lang, "menu.feature.places", T(m.Lang, m.TownEst.TavernKey), T(m.Lang, m.TownEst.SmithyKey)) + "\n" +
 			" • " + T(m.Lang, "menu.feature.evac") + "\n\n" +
-			dangerStyle.Render(T(m.Lang, "menu.autostart", m.MenuCountdown)+"\n\n") +
-			healStyle.Render(T(m.Lang, "menu.start_now")) + "\n" +
-			m.renderMenuModeToggle() + "\n" +
-			accentStyle.Render(T(m.Lang, "menu.switch_lang")) + "   " + m.menuHeroKeys() + "\n" +
-			subtleStyle.Render(T(m.Lang, "menu.speed_quit"))
+			m.themeStyles().Danger.Render(T(m.Lang, "menu.autostart", m.MenuCountdown)+"\n\n") +
+			m.themeStyles().Heal.Render(T(m.Lang, "menu.start_now")) + "\n" +
+			m.renderMenuModeToggle() + "\n" + m.themeHint() + "\n" +
+			m.themeStyles().Accent.Render(T(m.Lang, "menu.switch_lang")) + "   " + m.menuHeroKeys() + "\n" +
+			m.themeStyles().Subtle.Render(T(m.Lang, "menu.speed_quit"))
 		sb.WriteString(lipgloss.NewStyle().Align(lipgloss.Left).Render(textBlock))
 		if line := m.menuHeroLine(); line != "" {
 			sb.WriteString("\n" + line)
 		}
 
-		box := menuBoxStyle.Render(sb.String())
+		box := m.themeStyles().MenuBox.Render(sb.String())
 		return lipgloss.Place(termW, termH, lipgloss.Center, lipgloss.Center, box)
 
 	case isMediumMode:
@@ -88,20 +88,20 @@ func (m Model) renderMenuScreen() string {
 			`║ ▓▓▓▓▀ ▀▓▓▓ ▀▓▓▓ ▄▓▓ ▓▓ ▀▓▓▓▓ ║`,
 			`╚══════════════════════════════╝`,
 		}
-		sb.WriteString(townArtStyle.Render(strings.Join(logoLines, "\n")) + "\n\n")
+		sb.WriteString(m.themeStyles().TownArt.Render(strings.Join(logoLines, "\n")) + "\n\n")
 
-		timerStr := dangerStyle.Render(T(m.Lang, "menu.timer.medium", m.MenuCountdown))
-		startBtn := healStyle.Render(T(m.Lang, "menu.start.medium"))
+		timerStr := m.themeStyles().Danger.Render(T(m.Lang, "menu.timer.medium", m.MenuCountdown))
+		startBtn := m.themeStyles().Heal.Render(T(m.Lang, "menu.start.medium"))
 
 		sb.WriteString(startBtn + "    " + timerStr + "\n")
-		sb.WriteString(m.renderMenuModeToggle() + "\n\n")
+		sb.WriteString(m.renderMenuModeToggle() + "\n" + m.themeHint() + "\n\n")
 		if line := m.menuHeroLine(); line != "" {
 			sb.WriteString(line + "\n")
 		}
-		sb.WriteString(accentStyle.Render(T(m.Lang, "menu.lang.medium")) + "  " + m.menuHeroKeys() + "\n")
-		sb.WriteString(subtleStyle.Render("[Q] " + T(m.Lang, "ui.quit")))
+		sb.WriteString(m.themeStyles().Accent.Render(T(m.Lang, "menu.lang.medium")) + "  " + m.menuHeroKeys() + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render("[Q] " + T(m.Lang, "ui.quit")))
 
-		box := menuBoxStyle.Render(sb.String())
+		box := m.themeStyles().MenuBox.Render(sb.String())
 		return lipgloss.Place(termW, termH, lipgloss.Center, lipgloss.Center, box)
 
 	default:
@@ -111,22 +111,22 @@ func (m Model) renderMenuScreen() string {
 		headerTitle := "⚔ DCCAG " + displayVersion() + " ⚔"
 		tagline := T(m.Lang, "menu.tagline")
 
-		sb.WriteString(titleStyle.Render(padRightTruncate(headerTitle, innerW)) + "\n")
-		sb.WriteString(subtleStyle.Render(padRightTruncate(tagline, innerW)) + "\n\n")
+		sb.WriteString(m.themeStyles().Title.Render(padRightTruncate(headerTitle, innerW)) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(padRightTruncate(tagline, innerW)) + "\n\n")
 
-		timerStr := dangerStyle.Render(T(m.Lang, "menu.timer.compact", m.MenuCountdown))
+		timerStr := m.themeStyles().Danger.Render(T(m.Lang, "menu.timer.compact", m.MenuCountdown))
 		sb.WriteString(timerStr + "\n")
-		sb.WriteString(m.renderMenuModeToggle() + "\n\n")
+		sb.WriteString(m.renderMenuModeToggle() + "\n" + m.themeHint() + "\n\n")
 		if line := m.menuHeroLine(); line != "" {
 			sb.WriteString(line + "\n")
 		}
 		sb.WriteString(m.menuHeroKeys() + "\n")
 
-		sb.WriteString(healStyle.Render(T(m.Lang, "menu.start.compact")) + "\n")
-		sb.WriteString(accentStyle.Render(T(m.Lang, "menu.lang.compact")) + "\n")
-		sb.WriteString(subtleStyle.Render("[Q] " + T(m.Lang, "ui.quit")))
+		sb.WriteString(m.themeStyles().Heal.Render(T(m.Lang, "menu.start.compact")) + "\n")
+		sb.WriteString(m.themeStyles().Accent.Render(T(m.Lang, "menu.lang.compact")) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render("[Q] " + T(m.Lang, "ui.quit")))
 
-		box := menuBoxStyle.Width(innerW).Render(sb.String())
+		box := m.themeStyles().MenuBox.Width(innerW).Render(sb.String())
 		return lipgloss.Place(termW, termH, lipgloss.Center, lipgloss.Center, box)
 	}
 }

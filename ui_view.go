@@ -11,7 +11,7 @@ import (
 func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
 	var lines []string
 	if m.Combat != nil {
-		lines = append(lines, dangerStyle.Render(shortenItemName(T(m.Lang, "combat.enemy_pack")+":", innerRightW)))
+		lines = append(lines, m.themeStyles().Danger.Render(shortenItemName(T(m.Lang, "combat.enemy_pack")+":", innerRightW)))
 		availRows := max(1, maxLines-1)
 		displayed := 0
 		for _, mob := range m.Combat.Pack.Members {
@@ -23,7 +23,7 @@ func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
 				hpText = T(m.Lang, "ui.dead")
 			}
 			barWidth := 4
-			mobBar := renderBar(mob.HP, mob.MaxHP, barWidth, lipgloss.Color("196"), lipgloss.Color("238"))
+			mobBar := renderBar(mob.HP, mob.MaxHP, barWidth, m.themeColor("196", "#D7796D"), m.themeColor("238", "#414743"))
 			hpBadge := lipgloss.NewStyle().Foreground(lipgloss.Color("252")).Render(fmt.Sprintf("[%s]", hpText))
 			rightBlock := fmt.Sprintf("%s %s", mobBar, hpBadge)
 			rightBlockWidth := (barWidth + 2) + 1 + (runewidth.StringWidth(hpText) + 2)
@@ -38,14 +38,14 @@ func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
 			displayed++
 		}
 	} else if m.InTown {
-		lines = append(lines, townArtStyle.Render(shortenItemName(T(m.Lang, "town.management")+":", innerRightW)))
+		lines = append(lines, m.themeStyles().TownArt.Render(shortenItemName(T(m.Lang, "town.management")+":", innerRightW)))
 		lines = append(lines, shortenItemName(fmt.Sprintf("⚒ %s: %s.%d", T(m.Lang, m.TownEst.SmithyKey), T(m.Lang, "ui.level_short"), m.Legacy.SmithyLevel), innerRightW))
 		lines = append(lines, shortenItemName(fmt.Sprintf("🎒 %s: %s.%d", T(m.Lang, m.TownEst.TanneryKey), T(m.Lang, "ui.level_short"), m.Legacy.TanneryLevel), innerRightW))
 		lines = append(lines, shortenItemName(fmt.Sprintf("🏛️ %s: %s.%d", T(m.Lang, m.TownEst.ChurchKey), T(m.Lang, "ui.level_short"), m.Legacy.ChurchLevel), innerRightW))
 		lines = append(lines, shortenItemName(fmt.Sprintf("🍻 %s: %s.%d", T(m.Lang, m.TownEst.TavernKey), T(m.Lang, "ui.level_short"), m.Legacy.TavernLevel), innerRightW))
 		lines = append(lines, shortenItemName(fmt.Sprintf("%s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity()), innerRightW))
 	} else {
-		lines = append(lines, accentStyle.Render(shortenItemName(T(m.Lang, "ui.scouting")+":", innerRightW)))
+		lines = append(lines, m.themeStyles().Accent.Render(shortenItemName(T(m.Lang, "ui.scouting")+":", innerRightW)))
 		lines = append(lines, shortenItemName(fmt.Sprintf("%s: %d", T(m.Lang, "stats.total_steps"), m.Stats.TotalSteps), innerRightW))
 		lines = append(lines, shortenItemName(fmt.Sprintf("%s: %d", T(m.Lang, "stats.chests_opened"), m.Stats.ChestsOpened), innerRightW))
 	}
@@ -55,12 +55,12 @@ func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
 func (m Model) renderEnemyStrip(width int) string {
 	if m.Combat == nil {
 		if m.InTown {
-			return subtleStyle.Render(shortenItemName(T(m.Lang, "town.management")+
+			return m.themeStyles().Subtle.Render(shortenItemName(T(m.Lang, "town.management")+
 				fmt.Sprintf(" | ⚒%d 🎒%d 🏛%d 🍻%d",
 					m.Legacy.SmithyLevel, m.Legacy.TanneryLevel,
 					m.Legacy.ChurchLevel, m.Legacy.TavernLevel), width))
 		}
-		return subtleStyle.Render(shortenItemName(
+		return m.themeStyles().Subtle.Render(shortenItemName(
 			fmt.Sprintf("%s: %d | %s: %d",
 				T(m.Lang, "stats.total_steps"), m.Stats.TotalSteps,
 				T(m.Lang, "stats.chests_opened"), m.Stats.ChestsOpened), width,
@@ -69,9 +69,9 @@ func (m Model) renderEnemyStrip(width int) string {
 
 	var parts []string
 	if width >= 55 {
-		parts = append(parts, dangerStyle.Render(T(m.Lang, "combat.enemy_pack")+":"))
+		parts = append(parts, m.themeStyles().Danger.Render(T(m.Lang, "combat.enemy_pack")+":"))
 	} else {
-		parts = append(parts, dangerStyle.Render("⚔"))
+		parts = append(parts, m.themeStyles().Danger.Render("⚔"))
 	}
 
 	for _, mob := range m.Combat.Pack.Members {
@@ -190,7 +190,7 @@ func (m Model) renderLandscape(termW, termH int) string {
 	mapLines := truncateLines(mapStr, boxInnerH)
 	leftMapBox := lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("63")).
+		BorderForeground(m.themeColor("63", "#777364")).
 		Width(boxInnerW).
 		Height(boxInnerH).
 		Render(mapLines)
@@ -203,19 +203,19 @@ func (m Model) renderLandscape(termW, termH int) string {
 	}
 
 	questTitleShort := shortenItemName(T(m.Lang, m.CurrentQuest.TitleKey), max(8, sidebarInnerW-10))
-	statusBadge := subtleStyle.Render(fmt.Sprintf("[%d/%d]", m.CurrentQuest.Current, m.CurrentQuest.TargetCount))
+	statusBadge := m.themeStyles().Subtle.Render(fmt.Sprintf("[%d/%d]", m.CurrentQuest.Current, m.CurrentQuest.TargetCount))
 	if m.CurrentQuest.Completed {
-		statusBadge = healStyle.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.turn_in")))
+		statusBadge = m.themeStyles().Heal.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.turn_in")))
 	}
 
 	var sbLines []string
-	sbLines = append(sbLines, fmt.Sprintf("🏰 %s", titleStyle.Render(shortenItemName(floorTag, sidebarInnerW))))
+	sbLines = append(sbLines, fmt.Sprintf("🏰 %s", m.themeStyles().Title.Render(shortenItemName(floorTag, sidebarInnerW))))
 	if boxInnerH >= 5 {
-		sbLines = append(sbLines, fmt.Sprintf("💰 %s: %s", T(m.Lang, "ui.treasury"), goldStyle.Render(fmt.Sprintf("%dG", m.Gold))))
+		sbLines = append(sbLines, fmt.Sprintf("💰 %s: %s", T(m.Lang, "ui.treasury"), m.themeStyles().Gold.Render(fmt.Sprintf("%dG", m.Gold))))
 	}
 	if boxInnerH >= 6 {
 		sbLines = append(sbLines, fmt.Sprintf("📜 %s %s", questTitleShort, statusBadge))
-		sbLines = append(sbLines, subtleStyle.Render(strings.Repeat("─", sidebarInnerW)))
+		sbLines = append(sbLines, m.themeStyles().Subtle.Render(strings.Repeat("─", sidebarInnerW)))
 	}
 	availRows := max(1, boxInnerH-len(sbLines))
 	sbLines = append(sbLines, m.renderRightContentLines(sidebarInnerW, availRows)...)
@@ -224,7 +224,7 @@ func (m Model) renderLandscape(termW, termH int) string {
 
 	rightPane := lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("63")).
+		BorderForeground(m.themeColor("63", "#777364")).
 		Width(sidebarInnerW).
 		Height(boxInnerH).
 		Render(sidebarContent)
@@ -272,13 +272,13 @@ func (m Model) renderPortraitWide(termW, termH int) string {
 		m.Gold,
 		shortenItemName(T(m.Lang, m.CurrentQuest.TitleKey), 14),
 	)
-	headerBox := titleStyle.Render(shortenItemName(headerLine, usableW))
+	headerBox := m.themeStyles().Title.Render(shortenItemName(headerLine, usableW))
 
 	mapInnerH := max(1, mapH-2)
 	mapStr := m.renderMap(usableW-2, mapInnerH)
 	mapBox := lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("63")).
+		BorderForeground(m.themeColor("63", "#777364")).
 		Width(usableW - 2).
 		Height(mapInnerH).
 		Render(truncateLines(mapStr, mapInnerH))
@@ -332,13 +332,13 @@ func (m Model) renderPortrait(termW, termH int) string {
 		floorTag = fmt.Sprintf("🏰 %s %d: [%s]", T(m.Lang, "ui.floor"), m.Floor, T(m.Lang, "town.camp"))
 	}
 	headerLine := fmt.Sprintf("%s | 💰 %dG", shortenItemName(floorTag, usableW-14), m.Gold)
-	headerBox := titleStyle.Render(shortenItemName(headerLine, usableW))
+	headerBox := m.themeStyles().Title.Render(shortenItemName(headerLine, usableW))
 
 	mapInnerH := max(1, mapH-2)
 	mapStr := m.renderMap(usableW-2, mapInnerH)
 	mapBox := lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("63")).
+		BorderForeground(m.themeColor("63", "#777364")).
 		Width(usableW - 2).
 		Height(mapInnerH).
 		Render(truncateLines(mapStr, mapInnerH))
@@ -392,7 +392,7 @@ func (m Model) renderLogBox(innerW, boxH int) string {
 	for i := 0; i < contentH; i++ {
 		curIdx := startIdx + i
 		if curIdx < endIdx && curIdx < totalLogs {
-			logContent.WriteString(fmt.Sprintf("> %s\n", shortenItemName(renderLogEntry(m.Logs[curIdx]), innerW)))
+			logContent.WriteString(fmt.Sprintf("> %s\n", shortenItemName(renderLogEntryWithTheme(m.Logs[curIdx], m.themeStyles()), innerW)))
 		} else {
 			logContent.WriteString("\n")
 		}
@@ -406,13 +406,13 @@ func (m Model) renderLogBox(innerW, boxH int) string {
 
 	body := fmt.Sprintf(
 		"%s\n%s",
-		subtleStyle.Render(shortenItemName(logBoxTitle, innerW)),
+		m.themeStyles().Subtle.Render(shortenItemName(logBoxTitle, innerW)),
 		strings.TrimRight(logContent.String(), "\n"),
 	)
 
 	return lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("242")).
+		BorderForeground(m.themeColor("242", "#777364")).
 		Width(innerW).
 		Height(boxH - 1).
 		Render(truncateLines(body, boxH-1))
@@ -421,10 +421,10 @@ func (m Model) renderLogBox(innerW, boxH int) string {
 func (m Model) renderControls(width int) string {
 	if text, urgent := m.manualControlsText(); text != "" {
 		if urgent {
-			return accentStyle.Render(shortenItemName(text, width))
+			return m.themeStyles().Accent.Render(shortenItemName(text, width))
 		}
-		return subtleStyle.Render(shortenItemName(text, width))
+		return m.themeStyles().Subtle.Render(shortenItemName(text, width))
 	}
 	controlsText := T(m.Lang, "ui.controls_main")
-	return subtleStyle.Render(shortenItemName(controlsText, width))
+	return m.themeStyles().Subtle.Render(shortenItemName(controlsText, width))
 }

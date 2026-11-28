@@ -4,6 +4,8 @@ package main
 // expedition's rules, resources, or progress. It is embedded by value so a
 // Bubble Tea model update preserves the existing copy semantics.
 type TerminalState struct {
+	Theme             ThemeID
+	ThemeDirty        bool
 	TermWidth         int
 	TermHeight        int
 	CameraPos         Point
@@ -25,6 +27,8 @@ func newTerminalState() TerminalState {
 // presentation state for the new expedition.
 func (s TerminalState) terminalStateForRestart(camera Point) TerminalState {
 	return TerminalState{
+		Theme: s.Theme,
+		ThemeDirty: s.ThemeDirty,
 		TermWidth: s.TermWidth,
 		TermHeight: s.TermHeight,
 		CameraPos: camera,

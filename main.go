@@ -28,6 +28,7 @@ var (
 	seedFlag        = flag.Int64("seed", 0, "Random seed for reproducible runs (0 = random)")
 	manualFlag      = flag.Bool("manual", false, "Start in manual control mode (toggle with M)")
 	debugReportFlag = flag.Bool("report", false, "Collect telemetry and write dccag_report.json")
+	themeFlag = flag.String("theme", "", "Terminal theme: classic or dark-fantasy (overrides preference for this session)")
 )
 
 // initialModelFromSave chooses the profile before consuming any randomness.
@@ -77,7 +78,13 @@ func main() {
 		}
 		return
 	}
+	theme, err := initialTheme(*themeFlag, saveEnabled)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(2)
+	}
 	m := initialModelFromSaveWithRNG(newSessionRNG(*seedFlag))
+	m.Theme = theme
 	m.ManualMode = *manualFlag
 
 	p := tea.NewProgram(m, tea.WithAltScreen())
@@ -85,6 +92,11 @@ func main() {
 
 	// Выход из игры завершает экспедицию: наследие и настройки сохраняются.
 	if fm, ok := finalModel.(Model); ok {
+		if err == nil && saveEnabled && fm.ThemeDirty {
+			if prefErr := persistTheme(fm.Theme); prefErr != nil {
+				fmt.Fprintf(os.Stderr, "Cannot save theme: %v\n", prefErr)
+			}
+		}
 		persistState(fm.Lang, legacyAfterRun(fm), fm.Tactics, fm.Blueprint, fm.Companions...)
 		if *debugReportFlag {
 			fm.accumulateDebugReport()
