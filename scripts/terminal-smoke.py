@@ -27,7 +27,11 @@ def plain(raw):
 def run(theme):
     env = dict(os.environ, TERM="xterm-256color", COLORTERM="truecolor",
                LANG="C.UTF-8", COLUMNS="120", LINES="40")
-    env.pop("NO_COLOR", None)
+    # termenv v0.16.0's isTTY explicitly returns false when CI is set,
+    # even for a real PTY. Isolate only the child terminal environment.
+    # Keep strict RGB validation rather than forcing a lower color profile.
+    for name in ("CI", "NO_COLOR", "CLICOLOR", "CLICOLOR_FORCE"):
+        env.pop(name, None)
     pid, fd = pty.fork()
     if pid == 0:
         fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
