@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Linux-only smoke of the built executable, not a terminal emulator."""
+import errno
+import fcntl
+import os
+from pathlib import Path
+import pty
+import re
+import select
+import signal
+import struct
+import sys
+import termios
+import time
+
+binary = str(Path(sys.argv[1]).resolve())
+out = Path(sys.argv[2])
+out.mkdir(parents=True, exist_ok=True)
+csi = re.compile(rb"\x1b\[[0-?]*[ -/]*[@-~]")
+osc = re.compile(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)")
+
+
+def plain(raw):
+    return csi.sub(b"", osc.sub(b"", raw)).decode("utf-8", "replace")
+
+
+def run(theme):
+    env = dict(os.environ, TERM="xterm-256color", COLORTERM="truecolor",
+               LANG="C.UTF-8", COLUMNS="120", LINES="40")
+    # termenv v0.16.0's isTTY explicitly returns false when CI is set,
+    # even for a real PTY. Isolate only the child terminal environment.
+    # Keep strict RGB validation rather than forcing a lower color profile.
+    for name in ("CI", "NO_COLOR", "CLICOLOR", "CLICOLOR_FORCE"):
+        env.pop(name, None)
+    pid, fd = pty.fork()
+    if pid == 0:
+        fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
+        os.execve(binary, [binary, "-no-save", "-seed", "42", "-manual",
+                           "-theme", theme], env)
+    transcript = bytearray()
+    collected = bytearray()
+    waited = False
+
+    def read_one(timeout):
+        if not select.select([fd], [], [], timeout)[0]:
+            return b""
+        try:
+            data = os.read(fd, 65536)
+        except OSError as exc:
+            if exc.errno == errno.EIO:
+                return b""
+            raise
+        transcript.extend(data)
+        collected.extend(data)
+        # Reply to the common terminal background/foreground probes.
+        for code, rgb in ((11, b"1111/1414/1616"), (10, b"dddd/dddd/dddd")):
+            query = b"\x1b]" + str(code).encode() + b";?"
+            if query in data:
+                os.write(fd, b"\x1b]" + str(code).encode() + b";rgb:" + rgb + b"\x1b\\")
+        return data
+
+    def screen(name, marker, key=None):
+        collected.clear()
+        if key is not None:
+            os.write(fd, key)
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            read_one(0.15)
+            if marker in plain(collected):
+                # Collect the remainder of the frame after the marker.
+                until = time.monotonic() + 0.25
+                while time.monotonic() < until:
+                    read_one(0.05)
+                raw = bytes(collected)
+                (out / f"{theme}-{name}.ansi").write_bytes(raw)
+                visible = plain(raw)
+                (out / f"{theme}-{name}.txt").write_text(visible, encoding="utf-8")
+                print(f"{theme}/{name}: {len(raw)} bytes, marker={marker!r}", flush=True)
+                # Print a bounded excerpt of actual output to Actions logs.
+                lines = [s.strip() for s in visible.replace("\r", "\n").splitlines()
+                         if marker in s]
+                print(lines[0][:200], flush=True)
+                return raw
+        raise RuntimeError(f"{theme}/{name}: expected {marker!r}; got {plain(collected)[-1000:]!r}")
+
+    try:
+        initial = "Классика" if theme == "classic" else "Тёмное фэнтези"
+        other = "Тёмное фэнтези" if theme == "classic" else "Классика"
+        screen("menu", "[V] Тема: " + initial)
+        screen("toggle", "[V] Тема: " + other, b"v")
+        screen("restore", "[V] Тема: " + initial, b"v")
+        screen("creator", "СОЗДАНИЕ ОТРЯДА", b"c")
+        screen("menu-return", "[V] Тема: " + initial, b"\x1b")
+        screen("dungeon", "РАЗВЕДКА ТЕРРИТОРИИ", b"\r")
+        for name, key, marker in (
+            ("character", b"h", "ПЕРСОНАЖИ [P]"),
+            ("armory", b"e", "АРСЕНАЛ ОТРЯДА"),
+            ("codex", b"i", "КОДЕКС ЗНАНИЙ"),
+            ("library", b"b", "БИБЛИОТЕКА СТОЛИЦЫ"),
+            ("tactics", b"t", "ТАКТИКА АВТОПИЛОТА"),
+            ("stats", b"s", "ЭКИПИРОВКА, НАСЛЕДИЕ"),
+        ):
+            screen(name, marker, key)
+            screen(name + "-return", "РАЗВЕДКА ТЕРРИТОРИИ", b"\x1b")
+        os.write(fd, b"q")
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            read_one(0.1)
+            done, status = os.waitpid(pid, os.WNOHANG)
+            if done:
+                waited = True
+                if os.waitstatus_to_exitcode(status) != 0:
+                    raise RuntimeError(f"{theme}: binary exited with {status}")
+                break
+        if not waited:
+            raise RuntimeError(f"{theme}: quit did not exit")
+        if b"\x1b[" not in transcript:
+            raise RuntimeError(f"{theme}: missing terminal escapes")
+        if theme == "dark-fantasy" and not re.search(rb"\x1b\[[0-9;]*38;2;", transcript):
+            raise RuntimeError("dark-fantasy: no RGB foreground sequences captured")
+    finally:
+        (out / f"{theme}-session.ansi").write_bytes(transcript)
+        os.close(fd)
+        if not waited:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            os.waitpid(pid, 0)
+
+
+for selected in ("classic", "dark-fantasy"):
+    run(selected)
+print("Both executable sessions passed.")
