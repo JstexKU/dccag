@@ -124,7 +124,7 @@ func TestPackChasesAndCatchesParty(t *testing.T) {
 	if m.Combat.Pack != pack || m.Packs[m.Combat.Pos] != pack || manhattan(m.Combat.Pos, m.PartyPos) > 1 {
 		t.Errorf("бой начался не там: pos=%v, отряд %v", m.Combat.Pos, m.PartyPos)
 	}
-	if !strings.Contains(strings.Join(m.Logs, "\n"), "👁") {
+	if !strings.Contains(strings.Join(logTexts(m.Logs), "\n"), "👁") {
 		t.Error("в журнале нет записи о том, что стая заметила отряд")
 	}
 }
