@@ -100,6 +100,7 @@ func (m *Model) stepTown() {
 				h.IsDead = true
 				h.IsDowned = false
 				h.LostInAbyss = true
+				h.DeathCauseCode = "combat.log.left_in_abyss"
 				h.CauseOfDeath = T(m.Lang, "combat.log.left_in_abyss")
 				m.recordFallenHero(h)
 				continue
