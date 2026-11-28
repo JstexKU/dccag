@@ -35,7 +35,7 @@ func (m *Model) ExecuteTavernRest(offer TavernOffer) bool {
 	m.Gold -= offer.Cost
 
 	if offer.IsLuxury {
-		globalDebugReport.GoldSpentBreakdown[spendTavernInn] += offer.Cost
+		m.recordSpend(spendTavernInn, offer.Cost)
 		for _, h := range m.Party {
 			if !h.IsDead && !h.IsDowned {
 				h.HP = h.MaxHP
@@ -45,7 +45,7 @@ func (m *Model) ExecuteTavernRest(offer TavernOffer) bool {
 		m.addLog(healStyle.Render(T(m.Lang, "town.log.tavern_rest", tavernName, offer.Cost)))
 		m.logTownAction("🍻", tavernName, T(m.Lang, "town.log.tavern_hist", offer.Cost))
 	} else {
-		globalDebugReport.GoldSpentBreakdown[spendTavernBarn] += offer.Cost
+		m.recordSpend(spendTavernBarn, offer.Cost)
 		for _, h := range m.Party {
 			if !h.IsDead && !h.IsDowned {
 				// Сарай даёт отдых, но не отнимает силы у тех, кто уже в порядке.
