@@ -1,5 +1,7 @@
 package main
 
+import "math/rand"
+
 // ============================================================
 // ТРЕНИРОВКА НА ПРОЙДЕННЫХ ЭТАЖАХ
 // ============================================================
@@ -142,9 +144,13 @@ func (m *Model) trainingFinished() bool {
 // spawnSmallPack создаёт небольшую стаю, подходящую этажу: без мини-боссов и не больше
 // trainingMaxPack монстров.
 func spawnSmallPack(floor int) *MonsterPack {
+	return spawnSmallPackWithRNG(rng, floor)
+}
+
+func spawnSmallPackWithRNG(random *rand.Rand, floor int) *MonsterPack {
 	var p *MonsterPack
 	for i := 0; i < 8; i++ {
-		p = spawnMonsterPack(false, floor)
+		p = spawnMonsterPackWithRNG(random, false, floor)
 		if !p.IsMiniBoss {
 			break
 		}
@@ -197,7 +203,7 @@ func (m *Model) repopulateTrainingFloor() {
 		return
 	}
 
-	rng.Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
+	m.randomSource().Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
 	for _, p := range pool {
 		if need == 0 {
 			break
@@ -218,7 +224,7 @@ func (m *Model) repopulateTrainingFloor() {
 		if tooClose {
 			continue
 		}
-		m.addPack(p, spawnSmallPack(m.Floor), RoomArea{})
+		m.addPack(p, spawnSmallPackWithRNG(m.randomSource(), m.Floor), RoomArea{})
 		need--
 	}
 }
