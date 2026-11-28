@@ -4,16 +4,21 @@ on:
   push:
     tags:
       - 'v*'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   checks:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     uses: ./.github/workflows/ci.yml
 
   build:
     needs: checks
+    if: ${{ !cancelled() && (needs.checks.result == 'success' || (needs.checks.result == 'skipped' && github.event_name != 'push')) }}
     name: Build for ${{ matrix.os }} / ${{ matrix.arch }}
     runs-on: ubuntu-latest
 
@@ -44,7 +49,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version-file: go.mod
 
       - name: Build binary
         env:
@@ -52,18 +57,36 @@ jobs:
           GOOS: ${{ matrix.os }}
           GOARCH: ${{ matrix.arch }}
         run: |
-          go build -ldflags="-s -w" -o "dccag-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.ext }}" .
+          set -euo pipefail
+          version=v0.0.0-ci
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            version="$GITHUB_REF_NAME"
+            if [[ ! "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+              echo "Invalid release tag: $version" >&2
+              exit 1
+            fi
+          fi
+          go build -trimpath -ldflags="-s -w -X main.version=$version" -o "dccag-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.ext }}" .
 
+      - name: Smoke test native binary
+        if: matrix.os == 'linux' && matrix.arch == 'amd64'
+        run: |
+          set -euo pipefail
+          expected=v0.0.0-ci
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            expected="$GITHUB_REF_NAME"
+          fi
+          actual="$(./dccag-linux-amd64 -version)"
+          test "$actual" = "dccag $expected"
+          ./dccag-linux-amd64 -h
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: binary-${{ matrix.os }}-${{ matrix.arch }}
           path: dccag-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.ext }}
 
-  release:
-    name: Publish Release
-    permissions:
-      contents: write
+  package:
+    name: Verify release artifacts
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -80,9 +103,36 @@ jobs:
       - name: Generate SHA256 checksums
         run: |
           cd dist
+          for binary in dccag-linux-amd64 dccag-linux-arm64 dccag-windows-amd64.exe dccag-darwin-amd64 dccag-darwin-arm64; do
+            test -s "$binary" || exit 1
+          done
+          test "$(find . -maxdepth 1 -type f -name 'dccag-*' | wc -l)" -eq 5
           sha256sum dccag-* > sha256sums.txt
+          sha256sum -c sha256sums.txt
           cat sha256sums.txt
 
+      - name: Upload verified release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-bundle
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    name: Publish Release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified release bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: release-bundle
+          path: dist
+      - name: Recheck checksums
+        run: cd dist && sha256sum -c sha256sums.txt
       - name: Upload binaries to release
         uses: softprops/action-gh-release@v2
         with:
