@@ -1,0 +1,102 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      71555,
+      "key",
+      "68"
+    ],
+    [
+      79280,
+      "key",
+      "32"
+    ],
+    [
+      84271,
+      "key",
+      "33"
+    ],
+    [
+      88132,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-combat-details-party",
+      "screen": "party",
+      "text": "screenshots/fixtures/classic-combat-details-party.txt",
+      "png": "screenshots/fixtures/classic-combat-details-party.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "четверть HP, половина MP, стресс 185, два выведенных из строя героя",
+      "session": "classic-combat-details",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "offset": 71555
+    },
+    {
+      "frame": "classic-combat-details-leader",
+      "screen": "leader",
+      "text": "screenshots/fixtures/classic-combat-details-leader.txt",
+      "png": "screenshots/fixtures/classic-combat-details-leader.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подробная карточка с тестовым стрессом 185 и опытом 9",
+      "session": "classic-combat-details",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "offset": 79280
+    },
+    {
+      "frame": "classic-combat-details-downed",
+      "screen": "downed",
+      "text": "screenshots/fixtures/classic-combat-details-downed.txt",
+      "png": "screenshots/fixtures/classic-combat-details-downed.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подробная карточка героя без сознания",
+      "session": "classic-combat-details",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "offset": 84271
+    },
+    {
+      "frame": "classic-combat-details-dead",
+      "screen": "dead",
+      "text": "screenshots/fixtures/classic-combat-details-dead.txt",
+      "png": "screenshots/fixtures/classic-combat-details-dead.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подробная карточка павшего героя",
+      "session": "classic-combat-details",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "offset": 88132
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 3978,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

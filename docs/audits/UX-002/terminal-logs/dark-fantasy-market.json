@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      13803,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-market-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/dark-fantasy-market-start.txt",
+      "png": "screenshots/fixtures/dark-fantasy-market-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "dark-fantasy-market",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "market",
+      "offset": 13803
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 259,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,173 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic",
+  "events": [
+    [
+      3811,
+      "key",
+      "6c"
+    ],
+    [
+      7187,
+      "key",
+      "6c"
+    ],
+    [
+      10912,
+      "key",
+      "6c"
+    ],
+    [
+      14433,
+      "key",
+      "63"
+    ],
+    [
+      18004,
+      "key",
+      "d09cd0b0d0bad181e6bca265cc81f09f91a9e2808df09f9a80d091d0b5d0bbd0b0d180d183d181d0bad0b0d18f"
+    ],
+    [
+      18569,
+      "key",
+      "0c"
+    ],
+    [
+      21093,
+      "key",
+      "0c"
+    ],
+    [
+      24410,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-unicode-menu-ru",
+      "screen": "menu-ru",
+      "text": "screenshots/classic/classic-unicode-menu-ru.txt",
+      "png": "screenshots/classic/classic-unicode-menu-ru.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 3811
+    },
+    {
+      "frame": "classic-unicode-menu-en",
+      "screen": "menu-en",
+      "text": "screenshots/classic/classic-unicode-menu-en.txt",
+      "png": "screenshots/classic/classic-unicode-menu-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 7187
+    },
+    {
+      "frame": "classic-unicode-menu-be",
+      "screen": "menu-be",
+      "text": "screenshots/classic/classic-unicode-menu-be.txt",
+      "png": "screenshots/classic/classic-unicode-menu-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 10912
+    },
+    {
+      "frame": "classic-unicode-name-empty",
+      "screen": "name-empty",
+      "text": "screenshots/classic/classic-unicode-name-empty.txt",
+      "png": "screenshots/classic/classic-unicode-name-empty.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "be",
+      "seed": 42,
+      "state": "поле имени",
+      "session": "classic-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 18004
+    },
+    {
+      "frame": "classic-unicode-name-mixed",
+      "screen": "name-mixed",
+      "text": "screenshots/classic/classic-unicode-name-mixed.txt",
+      "png": "screenshots/classic/classic-unicode-name-mixed.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "be",
+      "seed": 42,
+      "state": "Кириллица + CJK + e с комбинируемым акцентом + emoji ZWJ",
+      "session": "classic-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 18569
+    },
+    {
+      "frame": "classic-unicode-creator-en",
+      "screen": "creator-en",
+      "text": "screenshots/classic/classic-unicode-creator-en.txt",
+      "png": "screenshots/classic/classic-unicode-creator-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 21093
+    },
+    {
+      "frame": "classic-unicode-creator-be",
+      "screen": "creator-be",
+      "text": "screenshots/classic/classic-unicode-creator-be.txt",
+      "png": "screenshots/classic/classic-unicode-creator-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 24410
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 412,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

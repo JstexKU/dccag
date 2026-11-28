@@ -1,0 +1,22 @@
+Дата: 29 ноября 2026, Europe/Moscow
+Репозиторий: https://github.com/JstexKU/dccag
+Проверено: eb9803ed5021bdf8a23615a97f7ba6db5a67f080 (PR #35, открыт)
+База сравнения: 9173d58ba5cffff5ce002e363e6481209677774e (v3.5.0)
+База ветки аудита: da45f6fd07e4b288f7492e690a4f372bd4c2705b (main)
+Среда: Debian GNU/Linux 13, Linux 6.18.57, x86_64, AMD EPYC 9V74
+Go: go1.24.13 linux/amd64
+TUI: Bubble Tea v1.3.10, Lip Gloss v1.1.0
+Нативные снимки: xterm 398, Xvfb 21.1.16, TrueColor, DejaVu Sans Mono 11 pt
+ANSI-воспроизведение: Linux PTY, Python 3.12, pyte 0.8.2, Pillow 13.0.0, DejaVu Sans Mono 15 px
+Внешний фон: #111416, основной цвет терминала: #dddddd, LANG=C.UTF-8
+Seed: 42. Языки приложения: ru, en, be.
+XDG_CONFIG_HOME изолирован. В игровых прогонах -no-save; проверка theme.txt отдельно, во временном каталоге.
+TrueColor: TERM=xterm-256color COLORTERM=truecolor
+ANSI-256: TERM=xterm-256color, без COLORTERM
+ANSI-16: TERM=xterm, без COLORTERM
+Монохром: TERM=dumb NO_COLOR=1, без COLORTERM
+Модули: go mod download && go mod verify (обе версии: all modules verified)
+Сборка: go build -buildvcs=false -trimpath -o <временный бинарник> . (обе версии)
+Обычная сборка с VCS stamping остановилась с ошибкой получения VCS status, код 128; SHA подтверждены git rev-parse в чистых рабочих деревьях.
+Бенчмарк: GOMAXPROCS=1, EN, seed 42, TrueColor, -benchtime=200ms -count=3. Одинаковый benchmark harness.
+Профилирование: go test -memprofile, town/160x50, 1 с на тему, go tool pprof -top -alloc_objects.

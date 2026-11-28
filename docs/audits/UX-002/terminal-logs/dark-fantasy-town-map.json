@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      20934,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-town-map-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/dark-fantasy-town-map-start.txt",
+      "png": "screenshots/fixtures/dark-fantasy-town-map-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "dark-fantasy-town-map",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "town-map",
+      "offset": 20934
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 232,
+  "sgr_256": 477,
+  "sgr_16": 87,
+  "replacement_characters": 0
+}

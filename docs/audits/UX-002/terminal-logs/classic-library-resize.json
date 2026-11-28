@@ -1,0 +1,154 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic",
+  "events": [
+    [
+      7719,
+      "key",
+      "0d"
+    ],
+    [
+      19347,
+      "key",
+      "62"
+    ],
+    [
+      26899,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      26899,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      30463,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      32095,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      39637,
+      "resize",
+      [
+        160,
+        50
+      ]
+    ],
+    [
+      50999,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-library-resize-120x40",
+      "screen": "120x40",
+      "text": "screenshots/responsive/classic-library-resize-120x40.txt",
+      "png": "screenshots/responsive/classic-library-resize-120x40.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "classic-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 26899
+    },
+    {
+      "frame": "classic-library-resize-80x24",
+      "screen": "80x24",
+      "text": "screenshots/responsive/classic-library-resize-80x24.txt",
+      "png": "screenshots/responsive/classic-library-resize-80x24.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "classic-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 30463
+    },
+    {
+      "frame": "classic-library-resize-40x24",
+      "screen": "40x24",
+      "text": "screenshots/responsive/classic-library-resize-40x24.txt",
+      "png": "screenshots/responsive/classic-library-resize-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "classic-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 32095
+    },
+    {
+      "frame": "classic-library-resize-60x80",
+      "screen": "60x80",
+      "text": "screenshots/responsive/classic-library-resize-60x80.txt",
+      "png": "screenshots/responsive/classic-library-resize-60x80.png",
+      "width": 60,
+      "height": 80,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "classic-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 39637
+    },
+    {
+      "frame": "classic-library-resize-160x50",
+      "screen": "160x50",
+      "text": "screenshots/responsive/classic-library-resize-160x50.txt",
+      "png": "screenshots/responsive/classic-library-resize-160x50.png",
+      "width": 160,
+      "height": 50,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "classic-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 50999
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 718,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

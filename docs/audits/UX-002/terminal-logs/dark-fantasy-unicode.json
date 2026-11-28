@@ -1,0 +1,173 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy",
+  "events": [
+    [
+      4233,
+      "key",
+      "6c"
+    ],
+    [
+      8026,
+      "key",
+      "6c"
+    ],
+    [
+      12205,
+      "key",
+      "6c"
+    ],
+    [
+      16148,
+      "key",
+      "63"
+    ],
+    [
+      20139,
+      "key",
+      "d09cd0b0d0bad181e6bca265cc81f09f91a9e2808df09f9a80d091d0b5d0bbd0b0d180d183d181d0bad0b0d18f"
+    ],
+    [
+      20794,
+      "key",
+      "0c"
+    ],
+    [
+      23696,
+      "key",
+      "0c"
+    ],
+    [
+      27434,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-unicode-menu-ru",
+      "screen": "menu-ru",
+      "text": "screenshots/dark-fantasy/dark-fantasy-unicode-menu-ru.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-unicode-menu-ru.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 4233
+    },
+    {
+      "frame": "dark-fantasy-unicode-menu-en",
+      "screen": "menu-en",
+      "text": "screenshots/dark-fantasy/dark-fantasy-unicode-menu-en.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-unicode-menu-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 8026
+    },
+    {
+      "frame": "dark-fantasy-unicode-menu-be",
+      "screen": "menu-be",
+      "text": "screenshots/dark-fantasy/dark-fantasy-unicode-menu-be.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-unicode-menu-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 12205
+    },
+    {
+      "frame": "dark-fantasy-unicode-name-empty",
+      "screen": "name-empty",
+      "text": "screenshots/dark-fantasy/dark-fantasy-unicode-name-empty.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-unicode-name-empty.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "be",
+      "seed": 42,
+      "state": "поле имени",
+      "session": "dark-fantasy-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 20139
+    },
+    {
+      "frame": "dark-fantasy-unicode-name-mixed",
+      "screen": "name-mixed",
+      "text": "screenshots/dark-fantasy/dark-fantasy-unicode-name-mixed.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-unicode-name-mixed.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "be",
+      "seed": 42,
+      "state": "Кириллица + CJK + e с комбинируемым акцентом + emoji ZWJ",
+      "session": "dark-fantasy-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 20794
+    },
+    {
+      "frame": "dark-fantasy-unicode-creator-en",
+      "screen": "creator-en",
+      "text": "screenshots/dark-fantasy/dark-fantasy-unicode-creator-en.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-unicode-creator-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 23696
+    },
+    {
+      "frame": "dark-fantasy-unicode-creator-be",
+      "screen": "creator-be",
+      "text": "screenshots/dark-fantasy/dark-fantasy-unicode-creator-be.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-unicode-creator-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-unicode",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 27434
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 412,
+  "sgr_256": 0,
+  "sgr_16": 293,
+  "replacement_characters": 0
+}

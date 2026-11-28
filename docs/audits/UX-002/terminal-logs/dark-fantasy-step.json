@@ -1,0 +1,200 @@
+{
+  "profile": "rgb",
+  "manual": false,
+  "command": "-no-save -seed 42 -theme dark-fantasy",
+  "events": [
+    [
+      8474,
+      "key",
+      "0d"
+    ],
+    [
+      22291,
+      "key",
+      "20"
+    ],
+    [
+      22291,
+      "key",
+      "6e"
+    ],
+    [
+      27337,
+      "key",
+      "6e"
+    ],
+    [
+      32592,
+      "key",
+      "6e"
+    ],
+    [
+      38049,
+      "key",
+      "6e"
+    ],
+    [
+      43709,
+      "key",
+      "6e"
+    ],
+    [
+      49571,
+      "key",
+      "6e"
+    ],
+    [
+      55880,
+      "key",
+      "6e"
+    ],
+    [
+      64070,
+      "key",
+      "6d"
+    ],
+    [
+      68154,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      73162,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      90442,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      106195,
+      "key",
+      "61"
+    ],
+    [
+      111844,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-step-auto",
+      "screen": "auto",
+      "text": "screenshots/dark-fantasy/dark-fantasy-step-auto.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-step-auto.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый бой, автопилот на паузе; вход пошагово через N",
+      "session": "dark-fantasy-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 64070
+    },
+    {
+      "frame": "dark-fantasy-step-manual",
+      "screen": "manual",
+      "text": "screenshots/dark-fantasy/dark-fantasy-step-manual.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-step-manual.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же бой, первый доступный ручной ход",
+      "session": "dark-fantasy-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 68154
+    },
+    {
+      "frame": "dark-fantasy-step-manual-40x24",
+      "screen": "manual-40x24",
+      "text": "screenshots/dark-fantasy/dark-fantasy-step-manual-40x24.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-step-manual-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "dark-fantasy-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 73162
+    },
+    {
+      "frame": "dark-fantasy-step-manual-60x80",
+      "screen": "manual-60x80",
+      "text": "screenshots/dark-fantasy/dark-fantasy-step-manual-60x80.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-step-manual-60x80.png",
+      "width": 60,
+      "height": 80,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "dark-fantasy-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 90442
+    },
+    {
+      "frame": "dark-fantasy-step-manual-120x40",
+      "screen": "manual-120x40",
+      "text": "screenshots/dark-fantasy/dark-fantasy-step-manual-120x40.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-step-manual-120x40.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "dark-fantasy-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 106195
+    },
+    {
+      "frame": "dark-fantasy-step-after-a",
+      "screen": "after-a",
+      "text": "screenshots/dark-fantasy/dark-fantasy-step-after-a.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-step-after-a.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выполнена ручная атака",
+      "session": "dark-fantasy-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 111844
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 1611,
+  "sgr_256": 1714,
+  "sgr_16": 76,
+  "replacement_characters": 0
+}

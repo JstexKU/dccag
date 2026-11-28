@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      11343,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-alchemist-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/classic-alchemist-start.txt",
+      "png": "screenshots/fixtures/classic-alchemist-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "classic-alchemist",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "alchemist",
+      "offset": 11343
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 246,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

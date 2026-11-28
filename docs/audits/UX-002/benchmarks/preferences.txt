@@ -1,0 +1,5 @@
+1. Классика: OK. После выхода сохранено dark-fantasy.
+2. Тёмное фэнтези: OK. После выхода сохранено dark-fantasy.
+3. Классика: OK. После выхода сохранено dark-fantasy.
+4. Тёмное фэнтези: OK. После выхода сохранено dark-fantasy.
+Недопустимое имя темы: код 2, invalid -theme "invalid-audit-token": use classic or dark-fantasy

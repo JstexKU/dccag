@@ -1,0 +1,107 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual ",
+  "events": [
+    [
+      5517,
+      "key",
+      "63"
+    ],
+    [
+      10776,
+      "key",
+      "1b"
+    ],
+    [
+      16245,
+      "key",
+      "0d"
+    ],
+    [
+      25554,
+      "key",
+      "69"
+    ],
+    [
+      31990,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "v350-120x28-menu",
+      "screen": "menu",
+      "text": "screenshots/responsive/v350-120x28-menu.txt",
+      "png": "screenshots/responsive/v350-120x28-menu.png",
+      "width": 120,
+      "height": 28,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "заставка до старта",
+      "session": "v350-120x28",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 5517
+    },
+    {
+      "frame": "v350-120x28-creator",
+      "screen": "creator",
+      "text": "screenshots/responsive/v350-120x28-creator.txt",
+      "png": "screenshots/responsive/v350-120x28-creator.png",
+      "width": 120,
+      "height": 28,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "исходный редактор",
+      "session": "v350-120x28",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 10776
+    },
+    {
+      "frame": "v350-120x28-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/responsive/v350-120x28-dungeon.txt",
+      "png": "screenshots/responsive/v350-120x28-dungeon.png",
+      "width": 120,
+      "height": 28,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый кадр разведки",
+      "session": "v350-120x28",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 25554
+    },
+    {
+      "frame": "v350-120x28-codex",
+      "screen": "codex",
+      "text": "screenshots/responsive/v350-120x28-codex.txt",
+      "png": "screenshots/responsive/v350-120x28-codex.png",
+      "width": 120,
+      "height": 28,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первая вкладка",
+      "session": "v350-120x28",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 31990
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 551,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

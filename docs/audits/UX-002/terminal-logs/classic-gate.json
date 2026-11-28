@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      11637,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-gate-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/classic-gate-start.txt",
+      "png": "screenshots/fixtures/classic-gate-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "classic-gate",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "gate",
+      "offset": 11637
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 267,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

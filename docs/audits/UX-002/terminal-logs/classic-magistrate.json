@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      11063,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-magistrate-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/classic-magistrate-start.txt",
+      "png": "screenshots/fixtures/classic-magistrate-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "classic-magistrate",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "magistrate",
+      "offset": 11063
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 238,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

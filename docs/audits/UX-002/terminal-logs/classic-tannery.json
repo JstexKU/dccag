@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      11443,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-tannery-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/classic-tannery-start.txt",
+      "png": "screenshots/fixtures/classic-tannery-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "classic-tannery",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "tannery",
+      "offset": 11443
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 247,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

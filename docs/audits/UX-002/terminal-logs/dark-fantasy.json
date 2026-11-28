@@ -1,0 +1,602 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy",
+  "events": [
+    [
+      8482,
+      "key",
+      "76"
+    ],
+    [
+      16313,
+      "key",
+      "76"
+    ],
+    [
+      24627,
+      "key",
+      "63"
+    ],
+    [
+      32308,
+      "key",
+      "14"
+    ],
+    [
+      35494,
+      "key",
+      "0e"
+    ],
+    [
+      38029,
+      "key",
+      "1b"
+    ],
+    [
+      46343,
+      "key",
+      "0d"
+    ],
+    [
+      60164,
+      "key",
+      "68"
+    ],
+    [
+      68571,
+      "key",
+      "1b"
+    ],
+    [
+      82392,
+      "key",
+      "65"
+    ],
+    [
+      90795,
+      "key",
+      "1b"
+    ],
+    [
+      104616,
+      "key",
+      "69"
+    ],
+    [
+      113441,
+      "key",
+      "31"
+    ],
+    [
+      113441,
+      "key",
+      "32"
+    ],
+    [
+      120476,
+      "key",
+      "33"
+    ],
+    [
+      132642,
+      "key",
+      "34"
+    ],
+    [
+      139666,
+      "key",
+      "35"
+    ],
+    [
+      152066,
+      "key",
+      "36"
+    ],
+    [
+      161179,
+      "key",
+      "37"
+    ],
+    [
+      169896,
+      "key",
+      "1b"
+    ],
+    [
+      183717,
+      "key",
+      "62"
+    ],
+    [
+      191885,
+      "key",
+      "31"
+    ],
+    [
+      191885,
+      "key",
+      "32"
+    ],
+    [
+      194913,
+      "key",
+      "33"
+    ],
+    [
+      195400,
+      "key",
+      "34"
+    ],
+    [
+      195951,
+      "key",
+      "35"
+    ],
+    [
+      196872,
+      "key",
+      "36"
+    ],
+    [
+      197480,
+      "key",
+      "31"
+    ],
+    [
+      201699,
+      "key",
+      "0d"
+    ],
+    [
+      201930,
+      "key",
+      "1b"
+    ],
+    [
+      202161,
+      "key",
+      "1b"
+    ],
+    [
+      215982,
+      "key",
+      "74"
+    ],
+    [
+      223758,
+      "key",
+      "1b"
+    ],
+    [
+      237579,
+      "key",
+      "73"
+    ],
+    [
+      245743,
+      "key",
+      "1b"
+    ],
+    [
+      259564,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-menu",
+      "screen": "menu",
+      "text": "screenshots/dark-fantasy/dark-fantasy-menu.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-menu.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной режим выбран",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 8482
+    },
+    {
+      "frame": "dark-fantasy-toggle",
+      "screen": "toggle",
+      "text": "screenshots/dark-fantasy/dark-fantasy-toggle.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-toggle.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "после V",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 16313
+    },
+    {
+      "frame": "dark-fantasy-restore",
+      "screen": "restore",
+      "text": "screenshots/dark-fantasy/dark-fantasy-restore.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "повторное V",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 24627
+    },
+    {
+      "frame": "dark-fantasy-creator",
+      "screen": "creator",
+      "text": "screenshots/dark-fantasy/dark-fantasy-creator.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-creator.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "лидер, исходный редактор",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 32308
+    },
+    {
+      "frame": "dark-fantasy-creator-party",
+      "screen": "creator-party",
+      "text": "screenshots/dark-fantasy/dark-fantasy-creator-party.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-creator-party.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "случайный отряд, слот спутника",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 38029
+    },
+    {
+      "frame": "dark-fantasy-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/dark-fantasy/dark-fantasy-dungeon.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый кадр ручной разведки",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 60164
+    },
+    {
+      "frame": "dark-fantasy-character",
+      "screen": "character",
+      "text": "screenshots/dark-fantasy/dark-fantasy-character.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-character.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 68571
+    },
+    {
+      "frame": "dark-fantasy-armory",
+      "screen": "armory",
+      "text": "screenshots/dark-fantasy/dark-fantasy-armory.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-armory.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 90795
+    },
+    {
+      "frame": "dark-fantasy-codex-1",
+      "screen": "codex-1",
+      "text": "screenshots/dark-fantasy/dark-fantasy-codex-1.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-codex-1.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 1",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 113441
+    },
+    {
+      "frame": "dark-fantasy-codex-2",
+      "screen": "codex-2",
+      "text": "screenshots/dark-fantasy/dark-fantasy-codex-2.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-codex-2.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 2",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 120476
+    },
+    {
+      "frame": "dark-fantasy-codex-3",
+      "screen": "codex-3",
+      "text": "screenshots/dark-fantasy/dark-fantasy-codex-3.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 3",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 132642
+    },
+    {
+      "frame": "dark-fantasy-codex-4",
+      "screen": "codex-4",
+      "text": "screenshots/dark-fantasy/dark-fantasy-codex-4.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 4",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 139666
+    },
+    {
+      "frame": "dark-fantasy-codex-5",
+      "screen": "codex-5",
+      "text": "screenshots/dark-fantasy/dark-fantasy-codex-5.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 5",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 152066
+    },
+    {
+      "frame": "dark-fantasy-codex-6",
+      "screen": "codex-6",
+      "text": "screenshots/dark-fantasy/dark-fantasy-codex-6.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 6",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 161179
+    },
+    {
+      "frame": "dark-fantasy-codex-7",
+      "screen": "codex-7",
+      "text": "screenshots/dark-fantasy/dark-fantasy-codex-7.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 7",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 169896
+    },
+    {
+      "frame": "dark-fantasy-library-1",
+      "screen": "library-1",
+      "text": "screenshots/dark-fantasy/dark-fantasy-library-1.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-library-1.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 1",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 191885
+    },
+    {
+      "frame": "dark-fantasy-library-2",
+      "screen": "library-2",
+      "text": "screenshots/dark-fantasy/dark-fantasy-library-2.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-library-2.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 2",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 194913
+    },
+    {
+      "frame": "dark-fantasy-library-3",
+      "screen": "library-3",
+      "text": "screenshots/dark-fantasy/dark-fantasy-library-3.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 3",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 195400
+    },
+    {
+      "frame": "dark-fantasy-library-4",
+      "screen": "library-4",
+      "text": "screenshots/dark-fantasy/dark-fantasy-library-4.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 4",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 195951
+    },
+    {
+      "frame": "dark-fantasy-library-5",
+      "screen": "library-5",
+      "text": "screenshots/dark-fantasy/dark-fantasy-library-5.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 5",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 196872
+    },
+    {
+      "frame": "dark-fantasy-library-6",
+      "screen": "library-6",
+      "text": "screenshots/dark-fantasy/dark-fantasy-library-6.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 6",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 197480
+    },
+    {
+      "frame": "dark-fantasy-library-locked",
+      "screen": "library-locked",
+      "text": "screenshots/dark-fantasy/dark-fantasy-library-locked.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-library-locked.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "ввод на закрытом томе",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 201930
+    },
+    {
+      "frame": "dark-fantasy-tactics",
+      "screen": "tactics",
+      "text": "screenshots/dark-fantasy/dark-fantasy-tactics.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-tactics.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 223758
+    },
+    {
+      "frame": "dark-fantasy-stats",
+      "screen": "stats",
+      "text": "screenshots/dark-fantasy/dark-fantasy-stats.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-stats.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 245743
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 3421,
+  "sgr_256": 881,
+  "sgr_16": 1055,
+  "replacement_characters": 0
+}

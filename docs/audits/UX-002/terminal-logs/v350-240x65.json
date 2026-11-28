@@ -1,0 +1,107 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual ",
+  "events": [
+    [
+      18508,
+      "key",
+      "63"
+    ],
+    [
+      30480,
+      "key",
+      "1b"
+    ],
+    [
+      42434,
+      "key",
+      "0d"
+    ],
+    [
+      70644,
+      "key",
+      "69"
+    ],
+    [
+      90377,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "v350-240x65-menu",
+      "screen": "menu",
+      "text": "screenshots/responsive/v350-240x65-menu.txt",
+      "png": "screenshots/responsive/v350-240x65-menu.png",
+      "width": 240,
+      "height": 65,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "заставка до старта",
+      "session": "v350-240x65",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 18508
+    },
+    {
+      "frame": "v350-240x65-creator",
+      "screen": "creator",
+      "text": "screenshots/responsive/v350-240x65-creator.txt",
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "исходный редактор",
+      "session": "v350-240x65",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 30480
+    },
+    {
+      "frame": "v350-240x65-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/responsive/v350-240x65-dungeon.txt",
+      "png": "screenshots/responsive/v350-240x65-dungeon.png",
+      "width": 240,
+      "height": 65,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый кадр разведки",
+      "session": "v350-240x65",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 70644
+    },
+    {
+      "frame": "v350-240x65-codex",
+      "screen": "codex",
+      "text": "screenshots/responsive/v350-240x65-codex.txt",
+      "png": "screenshots/responsive/v350-240x65-codex.png",
+      "width": 240,
+      "height": 65,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первая вкладка",
+      "session": "v350-240x65",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 90377
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 888,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,173 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual ",
+  "events": [
+    [
+      3750,
+      "key",
+      "6c"
+    ],
+    [
+      6996,
+      "key",
+      "6c"
+    ],
+    [
+      10580,
+      "key",
+      "6c"
+    ],
+    [
+      13959,
+      "key",
+      "63"
+    ],
+    [
+      17530,
+      "key",
+      "d09cd0b0d0bad181e6bca265cc81f09f91a9e2808df09f9a80d091d0b5d0bbd0b0d180d183d181d0bad0b0d18f"
+    ],
+    [
+      18095,
+      "key",
+      "0c"
+    ],
+    [
+      20619,
+      "key",
+      "0c"
+    ],
+    [
+      23936,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "v350-unicode-menu-ru",
+      "screen": "menu-ru",
+      "text": "screenshots/comparisons/v350-unicode-menu-ru.txt",
+      "png": "screenshots/comparisons/v350-unicode-menu-ru.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "v350-unicode",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 3750
+    },
+    {
+      "frame": "v350-unicode-menu-en",
+      "screen": "menu-en",
+      "text": "screenshots/comparisons/v350-unicode-menu-en.txt",
+      "png": "screenshots/comparisons/v350-unicode-menu-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "v350-unicode",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 6996
+    },
+    {
+      "frame": "v350-unicode-menu-be",
+      "screen": "menu-be",
+      "text": "screenshots/comparisons/v350-unicode-menu-be.txt",
+      "png": "screenshots/comparisons/v350-unicode-menu-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "v350-unicode",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 10580
+    },
+    {
+      "frame": "v350-unicode-name-empty",
+      "screen": "name-empty",
+      "text": "screenshots/comparisons/v350-unicode-name-empty.txt",
+      "png": "screenshots/comparisons/v350-unicode-name-empty.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "be",
+      "seed": 42,
+      "state": "поле имени",
+      "session": "v350-unicode",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 17530
+    },
+    {
+      "frame": "v350-unicode-name-mixed",
+      "screen": "name-mixed",
+      "text": "screenshots/comparisons/v350-unicode-name-mixed.txt",
+      "png": "screenshots/comparisons/v350-unicode-name-mixed.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "be",
+      "seed": 42,
+      "state": "Кириллица + CJK + e с комбинируемым акцентом + emoji ZWJ",
+      "session": "v350-unicode",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 18095
+    },
+    {
+      "frame": "v350-unicode-creator-en",
+      "screen": "creator-en",
+      "text": "screenshots/comparisons/v350-unicode-creator-en.txt",
+      "png": "screenshots/comparisons/v350-unicode-creator-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "v350-unicode",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 20619
+    },
+    {
+      "frame": "v350-unicode-creator-be",
+      "screen": "creator-be",
+      "text": "screenshots/comparisons/v350-unicode-creator-be.txt",
+      "png": "screenshots/comparisons/v350-unicode-creator-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "v350-unicode",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 23936
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 400,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

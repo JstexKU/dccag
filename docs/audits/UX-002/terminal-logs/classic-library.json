@@ -1,0 +1,58 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      7923,
+      "key",
+      "0d"
+    ],
+    [
+      8146,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-library-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/classic-library-start.txt",
+      "png": "screenshots/fixtures/classic-library-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "classic-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "offset": 7923
+    },
+    {
+      "frame": "classic-library-detail",
+      "screen": "detail",
+      "text": "screenshots/fixtures/classic-library-detail.txt",
+      "png": "screenshots/fixtures/classic-library-detail.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "открытый том, Enter",
+      "session": "classic-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "offset": 8146
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 80,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-seed 42 -manual",
+  "events": [
+    [
+      8482,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "preference-2-startup",
+      "screen": "startup",
+      "text": "screenshots/preferences/preference-2-startup.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "запуск без -theme",
+      "session": "preference-2",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 8482
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 104,
+  "sgr_256": 0,
+  "sgr_16": 76,
+  "replacement_characters": 0
+}

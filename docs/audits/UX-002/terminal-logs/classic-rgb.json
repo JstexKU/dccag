@@ -1,0 +1,80 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic",
+  "events": [
+    [
+      7719,
+      "key",
+      "0d"
+    ],
+    [
+      19347,
+      "key",
+      "68"
+    ],
+    [
+      27057,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-rgb-menu",
+      "screen": "menu",
+      "text": "screenshots/color-profiles/classic-rgb-menu.txt",
+      "png": "screenshots/color-profiles/classic-rgb-menu.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-rgb",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 7719
+    },
+    {
+      "frame": "classic-rgb-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/color-profiles/classic-rgb-dungeon.txt",
+      "png": "screenshots/color-profiles/classic-rgb-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-rgb",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 19347
+    },
+    {
+      "frame": "classic-rgb-character",
+      "screen": "character",
+      "text": "screenshots/color-profiles/classic-rgb-character.txt",
+      "png": "screenshots/color-profiles/classic-rgb-character.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-rgb",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 27057
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 517,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}
