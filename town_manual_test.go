@@ -73,6 +73,7 @@ func TestMarketSellLootAndSellAll(t *testing.T) {
 func TestMarketNavigationKeys(t *testing.T) {
 	seedRNG(44)
 	m := initialModel()
+	m.State = StatePlaying
 	m.ManualMode = true
 	m.InTown = true
 	m.TownPhase = TownPhaseSellLoot
@@ -99,6 +100,7 @@ func TestMarketNavigationKeys(t *testing.T) {
 func TestMagistrateInvestAndNavigation(t *testing.T) {
 	seedRNG(50)
 	m := initialModel()
+	m.State = StatePlaying
 	m.ManualMode = true
 	m.InTown = true
 	m.TownPhase = TownPhaseMagistrate
@@ -126,6 +128,7 @@ func TestMagistrateInvestAndNavigation(t *testing.T) {
 func TestChurchCleanseAndStabilize(t *testing.T) {
 	seedRNG(51)
 	m := initialModel()
+	m.State = StatePlaying
 	m.ManualMode = true
 	m.InTown = true
 	m.TownPhase = TownPhaseChurch
@@ -156,6 +159,7 @@ func TestChurchCleanseAndStabilize(t *testing.T) {
 func TestTavernRest(t *testing.T) {
 	seedRNG(52)
 	m := initialModel()
+	m.State = StatePlaying
 	m.ManualMode = true
 	m.InTown = true
 	m.TownPhase = TownPhaseTavern
@@ -177,6 +181,7 @@ func TestTavernRest(t *testing.T) {
 func TestForgeAndTanneryUpgrades(t *testing.T) {
 	seedRNG(53)
 	m := initialModel()
+	m.State = StatePlaying
 	m.ManualMode = true
 	m.InTown = true
 	m.TownPhase = TownPhaseSmithy
