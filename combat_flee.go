@@ -15,11 +15,12 @@ func (m *Model) shouldForceRetreatFromCombat(reason RetreatReason) bool {
 
 // forceRetreatToTown — экстренное отступление в город со штрафом 20% золота.
 func (m *Model) forceRetreatToTown(reason RetreatReason) {
-	globalDebugReport.FleeAttempts++ // считаем как попытку бегства
+	m.Stats.EmergencyRetreats++
 
 	// Штраф −20% золота за паническое бегство
 	goldPenalty := int(float64(m.Gold) * 0.20)
 	m.Gold -= goldPenalty
+	m.recordSpend(spendRetreat, goldPenalty)
 
 	reasonKey := "town.log.retreat_reason.low_hp"
 	switch reason {
@@ -85,12 +86,12 @@ func (m *Model) fleeChance() int {
 }
 
 func (m *Model) attemptFlee() {
-	globalDebugReport.FleeAttempts++
+	m.Stats.FleeAttempts++
 	chance := m.fleeChance()
 
 	roll := m.randomSource().Intn(100)
 	if roll < chance {
-		globalDebugReport.FleeSuccesses++
+		m.Stats.FleeSuccesses++
 		m.addLog(healStyle.Render(T(m.Lang, "combat.log.flee_success")))
 
 		var survivors []*Hero
@@ -135,6 +136,7 @@ func (m *Model) attemptFlee() {
 						// 20% неудача при выносе
 						hero.IsDead = true
 						hero.LostInAbyss = true
+						hero.DeathCauseCode = "combat.log.evac_failed"
 						hero.CauseOfDeath = T(m.Lang, "combat.log.evac_failed")
 						m.recordFallenHero(hero)
 						m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.evac_drop", hero.DisplayName(m.Lang))))
@@ -143,6 +145,7 @@ func (m *Model) attemptFlee() {
 					// Не хватило свободных рук
 					hero.IsDead = true
 					hero.LostInAbyss = true
+					hero.DeathCauseCode = "combat.log.left_in_abyss"
 					hero.CauseOfDeath = T(m.Lang, "combat.log.left_in_abyss")
 					m.recordFallenHero(hero)
 				}
@@ -181,6 +184,7 @@ func (m *Model) attemptFlee() {
 					h.IsStealthed = false
 					h.IsCharged = false
 					h.IsAura = false
+					h.DeathCauseCode = "combat.log.death_flee"
 					h.CauseOfDeath = T(m.Lang, "combat.log.death_flee")
 					verb := TVerb(m.Lang, h.Gender, "fell_unconscious")
 					m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.hero_downed", h.DisplayName(m.Lang), verb, T(m.Lang, "combat.log.flee_pursuit"))))
