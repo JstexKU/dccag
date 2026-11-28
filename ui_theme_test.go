@@ -36,6 +36,10 @@ func TestClassicThemePreservesLegacyStyles(t *testing.T) {
 		DownedBorder: "208",
 		BarEmpty:     "238",
 		StatText:     "252",
+		LogBorder:    "242",
+		PaneBorder:   "63",
+		Passage:      "45",
+		Lore:         "220",
 	}
 	if p != want {
 		t.Fatalf("classic palette changed: %+v", p)

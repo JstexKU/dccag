@@ -5,8 +5,16 @@ func renderLogEntry(e logEntry) string {
 }
 
 func renderLogEntryWithTheme(e logEntry, styles *ThemeStyles) string {
-	text := e.text()
-	switch e.Tone {
+	return renderLogText(e.Tone, e.text(), styles)
+}
+
+// Shorten the plain event first so ANSI sequences never count as text columns.
+func renderShortLogEntry(e logEntry, width int, styles *ThemeStyles) string {
+	return renderLogText(e.Tone, shortenItemName(e.text(), width), styles)
+}
+
+func renderLogText(tone logTone, text string, styles *ThemeStyles) string {
+	switch tone {
 	case logParty:
 		return styles.Party.Render(text)
 	case logDanger:
