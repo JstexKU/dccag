@@ -8,6 +8,14 @@ import (
 	"github.com/mattn/go-runewidth"
 )
 
+// terminalCellWidth measures a single rendered line in terminal cells, using
+// the same ANSI-aware grapheme width model as Lip Gloss. Callers that need
+// block dimensions should continue to use Lip Gloss Width/Height.
+// Real terminal fonts and ambiguous-width settings can still differ.
+func terminalCellWidth(s string) int {
+	return ansi.StringWidth(s)
+}
+
 func padRightTruncate(s string, targetWidth int) string {
 	if targetWidth <= 0 {
 		return ""
@@ -147,7 +155,7 @@ func shortenItemName(name string, maxLen int) string {
 }
 
 func padRight(s string, targetWidth int) string {
-	w := runewidth.StringWidth(s)
+	w := terminalCellWidth(s)
 	if w >= targetWidth {
 		return s
 	}

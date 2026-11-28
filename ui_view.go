@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/mattn/go-runewidth"
 )
 
 func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
@@ -26,7 +25,7 @@ func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
 			mobBar := renderBar(mob.HP, mob.MaxHP, barWidth, m.themeStyles().DangerColor, m.themeStyles().BarEmpty)
 			hpBadge := m.themeStyles().StatText.Render(fmt.Sprintf("[%s]", hpText))
 			rightBlock := fmt.Sprintf("%s %s", mobBar, hpBadge)
-			rightBlockWidth := (barWidth + 2) + 1 + (runewidth.StringWidth(hpText) + 2)
+			rightBlockWidth := (barWidth + 2) + 1 + (terminalCellWidth(hpText) + 2)
 			availName := max(4, innerRightW-rightBlockWidth-3)
 			mobName := shortenItemName(m.monsterName(mob), availName)
 			mobNamePadded := padRight(mobName, availName)
