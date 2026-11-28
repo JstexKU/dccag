@@ -1,7 +1,6 @@
 package main
 
-// Classic remains the only active palette until all screen renderers are
-// migrated. These aliases preserve the existing rendering and architecture
+// Classic aliases remain for screen renderers not yet migrated. These aliases preserve the existing rendering and architecture
 // guard during the incremental migration.
 var (
 	classicStyles = newThemeStyles(classicPalette())

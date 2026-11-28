@@ -33,6 +33,9 @@ func TestClassicThemePreservesLegacyStyles(t *testing.T) {
 		DeadBorder:   "238",
 		StatsBorder:  "214",
 		MenuBorder:   "205",
+		DownedBorder: "208",
+		BarEmpty:     "238",
+		StatText:     "252",
 	}
 	if p != want {
 		t.Fatalf("classic palette changed: %+v", p)
@@ -95,6 +98,8 @@ func TestClassicThemePreservesLegacyStyles(t *testing.T) {
 	if styles.HeroCard.GetBorderTopForeground() != p.CardBorder ||
 		styles.HeroActive.GetBorderTopForeground() != p.FocusBorder ||
 		styles.HeroDead.GetBorderTopForeground() != p.DeadBorder ||
+		styles.HeroDowned.GetBorderTopForeground() != p.DownedBorder ||
+		styles.BarEmpty != p.BarEmpty || styles.StatText.GetForeground() != p.StatText ||
 		styles.StatsBox.GetBorderTopForeground() != p.StatsBorder ||
 		styles.MenuBox.GetBorderTopForeground() != p.MenuBorder {
 		t.Fatal("classic border colors changed")

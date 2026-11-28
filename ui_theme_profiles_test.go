@@ -115,7 +115,7 @@ func TestDarkFantasyReferenceContrast(t *testing.T) {
 			role := p.Type().Field(i).Name
 			color := string(p.Field(i).Interface().(lipgloss.Color))
 			minimum := 4.5
-			if strings.HasSuffix(role, "Border") {
+			if strings.HasSuffix(role, "Border") || role == "BarEmpty" {
 				minimum = 3.0
 			}
 			got := referenceContrast(t, color, background)

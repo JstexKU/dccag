@@ -29,6 +29,9 @@ type ThemePalette struct {
 	DeadBorder   lipgloss.Color
 	StatsBorder  lipgloss.Color
 	MenuBorder   lipgloss.Color
+	DownedBorder lipgloss.Color
+	BarEmpty     lipgloss.Color
+	StatText     lipgloss.Color
 }
 
 func classicPalette() ThemePalette {
@@ -56,6 +59,9 @@ func classicPalette() ThemePalette {
 		DeadBorder:   "238",
 		StatsBorder:  "214",
 		MenuBorder:   "205",
+		DownedBorder: "208",
+		BarEmpty:     "238",
+		StatText:     "252",
 	}
 }
 
@@ -84,6 +90,9 @@ func darkFantasyPalette() ThemePalette {
 		DeadBorder:   "#696D6A",
 		StatsBorder:  "#A38A5F",
 		MenuBorder:   "#A38A5F",
+		DownedBorder: "#D4A163",
+		BarEmpty:     "#777364",
+		StatText:     "#D4CABB",
 	}
 }
 
@@ -111,6 +120,13 @@ type ThemeStyles struct {
 	HeroCard     lipgloss.Style
 	HeroActive   lipgloss.Style
 	HeroDead     lipgloss.Style
+	HeroDowned   lipgloss.Style
+	BarEmpty     lipgloss.Color
+	HPColor      lipgloss.Color
+	MPColor      lipgloss.Color
+	StressColor  lipgloss.Color
+	DangerColor  lipgloss.Color
+	StatText     lipgloss.Style
 	StatsBox     lipgloss.Style
 	MenuBox      lipgloss.Style
 }
@@ -147,6 +163,13 @@ func newThemeStyles(p ThemePalette) ThemeStyles {
 		HeroCard:   card(p.CardBorder),
 		HeroActive: card(p.FocusBorder),
 		HeroDead:   card(p.DeadBorder),
+		HeroDowned: card(p.DownedBorder),
+		BarEmpty:   p.BarEmpty,
+		HPColor:    p.Heal,
+		MPColor:    p.Fount,
+		StressColor: p.Stress,
+		DangerColor: p.Danger,
+		StatText:   lipgloss.NewStyle().Foreground(p.StatText),
 		StatsBox: lipgloss.NewStyle().
 			BorderStyle(lipgloss.DoubleBorder()).
 			BorderForeground(p.StatsBorder).
