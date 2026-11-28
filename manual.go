@@ -301,102 +301,13 @@ func (m *Model) toggleManual() tea.Cmd {
 	return m.restartTicks(delay)
 }
 
-// commitCommand выполняет ход героя с уже записанной командой.
-func (m *Model) commitCommand() tea.Cmd {
-	m.step()
-	if m.State == StateDefeat {
-		return restartTickCmd()
-	}
-	return nil
-}
-
-// handleManualKey обрабатывает клавиши ручного режима в подземелье.
-// Второе значение — «клавиша обработана».
+// handleManualKey adapts the terminal key to a logical player action.
 func (m *Model) handleManualKey(key string) (tea.Cmd, bool) {
-	if m.Combat == nil {
-		switch key {
-		case "up":
-			m.manualMove(0, -1)
-		case "down":
-			m.manualMove(0, 1)
-		case "left":
-			m.manualMove(-1, 0)
-		case "right":
-			m.manualMove(1, 0)
-		case "c":
-			m.manualCamp()
-		case "x":
-			m.manualLeave()
-		default:
-			return nil, false
-		}
-		if m.State == StateDefeat {
-			return restartTickCmd(), true
-		}
-		return nil, true
+	result, handled := m.performManualAction(manualActionForKey(key))
+	if result.action == tickDefeat {
+		return restartTickCmd(), handled
 	}
-
-	c := m.Combat
-	hero := m.pendingHero()
-	awaiting := hero != nil && c.Cmd.Kind == CmdNone
-
-	// Меню зелий.
-	if c.PotionMenu && awaiting {
-		switch key {
-		case "esc", "p":
-			c.PotionMenu = false
-			return nil, true
-		case "left":
-			m.cyclePotionTarget(-1)
-			return nil, true
-		case "right":
-			m.cyclePotionTarget(1)
-			return nil, true
-		case " ", "enter":
-			return nil, true // не даём случайно поставить игру на паузу
-		case "1", "2", "3", "4", "5", "6", "7", "8", "9":
-			idx := int(key[0] - '1')
-			if idx < len(hero.Potions) {
-				c.Cmd = ManualCmd{Kind: CmdPotion, PotionIdx: idx, Target: c.PotionTo}
-				return m.commitCommand(), true
-			}
-			return nil, true
-		}
-		return nil, false
-	}
-
-	switch key {
-	case "left":
-		m.cycleFocus(-1)
-		return nil, true
-	case "right":
-		m.cycleFocus(1)
-		return nil, true
-	}
-	if !awaiting {
-		return nil, false
-	}
-
-	switch key {
-	case "a":
-		c.Cmd = ManualCmd{Kind: CmdStrike}
-		return m.commitCommand(), true
-	case " ", "enter":
-		c.Cmd = ManualCmd{Kind: CmdSkill}
-		return m.commitCommand(), true
-	case "d":
-		c.Cmd = ManualCmd{Kind: CmdGuard}
-		return m.commitCommand(), true
-	case "p":
-		if len(hero.Potions) == 0 {
-			m.addLog(subtleStyle.Render(T(m.Lang, "ctl.potion_none", hero.DisplayName(m.Lang))))
-			return nil, true
-		}
-		c.PotionMenu = true
-		c.PotionTo = hero
-		return nil, true
-	}
-	return nil, false
+	return nil, handled
 }
 
 // manualControlsText возвращает подсказку по клавишам для нижней строки.
