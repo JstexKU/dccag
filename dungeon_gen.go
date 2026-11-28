@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math/rand"
 	"sort"
 )
 
@@ -157,6 +158,10 @@ func (m *Model) initDungeonForFloor(floor int) {
 }
 
 func (m *Model) generateDungeon() {
+	m.generateDungeonWithRNG(rng)
+}
+
+func (m *Model) generateDungeonWithRNG(random *rand.Rand) {
 	m.Packs = make(map[Point]*MonsterPack)
 	m.Combat = nil
 	for y := 0; y < m.MapHeight; y++ {
@@ -185,14 +190,14 @@ func (m *Model) generateDungeon() {
 	}
 
 	for i := 0; i < attempts; i++ {
-		rw := rng.Intn(9) + 7
-		rh := rng.Intn(5) + 5
+		rw := random.Intn(9) + 7
+		rh := random.Intn(5) + 5
 		if m.MapWidth-rw-3 <= 1 || m.MapHeight-rh-3 <= 1 {
 			continue
 		}
-		rx := rng.Intn(m.MapWidth-rw-3) + 2
-		ry := rng.Intn(m.MapHeight-rh-3) + 2
-		cand := Rect{X: rx, Y: ry, W: rw, H: rh, Shape: rng.Intn(3)}
+		rx := random.Intn(m.MapWidth-rw-3) + 2
+		ry := random.Intn(m.MapHeight-rh-3) + 2
+		cand := Rect{X: rx, Y: ry, W: rw, H: rh, Shape: random.Intn(3)}
 
 		collision := false
 		for _, ex := range rooms {
@@ -380,14 +385,14 @@ func (m *Model) generateDungeon() {
 
 		// А. Спавн монстров: в каждой комнате есть пак, в больших — шанс на второй
 		if isBossRoom {
-			m.addPack(center, spawnMonsterPack(true, m.Floor), area)
+			m.addPack(center, spawnMonsterPackWithRNG(random, true, m.Floor), area)
 		} else {
-			m.addPack(center, spawnMonsterPack(false, m.Floor), area)
+			m.addPack(center, spawnMonsterPackWithRNG(random, false, m.Floor), area)
 
-			if (r.W >= 10 || r.H >= 7) && rng.Intn(100) < 45 {
+			if (r.W >= 10 || r.H >= 7) && random.Intn(100) < 45 {
 				secondPos := Point{r.X + 2, r.Y + r.H - 2}
 				if m.Grid[secondPos.Y][secondPos.X] == TileFloor && secondPos != center {
-					m.addPack(secondPos, spawnMonsterPack(false, m.Floor), area)
+					m.addPack(secondPos, spawnMonsterPackWithRNG(random, false, m.Floor), area)
 				}
 			}
 		}
@@ -401,7 +406,7 @@ func (m *Model) generateDungeon() {
 		}
 
 		// Реликвия для квеста или редкая находка
-		if !relicSpawned && (m.CurrentQuest.Type == QuestFindRelic || rng.Intn(14) == 0) {
+		if !relicSpawned && (m.CurrentQuest.Type == QuestFindRelic || random.Intn(14) == 0) {
 			p := spawnPoints[0]
 			if m.Grid[p.Y][p.X] == TileFloor {
 				m.Grid[p.Y][p.X] = TileRelic
@@ -415,7 +420,7 @@ func (m *Model) generateDungeon() {
 		if biome.Name == BiomeArchives {
 			loreChance = 90
 		}
-		if (!loreSpawned && rng.Intn(100) < loreChance) || (biome.Name == BiomeArchives && rng.Intn(100) < 40) {
+		if (!loreSpawned && random.Intn(100) < loreChance) || (biome.Name == BiomeArchives && random.Intn(100) < 40) {
 			if len(spawnPoints) > 0 {
 				p := spawnPoints[0]
 				if m.Grid[p.Y][p.X] == TileFloor {
@@ -427,7 +432,7 @@ func (m *Model) generateDungeon() {
 		}
 
 		// Тематическая специализация зала
-		roomTheme := rng.Intn(14)
+		roomTheme := random.Intn(14)
 
 		for idx, pt := range spawnPoints {
 			if pt.X <= 0 || pt.X >= m.MapWidth-1 || pt.Y <= 0 || pt.Y >= m.MapHeight-1 {
@@ -442,25 +447,25 @@ func (m *Model) generateDungeon() {
 				if idx == 0 {
 					m.Grid[pt.Y][pt.X] = TileChest
 				} else if idx == 1 {
-					if rng.Intn(100) < 50 {
+					if random.Intn(100) < 50 {
 						m.Grid[pt.Y][pt.X] = TileTrappedChest
 					} else {
 						m.Grid[pt.Y][pt.X] = TileChest
 					}
-				} else if idx == 2 && rng.Intn(100) < 45 {
+				} else if idx == 2 && random.Intn(100) < 45 {
 					m.Grid[pt.Y][pt.X] = TileBarrel
 				}
 
 			case 4, 5: // Святилище: Фонтан или Алтарь + бочки со смолой
 				if idx == 0 {
-					if rng.Intn(100) < 60 {
+					if random.Intn(100) < 60 {
 						m.Grid[pt.Y][pt.X] = TileFountain
 					} else {
 						m.Grid[pt.Y][pt.X] = TileAltar
 					}
 				} else if idx == 1 {
 					m.Grid[pt.Y][pt.X] = TileBarrel
-				} else if idx == 2 && rng.Intn(100) < 50 {
+				} else if idx == 2 && random.Intn(100) < 50 {
 					m.Grid[pt.Y][pt.X] = TileChest
 				}
 
@@ -469,7 +474,7 @@ func (m *Model) generateDungeon() {
 					m.Grid[pt.Y][pt.X] = TileEvent
 				} else if idx == 1 {
 					m.Grid[pt.Y][pt.X] = TileChest
-				} else if idx == 2 && rng.Intn(100) < 50 {
+				} else if idx == 2 && random.Intn(100) < 50 {
 					m.Grid[pt.Y][pt.X] = TileBarrel
 				}
 
@@ -479,12 +484,12 @@ func (m *Model) generateDungeon() {
 					loreSpawned = true
 				} else if idx == 1 {
 					m.Grid[pt.Y][pt.X] = TileChest
-				} else if idx == 2 && rng.Intn(100) < 45 {
+				} else if idx == 2 && random.Intn(100) < 45 {
 					m.Grid[pt.Y][pt.X] = TileBarrel
 				}
 
 			default: // Боевой зал: регулярный сундук, ловушка, бочки или фолиант
-				roll := rng.Intn(11)
+				roll := random.Intn(11)
 				switch {
 				case roll <= 3:
 					m.Grid[pt.Y][pt.X] = TileChest
