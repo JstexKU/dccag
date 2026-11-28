@@ -145,3 +145,4 @@ The committed replay baseline `testdata/replay_golden.txt` is read-only during t
 - **Repository:** [JstexKU/dccag](https://github.com/JstexKU/dccag)
 - **Source version:** 3.5.0
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+- **Visual development roadmap (DCCAG-UX, Russian):** [docs/UX_ROADMAP.md](docs/UX_ROADMAP.md)
