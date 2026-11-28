@@ -120,12 +120,12 @@ func (m *Model) ExecuteMagistrateInvest(offer MagistrateOffer) bool {
 		newLevel = m.Legacy.TreasuryGold
 	}
 
-	m.addLog(titleStyle.Render(T(m.Lang, "town.log.magistrate_tax", offer.Cost, bldName, newLevel)))
+	m.addEvent(logTitle, "town.log.magistrate_tax", offer.Cost, bldName, newLevel)
 	m.logTownAction("🏛️", T(m.Lang, "town.magistrate"), T(m.Lang, "town.log.magistrate_hist", offer.Cost, bldName, newLevel))
 
 	if newTier := militiaTierForInvestment(m.Legacy.TotalInvested); newTier.TitleKey != prevTier.TitleKey {
 		tierName := T(m.Lang, newTier.TitleKey)
-		m.addLog(titleStyle.Render(T(m.Lang, "town.log.militia_upgrade", tierName)))
+		m.addEvent(logTitle, "town.log.militia_upgrade", tierName)
 		m.logTownAction("🎖️", T(m.Lang, "town.magistrate"), T(m.Lang, "town.log.militia_upgrade_hist", tierName))
 	}
 	return true

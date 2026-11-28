@@ -112,7 +112,7 @@ func (m *Model) ExecuteMarketSellLoot(idx int) bool {
 	m.Stats.TotalGoldEarned += price
 
 	m.Bag = append(m.Bag[:idx], m.Bag[idx+1:]...)
-	m.addLog(goldStyle.Render(T(m.Lang, "town.log.market_sold", price)))
+	m.addEvent(logGold, "town.log.market_sold", price)
 	m.logTownAction("⚖️", T(m.Lang, "town.market"), T(m.Lang, "town.log.market_history", price))
 
 	// Корректируем индекс и скролл после продажи
@@ -131,7 +131,7 @@ func (m *Model) ExecuteMarketSellAll() int {
 	if soldGold > 0 {
 		m.Gold += soldGold
 		m.Stats.TotalGoldEarned += soldGold
-		m.addLog(goldStyle.Render(T(m.Lang, "town.log.market_sold", soldGold)))
+		m.addEvent(logGold, "town.log.market_sold", soldGold)
 		m.logTownAction("⚖️", T(m.Lang, "town.market"), T(m.Lang, "town.log.market_history", soldGold))
 	}
 	m.Bag = []EquipItem{}
@@ -183,10 +183,10 @@ func (m *Model) ExecuteMarketBuy(offer MarketOffer) bool {
 	slotName := T(m.Lang, "slot."+string(offer.Slot))
 
 	if offer.IsMissing {
-		m.addLog(goldStyle.Render(T(m.Lang, "town.log.bought_missing", hName, slotName, itemName, offer.Cost)))
+		m.addEvent(logGold, "town.log.bought_missing", hName, slotName, itemName, offer.Cost)
 		m.logTownAction("🛒", T(m.Lang, "town.market"), T(m.Lang, "town.log.bought_missing_hist", hName, itemName, offer.Cost))
 	} else {
-		m.addLog(goldStyle.Render(T(m.Lang, "town.log.bought_upgrade", hName, itemName, offer.Cost)))
+		m.addEvent(logGold, "town.log.bought_upgrade", hName, itemName, offer.Cost)
 		m.logTownAction("🛒", T(m.Lang, "town.market"), T(m.Lang, "town.log.bought_upgrade_hist", hName, itemName, offer.Cost))
 	}
 	return true

@@ -116,7 +116,7 @@ func (m *Model) departFromTown(plan departurePlan) {
 	if m.Training {
 		m.repopulateTrainingFloor()
 		m.saveCurrentFloorState()
-		m.addLog(accentStyle.Render(T(m.Lang, "gate.log.training", m.Floor)))
+		m.addEvent(logAccent, "gate.log.training", m.Floor)
 		return
 	}
 
@@ -132,7 +132,7 @@ func (m *Model) departFromTown(plan departurePlan) {
 		m.saveCurrentFloorState()
 	}
 
-	m.addLog(accentStyle.Render(T(m.Lang, "town.log.depart")))
+	m.addEvent(logAccent, "town.log.depart")
 }
 
 // stepGateAuto — автопилот у Врат: выполняет решение planDeparture.

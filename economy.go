@@ -235,7 +235,7 @@ func (m *Model) buyMissingOrBetterGear() {
 					slotName := T(m.Lang, "slot."+string(slot))
 					itemName := newItem.DisplayName(m.Lang)
 
-					m.addLog(goldStyle.Render(T(m.Lang, "town.log.bought_missing", hName, slotName, itemName, cost)))
+					m.addEvent(logGold, "town.log.bought_missing", hName, slotName, itemName, cost)
 					m.logTownAction("🛒", T(m.Lang, "town.market"), T(m.Lang, "town.log.bought_missing_hist", hName, itemName, cost))
 				}
 				continue
@@ -260,7 +260,7 @@ func (m *Model) buyMissingOrBetterGear() {
 					hName := h.DisplayName(m.Lang)
 					itemName := shopOffer.DisplayName(m.Lang)
 
-					m.addLog(goldStyle.Render(T(m.Lang, "town.log.bought_upgrade", hName, itemName, shopOffer.Value)))
+					m.addEvent(logGold, "town.log.bought_upgrade", hName, itemName, shopOffer.Value)
 					m.logTownAction("🛒", T(m.Lang, "town.market"), T(m.Lang, "town.log.bought_upgrade_hist", hName, itemName, shopOffer.Value))
 				}
 			}

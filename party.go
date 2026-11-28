@@ -104,7 +104,7 @@ func (m *Model) checkBreakingPoint(h *Hero) {
 		h.HP = h.MaxHP
 		verb1 := TVerb(m.Lang, h.Gender, "conquer")
 		verb2 := TVerb(m.Lang, h.Gender, "gain")
-		m.addLog(healStyle.Render(T(m.Lang, "dungeon.log.virtue", h.FullName(m.Lang), verb1, verb2)))
+		m.addEvent(logHeal, "dungeon.log.virtue", h.FullName(m.Lang), verb1, verb2)
 		for _, ally := range m.Party {
 			if !ally.IsDead && !ally.IsDowned {
 				ally.Stress = max(0, ally.Stress-20)
@@ -117,7 +117,7 @@ func (m *Model) checkBreakingPoint(h *Hero) {
 	h.Affliction = affs[m.randomSource().Intn(len(affs))]
 	verb := TVerb(m.Lang, h.Gender, "broken")
 	affName := T(m.Lang, "affliction."+string(h.Affliction))
-	m.addLog(stressStyle.Render(T(m.Lang, "dungeon.log.affliction", h.FullName(m.Lang), verb, affName)))
+	m.addEvent(logStress, "dungeon.log.affliction", h.FullName(m.Lang), verb, affName)
 }
 
 // checkHeartAttack — на 200 стресса (если герой не добродетелен) случается сердечный приступ:
@@ -138,7 +138,7 @@ func (m *Model) checkHeartAttack(h *Hero) {
 		h.IsAura = false
 		h.DeathCauseCode = "dungeon.death.heart_attack"
 		h.CauseOfDeath = T(m.Lang, "dungeon.death.heart_attack", T(m.Lang, "affliction."+string(h.Affliction)))
-		m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.heart_attack_death", h.DisplayName(m.Lang))))
+		m.addEvent(logDanger, "dungeon.log.heart_attack_death", h.DisplayName(m.Lang))
 		m.onLeaderDowned(h)
 		for _, ally := range m.Party {
 			if !ally.IsDead && !ally.IsDowned {
@@ -151,7 +151,7 @@ func (m *Model) checkHeartAttack(h *Hero) {
 	h.HP = 1
 	h.Stress = 160
 	verb := TVerb(m.Lang, h.Gender, "clutch")
-	m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.heart_attack", h.FullName(m.Lang), verb)))
+	m.addEvent(logDanger, "dungeon.log.heart_attack", h.FullName(m.Lang), verb)
 	for _, ally := range m.Party {
 		if !ally.IsDead && !ally.IsDowned && ally != h {
 			ally.Stress += 20
@@ -199,15 +199,15 @@ func (m *Model) checkAndDrinkPotions(h *Hero) {
 			switch p.Type {
 			case PotionHP:
 				h.HP = min(h.MaxHP, h.HP+p.Power)
-				m.addLog(potionStyle.Render(T(m.Lang, "dungeon.log.potion_hp", hName, verb, pName, p.Power)))
+				m.addEvent(logPotion, "dungeon.log.potion_hp", hName, verb, pName, p.Power)
 			case PotionMP:
 				h.MP = min(h.MaxHP, h.MP+p.Power)
-				m.addLog(potionStyle.Render(T(m.Lang, "dungeon.log.potion_mp", hName, verb, pName, p.Power)))
+				m.addEvent(logPotion, "dungeon.log.potion_mp", hName, verb, pName, p.Power)
 			case PotionStress:
 				h.Stress = max(0, h.Stress-p.Power)
 				h.Affliction = AfflictionNone
 				verbStress := TVerb(m.Lang, h.Gender, "take")
-				m.addLog(potionStyle.Render(T(m.Lang, "dungeon.log.potion_stress", hName, verbStress, pName, p.Power)))
+				m.addEvent(logPotion, "dungeon.log.potion_stress", hName, verbStress, pName, p.Power)
 			}
 		} else {
 			remainingPotions = append(remainingPotions, p)
@@ -419,7 +419,7 @@ func (m *Model) distributePartyExp(expAmt int) {
 
 		if h.GainExp(actualExp) {
 			verb := TVerb(m.Lang, h.Gender, "reach")
-			m.addLog(healStyle.Render(T(m.Lang, "dungeon.log.lvl_up", h.DisplayName(m.Lang), verb, h.Level)))
+			m.addEvent(logHeal, "dungeon.log.lvl_up", h.DisplayName(m.Lang), verb, h.Level)
 		}
 	}
 }
@@ -455,22 +455,22 @@ func (m *Model) equipOrBag(item EquipItem) {
 			if len(m.Bag) < m.currentBagCapacity() {
 				m.Bag = append(m.Bag, *oldItem)
 			} else {
-				m.addLog(subtleStyle.Render(T(m.Lang, "dungeon.log.bag_full", oldItem.DisplayName(m.Lang))))
+				m.addEvent(logSubtle, "dungeon.log.bag_full", oldItem.DisplayName(m.Lang))
 			}
 		}
 		newItem := item
 		bestHero.SetItemInSlot(newItem.Slot, &newItem)
 		verb := TVerb(m.Lang, bestHero.Gender, "equip")
 		slotName := T(m.Lang, "slot."+string(item.Slot))
-		m.addLog(healStyle.Render(T(m.Lang, "dungeon.log.equip_swap",
-			bestHero.DisplayName(m.Lang), verb, slotName, newItem.DisplayName(m.Lang), newItem.TotalStat())))
+		m.addEvent(logHeal, "dungeon.log.equip_swap",
+			bestHero.DisplayName(m.Lang), verb, slotName, newItem.DisplayName(m.Lang), newItem.TotalStat())
 	} else {
 		if len(m.Bag) >= m.currentBagCapacity() {
-			m.addLog(subtleStyle.Render(T(m.Lang, "dungeon.log.bag_full", item.DisplayName(m.Lang))))
+			m.addEvent(logSubtle, "dungeon.log.bag_full", item.DisplayName(m.Lang))
 			return
 		}
 		m.Bag = append(m.Bag, item)
-		m.addLog(subtleStyle.Render(T(m.Lang, "dungeon.log.bag_stored", item.DisplayName(m.Lang))))
+		m.addEvent(logSubtle, "dungeon.log.bag_stored", item.DisplayName(m.Lang))
 	}
 }
 
@@ -500,7 +500,7 @@ func (m *Model) recordFallenHero(h *Hero) {
 	h.Potions = []*Potion{}
 
 	if m.Relic != nil && m.Relic.MartyrFury {
-		m.addLog(fireStyle.Render(T(m.Lang, "dungeon.log.martyr_crown")))
+		m.addEvent(logFire, "dungeon.log.martyr_crown")
 		for _, ally := range m.Party {
 			if !ally.IsDead && !ally.IsDowned {
 				ally.BaseAtk += 4

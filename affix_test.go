@@ -216,7 +216,7 @@ func TestAnnounceAffixesLogsPackMutants(t *testing.T) {
 	}}
 	before := len(m.Logs)
 	m.announceAffixes(pack, frostPenalty(pack))
-	logs := strings.Join(m.Logs[before:], "\n")
+	logs := strings.Join(logTexts(m.Logs[before:]), "\n")
 	if !strings.Contains(logs, T(LangRU, "codex.affix.1.title")) || !strings.Contains(logs, T(LangRU, "codex.affix.3.title")) {
 		t.Errorf("в журнале нет названий аспектов: %q", logs)
 	}

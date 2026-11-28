@@ -366,7 +366,7 @@ func TestAutopilotTownSummariesFollowTheLanguage(t *testing.T) {
 			t.Errorf("в английской истории города русский текст: %q", line)
 		}
 	}
-	for _, line := range m.Logs {
+	for _, line := range logTexts(m.Logs) {
 		if hasCyrillic(line) {
 			t.Errorf("в английском журнале русский текст: %q", line)
 		}

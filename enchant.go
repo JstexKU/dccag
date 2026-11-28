@@ -218,7 +218,7 @@ func (m *Model) executeEnchant(offer UpgradeOffer) bool {
 
 	smithyName := T(m.Lang, m.TownEst.SmithyKey)
 	kindName := T(m.Lang, "enchant."+string(offer.EnchantKind))
-	m.addLog(goldStyle.Render(T(m.Lang, "town.log.enchant_done", smithyName, it.DisplayName(m.Lang), kindName, offer.EnchantLevel, offer.Cost)))
+	m.addEvent(logGold, "town.log.enchant_done", smithyName, it.DisplayName(m.Lang), kindName, offer.EnchantLevel, offer.Cost)
 	m.logTownAction("✨", smithyName, T(m.Lang, "town.log.enchant_hist", kindName, offer.EnchantLevel, it.DisplayName(m.Lang), offer.Cost))
 	return true
 }
@@ -353,7 +353,7 @@ func (m *Model) applyWeaponEffects(h *Hero, mob *Monster, dmg int) {
 				amount = amount * 3 / 2
 			}
 			m.enchantStrike(h, mob, amount)
-			m.addLog(fireStyle.Render(T(m.Lang, "combat.log.ench_fire", hName, amount, m.monsterName(mob))))
+			m.addEvent(logFire, "combat.log.ench_fire", hName, amount, m.monsterName(mob))
 
 		case EnchantFrost:
 			if mob.Affix == AffixFire {
@@ -361,26 +361,26 @@ func (m *Model) applyWeaponEffects(h *Hero, mob *Monster, dmg int) {
 			}
 			m.enchantStrike(h, mob, amount)
 			mob.ChilledTurns = monsterChillTurns
-			m.addLog(fountStyle.Render(T(m.Lang, "combat.log.ench_frost", hName, m.monsterName(mob), amount)))
+			m.addEvent(logFount, "combat.log.ench_frost", hName, m.monsterName(mob), amount)
 
 		case EnchantPoison:
 			mob.PoisonTurns = monsterPoisonTurns
 			mob.PoisonDmg = amount
 			mob.PoisonBy = h
-			m.addLog(stressStyle.Render(T(m.Lang, "combat.log.ench_poison", hName, m.monsterName(mob), amount)))
+			m.addEvent(logStress, "combat.log.ench_poison", hName, m.monsterName(mob), amount)
 
 		case EnchantLightning:
 			if other := m.otherLivingMonster(mob); other != nil {
 				other.HP -= amount
 				h.Feats.DamageDealt += amount
-				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.ench_lightning", hName, m.monsterName(other), amount)))
+				m.addEvent(logAccent, "combat.log.ench_lightning", hName, m.monsterName(other), amount)
 				if other.HP <= 0 {
 					m.onMonsterKilled(h, other)
 				}
 			} else {
 				shock := max(1, amount/2)
 				m.enchantStrike(h, mob, shock)
-				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.ench_shock", hName, m.monsterName(mob), shock)))
+				m.addEvent(logAccent, "combat.log.ench_shock", hName, m.monsterName(mob), shock)
 			}
 		}
 	}
@@ -398,7 +398,7 @@ func (m *Model) tickMonsterStatuses(mob *Monster) bool {
 		mob.PoisonTurns--
 		dmg := max(1, mob.PoisonDmg)
 		mob.HP -= dmg
-		m.addLog(stressStyle.Render(T(m.Lang, "combat.log.ench_poison_tick", m.monsterName(mob), dmg)))
+		m.addEvent(logStress, "combat.log.ench_poison_tick", m.monsterName(mob), dmg)
 
 		if mob.HP <= 0 {
 			owner := mob.PoisonBy

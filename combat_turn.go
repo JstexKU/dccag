@@ -11,7 +11,7 @@ func (m *Model) executeCombatTurn() {
 
 	// 1. Победа
 	if m.Combat.Pack.LivingCount() == 0 {
-		m.addLog(healStyle.Render(T(m.Lang, "combat.log.pack_defeated")))
+		m.addEvent(logHeal, "combat.log.pack_defeated")
 		delete(m.Packs, m.Combat.Pos)
 
 		// Если это была последняя стая на этаже — контракт на зачистку закрывается сразу в бою
@@ -103,7 +103,7 @@ func (m *Model) executeCombatTurn() {
 
 		if h.Affliction == AfflictionParanoid && m.randomSource().Intn(100) < 35 {
 			verb := TVerb(m.Lang, h.Gender, "cower")
-			m.addLog(stressStyle.Render(T(m.Lang, "combat.log.paranoid", hName, verb)))
+			m.addEvent(logStress, "combat.log.paranoid", hName, verb)
 			return
 		}
 
@@ -134,14 +134,14 @@ func (m *Model) executeCombatTurn() {
 				h.AddBlock()
 				h.PullAggro()
 				m.checkAndAwardTitle(h)
-				m.addLog(healStyle.Render(T(m.Lang, "combat.log.tank_stance", hName)))
+				m.addEvent(logHeal, "combat.log.tank_stance", hName)
 			} else if h.MP >= 6 && targetMob != nil && targetMob.Atk >= 12 && (forceSkill || m.randomSource().Intn(100) < 45) {
 				h.MP -= 6
 				bashDmg := h.TotalDef() + 4
 				targetMob.HP -= bashDmg
 				targetMob.Atk = max(2, targetMob.Atk-3)
 				h.AddBlock()
-				m.addLog(healStyle.Render(T(m.Lang, "combat.log.tank_bash", hName, bashDmg)))
+				m.addEvent(logHeal, "combat.log.tank_bash", hName, bashDmg)
 				if targetMob.HP <= 0 {
 					if h.Race == RaceDemonkin {
 						h.MP = min(h.MaxMP, h.MP+3)
@@ -169,7 +169,7 @@ func (m *Model) executeCombatTurn() {
 				woundedAlly.Stress = max(0, woundedAlly.Stress-10)
 				h.Feats.HealsGiven += healAmt
 				verb := TVerb(m.Lang, h.Gender, "perform")
-				m.addLog(healStyle.Render(T(m.Lang, "combat.log.paladin_heal", hName, verb, woundedAlly.DisplayName(m.Lang), healAmt)))
+				m.addEvent(logHeal, "combat.log.paladin_heal", hName, verb, woundedAlly.DisplayName(m.Lang), healAmt)
 				m.checkAndAwardTitle(h)
 				return
 			} else if h.MP >= 6 && targetMob != nil && (forceSkill || m.randomSource().Intn(100) < 50) {
@@ -178,7 +178,7 @@ func (m *Model) executeCombatTurn() {
 				targetMob.HP -= smiteDmg
 				h.IsGuarding = true
 				h.AddBlock()
-				m.addLog(goldStyle.Render(T(m.Lang, "combat.log.paladin_smite", hName, smiteDmg)))
+				m.addEvent(logGold, "combat.log.paladin_smite", hName, smiteDmg)
 				if targetMob.HP <= 0 {
 					if h.Race == RaceDemonkin {
 						h.MP = min(h.MaxMP, h.MP+3)
@@ -194,7 +194,7 @@ func (m *Model) executeCombatTurn() {
 			if h.MP >= skillCost && !h.IsBerserk {
 				h.MP -= skillCost
 				h.IsBerserk = true
-				m.addLog(fireStyle.Render(T(m.Lang, "combat.log.warrior_rage", hName)))
+				m.addEvent(logFire, "combat.log.warrior_rage", hName)
 			} else if h.MP >= 7 && m.Combat.Pack.LivingCount() >= 2 && (forceSkill || m.randomSource().Intn(100) < 55) {
 				h.MP -= 7
 				cleaveDmg := h.TotalAtk() + 2
@@ -212,7 +212,7 @@ func (m *Model) executeCombatTurn() {
 						hitCount++
 					}
 				}
-				m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.warrior_cleave", hName, hitCount, cleaveDmg)))
+				m.addEvent(logDanger, "combat.log.warrior_cleave", hName, hitCount, cleaveDmg)
 				return
 			}
 		}
@@ -237,7 +237,7 @@ func (m *Model) executeCombatTurn() {
 						hits++
 					}
 				}
-				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.monk_flurry", hName, hits, flurryDmg)))
+				m.addEvent(logAccent, "combat.log.monk_flurry", hName, hits, flurryDmg)
 				return
 			} else if h.MP >= 6 && targetMob != nil {
 				h.MP -= 6
@@ -245,7 +245,7 @@ func (m *Model) executeCombatTurn() {
 				targetMob.HP -= palmDmg
 				targetMob.Speed = max(1, targetMob.Speed-4)
 				h.AddCCDuration()
-				m.addLog(fountStyle.Render(T(m.Lang, "combat.log.monk_palm", hName, palmDmg)))
+				m.addEvent(logFount, "combat.log.monk_palm", hName, palmDmg)
 				if targetMob.HP <= 0 {
 					if h.Race == RaceDemonkin {
 						h.MP = min(h.MaxMP, h.MP+3)
@@ -263,13 +263,13 @@ func (m *Model) executeCombatTurn() {
 				h.IsStealthed = true
 				h.AddBackstab()
 				verb := TVerb(m.Lang, h.Gender, "vanish")
-				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.rogue_stealth", hName, verb)))
+				m.addEvent(logAccent, "combat.log.rogue_stealth", hName, verb)
 			} else if h.MP >= 6 && targetMob != nil && targetMob.HP > 20 && (forceSkill || m.randomSource().Intn(100) < 50) {
 				h.MP -= 6
 				poisonDmg := h.TotalAtk() + 6
 				targetMob.HP -= poisonDmg
 				h.Feats.DamageDealt += poisonDmg
-				m.addLog(stressStyle.Render(T(m.Lang, "combat.log.rogue_poison", hName, poisonDmg)))
+				m.addEvent(logStress, "combat.log.rogue_poison", hName, poisonDmg)
 				if targetMob.HP <= 0 {
 					if h.Race == RaceDemonkin {
 						h.MP = min(h.MaxMP, h.MP+3)
@@ -288,7 +288,7 @@ func (m *Model) executeCombatTurn() {
 				targetMob.HP -= trapDmg
 				targetMob.Atk = max(2, targetMob.Atk-5)
 				h.AddCCDuration()
-				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.ranger_trap", hName, m.monsterName(targetMob), trapDmg)))
+				m.addEvent(logAccent, "combat.log.ranger_trap", hName, m.monsterName(targetMob), trapDmg)
 				if targetMob.HP <= 0 {
 					if h.Race == RaceDemonkin {
 						h.MP = min(h.MaxMP, h.MP+3)
@@ -311,7 +311,7 @@ func (m *Model) executeCombatTurn() {
 						}
 					}
 				}
-				m.addLog(fireStyle.Render(T(m.Lang, "combat.log.ranger_volley", hName, volleyDmg)))
+				m.addEvent(logFire, "combat.log.ranger_volley", hName, volleyDmg)
 				return
 			}
 		}
@@ -345,7 +345,7 @@ func (m *Model) executeCombatTurn() {
 					Revived:  true,
 				})
 
-				m.addLog(healStyle.Render(T(m.Lang, "combat.log.cleric_revive", hName, downedAlly.DisplayName(m.Lang), reviveHP)))
+				m.addEvent(logHeal, "combat.log.cleric_revive", hName, downedAlly.DisplayName(m.Lang), reviveHP)
 				return
 			}
 
@@ -367,13 +367,13 @@ func (m *Model) executeCombatTurn() {
 				criticalAlly.Stress = max(0, criticalAlly.Stress-10)
 				h.Feats.HealsGiven += hAmt
 				verb := TVerb(m.Lang, h.Gender, "heal")
-				m.addLog(healStyle.Render(T(m.Lang, "combat.log.cleric_heal", hName, verb, criticalAlly.DisplayName(m.Lang), hAmt)))
+				m.addEvent(logHeal, "combat.log.cleric_heal", hName, verb, criticalAlly.DisplayName(m.Lang), hAmt)
 				m.checkAndAwardTitle(h)
 				return
 			} else if !h.IsAura && h.MP >= (skillCost+6) {
 				h.MP -= skillCost
 				h.IsAura = true
-				m.addLog(fountStyle.Render(T(m.Lang, "combat.log.cleric_aura", hName)))
+				m.addEvent(logFount, "combat.log.cleric_aura", hName)
 			} else if h.MP >= 7 && targetMob != nil && (forceSkill || m.randomSource().Intn(100) < 40) {
 				h.MP -= 7
 				smiteDmg := h.TotalAtk() + 4
@@ -382,7 +382,7 @@ func (m *Model) executeCombatTurn() {
 					lowest.HP = min(lowest.MaxHP, lowest.HP+4)
 				}
 				verb := TVerb(m.Lang, h.Gender, "unleash")
-				m.addLog(fountStyle.Render(T(m.Lang, "combat.log.cleric_smite", hName, verb, smiteDmg)))
+				m.addEvent(logFount, "combat.log.cleric_smite", hName, verb, smiteDmg)
 				if targetMob.HP <= 0 {
 					if h.Race == RaceDemonkin {
 						h.MP = min(h.MaxMP, h.MP+3)
@@ -415,7 +415,7 @@ func (m *Model) executeCombatTurn() {
 				}
 				h.RemoveDot()
 				m.cleansePartyStatuses()
-				m.addLog(potionStyle.Render(T(m.Lang, "combat.log.bard_ballad", hName)))
+				m.addEvent(logPotion, "combat.log.bard_ballad", hName)
 				return
 			} else if h.MP >= 6 && m.Combat.Pack.LivingCount() >= 2 {
 				h.MP -= 6
@@ -432,7 +432,7 @@ func (m *Model) executeCombatTurn() {
 						}
 					}
 				}
-				m.addLog(stressStyle.Render(T(m.Lang, "combat.log.bard_dissonance", hName, dissonanceDmg)))
+				m.addEvent(logStress, "combat.log.bard_dissonance", hName, dissonanceDmg)
 				return
 			}
 		}
@@ -447,7 +447,7 @@ func (m *Model) executeCombatTurn() {
 				m.checkQuestProgress(QuestPyromania, "", 1)
 				h.AddManaBurst()
 				barrelDmg := 22 + (m.Floor * 3)
-				m.addLog(barrelStyle.Render(T(m.Lang, "combat.log.mage_barrel", hName, barrelDmg)))
+				m.addEvent(logBarrel, "combat.log.mage_barrel", hName, barrelDmg)
 				for _, mob := range m.Combat.Pack.Members {
 					if !mob.IsDead {
 						mob.HP -= barrelDmg
@@ -468,7 +468,7 @@ func (m *Model) executeCombatTurn() {
 				h.AddManaBurst()
 				h.AddCCDuration()
 				verb := TVerb(m.Lang, h.Gender, "blanket")
-				m.addLog(fireStyle.Render(T(m.Lang, "combat.log.mage_storm", hName, verb, aoeDmg)))
+				m.addEvent(logFire, "combat.log.mage_storm", hName, verb, aoeDmg)
 				for _, mob := range m.Combat.Pack.Members {
 					if !mob.IsDead {
 						mob.HP -= aoeDmg
@@ -500,7 +500,7 @@ func (m *Model) executeCombatTurn() {
 						hits++
 					}
 				}
-				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.mage_lightning", hName, chainDmg)))
+				m.addEvent(logAccent, "combat.log.mage_lightning", hName, chainDmg)
 				return
 			} else {
 				if eliteMob := m.Combat.Pack.GetHighestHPFocus(); eliteMob != nil && !m.ManualMode {
@@ -529,7 +529,7 @@ func (m *Model) executeCombatTurn() {
 						}
 					}
 					h.AddManaBurst()
-					m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.warlock_sacrifice", hName)))
+					m.addEvent(logDanger, "combat.log.warlock_sacrifice", hName)
 					return
 				}
 			}
@@ -541,7 +541,7 @@ func (m *Model) executeCombatTurn() {
 				healSelf := drainDmg / 2
 				h.HP = min(h.MaxHP, h.HP+healSelf)
 				h.Feats.DamageDealt += drainDmg
-				m.addLog(fireStyle.Render(T(m.Lang, "combat.log.warlock_drain", hName, drainDmg, healSelf)))
+				m.addEvent(logFire, "combat.log.warlock_drain", hName, drainDmg, healSelf)
 				if targetMob.HP <= 0 {
 					if h.Race == RaceDemonkin {
 						h.MP = min(h.MaxMP, h.MP+3)
@@ -557,13 +557,13 @@ func (m *Model) executeCombatTurn() {
 		}
 
 		if cmd.Kind == CmdSkill && h.MP == mpBefore {
-			m.addLog(subtleStyle.Render(T(m.Lang, "ctl.no_skill", hName)))
+			m.addEvent(logSubtle, "ctl.no_skill", hName)
 		}
 
 		mobDisplayName := m.monsterName(targetMob)
 
 		if (targetMob.Type == MobSkeleton || targetMob.Type == MobGolem || targetMob.Type == MobGargoyle || targetMob.Type == MobSproutSkeleton || targetMob.Type == MobObsidianBeetle || targetMob.Type == MobFallenCrusader) && m.randomSource().Intn(100) < 25 {
-			m.addLog(subtleStyle.Render(T(m.Lang, "combat.log.mob_block", mobDisplayName)))
+			m.addEvent(logSubtle, "combat.log.mob_block", mobDisplayName)
 			return
 		}
 
@@ -597,7 +597,7 @@ func (m *Model) executeCombatTurn() {
 			if h.MP >= 5 {
 				h.MP -= 5
 				bonusDmg += 5
-				m.addLog(fireStyle.Render(T(m.Lang, "combat.log.fire_arrow", hName)))
+				m.addEvent(logFire, "combat.log.fire_arrow", hName)
 			}
 		case ClassCleric:
 			if h.MP >= 4 {
@@ -607,7 +607,7 @@ func (m *Model) executeCombatTurn() {
 						ally.Stress = max(0, ally.Stress-6)
 						h.RemoveDot()
 						m.cleanseStatuses(ally)
-						m.addLog(fountStyle.Render(T(m.Lang, "combat.log.blessing", hName, ally.DisplayName(m.Lang))))
+						m.addEvent(logFount, "combat.log.blessing", hName, ally.DisplayName(m.Lang))
 						break
 					}
 				}
@@ -617,41 +617,41 @@ func (m *Model) executeCombatTurn() {
 				h.MP -= 4
 				bonusDmg += 3
 				armorPierce = 3
-				m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.crush_strike", hName)))
+				m.addEvent(logDanger, "combat.log.crush_strike", hName)
 			}
 		case ClassRogue:
 			if h.MP >= 3 && h.MP < skillCost {
 				h.MP -= 3
 				critThreshold = 17
 				h.StealLoot()
-				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.quick_cut", hName)))
+				m.addEvent(logAccent, "combat.log.quick_cut", hName)
 			}
 		case ClassTank:
 			if h.MP >= 4 {
 				h.MP -= 4
 				h.BaseDef += 2
 				h.PullAggro()
-				m.addLog(healStyle.Render(T(m.Lang, "combat.log.taunt", hName)))
+				m.addEvent(logHeal, "combat.log.taunt", hName)
 			}
 		case ClassPaladin:
 			if h.MP >= 3 {
 				h.MP -= 3
 				h.BaseDef += 2
 				h.Stress = max(0, h.Stress-4)
-				m.addLog(healStyle.Render(T(m.Lang, "combat.log.paladin_minor", hName)))
+				m.addEvent(logHeal, "combat.log.paladin_minor", hName)
 			}
 		case ClassRanger:
 			if h.MP >= 4 {
 				h.MP -= 4
 				armorPierce = 4
 				bonusDmg += 3
-				m.addLog(fireStyle.Render(T(m.Lang, "combat.log.ranger_minor", hName)))
+				m.addEvent(logFire, "combat.log.ranger_minor", hName)
 			}
 		case ClassMonk:
 			if h.MP >= 3 {
 				h.MP -= 3
 				bonusDmg += 4
-				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.monk_minor", hName)))
+				m.addEvent(logAccent, "combat.log.monk_minor", hName)
 			}
 		case ClassBard:
 			if h.MP >= 3 {
@@ -659,7 +659,7 @@ func (m *Model) executeCombatTurn() {
 				for _, ally := range m.Party {
 					if !ally.IsDead && !ally.IsDowned && (ally.Class == ClassMage || ally.Class == ClassCleric || ally.Class == ClassWarlock) && ally.MP < ally.MaxMP {
 						ally.MP = min(ally.MaxMP, ally.MP+5)
-						m.addLog(potionStyle.Render(T(m.Lang, "combat.log.bard_minor", hName, ally.DisplayName(m.Lang))))
+						m.addEvent(logPotion, "combat.log.bard_minor", hName, ally.DisplayName(m.Lang))
 						break
 					}
 				}
@@ -669,7 +669,7 @@ func (m *Model) executeCombatTurn() {
 				h.MP -= 4
 				armorPierce = 6
 				bonusDmg += 2
-				m.addLog(stressStyle.Render(T(m.Lang, "combat.log.warlock_minor", hName)))
+				m.addEvent(logStress, "combat.log.warlock_minor", hName)
 			}
 		}
 
@@ -680,11 +680,11 @@ func (m *Model) executeCombatTurn() {
 
 		if isFumble {
 			verb := TVerb(m.Lang, h.Gender, "miss")
-			m.addLog(subtleStyle.Render(T(m.Lang, "combat.log.fumble", hName, verb)))
+			m.addEvent(logSubtle, "combat.log.fumble", hName, verb)
 			return
 		}
 		if hitRoll < targetAC && !isCrit {
-			m.addLog(subtleStyle.Render(T(m.Lang, "combat.log.armor_deflect", mobDisplayName, hName)))
+			m.addEvent(logSubtle, "combat.log.armor_deflect", mobDisplayName, hName)
 			return
 		}
 
@@ -700,7 +700,7 @@ func (m *Model) executeCombatTurn() {
 			// Квест «Точечные удары»: учёт критического попадания
 			m.checkQuestProgress(QuestCriticalStrikes, "", 1)
 			m.checkAndAwardTitle(h)
-			m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.crit", d20, hName)))
+			m.addEvent(logDanger, "combat.log.crit", d20, hName)
 			h.IsStealthed = false
 		}
 
@@ -720,7 +720,7 @@ func (m *Model) executeCombatTurn() {
 
 		m.checkAndAwardTitle(h)
 		hitVerb := TVerb(m.Lang, h.Gender, "deal")
-		m.addLog(T(m.Lang, "combat.log.hit", hName, hitVerb, dmg, mobDisplayName, targetMob.HP))
+		m.addEvent(logPlain, "combat.log.hit", hName, hitVerb, dmg, mobDisplayName, targetMob.HP)
 
 		// Зачарование и стихия оружия: пламя, яд, лёд, молния
 		m.applyWeaponEffects(h, targetMob, dmg)
@@ -755,9 +755,9 @@ func (m *Model) executeCombatTurn() {
 		isRanged := (mob.Type == MobImp || mob.Type == MobPhantom || mob.Type == MobVoidDemon || mob.Type == MobDragon ||
 			mob.Type == MobDryad || mob.Type == MobTomeBook || mob.Type == MobBloodCultist || mob.Type == MobAstralWeaver)
 		if isRanged {
-			m.addLog(fireStyle.Render(T(m.Lang, "combat.log.mob_ranged", mobDisplayName, victimName)))
+			m.addEvent(logFire, "combat.log.mob_ranged", mobDisplayName, victimName)
 		} else {
-			m.addLog(subtleStyle.Render(T(m.Lang, "combat.log.mob_melee", mobDisplayName, victimName)))
+			m.addEvent(logSubtle, "combat.log.mob_melee", mobDisplayName, victimName)
 		}
 
 		mobRoll := m.randomSource().Intn(20) + 1
@@ -766,11 +766,11 @@ func (m *Model) executeCombatTurn() {
 
 		if mobRoll == 1 {
 			verb := TVerb(m.Lang, victim.Gender, "dodge")
-			m.addLog(healStyle.Render(T(m.Lang, "combat.log.dodge", victimName, verb, mobDisplayName)))
+			m.addEvent(logHeal, "combat.log.dodge", victimName, verb, mobDisplayName)
 			return
 		}
 		if mobHit < heroAC && mobRoll < 18 {
-			m.addLog(subtleStyle.Render(T(m.Lang, "combat.log.armor_deflect", victimName, mobDisplayName)))
+			m.addEvent(logSubtle, "combat.log.armor_deflect", victimName, mobDisplayName)
 			return
 		}
 
@@ -803,7 +803,7 @@ func (m *Model) executeCombatTurn() {
 				critStress += m.Relic.CritStressRisk
 			}
 			m.addStress(victim, critStress)
-			m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.mob_crit", mobDisplayName, victimName)))
+			m.addEvent(logDanger, "combat.log.mob_crit", mobDisplayName, victimName)
 		}
 
 		floorScale := 1.0 + float64(m.Floor)*0.015
@@ -828,7 +828,7 @@ func (m *Model) executeCombatTurn() {
 
 		if guarded {
 			verb := TVerb(m.Lang, actualHero.Gender, "shield")
-			m.addLog(healStyle.Render(T(m.Lang, "combat.log.tank_guard", actualHeroName, verb, victimName, mobDisplayName, dealtDmg)))
+			m.addEvent(logHeal, "combat.log.tank_guard", actualHeroName, verb, victimName, mobDisplayName, dealtDmg)
 			// Квест «Несокрушимый оплот»: прикрытие соратника щитом
 			m.checkQuestProgress(QuestBreakArmor, "", 1)
 		} else {
@@ -836,7 +836,7 @@ func (m *Model) executeCombatTurn() {
 			if victim.IsGuarding {
 				m.checkQuestProgress(QuestBreakArmor, "", 1)
 			}
-			m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.mob_hit", mobDisplayName, dealtDmg, actualHeroName)))
+			m.addEvent(logDanger, "combat.log.mob_hit", mobDisplayName, dealtDmg, actualHeroName)
 		}
 
 		// Эффекты аспекта монстра: яд, холод, вампиризм
@@ -862,7 +862,7 @@ func (m *Model) executeCombatTurn() {
 				actualHero.Stress = max(0, actualHero.Stress-40)
 				actualHero.Affliction = AfflictionNone
 				actualHero.Feats.NearDeathEscapes++
-				m.addLog(goldStyle.Render("🔥 [Phoenix] " + actualHeroName + " rises from the ashes! Death avoided!"))
+				m.addTextLog(logGold, "🔥 [Phoenix] " + actualHeroName + " rises from the ashes! Death avoided!")
 			} else {
 				actualHero.HP = 0
 				actualHero.IsDowned = true
@@ -875,7 +875,7 @@ func (m *Model) executeCombatTurn() {
 				actualHero.CauseOfDeath = T(m.Lang, "combat.log.death_cause_mob", mobDisplayName)
 
 				verb := TVerb(m.Lang, actualHero.Gender, "fell_unconscious")
-				m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.hero_downed", actualHeroName, verb, mobDisplayName)))
+				m.addEvent(logDanger, "combat.log.hero_downed", actualHeroName, verb, mobDisplayName)
 				m.onLeaderDowned(actualHero)
 				for _, ally := range m.Party {
 					if !ally.IsDead && !ally.IsDowned {

@@ -76,16 +76,16 @@ func (m *Model) ExecuteGuildRecruit(offer GuildRecruitOffer) bool {
 		m.recordSpend(spendRecruit, offer.Cost)
 		m.Party[offer.SlotIdx] = createHeroWithRNG(m.randomSource(), offer.Class, m.Floor, m.Legacy.SmithyLevel)
 		newHero := m.Party[offer.SlotIdx]
-		m.addLog(healStyle.Render(T(m.Lang, "town.log.guild_veteran",
-			guildName, newHero.DisplayName(m.Lang), newHero.RaceName(m.Lang), newHero.ShortClass(m.Lang), newHero.Level, offer.Cost)))
+		m.addEvent(logHeal, "town.log.guild_veteran",
+			guildName, newHero.DisplayName(m.Lang), newHero.RaceName(m.Lang), newHero.ShortClass(m.Lang), newHero.Level, offer.Cost)
 		m.logTownAction("⚔️", guildName, T(m.Lang, "town.log.guild_vet_hist",
 			newHero.DisplayName(m.Lang), newHero.ShortClass(m.Lang), newHero.Level, offer.Cost))
 	} else {
 		m.Party[offer.SlotIdx] = m.createMilitiaForGuild(offer.Class)
 		newHero := m.Party[offer.SlotIdx]
 		tierName := T(m.Lang, newHero.TitleKey)
-		m.addLog(subtleStyle.Render(T(m.Lang, "town.log.guild_militia",
-			guildName, newHero.DisplayName(m.Lang), tierName, newHero.RaceName(m.Lang), newHero.ShortClass(m.Lang))))
+		m.addEvent(logSubtle, "town.log.guild_militia",
+			guildName, newHero.DisplayName(m.Lang), tierName, newHero.RaceName(m.Lang), newHero.ShortClass(m.Lang))
 		m.logTownAction("🤝", guildName, T(m.Lang, "town.log.guild_mil_hist",
 			newHero.DisplayName(m.Lang), tierName, newHero.ShortClass(m.Lang)))
 	}

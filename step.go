@@ -128,7 +128,7 @@ func (m *Model) stepCamp() bool {
 	biome := getBiome(m.Floor)
 	variant := m.randomSource().Intn(4) + 1
 	key := fmt.Sprintf("dungeon.log.rest.%s.%d", biome.Name, variant)
-	m.addLog(healStyle.Render(T(m.Lang, key)))
+	m.addEvent(logHeal, key)
 	return true
 }
 
@@ -209,7 +209,7 @@ func (m *Model) trackLoop(next Point) {
 	}
 
 	if m.LoopDetectCount == loopForceThreshold {
-		m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.collision_break")))
+		m.addEvent(logDanger, "dungeon.log.collision_break")
 	}
 }
 
@@ -219,7 +219,7 @@ func (m *Model) breakLoop() {
 		m.enterTown(RetreatTrainingDone)
 		return
 	}
-	m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.navigation_retreat")))
+	m.addEvent(logDanger, "dungeon.log.navigation_retreat")
 	m.enterTown(m.evaluateRetreat())
 }
 
@@ -234,9 +234,9 @@ func (m *Model) descend(normalKey string) {
 
 	if normalKey != "" {
 		if m.Floor%10 == 0 {
-			m.addLog(accentStyle.Render(T(m.Lang, "dungeon.log.floor_cleared_boss", m.Floor)))
+			m.addEvent(logAccent, "dungeon.log.floor_cleared_boss", m.Floor)
 		} else {
-			m.addLog(accentStyle.Render(T(m.Lang, normalKey, m.Floor)))
+			m.addEvent(logAccent, normalKey, m.Floor)
 		}
 	}
 
@@ -282,7 +282,7 @@ func (m *Model) bagFull() bool {
 
 func (m *Model) walkOnChest(at Point) bool {
 	if m.bagFull() {
-		m.addLog(subtleStyle.Render(T(m.Lang, "dungeon.log.bag_full_skip")))
+		m.addEvent(logSubtle, "dungeon.log.bag_full_skip")
 		return false
 	}
 	m.Stats.ChestsOpened++
@@ -301,7 +301,7 @@ func (m *Model) walkOnChest(at Point) bool {
 		m.checkAndAwardTitle(lh)
 	}
 	item := generateItemForClassWithRNG(m.randomSource(), targetClass, m.Floor)
-	m.addLog(goldStyle.Render(T(m.Lang, "dungeon.log.chest_open", gold, item.DisplayName(m.Lang))))
+	m.addEvent(logGold, "dungeon.log.chest_open", gold, item.DisplayName(m.Lang))
 	m.equipOrBag(item)
 	m.Grid[at.Y][at.X] = TileFloor
 	return false
@@ -309,7 +309,7 @@ func (m *Model) walkOnChest(at Point) bool {
 
 func (m *Model) walkOnTrappedChest(at Point) bool {
 	if m.bagFull() {
-		m.addLog(subtleStyle.Render(T(m.Lang, "dungeon.log.bag_full_skip")))
+		m.addEvent(logSubtle, "dungeon.log.bag_full_skip")
 		return false
 	}
 	m.handleTrappedChest()

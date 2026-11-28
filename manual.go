@@ -139,13 +139,13 @@ func (m *Model) manualGuard(h *Hero) {
 	h.AddBlock()
 	h.MP = min(h.MaxMP, h.MP+3)
 	h.Stress = max(0, h.Stress-2)
-	m.addLog(healStyle.Render(T(m.Lang, "ctl.guard", h.DisplayName(m.Lang))))
+	m.addEvent(logHeal, "ctl.guard", h.DisplayName(m.Lang))
 }
 
 // manualPotion — герой тратит ход на зелье из собственного пояса.
 func (m *Model) manualPotion(h *Hero, cmd ManualCmd) {
 	if cmd.PotionIdx < 0 || cmd.PotionIdx >= len(h.Potions) || h.Potions[cmd.PotionIdx] == nil {
-		m.addLog(subtleStyle.Render(T(m.Lang, "ctl.potion_none", h.DisplayName(m.Lang))))
+		m.addEvent(logSubtle, "ctl.potion_none", h.DisplayName(m.Lang))
 		return
 	}
 	target := cmd.Target
@@ -169,7 +169,7 @@ func (m *Model) drinkPotion(user, target *Hero, idx int) {
 	pName := getPotionName(*p, m.Lang)
 	tName := target.DisplayName(m.Lang)
 	if target != user {
-		m.addLog(potionStyle.Render(T(m.Lang, "ctl.potion_give", user.DisplayName(m.Lang), pName, tName)))
+		m.addEvent(logPotion, "ctl.potion_give", user.DisplayName(m.Lang), pName, tName)
 	}
 
 	power := p.Power
@@ -182,16 +182,16 @@ func (m *Model) drinkPotion(user, target *Hero, idx int) {
 	case PotionHP:
 		target.HP = min(target.MaxHP, target.HP+power)
 		verb := TVerb(m.Lang, target.Gender, "drink")
-		m.addLog(potionStyle.Render(T(m.Lang, "dungeon.log.potion_hp", tName, verb, pName, power)))
+		m.addEvent(logPotion, "dungeon.log.potion_hp", tName, verb, pName, power)
 	case PotionMP:
 		target.MP = min(target.MaxMP, target.MP+power)
 		verb := TVerb(m.Lang, target.Gender, "drink")
-		m.addLog(potionStyle.Render(T(m.Lang, "dungeon.log.potion_mp", tName, verb, pName, power)))
+		m.addEvent(logPotion, "dungeon.log.potion_mp", tName, verb, pName, power)
 	case PotionStress:
 		target.Stress = max(0, target.Stress-power)
 		target.Affliction = AfflictionNone
 		verb := TVerb(m.Lang, target.Gender, "take")
-		m.addLog(potionStyle.Render(T(m.Lang, "dungeon.log.potion_stress", tName, verb, pName, power)))
+		m.addEvent(logPotion, "dungeon.log.potion_stress", tName, verb, pName, power)
 	}
 }
 
@@ -228,11 +228,11 @@ func (m *Model) manualCamp() {
 		return
 	}
 	if m.isMonsterNearby() {
-		m.addLog(dangerStyle.Render(T(m.Lang, "ctl.camp_danger")))
+		m.addEvent(logDanger, "ctl.camp_danger")
 		return
 	}
 	if passed := m.Stats.TotalSteps - m.ManualLastCamp; passed < manualCampCooldown {
-		m.addLog(subtleStyle.Render(T(m.Lang, "ctl.camp_wait", manualCampCooldown-passed)))
+		m.addEvent(logSubtle, "ctl.camp_wait", manualCampCooldown-passed)
 		return
 	}
 
@@ -257,8 +257,8 @@ func (m *Model) manualCamp() {
 	// ручная игра с тем же сидом расходится с автопилотом после первого привала. Для воспроизведения
 	// багов пользуйтесь автопилотом.
 	key := fmt.Sprintf("dungeon.log.rest.%s.%d", biome.Name, m.randomSource().Intn(4)+1)
-	m.addLog(healStyle.Render(T(m.Lang, key)))
-	m.addLog(subtleStyle.Render(T(m.Lang, "ctl.camp_done", turns)))
+	m.addEvent(logHeal, key)
+	m.addEvent(logSubtle, "ctl.camp_done", turns)
 }
 
 // manualLeave — возвращение в город; возможно только на клетке выхода.
@@ -267,7 +267,7 @@ func (m *Model) manualLeave() {
 		return
 	}
 	if m.Grid[m.PartyPos.Y][m.PartyPos.X] != TileExit {
-		m.addLog(subtleStyle.Render(T(m.Lang, "ctl.not_on_exit")))
+		m.addEvent(logSubtle, "ctl.not_on_exit")
 		return
 	}
 	m.enterTown(RetreatNone)
@@ -287,9 +287,9 @@ func (m *Model) changeManualMode() int {
 	}
 	if m.ManualMode {
 		m.RestTurnsLeft = 0
-		m.addLog(accentStyle.Render(T(m.Lang, "ctl.mode_manual")))
+		m.addEvent(logAccent, "ctl.mode_manual")
 	} else {
-		m.addLog(accentStyle.Render(T(m.Lang, "ctl.mode_auto")))
+		m.addEvent(logAccent, "ctl.mode_auto")
 	}
 	m.AutoMode = true
 	return m.tickDelay()

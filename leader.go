@@ -36,7 +36,7 @@ func (m *Model) onLeaderDowned(h *Hero) {
 	if !h.IsLeader {
 		return
 	}
-	m.addLog(dangerStyle.Render(T(m.Lang, "leader.shock", h.DisplayName(m.Lang), leaderShockStress)))
+	m.addEvent(logDanger, "leader.shock", h.DisplayName(m.Lang), leaderShockStress)
 	for _, ally := range m.Party {
 		if ally != h && !ally.IsDead && !ally.IsDowned {
 			m.addStress(ally, leaderShockStress)

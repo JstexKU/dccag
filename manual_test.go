@@ -52,7 +52,7 @@ func press(m *Model, key string) tea.Cmd {
 	return cmd
 }
 
-func logsText(m *Model) string { return strings.Join(m.Logs, "\n") }
+func logsText(m *Model) string { return strings.Join(logTexts(m.Logs), "\n") }
 
 // newManualCombat создаёт ручной бой, в котором первыми ходят герои.
 func newManualCombat(t *testing.T, classes ...HeroClass) *Model {

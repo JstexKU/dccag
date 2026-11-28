@@ -68,7 +68,7 @@ func smithyService() upgradeService {
 		spend: spendForge,
 		logDone: func(m *Model, offer UpgradeOffer) {
 			smithyName := T(m.Lang, m.TownEst.SmithyKey)
-			m.addLog(goldStyle.Render(T(m.Lang, "town.log.smithy_done", smithyName, 1, offer.Cost)))
+			m.addEvent(logGold, "town.log.smithy_done", smithyName, 1, offer.Cost)
 			m.logTownAction("⚒️", smithyName, T(m.Lang, "town.log.smithy_hist", 1, offer.Cost))
 		},
 	}
@@ -95,7 +95,7 @@ func tanneryService() upgradeService {
 		spend: spendTannery,
 		logDone: func(m *Model, offer UpgradeOffer) {
 			tanneryName := T(m.Lang, m.TownEst.TanneryKey)
-			m.addLog(goldStyle.Render(T(m.Lang, "town.log.tannery_done", tanneryName, 1)))
+			m.addEvent(logGold, "town.log.tannery_done", tanneryName, 1)
 			m.logTownAction("🎒", tanneryName, T(m.Lang, "town.log.tannery_hist", 1, offer.Cost))
 		},
 	}
@@ -184,7 +184,7 @@ func (m *Model) ExecuteBagUpgrade() bool {
 
 	tanneryName := T(m.Lang, m.TownEst.TanneryKey)
 	bagName := T(m.Lang, nextBag.NameKey)
-	m.addLog(goldStyle.Render(T(m.Lang, "town.log.tannery_bag", tanneryName, bagName, nextBag.Capacity, nextBag.Cost)))
+	m.addEvent(logGold, "town.log.tannery_bag", tanneryName, bagName, nextBag.Capacity, nextBag.Cost)
 	m.logTownAction("🎒", tanneryName, T(m.Lang, "town.log.tannery_bag_hist", bagName, nextBag.Capacity, nextBag.Cost))
 	return true
 }

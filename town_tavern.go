@@ -42,7 +42,7 @@ func (m *Model) ExecuteTavernRest(offer TavernOffer) bool {
 				h.MP = h.MaxMP
 			}
 		}
-		m.addLog(healStyle.Render(T(m.Lang, "town.log.tavern_rest", tavernName, offer.Cost)))
+		m.addEvent(logHeal, "town.log.tavern_rest", tavernName, offer.Cost)
 		m.logTownAction("🍻", tavernName, T(m.Lang, "town.log.tavern_hist", offer.Cost))
 	} else {
 		m.recordSpend(spendTavernBarn, offer.Cost)
@@ -53,7 +53,7 @@ func (m *Model) ExecuteTavernRest(offer TavernOffer) bool {
 				h.MP = max(h.MP, int(float64(h.MaxHP)*0.40))
 			}
 		}
-		m.addLog(dangerStyle.Render(T(m.Lang, "town.log.tavern_barn")))
+		m.addEvent(logDanger, "town.log.tavern_barn")
 		m.logTownAction("🏚️", tavernName, T(m.Lang, "town.log.tavern_barn_hist"))
 	}
 	return true
