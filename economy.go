@@ -226,7 +226,7 @@ func (m *Model) buyMissingOrBetterGear() {
 				cost := 35 + (m.Floor * 15)
 				if m.Gold >= cost {
 					m.Gold -= cost
-					globalDebugReport.GoldSpentBreakdown[spendGear] += cost
+					m.recordSpend(spendGear, cost)
 
 					newItem := generateItemForClassSlotWithRNG(m.randomSource(), h.Class, slot, m.Floor)
 					h.SetItemInSlot(slot, &newItem)
@@ -247,12 +247,13 @@ func (m *Model) buyMissingOrBetterGear() {
 				shopOffer := generateItemForClassSlotWithRNG(m.randomSource(), h.Class, slot, m.Floor+1)
 				if shopOffer.TotalStat() > currItem.TotalStat()+3 && m.Gold >= shopOffer.Value {
 					m.Gold -= shopOffer.Value
-					globalDebugReport.GoldSpentBreakdown[spendGear] += shopOffer.Value
+					m.recordSpend(spendGear, shopOffer.Value)
 
 					if len(m.Bag) < m.currentBagCapacity() {
 						m.Bag = append(m.Bag, *currItem)
 					} else {
 						m.Gold += currItem.Value
+						m.Stats.TotalGoldEarned += currItem.Value
 					}
 
 					h.SetItemInSlot(slot, &shopOffer)

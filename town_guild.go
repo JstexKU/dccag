@@ -73,7 +73,7 @@ func (m *Model) ExecuteGuildRecruit(offer GuildRecruitOffer) bool {
 
 	if offer.IsVeteran {
 		m.Gold -= offer.Cost
-		globalDebugReport.GoldSpentBreakdown[spendRecruit] += offer.Cost
+		m.recordSpend(spendRecruit, offer.Cost)
 		m.Party[offer.SlotIdx] = createHeroWithRNG(m.randomSource(), offer.Class, m.Floor, m.Legacy.SmithyLevel)
 		newHero := m.Party[offer.SlotIdx]
 		m.addLog(healStyle.Render(T(m.Lang, "town.log.guild_veteran",

@@ -89,7 +89,7 @@ func (m *Model) ExecuteMagistrateInvest(offer MagistrateOffer) bool {
 	}
 
 	m.Gold -= offer.Cost
-	globalDebugReport.GoldSpentBreakdown[spendMagistrate] += offer.Cost
+	m.recordSpend(spendMagistrate, offer.Cost)
 
 	prevTier := militiaTierForInvestment(m.Legacy.TotalInvested)
 	m.Legacy.TotalInvested += offer.Cost

@@ -62,7 +62,7 @@ func (m *Model) executeCombatTurn() {
 
 	enrageMult := 1.0
 	if m.Combat.Round > 15 {
-		globalDebugReport.EnrageProcs++
+		m.Stats.EnrageProcs++
 		enrageMult += float64(m.Combat.Round-15) * 0.15
 	}
 
@@ -871,6 +871,7 @@ func (m *Model) executeCombatTurn() {
 				actualHero.IsStealthed = false
 				actualHero.IsCharged = false
 				actualHero.IsAura = false
+				actualHero.DeathCauseCode = "combat.log.death_cause_mob"
 				actualHero.CauseOfDeath = T(m.Lang, "combat.log.death_cause_mob", mobDisplayName)
 
 				verb := TVerb(m.Lang, actualHero.Gender, "fell_unconscious")

@@ -214,7 +214,7 @@ func (m *Model) executeEnchant(offer UpgradeOffer) bool {
 	m.Gold -= offer.Cost
 	it.Enchant = &Enchant{Kind: offer.EnchantKind, Level: offer.EnchantLevel}
 	m.Stats.UpgradesForged++
-	globalDebugReport.GoldSpentBreakdown[spendForge] += offer.Cost
+	m.recordSpend(spendForge, offer.Cost)
 
 	smithyName := T(m.Lang, m.TownEst.SmithyKey)
 	kindName := T(m.Lang, "enchant."+string(offer.EnchantKind))

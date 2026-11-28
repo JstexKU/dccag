@@ -55,7 +55,7 @@ func (m *Model) ApplyDamage(target *Hero, rawDmg int) (actual *Hero, finalDmg in
 				if m.randomSource().Intn(100) < chance {
 					mitigated := int(float64(rawDmg) * mitigation)
 					guard.HP -= mitigated
-					globalDebugReport.DamageGuarded += (rawDmg - mitigated)
+					m.Stats.DamageGuarded += (rawDmg - mitigated)
 					guard.AddBlock()
 					return guard, mitigated, true
 				}

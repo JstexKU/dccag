@@ -117,7 +117,7 @@ func (m *Model) ExecuteAlchemistOffer(offer AlchemistOffer) bool {
 		return false // предел мутаций: устаревшее предложение не продаётся
 	}
 	m.Gold -= offer.Cost
-	globalDebugReport.GoldSpentBreakdown[spendAlchemy] += offer.Cost
+	m.recordSpend(spendAlchemy, offer.Cost)
 
 	if offer.Type == AlchemistActionMutation {
 		verbApplied := TVerb(m.Lang, h.Gender, "take")

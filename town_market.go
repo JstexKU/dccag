@@ -162,7 +162,7 @@ func (m *Model) ExecuteMarketBuy(offer MarketOffer) bool {
 	}
 
 	m.Gold -= offer.Cost
-	globalDebugReport.GoldSpentBreakdown[spendGear] += offer.Cost
+	m.recordSpend(spendGear, offer.Cost)
 
 	currItem := h.GetItemInSlot(offer.Slot)
 	boughtItem := offer.Item
@@ -172,6 +172,7 @@ func (m *Model) ExecuteMarketBuy(offer MarketOffer) bool {
 			m.Bag = append(m.Bag, *currItem)
 		} else {
 			m.Gold += currItem.Value
+			m.Stats.TotalGoldEarned += currItem.Value
 		}
 	}
 
