@@ -183,7 +183,7 @@ func (m *Model) stepTown() {
 			m.Gold += reward
 			m.Stats.TotalGoldEarned += reward
 			m.Stats.QuestsCompleted++
-			m.addLog(questStyle.Render(T(m.Lang, "town.log.guild_quest", guildName, reward)))
+			m.addEvent(logQuest, "town.log.guild_quest", guildName, reward)
 			m.logTownAction("📜", guildName, T(m.Lang, "town.log.guild_quest_hist", reward))
 			m.CurrentQuest = generateAutoQuestWithRNG(m.randomSource(), m.Floor)
 		}
