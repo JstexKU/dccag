@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Automated Go CI with vet, coverage, race detection, replay checks and navigation benchmarks; releases require the CI gate.
+- Pull-request release build matrix for five targets, version injection, native Linux CLI smoke checks and checksum-verified release artifacts.
+- Regression coverage for save recovery, floor snapshots, navigation, input routing, independent session RNG, telemetry and internal architecture boundaries.
+
+### Fixed
+- Save writes preserve the last valid profile as a backup, reject corrupt or unsupported existing profiles, and report failures.
+- Autopilot emergency navigation follows actual routes instead of skipping floors; cached monster state is isolated from live floor state and re-entry avoids occupied tiles.
+- Manual input cannot move or trade through overlays; a paused step schedules defeat correctly and cannot move a manually controlled party automatically.
+- Startup no longer discards a generated expedition when loading a profile; production sessions own independent random streams.
+- Telemetry uses actual recorded spending, deepest reached floor and stable death identifiers, excludes revived records, and reports write failures.
+- Missing or unreadable replay baselines fail tests instead of silently regenerating them.
+
+### Changed
+- Reuse dungeon BFS scratch buffers while preserving route selection and reducing repeated allocations.
+- Separate logical ticks, typed manual actions, structured journal entries and terminal presentation state; move terminal adapters out of designated gameplay files. The engine remains in the same Go package.
+- Update controls, reproducibility, recovery, development and release documentation.
+- Navigation fixes can change seeded runs compared with version 3.4.1.
+
 ## [3.4.1] - 2026-11-13
 
 ### Added
