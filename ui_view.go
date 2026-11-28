@@ -85,7 +85,7 @@ func (m Model) renderEnemyStrip(width int) string {
 		parts = append(parts, hpStr)
 	}
 	joined := strings.Join(parts, "  ")
-	return shortenItemName(joined, width)
+	return truncateStyledLine(joined, width)
 }
 
 func (m Model) View() string {
