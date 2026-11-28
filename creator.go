@@ -151,6 +151,9 @@ func (m *Model) handleMenuKey(key string) (tea.Cmd, bool) {
 		m.MenuConfirmRemove = false
 	}
 	switch key {
+	case "v":
+		m.toggleTheme()
+		return nil, true
 	case "m":
 		m.ManualMode = !m.ManualMode
 		return nil, true
@@ -338,20 +341,20 @@ func (m Model) menuHeroLine() string {
 	}
 	bp := *m.Blueprint
 	if n := len(m.Companions); n > 0 {
-		return healStyle.Render(T(m.Lang, "menu.party_set", bp.Name, m.raceLabel(bp.Race), m.classLabel(bp.Class), m.callingLabel(bp.Calling), n))
+		return m.themeStyles().Heal.Render(T(m.Lang, "menu.party_set", bp.Name, m.raceLabel(bp.Race), m.classLabel(bp.Class), m.callingLabel(bp.Calling), n))
 	}
-	return healStyle.Render(T(m.Lang, "menu.hero_set", bp.Name, m.raceLabel(bp.Race), m.classLabel(bp.Class), m.callingLabel(bp.Calling)))
+	return m.themeStyles().Heal.Render(T(m.Lang, "menu.hero_set", bp.Name, m.raceLabel(bp.Race), m.classLabel(bp.Class), m.callingLabel(bp.Calling)))
 }
 
 // menuHeroKeys — подсказка по клавишам героя для главного меню.
 func (m Model) menuHeroKeys() string {
 	switch {
 	case m.Blueprint == nil:
-		return accentStyle.Render(T(m.Lang, "menu.keys_create"))
+		return m.themeStyles().Accent.Render(T(m.Lang, "menu.keys_create"))
 	case m.MenuConfirmRemove:
-		return dangerStyle.Render(T(m.Lang, "menu.keys_confirm"))
+		return m.themeStyles().Danger.Render(T(m.Lang, "menu.keys_confirm"))
 	}
-	return accentStyle.Render(T(m.Lang, "menu.keys_edit"))
+	return m.themeStyles().Accent.Render(T(m.Lang, "menu.keys_edit"))
 }
 
 func (m Model) renderCreatorScreen() string {

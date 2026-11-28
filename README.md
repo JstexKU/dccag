@@ -40,6 +40,12 @@ The default mode is an **auto-roguelike**: the party makes its own decisions and
 - Russian, English and Belarusian interface, switchable in-game.
 - Reproducible runs with a chosen random seed.
 
+## Appearance
+
+Classic is the default. Press `V` in the main menu to switch between Classic and Dark Fantasy. Theme migration is in progress: the menu, main panel frames, headings and journal use the selected palette; other screens and the map retain their original styling for now. Lip Gloss adapts colors to the terminal's detected profile.
+
+Use `./dccag -theme dark-fantasy` or `./dccag -theme classic` to override the preference for one session. A menu change is saved on normal exit to `dccag/theme.txt` in the OS user configuration directory, independently of the game save. `-no-save` disables preference reads and writes. `-reset-save` does not remove appearance preferences.
+
 ## Screens and controls
 
 The game is keyboard-driven. The on-screen hints show the controls available in the current screen.

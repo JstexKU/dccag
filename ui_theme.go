@@ -159,3 +159,61 @@ func newThemeStyles(p ThemePalette) ThemeStyles {
 			Align(lipgloss.Center),
 	}
 }
+
+// ThemeID is a presentation preference. The zero value is Classic so older
+// models and test fixtures continue to render exactly as before.
+type ThemeID string
+
+const (
+	ThemeClassic ThemeID = "classic"
+	ThemeDarkFantasy ThemeID = "dark-fantasy"
+)
+
+func (id ThemeID) normalized() ThemeID {
+	if id == ThemeDarkFantasy {
+		return id
+	}
+	return ThemeClassic
+}
+
+func parseThemeID(s string) (ThemeID, bool) {
+	switch ThemeID(s) {
+	case ThemeClassic, ThemeDarkFantasy:
+		return ThemeID(s), true
+	default:
+		return ThemeClassic, false
+	}
+}
+
+var darkFantasyStyles = newThemeStyles(darkFantasyPalette())
+
+func (m Model) themeStyles() *ThemeStyles {
+	if m.Theme.normalized() == ThemeDarkFantasy {
+		return &darkFantasyStyles
+	}
+	return &classicStyles
+}
+
+func (m Model) themeColor(classic, dark lipgloss.Color) lipgloss.Color {
+	if m.Theme.normalized() == ThemeDarkFantasy {
+		return dark
+	}
+	return classic
+}
+
+func (m *Model) toggleTheme() {
+	if m.Theme.normalized() == ThemeClassic {
+		m.Theme = ThemeDarkFantasy
+	} else {
+		m.Theme = ThemeClassic
+	}
+	m.ThemeDirty = true
+}
+
+func (m Model) themeHint() string {
+	key := "theme.classic"
+	if m.Theme.normalized() == ThemeDarkFantasy {
+		key = "theme.dark_fantasy"
+	}
+	return m.themeStyles().Subtle.Render(T(m.Lang, "menu.theme", T(m.Lang, key)))
+}
