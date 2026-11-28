@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
+	"github.com/charmbracelet/x/ansi"
 	"github.com/mattn/go-runewidth"
 )
 
@@ -110,6 +111,17 @@ func renderBar(current, max int, totalBars int, filledColor, emptyColor lipgloss
 	fStr := lipgloss.NewStyle().Foreground(filledColor).Render(strings.Repeat("█", filled))
 	eStr := lipgloss.NewStyle().Foreground(emptyColor).Render(strings.Repeat("░", empty))
 	return "[" + fStr + eStr + "]"
+}
+
+// truncateStyledLine shortens a rendered, single-line string by terminal
+// cells rather than by the bytes/runes of its SGR sequences. ANSI.Truncate
+// retains the trailing style resets of Lip Gloss output. This helper expects
+// complete, balanced rendered strings, not arbitrary terminal input.
+func truncateStyledLine(s string, width int) string {
+	if width <= 0 {
+		return ""
+	}
+	return ansi.Truncate(s, width, "…")
 }
 
 func shortenItemName(name string, maxLen int) string {
