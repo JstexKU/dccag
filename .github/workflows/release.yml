@@ -4,8 +4,6 @@ on:
   push:
     tags:
       - 'v*'
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +16,7 @@ jobs:
 
   build:
     needs: checks
-    if: ${{ !cancelled() && (needs.checks.result == 'success' || (needs.checks.result == 'skipped' && github.event_name != 'push')) }}
+    if: ${{ !cancelled() && (needs.checks.result == 'success' || (needs.checks.result == 'skipped' && github.event_name == 'workflow_dispatch')) }}
     name: Build for ${{ matrix.os }} / ${{ matrix.arch }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
