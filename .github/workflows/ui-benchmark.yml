@@ -9,6 +9,7 @@ on:
       - 'ui_view_dark_benchmark_test.go'
       - '.github/workflows/ui-benchmark.yml'
       - 'scripts/benchmark-ui.sh'
+      - 'scripts/terminal-smoke.py'
 
 permissions:
   contents: read
@@ -27,9 +28,13 @@ jobs:
           go-version-file: go.mod
       - name: Benchmark on the same runner
         run: bash scripts/benchmark-ui.sh "$RUNNER_TEMP/dccag-ui-benchmark"
+      - name: Build and exercise the Linux binary in a PTY
+        run: |
+          go build -trimpath -o "$RUNNER_TEMP/dccag-ui" .
+          python3 scripts/terminal-smoke.py "$RUNNER_TEMP/dccag-ui" "$RUNNER_TEMP/dccag-ui-benchmark"
       - name: Upload benchmark reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ui-render-benchmarks
-          path: ${{ runner.temp }}/dccag-ui-benchmark/*.txt
+          path: ${{ runner.temp }}/dccag-ui-benchmark/
