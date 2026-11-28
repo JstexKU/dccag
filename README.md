@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/dccag-poster.png" alt="dccag v3.4.1 — auto-roguelike" width="100%">
+  <img src="assets/dccag-poster.png" alt="dccag — auto-roguelike" width="100%">
 </p>
 
 # dccag
@@ -143,5 +143,5 @@ The committed replay baseline `testdata/replay_golden.txt` is read-only during t
 ## Project
 
 - **Repository:** [JstexKU/dccag](https://github.com/JstexKU/dccag)
-- **Current version:** 3.4.1
+- **Source version:** 3.5.0
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
