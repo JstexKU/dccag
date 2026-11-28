@@ -111,6 +111,7 @@ func (m *Model) eventMerchant() {
 	}
 
 	m.Gold -= price
+	m.recordSpend(spendMerchant, price)
 	buyer.Potions = append(buyer.Potions, &potion)
 	m.addLog(potionStyle.Render(T(m.Lang, "event.merchant_buy", getPotionName(potion, m.Lang), price, buyer.DisplayName(m.Lang))))
 }
