@@ -183,10 +183,10 @@ func (m *Model) stepPack(pos Point, pack *MonsterPack) {
 		}
 		return
 	}
-	if rng.Intn(100) >= packRoamChance {
+	if m.randomSource().Intn(100) >= packRoamChance {
 		return
 	}
-	d := packDirs[rng.Intn(len(packDirs))]
+	d := packDirs[m.randomSource().Intn(len(packDirs))]
 	next := Point{pos.X + d.X, pos.Y + d.Y}
 	if chebyshev(next, pack.Home) <= packRoamRadius && pack.inArea(next) &&
 		m.packCanStand(next, pos) && manhattan(next, m.PartyPos) > 1 {
