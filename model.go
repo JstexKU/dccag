@@ -226,8 +226,10 @@ func (m *Model) addLog(msg string) {
 }
 
 func resetGameStatic(m Model) (Model, tea.Cmd) {
-	m.accumulateDebugReport()
-	saveDebugReportToFile()
+	if *debugReportFlag {
+		m.accumulateDebugReport()
+		saveDebugReportToFile()
+	}
 
 	// Налог с добычи уходит в казну столицы и сохраняется на диск.
 	newLegacy := legacyAfterRun(m)
