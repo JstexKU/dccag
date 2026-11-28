@@ -14,8 +14,8 @@ func newPlayingModel(t *testing.T) Model {
 	return m
 }
 
-// Выход из зацикливания в обычной экспедиции — спуск на этаж ниже без возврата в город.
-func TestBreakLoopDescends(t *testing.T) {
+// Выход из зацикливания не должен засчитывать пройденный этаж.
+func TestBreakLoopReturnsWithoutDescent(t *testing.T) {
 	m := newPlayingModel(t)
 	floor := m.Floor
 	m.PathHistory = []Point{{1, 1}, {1, 2}}
@@ -23,11 +23,11 @@ func TestBreakLoopDescends(t *testing.T) {
 
 	m.breakLoop()
 
-	if m.Floor != floor+1 || m.Stats.FloorsCleared != 1 {
-		t.Errorf("этаж %d (ждали %d), пройдено %d", m.Floor, floor+1, m.Stats.FloorsCleared)
+	if m.Floor != floor || m.Stats.FloorsCleared != 0 {
+		t.Errorf("этаж %d (ждали %d), пройдено %d", m.Floor, floor, m.Stats.FloorsCleared)
 	}
-	if m.InTown {
-		t.Error("отряд не должен уходить в город")
+	if !m.InTown {
+		t.Error("отряд должен вернуться в город")
 	}
 	if len(m.PathHistory) != 0 || m.LoopDetectCount != 0 {
 		t.Error("история пути и счётчик зацикливания должны сбрасываться")
@@ -100,5 +100,54 @@ func TestTileHandlersTable(t *testing.T) {
 	}
 	if tileHandlers[TileFloor] != nil || tileHandlers[TileWall] != nil {
 		t.Error("у пола и стены обработчика быть не должно")
+	}
+}
+
+// Отсутствие пути — не переход на следующий этаж.
+func TestMoveToSamePositionDoesNotDescend(t *testing.T) {
+	m := newPlayingModel(t)
+	floor, cleared := m.Floor, m.Stats.FloorsCleared
+	m.moveTo(m.PartyPos)
+	if m.Floor != floor || m.Stats.FloorsCleared != cleared || m.InTown {
+		t.Fatal("standing still must not move the party to another floor or town")
+	}
+}
+
+func TestEmergencyNavigationCannotBypassPurge(t *testing.T) {
+	m := newPlayingModel(t)
+	m.MapWidth, m.MapHeight = 5, 3
+	m.Grid = [][]Tile{
+		{TileWall, TileWall, TileWall, TileWall, TileWall},
+		{TileWall, TileExit, TileFloor, TileStairs, TileWall},
+		{TileWall, TileWall, TileWall, TileWall, TileWall},
+	}
+	m.Explored = [][]bool{
+		make([]bool, 5), make([]bool, 5), make([]bool, 5),
+	}
+	m.PartyPos = Point{2, 1}
+	m.Packs = map[Point]*MonsterPack{{3, 1}: {}}
+	m.CurrentQuest = AutoQuest{Type: QuestPurgeBiome}
+	m.LoopDetectCount = loopForceThreshold
+	floor := m.Floor
+	m.stepMove()
+	if m.Floor != floor || m.Stats.FloorsCleared != 0 || m.PartyPos != (Point{1, 1}) {
+		t.Fatal("emergency navigation must prefer the exit when purge blocks stairs")
+	}
+	m.stepMove()
+	if !m.InTown || m.Floor != floor || m.CurrentQuest.Completed {
+		t.Fatal("emergency retreat must not complete the purge or descend")
+	}
+}
+
+func TestLastTravelDirection(t *testing.T) {
+	m := newPlayingModel(t)
+	m.PartyPos = Point{4, 3}
+	m.PathHistory = []Point{{4, 5}, {4, 4}, {4, 3}, {4, 3}}
+	if got := m.lastTravelDirection(); got != (Point{0, -1}) {
+		t.Fatalf("direction = %v, want north", got)
+	}
+	m.PathHistory = append(m.PathHistory, Point{5, 3})
+	if got := m.lastTravelDirection(); got != (Point{0, -1}) {
+		t.Fatalf("unexecuted destination changed direction: %v", got)
 	}
 }
