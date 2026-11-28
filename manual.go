@@ -1,11 +1,6 @@
 package main
 
-import (
-	"fmt"
-	"strings"
-
-	tea "github.com/charmbracelet/bubbletea"
-)
+import "fmt"
 
 // ============================================================
 // РУЧНОЕ УПРАВЛЕНИЕ (клавиша M)
@@ -278,8 +273,8 @@ func (m *Model) manualLeave() {
 	m.enterTown(RetreatNone)
 }
 
-// toggleManual включает или выключает ручной режим и перезапускает тики.
-func (m *Model) toggleManual() tea.Cmd {
+// changeManualMode changes gameplay state and returns the next timer delay.
+func (m *Model) changeManualMode() int {
 	m.ManualMode = !m.ManualMode
 	m.PathHistory = []Point{}
 	m.LoopDetectCount = 0
@@ -297,137 +292,6 @@ func (m *Model) toggleManual() tea.Cmd {
 		m.addLog(accentStyle.Render(T(m.Lang, "ctl.mode_auto")))
 	}
 	m.AutoMode = true
-	delay := m.tickDelay()
-	return m.restartTicks(delay)
+	return m.tickDelay()
 }
 
-// commitCommand выполняет ход героя с уже записанной командой.
-func (m *Model) commitCommand() tea.Cmd {
-	m.step()
-	if m.State == StateDefeat {
-		return restartTickCmd()
-	}
-	return nil
-}
-
-// handleManualKey обрабатывает клавиши ручного режима в подземелье.
-// Второе значение — «клавиша обработана».
-func (m *Model) handleManualKey(key string) (tea.Cmd, bool) {
-	if m.Combat == nil {
-		switch key {
-		case "up":
-			m.manualMove(0, -1)
-		case "down":
-			m.manualMove(0, 1)
-		case "left":
-			m.manualMove(-1, 0)
-		case "right":
-			m.manualMove(1, 0)
-		case "c":
-			m.manualCamp()
-		case "x":
-			m.manualLeave()
-		default:
-			return nil, false
-		}
-		if m.State == StateDefeat {
-			return restartTickCmd(), true
-		}
-		return nil, true
-	}
-
-	c := m.Combat
-	hero := m.pendingHero()
-	awaiting := hero != nil && c.Cmd.Kind == CmdNone
-
-	// Меню зелий.
-	if c.PotionMenu && awaiting {
-		switch key {
-		case "esc", "p":
-			c.PotionMenu = false
-			return nil, true
-		case "left":
-			m.cyclePotionTarget(-1)
-			return nil, true
-		case "right":
-			m.cyclePotionTarget(1)
-			return nil, true
-		case " ", "enter":
-			return nil, true // не даём случайно поставить игру на паузу
-		case "1", "2", "3", "4", "5", "6", "7", "8", "9":
-			idx := int(key[0] - '1')
-			if idx < len(hero.Potions) {
-				c.Cmd = ManualCmd{Kind: CmdPotion, PotionIdx: idx, Target: c.PotionTo}
-				return m.commitCommand(), true
-			}
-			return nil, true
-		}
-		return nil, false
-	}
-
-	switch key {
-	case "left":
-		m.cycleFocus(-1)
-		return nil, true
-	case "right":
-		m.cycleFocus(1)
-		return nil, true
-	}
-	if !awaiting {
-		return nil, false
-	}
-
-	switch key {
-	case "a":
-		c.Cmd = ManualCmd{Kind: CmdStrike}
-		return m.commitCommand(), true
-	case " ", "enter":
-		c.Cmd = ManualCmd{Kind: CmdSkill}
-		return m.commitCommand(), true
-	case "d":
-		c.Cmd = ManualCmd{Kind: CmdGuard}
-		return m.commitCommand(), true
-	case "p":
-		if len(hero.Potions) == 0 {
-			m.addLog(subtleStyle.Render(T(m.Lang, "ctl.potion_none", hero.DisplayName(m.Lang))))
-			return nil, true
-		}
-		c.PotionMenu = true
-		c.PotionTo = hero
-		return nil, true
-	}
-	return nil, false
-}
-
-// manualControlsText возвращает подсказку по клавишам для нижней строки.
-// Второе значение true — игра ждёт действия игрока (подсказка выделяется).
-func (m Model) manualControlsText() (string, bool) {
-	if m.ManualMode && m.InTown && m.TownWalking {
-		return T(m.Lang, "ctl.bar.town_walk"), false
-	}
-	if !m.manualDungeon() {
-		return "", false
-	}
-	if m.Combat == nil {
-		return T(m.Lang, "ctl.bar.explore"), false
-	}
-	hero := m.pendingHero()
-	if hero == nil || m.Combat.Cmd.Kind != CmdNone {
-		return T(m.Lang, "ctl.bar.wait"), false
-	}
-	name := hero.DisplayName(m.Lang)
-	if m.Combat.PotionMenu {
-		var items []string
-		for i, p := range hero.Potions {
-			if p != nil {
-				items = append(items, fmt.Sprintf("[%d] %s", i+1, getPotionName(*p, m.Lang)))
-			}
-		}
-		to := name
-		if m.Combat.PotionTo != nil {
-			to = m.Combat.PotionTo.DisplayName(m.Lang)
-		}
-		return T(m.Lang, "ctl.bar.potion", name, strings.Join(items, " "), to), true
-	}
-	return T(m.Lang, "ctl.bar.combat", name), true
-}

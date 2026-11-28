@@ -294,19 +294,7 @@ func (m *Model) townManualMove(dx, dy int) {
 
 // handleTownWalkKey — клавиши ручного режима на улицах города. Второе значение: «обработана».
 func (m *Model) handleTownWalkKey(key string) bool {
-	switch key {
-	case "up":
-		m.townManualMove(0, -1)
-	case "down":
-		m.townManualMove(0, 1)
-	case "left":
-		m.townManualMove(-1, 0)
-	case "right":
-		m.townManualMove(1, 0)
-	default:
-		return false
-	}
-	return true
+	return m.performTownWalkAction(manualActionForKey(key))
 }
 
 // tickDelay — пауза до следующего тика: по улицам отряд идёт быстрее, чем выполняются
