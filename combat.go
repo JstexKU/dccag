@@ -133,7 +133,7 @@ func (m *Model) startCombat(pos Point, pack *MonsterPack) {
 	}
 
 	m.Combat = combat
-	m.addLog(accentStyle.Render(T(m.Lang, "combat.log.start", pack.LivingCount())))
+	m.addEvent(logAccent, "combat.log.start", pack.LivingCount())
 	m.announceAffixes(pack, frost)
 }
 
@@ -163,7 +163,7 @@ func (m *Model) onMonsterKilled(h *Hero, mob *Monster) {
 		m.checkQuestProgress(QuestHuntMiniBoss, mob.Type, 1)
 		miniBossItem := generateItemForClassWithRNG(m.randomSource(), h.Class, m.Floor+1)
 		miniBossItem.UpgradeLevel = 2
-		m.addLog(accentStyle.Render(T(m.Lang, "combat.log.miniboss_trophy", miniBossItem.DisplayName(m.Lang))))
+		m.addEvent(logAccent, "combat.log.miniboss_trophy", miniBossItem.DisplayName(m.Lang))
 		m.equipOrBag(miniBossItem)
 	}
 
@@ -173,7 +173,7 @@ func (m *Model) onMonsterKilled(h *Hero, mob *Monster) {
 		m.checkQuestProgress(QuestHuntBoss, mob.Type, 1)
 		bossItem := generateItemForClassWithRNG(m.randomSource(), h.Class, m.Floor+2)
 		bossItem.UpgradeLevel = 4
-		m.addLog(accentStyle.Render(T(m.Lang, "combat.log.boss_relic", bossItem.DisplayName(m.Lang))))
+		m.addEvent(logAccent, "combat.log.boss_relic", bossItem.DisplayName(m.Lang))
 		m.equipOrBag(bossItem)
 	}
 
