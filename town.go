@@ -184,7 +184,7 @@ func (m *Model) stepTown() {
 			m.Stats.QuestsCompleted++
 			m.addLog(questStyle.Render(T(m.Lang, "town.log.guild_quest", guildName, reward)))
 			m.logTownAction("📜", guildName, T(m.Lang, "town.log.guild_quest_hist", reward))
-			m.CurrentQuest = generateAutoQuest(m.Floor)
+			m.CurrentQuest = generateAutoQuestWithRNG(m.randomSource(), m.Floor)
 		}
 
 		offers := m.GuildState.Offers

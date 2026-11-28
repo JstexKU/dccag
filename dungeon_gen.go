@@ -158,7 +158,7 @@ func (m *Model) initDungeonForFloor(floor int) {
 }
 
 func (m *Model) generateDungeon() {
-	m.generateDungeonWithRNG(rng)
+	m.generateDungeonWithRNG(m.randomSource())
 }
 
 func (m *Model) generateDungeonWithRNG(random *rand.Rand) {

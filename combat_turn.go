@@ -101,7 +101,7 @@ func (m *Model) executeCombatTurn() {
 		m.checkAndDrinkPotions(h)
 		hName := h.DisplayName(m.Lang)
 
-		if h.Affliction == AfflictionParanoid && rng.Intn(100) < 35 {
+		if h.Affliction == AfflictionParanoid && m.randomSource().Intn(100) < 35 {
 			verb := TVerb(m.Lang, h.Gender, "cower")
 			m.addLog(stressStyle.Render(T(m.Lang, "combat.log.paranoid", hName, verb)))
 			return
@@ -135,7 +135,7 @@ func (m *Model) executeCombatTurn() {
 				h.PullAggro()
 				m.checkAndAwardTitle(h)
 				m.addLog(healStyle.Render(T(m.Lang, "combat.log.tank_stance", hName)))
-			} else if h.MP >= 6 && targetMob != nil && targetMob.Atk >= 12 && (forceSkill || rng.Intn(100) < 45) {
+			} else if h.MP >= 6 && targetMob != nil && targetMob.Atk >= 12 && (forceSkill || m.randomSource().Intn(100) < 45) {
 				h.MP -= 6
 				bashDmg := h.TotalDef() + 4
 				targetMob.HP -= bashDmg
@@ -172,7 +172,7 @@ func (m *Model) executeCombatTurn() {
 				m.addLog(healStyle.Render(T(m.Lang, "combat.log.paladin_heal", hName, verb, woundedAlly.DisplayName(m.Lang), healAmt)))
 				m.checkAndAwardTitle(h)
 				return
-			} else if h.MP >= 6 && targetMob != nil && (forceSkill || rng.Intn(100) < 50) {
+			} else if h.MP >= 6 && targetMob != nil && (forceSkill || m.randomSource().Intn(100) < 50) {
 				h.MP -= 6
 				smiteDmg := h.TotalAtk() + (h.TotalDef() / 3) + 3
 				targetMob.HP -= smiteDmg
@@ -195,7 +195,7 @@ func (m *Model) executeCombatTurn() {
 				h.MP -= skillCost
 				h.IsBerserk = true
 				m.addLog(fireStyle.Render(T(m.Lang, "combat.log.warrior_rage", hName)))
-			} else if h.MP >= 7 && m.Combat.Pack.LivingCount() >= 2 && (forceSkill || rng.Intn(100) < 55) {
+			} else if h.MP >= 7 && m.Combat.Pack.LivingCount() >= 2 && (forceSkill || m.randomSource().Intn(100) < 55) {
 				h.MP -= 7
 				cleaveDmg := h.TotalAtk() + 2
 				hitCount := 0
@@ -264,7 +264,7 @@ func (m *Model) executeCombatTurn() {
 				h.AddBackstab()
 				verb := TVerb(m.Lang, h.Gender, "vanish")
 				m.addLog(accentStyle.Render(T(m.Lang, "combat.log.rogue_stealth", hName, verb)))
-			} else if h.MP >= 6 && targetMob != nil && targetMob.HP > 20 && (forceSkill || rng.Intn(100) < 50) {
+			} else if h.MP >= 6 && targetMob != nil && targetMob.HP > 20 && (forceSkill || m.randomSource().Intn(100) < 50) {
 				h.MP -= 6
 				poisonDmg := h.TotalAtk() + 6
 				targetMob.HP -= poisonDmg
@@ -282,7 +282,7 @@ func (m *Model) executeCombatTurn() {
 
 		// 6. СЛЕДОПЫТ
 		if useSkills && h.Class == ClassRanger {
-			if targetMob != nil && h.MP >= skillCost && targetMob.Atk >= 12 && (forceSkill || rng.Intn(100) < 60) {
+			if targetMob != nil && h.MP >= skillCost && targetMob.Atk >= 12 && (forceSkill || m.randomSource().Intn(100) < 60) {
 				h.MP -= skillCost
 				trapDmg := 8 + (m.Floor * 2)
 				targetMob.HP -= trapDmg
@@ -359,7 +359,7 @@ func (m *Model) executeCombatTurn() {
 
 			if criticalAlly != nil && h.MP >= skillCost && h.Affliction != AfflictionSelfish {
 				h.MP -= skillCost
-				hAmt := rng.Intn(8) + 12 + (m.Floor * 2)
+				hAmt := m.randomSource().Intn(8) + 12 + (m.Floor * 2)
 				if m.Combat.Round > 15 {
 					hAmt /= 2
 				}
@@ -374,7 +374,7 @@ func (m *Model) executeCombatTurn() {
 				h.MP -= skillCost
 				h.IsAura = true
 				m.addLog(fountStyle.Render(T(m.Lang, "combat.log.cleric_aura", hName)))
-			} else if h.MP >= 7 && targetMob != nil && (forceSkill || rng.Intn(100) < 40) {
+			} else if h.MP >= 7 && targetMob != nil && (forceSkill || m.randomSource().Intn(100) < 40) {
 				h.MP -= 7
 				smiteDmg := h.TotalAtk() + 4
 				targetMob.HP -= smiteDmg
@@ -562,12 +562,12 @@ func (m *Model) executeCombatTurn() {
 
 		mobDisplayName := m.monsterName(targetMob)
 
-		if (targetMob.Type == MobSkeleton || targetMob.Type == MobGolem || targetMob.Type == MobGargoyle || targetMob.Type == MobSproutSkeleton || targetMob.Type == MobObsidianBeetle || targetMob.Type == MobFallenCrusader) && rng.Intn(100) < 25 {
+		if (targetMob.Type == MobSkeleton || targetMob.Type == MobGolem || targetMob.Type == MobGargoyle || targetMob.Type == MobSproutSkeleton || targetMob.Type == MobObsidianBeetle || targetMob.Type == MobFallenCrusader) && m.randomSource().Intn(100) < 25 {
 			m.addLog(subtleStyle.Render(T(m.Lang, "combat.log.mob_block", mobDisplayName)))
 			return
 		}
 
-		d20 := rng.Intn(20) + 1
+		d20 := m.randomSource().Intn(20) + 1
 		hitRoll := d20 + (h.TotalAtk() / 3)
 		targetAC := 10 + targetMob.Defense
 		critThreshold := m.critThreshold(h)
@@ -690,7 +690,7 @@ func (m *Model) executeCombatTurn() {
 
 		effectiveDef := max(0, targetMob.Defense-armorPierce)
 		varRand := max(4, h.TotalAtk()/2)
-		dmg := h.TotalAtk() + rng.Intn(varRand) - (effectiveDef / 2) + bonusDmg
+		dmg := h.TotalAtk() + m.randomSource().Intn(varRand) - (effectiveDef / 2) + bonusDmg
 		dmg = max(4+(m.Floor/2), dmg)
 
 		if isCrit {
@@ -760,7 +760,7 @@ func (m *Model) executeCombatTurn() {
 			m.addLog(subtleStyle.Render(T(m.Lang, "combat.log.mob_melee", mobDisplayName, victimName)))
 		}
 
-		mobRoll := rng.Intn(20) + 1
+		mobRoll := m.randomSource().Intn(20) + 1
 		mobHit := mobRoll + (mob.Atk / 3)
 		heroAC := 10 + victim.TotalDef()
 

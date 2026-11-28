@@ -8,8 +8,7 @@ import (
 
 // runHeadless прогоняет игру без интерфейса и возвращает итоговую модель.
 func runHeadless(seed int64, steps int) Model {
-	seedRNG(seed)
-	m := initialModel()
+	m := initialModelWithRNG(newSessionRNG(seed), TownLegacy{}, nil)
 	m.State = StatePlaying
 	for i := 0; i < steps && m.State == StatePlaying; i++ {
 		m.step()

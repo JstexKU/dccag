@@ -128,7 +128,7 @@ func (m *Model) confirmCreator() tea.Cmd {
 
 	m.Blueprint = &leader
 	m.Companions = companions
-	m.Party = buildStartingParty(m.Legacy.SmithyLevel, m.Blueprint, m.Companions...)
+	m.Party = buildStartingPartyWithRNG(m.randomSource(), m.Legacy.SmithyLevel, m.Blueprint, m.Companions...)
 	persistState(m.Lang, m.Legacy, m.Tactics, m.Blueprint, m.Companions...)
 	return m.closeCreator()
 }
@@ -140,7 +140,7 @@ func (m *Model) removeHero() {
 	}
 	m.Blueprint = nil
 	m.Companions = nil
-	m.Party = buildStartingParty(m.Legacy.SmithyLevel, nil)
+	m.Party = buildStartingPartyWithRNG(m.randomSource(), m.Legacy.SmithyLevel, nil)
 	persistState(m.Lang, m.Legacy, m.Tactics, nil)
 }
 
@@ -249,14 +249,14 @@ func (m *Model) handleCreatorKey(msg tea.KeyMsg) tea.Cmd {
 	case "esc":
 		return m.closeCreator()
 	case "ctrl+r":
-		bp := randomBlueprint(m.Lang)
+		bp := randomBlueprintWithRNG(m.randomSource(), m.Lang)
 		if c.Slot != 0 {
 			bp.Calling = c.Draft.Calling
 		}
 		c.Draft = bp
 		return nil
 	case "ctrl+t": // случайный отряд целиком
-		m.Creator.Slots = randomPartyBlueprints(m.Lang)
+		m.Creator.Slots = randomPartyBlueprintsWithRNG(m.randomSource(), m.Lang)
 		c.Draft = c.Slots[c.Slot]
 		return nil
 	case "pgdown", "ctrl+n":

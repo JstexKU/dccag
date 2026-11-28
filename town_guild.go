@@ -41,7 +41,7 @@ func (m *Model) GenerateGuildOffers() []GuildRecruitOffer {
 			if len(availableClasses) == 0 {
 				availableClasses = AllClasses
 			}
-			classCandidate := availableClasses[rng.Intn(len(availableClasses))]
+			classCandidate := availableClasses[m.randomSource().Intn(len(availableClasses))]
 
 			offers = append(offers, GuildRecruitOffer{
 				SlotIdx:   i,
@@ -74,7 +74,7 @@ func (m *Model) ExecuteGuildRecruit(offer GuildRecruitOffer) bool {
 	if offer.IsVeteran {
 		m.Gold -= offer.Cost
 		globalDebugReport.GoldSpentBreakdown[spendRecruit] += offer.Cost
-		m.Party[offer.SlotIdx] = createHero(offer.Class, m.Floor, m.Legacy.SmithyLevel)
+		m.Party[offer.SlotIdx] = createHeroWithRNG(m.randomSource(), offer.Class, m.Floor, m.Legacy.SmithyLevel)
 		newHero := m.Party[offer.SlotIdx]
 		m.addLog(healStyle.Render(T(m.Lang, "town.log.guild_veteran",
 			guildName, newHero.DisplayName(m.Lang), newHero.RaceName(m.Lang), newHero.ShortClass(m.Lang), newHero.Level, offer.Cost)))

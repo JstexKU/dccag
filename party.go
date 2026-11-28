@@ -25,7 +25,7 @@ func (m *Model) getRandomLivingHero() *Hero {
 	if len(living) == 0 {
 		return nil
 	}
-	return living[rng.Intn(len(living))]
+	return living[m.randomSource().Intn(len(living))]
 }
 
 // addStress добавляет герою стресс: сначала снижает его по всем источникам сопротивления,
@@ -98,7 +98,7 @@ func (m *Model) checkBreakingPoint(h *Hero) {
 		virtueChance = 30
 	}
 
-	if rng.Intn(100) < virtueChance {
+	if m.randomSource().Intn(100) < virtueChance {
 		h.Affliction = AfflictionVirtuous
 		h.Stress = 0
 		h.HP = h.MaxHP
@@ -114,7 +114,7 @@ func (m *Model) checkBreakingPoint(h *Hero) {
 	}
 
 	affs := []AfflictionType{AfflictionParanoid, AfflictionSelfish, AfflictionManiac}
-	h.Affliction = affs[rng.Intn(len(affs))]
+	h.Affliction = affs[m.randomSource().Intn(len(affs))]
 	verb := TVerb(m.Lang, h.Gender, "broken")
 	affName := T(m.Lang, "affliction."+string(h.Affliction))
 	m.addLog(stressStyle.Render(T(m.Lang, "dungeon.log.affliction", h.FullName(m.Lang), verb, affName)))

@@ -261,7 +261,7 @@ func (m *Model) manualCamp() {
 	// Косметика: вариант текста привала. Этот вызов rng есть только в ручном режиме, поэтому
 	// ручная игра с тем же сидом расходится с автопилотом после первого привала. Для воспроизведения
 	// багов пользуйтесь автопилотом.
-	key := fmt.Sprintf("dungeon.log.rest.%s.%d", biome.Name, rng.Intn(4)+1)
+	key := fmt.Sprintf("dungeon.log.rest.%s.%d", biome.Name, m.randomSource().Intn(4)+1)
 	m.addLog(healStyle.Render(T(m.Lang, key)))
 	m.addLog(subtleStyle.Render(T(m.Lang, "ctl.camp_done", turns)))
 }

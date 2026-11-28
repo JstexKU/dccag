@@ -73,7 +73,7 @@ func (m *Model) GenerateMarketOffers() []MarketOffer {
 			if currItem == nil {
 				itemFloor = m.Floor
 			}
-			offerItem := generateItemForClassSlot(h.Class, slot, itemFloor)
+			offerItem := generateItemForClassSlotWithRNG(m.randomSource(), h.Class, slot, itemFloor)
 			offerStat := offerItem.TotalStat()
 			diff := offerStat - currStat
 

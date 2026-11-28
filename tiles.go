@@ -2,10 +2,15 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
 )
 
 func generateRelic(level int) PartyRelic {
-	chosen := AllRelics[rng.Intn(len(AllRelics))]
+	return generateRelicWithRNG(rng, level)
+}
+
+func generateRelicWithRNG(random *rand.Rand, level int) PartyRelic {
+	chosen := AllRelics[random.Intn(len(AllRelics))]
 
 	nameKey := fmt.Sprintf("relic.%s.name.%d", string(chosen), level)
 	descKey := fmt.Sprintf("relic.%s.desc", string(chosen))
@@ -99,7 +104,7 @@ func (m *Model) handleFountain() {
 func (m *Model) handleTrappedChest() {
 	m.Stats.ChestsOpened++
 	m.checkQuestProgress(QuestOpenChests, "", 1)
-	d20 := rng.Intn(20) + 1
+	d20 := m.randomSource().Intn(20) + 1
 
 	rogueBonus := 0
 	for _, h := range m.Party {
@@ -116,7 +121,7 @@ func (m *Model) handleTrappedChest() {
 		// Квест «Сапёрное дело»: успешное снятие ловушки
 		m.checkQuestProgress(QuestDisarmTraps, "", 1)
 
-		gold := int(float64(rng.Intn(25)+15) * m.goldMult())
+		gold := int(float64(m.randomSource().Intn(25)+15) * m.goldMult())
 		m.Gold += gold
 		m.Stats.TotalGoldEarned += gold
 		// Квест «Золотая лихорадка»: учёт золота из сундука
@@ -131,14 +136,14 @@ func (m *Model) handleTrappedChest() {
 			m.checkQuestProgress(QuestSecrets, "", 1)
 			m.checkAndAwardTitle(lh)
 		}
-		rareItem := generateItemForClass(targetClass, m.Floor+1)
+		rareItem := generateItemForClassWithRNG(m.randomSource(), targetClass, m.Floor+1)
 		m.addLog(goldStyle.Render(T(m.Lang, "dungeon.log.trapped_chest_success", gold, rareItem.DisplayName(m.Lang))))
 		m.equipOrBag(rareItem)
 	} else {
 		m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.trapped_chest_boom", d20)))
 		for _, h := range m.Party {
 			if !h.IsDead {
-				trapDmg := rng.Intn(12) + 10
+				trapDmg := m.randomSource().Intn(12) + 10
 				h.HP -= trapDmg
 				m.addStress(h, 25)
 				if h.HP <= 0 {
@@ -162,7 +167,7 @@ func (m *Model) handleRelicTile() {
 		newLevel = 3
 	}
 
-	newRelic := generateRelic(newLevel)
+	newRelic := generateRelicWithRNG(m.randomSource(), newLevel)
 
 	if m.Relic == nil || newRelic.Level > m.Relic.Level {
 		m.Relic = &newRelic
@@ -198,12 +203,12 @@ func (m *Model) handleLoreTile() {
 
 	var chosen LoreVolume
 	if len(poolUnseenBiome) > 0 {
-		chosen = poolUnseenBiome[rng.Intn(len(poolUnseenBiome))]
+		chosen = poolUnseenBiome[m.randomSource().Intn(len(poolUnseenBiome))]
 	} else if len(poolUnseenAny) > 0 {
-		chosen = poolUnseenAny[rng.Intn(len(poolUnseenAny))]
+		chosen = poolUnseenAny[m.randomSource().Intn(len(poolUnseenAny))]
 	} else if len(AllLoreVolumes) > 0 {
 		// Если вся литература уже изучена — перечитываем случайный фолиант
-		chosen = AllLoreVolumes[rng.Intn(len(AllLoreVolumes))]
+		chosen = AllLoreVolumes[m.randomSource().Intn(len(AllLoreVolumes))]
 	} else {
 		return
 	}

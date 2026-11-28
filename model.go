@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math/rand"
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
@@ -36,6 +37,8 @@ const (
 )
 
 type Model struct {
+	random *rand.Rand // Session-owned random stream; nil only for legacy test models.
+
 	Lang             Language
 	State            GameState
 	MenuCountdown    int
@@ -129,21 +132,30 @@ func initialModelWithLegacy(legacy TownLegacy) Model {
 
 // initialModelWith создаёт модель новой экспедиции; с чертежом отряд ведёт созданный игроком лидер.
 func initialModelWith(legacy TownLegacy, bp *HeroBlueprint, companions ...HeroBlueprint) Model {
+	return initialModelWithRNG(nil, legacy, bp, companions...)
+}
+
+func initialModelWithRNG(session *rand.Rand, legacy TownLegacy, bp *HeroBlueprint, companions ...HeroBlueprint) Model {
+	random := session
+	if random == nil {
+		random = rng
+	}
 	if legacy.UnlockedLore == nil {
 		legacy.UnlockedLore = NewUnlockedLoreStore()
 	}
 
-	heroes := buildStartingParty(legacy.SmithyLevel, bp, companions...)
+	heroes := buildStartingPartyWithRNG(random, legacy.SmithyLevel, bp, companions...)
 
-	activeRelic := generateRelic(1)
+	activeRelic := generateRelicWithRNG(random, 1)
 
 	m := Model{
+		random:           session,
 		Lang:             LangRU,
 		State:            StateMenu,
 		MenuCountdown:    menuCountdownStart,
 		Blueprint:        bp,
 		Companions:       sanitizeCompanions(bp, companions),
-		Town:             generateTown(),
+		Town:             generateTownWithRNG(random),
 		MaxFloor:         1,
 		Party:            heroes,
 		Bag:              []EquipItem{},
@@ -154,7 +166,7 @@ func initialModelWith(legacy TownLegacy, bp *HeroBlueprint, companions ...HeroBl
 		TownPhase:        TownPhaseSellLoot,
 		TownDialog:       "",
 		TownHistory:      []string{},
-		TownEst:          generateTownEstablishments(),
+		TownEst:          generateTownEstablishmentsWithRNG(random),
 		Combat:           nil,
 		Logs:             []string{},
 		AutoMode:         true,
@@ -164,7 +176,7 @@ func initialModelWith(legacy TownLegacy, bp *HeroBlueprint, companions ...HeroBl
 		LogScroll:        0,
 		CodexTab:         0,
 		RestartCountdown: 10,
-		CurrentQuest:     generateAutoQuest(1),
+		CurrentQuest:     generateAutoQuestWithRNG(random, 1),
 		Relic:            &activeRelic,
 		Legacy:           legacy,
 		Stats:            newStats(),
@@ -191,14 +203,14 @@ func (m *Model) relocalizeStart() {
 }
 
 func initialModel() Model {
-	return initialModelWithLegacy(TownLegacy{
+	return initialModelWithRNG(nil, TownLegacy{
 		TreasuryGold: 0,
 		SmithyLevel:  0,
 		TanneryLevel: 0,
 		ChurchLevel:  0,
 		TavernLevel:  0,
 		UnlockedLore: NewUnlockedLoreStore(),
-	})
+	}, nil)
 }
 
 func (m Model) Init() tea.Cmd {
@@ -224,7 +236,7 @@ func resetGameStatic(m Model) (Model, tea.Cmd) {
 	}
 	persistState(m.Lang, newLegacy, m.Tactics, m.Blueprint, m.Companions...)
 
-	fresh := initialModelWith(newLegacy, m.Blueprint, m.Companions...)
+	fresh := initialModelWithRNG(m.random, newLegacy, m.Blueprint, m.Companions...)
 	fresh.MenuGen = m.MenuGen + 1
 	fresh.Lang = m.Lang
 	fresh.Tactics = m.Tactics

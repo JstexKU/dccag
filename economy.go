@@ -228,7 +228,7 @@ func (m *Model) buyMissingOrBetterGear() {
 					m.Gold -= cost
 					globalDebugReport.GoldSpentBreakdown[spendGear] += cost
 
-					newItem := generateItemForClassSlot(h.Class, slot, m.Floor)
+					newItem := generateItemForClassSlotWithRNG(m.randomSource(), h.Class, slot, m.Floor)
 					h.SetItemInSlot(slot, &newItem)
 
 					hName := h.DisplayName(m.Lang)
@@ -244,7 +244,7 @@ func (m *Model) buyMissingOrBetterGear() {
 			// 2. Слот заполнен, но вещь слабая — плановый апгрейд при достатке казны
 			upgradeThreshold := 120 + (m.Floor * 25)
 			if m.Gold > upgradeThreshold {
-				shopOffer := generateItemForClassSlot(h.Class, slot, m.Floor+1)
+				shopOffer := generateItemForClassSlotWithRNG(m.randomSource(), h.Class, slot, m.Floor+1)
 				if shopOffer.TotalStat() > currItem.TotalStat()+3 && m.Gold >= shopOffer.Value {
 					m.Gold -= shopOffer.Value
 					globalDebugReport.GoldSpentBreakdown[spendGear] += shopOffer.Value

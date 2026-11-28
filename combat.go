@@ -23,7 +23,7 @@ func (m *Model) SelectTarget() *Hero {
 		return nil
 	}
 
-	r := rng.Intn(totalWeight)
+	r := m.randomSource().Intn(totalWeight)
 	curr := 0
 	for _, h := range candidates {
 		w := h.Role.AggroWeight
@@ -52,7 +52,7 @@ func (m *Model) ApplyDamage(target *Hero, rawDmg int) (actual *Hero, finalDmg in
 					mitigation = 0.60
 				}
 
-				if rng.Intn(100) < chance {
+				if m.randomSource().Intn(100) < chance {
 					mitigated := int(float64(rawDmg) * mitigation)
 					guard.HP -= mitigated
 					globalDebugReport.DamageGuarded += (rawDmg - mitigated)
@@ -71,7 +71,7 @@ func (m *Model) startCombat(pos Point, pack *MonsterPack) {
 	combat := &ActiveCombat{
 		Pos:          pos,
 		Pack:         pack,
-		HasBarrel:    rng.Intn(100) < 30,
+		HasBarrel:    m.randomSource().Intn(100) < 30,
 		FleeCooldown: 0,
 		Round:        1,
 	}
@@ -97,7 +97,7 @@ func (m *Model) startCombat(pos Point, pack *MonsterPack) {
 			h.IsStealthed = false
 			h.IsCharged = false
 			h.IsAura = false
-			initRoll := rng.Intn(20) + 1 + h.TotalSpeed() + relicSpeed + m.Legacy.TanneryLevel - speedPenalty - frost
+			initRoll := m.randomSource().Intn(20) + 1 + h.TotalSpeed() + relicSpeed + m.Legacy.TanneryLevel - speedPenalty - frost
 			combat.TurnQueue = append(combat.TurnQueue, TurnOrderEntry{
 				Type: CombatantHero, HeroRef: h, Initiative: initRoll,
 			})
@@ -106,7 +106,7 @@ func (m *Model) startCombat(pos Point, pack *MonsterPack) {
 
 	for _, mob := range pack.Members {
 		if !mob.IsDead {
-			initRoll := rng.Intn(20) + 1 + mob.Speed
+			initRoll := m.randomSource().Intn(20) + 1 + mob.Speed
 			combat.TurnQueue = append(combat.TurnQueue, TurnOrderEntry{
 				Type: CombatantMonster, MonsterRef: mob, Initiative: initRoll,
 			})
@@ -161,7 +161,7 @@ func (m *Model) onMonsterKilled(h *Hero, mob *Monster) {
 	// Награда и прогресс за уничтожение Мини-босса
 	if m.Combat.Pack.IsMiniBoss && mob.ID == 1 {
 		m.checkQuestProgress(QuestHuntMiniBoss, mob.Type, 1)
-		miniBossItem := generateItemForClass(h.Class, m.Floor+1)
+		miniBossItem := generateItemForClassWithRNG(m.randomSource(), h.Class, m.Floor+1)
 		miniBossItem.UpgradeLevel = 2
 		m.addLog(accentStyle.Render(T(m.Lang, "combat.log.miniboss_trophy", miniBossItem.DisplayName(m.Lang))))
 		m.equipOrBag(miniBossItem)
@@ -171,7 +171,7 @@ func (m *Model) onMonsterKilled(h *Hero, mob *Monster) {
 	if mob.Type == MobDragon {
 		h.Feats.BossKills++
 		m.checkQuestProgress(QuestHuntBoss, mob.Type, 1)
-		bossItem := generateItemForClass(h.Class, m.Floor+2)
+		bossItem := generateItemForClassWithRNG(m.randomSource(), h.Class, m.Floor+2)
 		bossItem.UpgradeLevel = 4
 		m.addLog(accentStyle.Render(T(m.Lang, "combat.log.boss_relic", bossItem.DisplayName(m.Lang))))
 		m.equipOrBag(bossItem)

@@ -115,7 +115,7 @@ func (m *Model) applyAffixOnHit(mob *Monster, victim *Hero, dealt int) {
 			return
 		}
 		// «Леденящая» броня даёт шанс устоять перед холодом
-		if n := victim.elementPieces(ElemFrost); n > 0 && rng.Intn(100) < frostResistPerPiece*n {
+		if n := victim.elementPieces(ElemFrost); n > 0 && m.randomSource().Intn(100) < frostResistPerPiece*n {
 			m.addLog(fountStyle.Render(T(m.Lang, "combat.log.resist_frost", victimName)))
 			return
 		}
@@ -152,7 +152,7 @@ func (m *Model) tickHeroStatuses(h *Hero) bool {
 
 	if h.ChilledTurns > 0 {
 		h.ChilledTurns--
-		if rng.Intn(100) < chillSkipChance {
+		if m.randomSource().Intn(100) < chillSkipChance {
 			m.addLog(fountStyle.Render(T(m.Lang, "combat.log.chilled_skip", name)))
 			return true
 		}
