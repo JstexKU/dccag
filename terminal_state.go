@@ -1,0 +1,32 @@
+package main
+
+// TerminalState contains presentation and input-navigation state, not the
+// expedition's rules, resources, or progress. It is embedded by value so a
+// Bubble Tea model update preserves the existing copy semantics.
+type TerminalState struct {
+	TermWidth         int
+	TermHeight        int
+	CameraPos         Point
+	StatsScroll       int
+	CharIndex         int
+	LogScroll         int
+	CodexTab          int
+	TacticsSel        int
+	LibraryState      LibraryState
+	Creator           CreatorState
+	MenuConfirmRemove bool
+}
+
+func newTerminalState() TerminalState {
+	return TerminalState{TermWidth: 120, TermHeight: 36}
+}
+
+// terminalStateForRestart retains the viewport size but resets transient
+// presentation state for the new expedition.
+func (s TerminalState) terminalStateForRestart(camera Point) TerminalState {
+	return TerminalState{
+		TermWidth: s.TermWidth,
+		TermHeight: s.TermHeight,
+		CameraPos: camera,
+	}
+}
