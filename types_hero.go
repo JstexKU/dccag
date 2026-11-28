@@ -1,5 +1,7 @@
 package main
 
+import "math/rand"
+
 // --- Расы и их свойства ---
 type RaceType string
 
@@ -85,11 +87,15 @@ func PreferredRacesForClass(class HeroClass) []RaceType {
 
 // PickRaceForClass выбирает расу: в 65% случаев профильную, в 35% — любую доступную
 func PickRaceForClass(class HeroClass) RaceType {
+	return PickRaceForClassWithRNG(rng, class)
+}
+
+func PickRaceForClassWithRNG(random *rand.Rand, class HeroClass) RaceType {
 	favored := PreferredRacesForClass(class)
-	if rng.Intn(100) < 65 && len(favored) > 0 {
-		return favored[rng.Intn(len(favored))]
+	if random.Intn(100) < 65 && len(favored) > 0 {
+		return favored[random.Intn(len(favored))]
 	}
-	return AllRaces[rng.Intn(len(AllRaces))]
+	return AllRaces[random.Intn(len(AllRaces))]
 }
 
 // --- Герои и Гендер ---
@@ -272,6 +278,10 @@ var HeroNames = []HeroNameDef{
 
 // getRandomHeroName выбирает имя под конкретную расу и пол
 func getRandomHeroName(race RaceType, gender Gender) HeroNameDef {
+	return getRandomHeroNameWithRNG(rng, race, gender)
+}
+
+func getRandomHeroNameWithRNG(random *rand.Rand, race RaceType, gender Gender) HeroNameDef {
 	var matched []HeroNameDef
 	for _, n := range HeroNames {
 		if n.Race == race && n.Gender == gender {
@@ -279,9 +289,9 @@ func getRandomHeroName(race RaceType, gender Gender) HeroNameDef {
 		}
 	}
 	if len(matched) > 0 {
-		return matched[rng.Intn(len(matched))]
+		return matched[random.Intn(len(matched))]
 	}
-	return HeroNames[rng.Intn(len(HeroNames))]
+	return HeroNames[random.Intn(len(HeroNames))]
 }
 
 // --- Классы героев (10 шт.) ---
