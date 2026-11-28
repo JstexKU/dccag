@@ -97,7 +97,7 @@ func (m *Model) applyAffixOnHit(mob *Monster, victim *Hero, dealt int) {
 
 	switch mob.Affix {
 	case AffixFire:
-		m.addLog(fireStyle.Render(T(m.Lang, "combat.log.affix_fire", mobName, victimName)))
+		m.addEvent(logFire, "combat.log.affix_fire", mobName, victimName)
 
 	case AffixPoison:
 		if !alive {
@@ -108,7 +108,7 @@ func (m *Model) applyAffixOnHit(mob *Monster, victim *Hero, dealt int) {
 		victim.PoisonDmg = poisonDamage(m.Floor)
 		stressBefore := victim.Stress
 		m.addStress(victim, poisonStressOnHit)
-		m.addLog(stressStyle.Render(T(m.Lang, "combat.log.affix_poison", mobName, victimName, max(0, victim.Stress-stressBefore))))
+		m.addEvent(logStress, "combat.log.affix_poison", mobName, victimName, max(0, victim.Stress-stressBefore))
 
 	case AffixFrost:
 		if !alive {
@@ -116,11 +116,11 @@ func (m *Model) applyAffixOnHit(mob *Monster, victim *Hero, dealt int) {
 		}
 		// «Леденящая» броня даёт шанс устоять перед холодом
 		if n := victim.elementPieces(ElemFrost); n > 0 && m.randomSource().Intn(100) < frostResistPerPiece*n {
-			m.addLog(fountStyle.Render(T(m.Lang, "combat.log.resist_frost", victimName)))
+			m.addEvent(logFount, "combat.log.resist_frost", victimName)
 			return
 		}
 		victim.ChilledTurns = chillTurns
-		m.addLog(fountStyle.Render(T(m.Lang, "combat.log.affix_frost", mobName, victimName)))
+		m.addEvent(logFount, "combat.log.affix_frost", mobName, victimName)
 
 	case AffixVampiric:
 		heal := dealt * vampiricHealPct / 100
@@ -128,7 +128,7 @@ func (m *Model) applyAffixOnHit(mob *Monster, victim *Hero, dealt int) {
 			before := mob.HP
 			mob.HP = min(mob.MaxHP, mob.HP+heal)
 			if healed := mob.HP - before; healed > 0 {
-				m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.affix_vampiric", mobName, victimName, healed)))
+				m.addEvent(logDanger, "combat.log.affix_vampiric", mobName, victimName, healed)
 			}
 		}
 	}
@@ -143,7 +143,7 @@ func (m *Model) tickHeroStatuses(h *Hero) bool {
 		h.PoisonTurns--
 		if dmg := min(h.PoisonDmg, h.HP-1); dmg > 0 {
 			h.HP -= dmg
-			m.addLog(stressStyle.Render(T(m.Lang, "combat.log.poison_tick", name, dmg)))
+			m.addEvent(logStress, "combat.log.poison_tick", name, dmg)
 		}
 		if h.PoisonTurns == 0 {
 			h.PoisonDmg = 0
@@ -153,7 +153,7 @@ func (m *Model) tickHeroStatuses(h *Hero) bool {
 	if h.ChilledTurns > 0 {
 		h.ChilledTurns--
 		if m.randomSource().Intn(100) < chillSkipChance {
-			m.addLog(fountStyle.Render(T(m.Lang, "combat.log.chilled_skip", name)))
+			m.addEvent(logFount, "combat.log.chilled_skip", name)
 			return true
 		}
 	}
@@ -203,9 +203,9 @@ func (m *Model) announceAffixes(pack *MonsterPack, frost int) {
 		names = append(names, T(m.Lang, affixTitleKey(mob.Affix)))
 	}
 	if len(names) > 0 {
-		m.addLog(accentStyle.Render(T(m.Lang, "combat.log.affixes", strings.Join(names, ", "))))
+		m.addEvent(logAccent, "combat.log.affixes", strings.Join(names, ", "))
 	}
 	if frost > 0 {
-		m.addLog(fountStyle.Render(T(m.Lang, "combat.log.frost_aura", frost)))
+		m.addEvent(logFount, "combat.log.frost_aura", frost)
 	}
 }
