@@ -19,7 +19,7 @@ const (
 )
 
 func (m *Model) pickEventKind() eventKind {
-	roll := rng.Intn(100)
+	roll := m.randomSource().Intn(100)
 	switch {
 	case roll < 28:
 		return eventCampfire
@@ -126,8 +126,8 @@ func (m *Model) eventIdol() {
 	}
 	name := h.DisplayName(m.Lang)
 
-	if rng.Intn(100) < 65 {
-		atk := 2 + rng.Intn(2)
+	if m.randomSource().Intn(100) < 65 {
+		atk := 2 + m.randomSource().Intn(2)
 		const stress = 15
 		h.BaseAtk += atk
 		m.addStress(h, stress)
@@ -164,7 +164,7 @@ func (m *Model) eventVault() {
 
 	switch {
 	case opener != nil:
-		gold := int(float64(40+m.Floor*6+rng.Intn(20)) * m.goldMult())
+		gold := int(float64(40+m.Floor*6+m.randomSource().Intn(20)) * m.goldMult())
 		m.Gold += gold
 		m.Stats.TotalGoldEarned += gold
 		opener.AddTreasure()
@@ -175,7 +175,7 @@ func (m *Model) eventVault() {
 		if lh := m.getRandomLivingHero(); lh != nil {
 			lootClass = lh.Class
 		}
-		item := generateItemForClass(lootClass, m.Floor+1)
+		item := generateItemForClassWithRNG(m.randomSource(), lootClass, m.Floor+1)
 		m.addLog(goldStyle.Render(T(m.Lang, "event.vault_pick", opener.DisplayName(m.Lang), gold, item.DisplayName(m.Lang))))
 		m.equipOrBag(item)
 
@@ -196,5 +196,5 @@ func (m *Model) eventVault() {
 
 func (m *Model) eventAmbush(pos Point) {
 	m.addLog(dangerStyle.Render(T(m.Lang, "event.ambush")))
-	m.startCombat(pos, spawnMonsterPack(false, m.Floor))
+	m.startCombat(pos, spawnMonsterPackWithRNG(m.randomSource(), false, m.Floor))
 }
