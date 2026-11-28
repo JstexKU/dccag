@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/mattn/go-runewidth"
 )
 
 func (m Model) renderLibraryScreen(viewW, viewH int) string {
@@ -179,7 +178,7 @@ func wordWrap(text string, limit int) []string {
 	curr := words[0]
 
 	for _, w := range words[1:] {
-		if runewidth.StringWidth(curr)+1+runewidth.StringWidth(w) <= limit {
+		if terminalCellWidth(curr)+1+terminalCellWidth(w) <= limit {
 			curr += " " + w
 		} else {
 			lines = append(lines, curr)

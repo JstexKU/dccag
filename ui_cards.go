@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/mattn/go-runewidth"
 )
 
 var heroCardDowned = classicStyles.HeroDowned
@@ -227,8 +226,8 @@ func renderCompactHeroCard(h *Hero, textWidth int, m Model) string {
 	}
 	statText := fmt.Sprintf("A:%s D:%s", atkStr, defStr)
 
-	leftW := runewidth.StringWidth(leftBlock)
-	statW := runewidth.StringWidth(statText)
+	leftW := terminalCellWidth(leftBlock)
+	statW := terminalCellWidth(statText)
 	gapW := textWidth - leftW - statW
 	if gapW < 1 {
 		gapW = 1
@@ -318,7 +317,7 @@ func renderEquipLineThemed(icon string, it *EquipItem, innerWidth int, lang Lang
 	}
 	const iconW = 2
 	statVal := fmt.Sprintf("%d", it.TotalStat())
-	statW := runewidth.StringWidth(statVal)
+	statW := terminalCellWidth(statVal)
 	maxNameLen := innerWidth - iconW - statW - 2
 	if maxNameLen < 3 {
 		maxNameLen = 3
