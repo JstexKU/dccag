@@ -24,6 +24,7 @@ type DebugReportData struct {
 	DeathsByFloor      map[int]int        `json:"deaths_by_floor"`
 	FleeAttempts       int                `json:"flee_attempts"`
 	FleeSuccesses      int                `json:"flee_successes"`
+	EmergencyRetreats int `json:"emergency_retreats"`
 	DamageGuarded      int                `json:"damage_guarded_by_tanks"`
 	EnrageProcs        int                `json:"enrage_triggered_count"`
 	AverageAtk         map[string]float64 `json:"average_atk"`
@@ -43,14 +44,27 @@ func (m *Model) accumulateDebugReport() {
 	m.RunCounted = true
 
 	globalDebugReport.TotalRuns++
-	if m.Floor > globalDebugReport.MaxFloorReached {
-		globalDebugReport.MaxFloorReached = m.Floor
-	}
+	globalDebugReport.MaxFloorReached = max(globalDebugReport.MaxFloorReached, max(m.MaxFloor, m.Floor))
 
-	globalDebugReport.TotalGoldSpent += (m.Stats.TotalGoldEarned - m.Gold)
+	for category, amount := range m.Stats.GoldSpentBreakdown {
+		globalDebugReport.GoldSpentBreakdown[category] += amount
+		globalDebugReport.TotalGoldSpent += amount
+	}
+	globalDebugReport.FleeAttempts += m.Stats.FleeAttempts
+	globalDebugReport.FleeSuccesses += m.Stats.FleeSuccesses
+	globalDebugReport.EmergencyRetreats += m.Stats.EmergencyRetreats
+	globalDebugReport.DamageGuarded += m.Stats.DamageGuarded
+	globalDebugReport.EnrageProcs += m.Stats.EnrageProcs
 
 	for _, fallen := range m.Stats.FallenHeroes {
-		globalDebugReport.DeathCauses[fallen.Cause]++
+		if fallen.Revived {
+			continue
+		}
+		cause := fallen.CauseCode
+		if cause == "" {
+			cause = "unknown"
+		}
+		globalDebugReport.DeathCauses[cause]++
 		globalDebugReport.ClassDeaths[string(fallen.Class)]++
 		globalDebugReport.DeathsByFloor[fallen.Floor]++
 	}
@@ -69,11 +83,31 @@ func saveDebugReportToFile() {
 	if !*debugReportFlag {
 		return
 	}
-	fileData, err := json.MarshalIndent(globalDebugReport, "", "  ")
-	if err == nil {
-		_ = os.WriteFile("dccag_report.json", fileData, 0o644)
-		fmt.Println("\n[DEBUG] Telemetry report saved to: dccag_report.json")
+	const path = "dccag_report.json"
+	if err := writeDebugReport(path, globalDebugReport); err != nil {
+		fmt.Fprintf(os.Stderr, "[DEBUG] Cannot save telemetry report: %v\n", err)
+		return
 	}
+	fmt.Println("\n[DEBUG] Telemetry report saved to: " + path)
+}
+
+func writeDebugReport(path string, report DebugReportData) error {
+	raw, err := json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		return err
+	}
+	return replaceSaveFile(path, raw)
+}
+
+// recordSpend records gross gold outflow for this expedition.
+func (m *Model) recordSpend(category string, amount int) {
+	if amount <= 0 {
+		return
+	}
+	if m.Stats.GoldSpentBreakdown == nil {
+		m.Stats.GoldSpentBreakdown = make(map[string]int)
+	}
+	m.Stats.GoldSpentBreakdown[category] += amount
 }
 
 // Категории трат золота в отчёте телеметрии. Значения — стабильные идентификаторы,
@@ -89,4 +123,6 @@ const (
 	spendTannery    = "spend.tannery"
 	spendBags       = "spend.bags"
 	spendAlchemy    = "spend.alchemy"
+	spendRetreat = "spend.retreat_penalty"
+	spendMerchant = "spend.event_merchant"
 )
