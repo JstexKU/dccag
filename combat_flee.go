@@ -88,7 +88,7 @@ func (m *Model) attemptFlee() {
 	globalDebugReport.FleeAttempts++
 	chance := m.fleeChance()
 
-	roll := rng.Intn(100)
+	roll := m.randomSource().Intn(100)
 	if roll < chance {
 		globalDebugReport.FleeSuccesses++
 		m.addLog(healStyle.Render(T(m.Lang, "combat.log.flee_success")))
@@ -127,7 +127,7 @@ func (m *Model) attemptFlee() {
 				if i < carryCapacity || hero.IsLeader {
 					// Проверка 80% / 20%: донесут ли тяжелораненого бойца сквозь хаос отступления.
 					// Лидера не бросают: его доносят всегда.
-					if hero.IsLeader || rng.Intn(100) < 80 {
+					if hero.IsLeader || m.randomSource().Intn(100) < 80 {
 						hero.HP = 0
 						hero.IsDowned = true // Тело спасено, ждет помощи в Храме
 						rescuedCount++
