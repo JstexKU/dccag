@@ -1,9 +1,5 @@
 package main
 
-import (
-	"github.com/charmbracelet/lipgloss"
-)
-
 // ============================================================
 // ТАБЛИЦА БИОМОВ
 // ============================================================
@@ -39,8 +35,8 @@ type MiniBossTemplate struct {
 // BiomeConfig — внешний вид биома.
 type BiomeConfig struct {
 	Name         BiomeType
-	WallColor    lipgloss.Color
-	FloorColor   lipgloss.Color
+	WallColor    string
+	FloorColor   string
 	FloorRune    rune
 	EnvHazardKey string
 }
