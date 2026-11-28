@@ -132,37 +132,37 @@ func (m *Model) ExecuteAlchemistOffer(offer AlchemistOffer) bool {
 			h.MP += 5
 			h.BaseAtk += 1
 			h.BaseDef += 1
-			m.addLog(accentStyle.Render(T(m.Lang, "town.log.mut_chimera", hName, verbApplied, T(m.Lang, "mut.chimera.name"), offer.Cost)))
+			m.addEvent(logAccent, "town.log.mut_chimera", hName, verbApplied, T(m.Lang, "mut.chimera.name"), offer.Cost)
 		case MutFury:
 			h.Mutations.FuryCount++
 			h.BaseAtk += 3
 			h.MaxHP += 2
 			h.HP += 2
-			m.addLog(fireStyle.Render(T(m.Lang, "town.log.mut_fury", hName, verbApplied, T(m.Lang, "mut.fury.name"), offer.Cost)))
+			m.addEvent(logFire, "town.log.mut_fury", hName, verbApplied, T(m.Lang, "mut.fury.name"), offer.Cost)
 		case MutTitan:
 			h.Mutations.TitanCount++
 			h.MaxHP += 20
 			h.HP += 20
-			m.addLog(healStyle.Render(T(m.Lang, "town.log.mut_titan", hName, verbApplied, T(m.Lang, "mut.titan.name"), offer.Cost)))
+			m.addEvent(logHeal, "town.log.mut_titan", hName, verbApplied, T(m.Lang, "mut.titan.name"), offer.Cost)
 		case MutAether:
 			h.Mutations.AetherCount++
 			h.MaxMP += 14
 			h.MP += 14
 			h.BaseAtk += 1
-			m.addLog(fountStyle.Render(T(m.Lang, "town.log.mut_aether", hName, verbApplied, T(m.Lang, "mut.aether.name"), offer.Cost)))
+			m.addEvent(logFount, "town.log.mut_aether", hName, verbApplied, T(m.Lang, "mut.aether.name"), offer.Cost)
 		case MutBastion:
 			h.Mutations.BastionCount++
 			h.BaseDef += 2
 			h.MaxHP += 6
 			h.HP += 6
-			m.addLog(healStyle.Render(T(m.Lang, "town.log.mut_bastion", hName, verbApplied, T(m.Lang, "mut.bastion.name"), offer.Cost)))
+			m.addEvent(logHeal, "town.log.mut_bastion", hName, verbApplied, T(m.Lang, "mut.bastion.name"), offer.Cost)
 		}
 		return true
 	}
 
 	if offer.Type == AlchemistActionElixir {
 		h.ExpElixirPct = offer.ExpPct
-		m.addLog(potionStyle.Render(T(m.Lang, "town.log.elixir_drunk", h.DisplayName(m.Lang), offer.ExpPct, offer.Cost)))
+		m.addEvent(logPotion, "town.log.elixir_drunk", h.DisplayName(m.Lang), offer.ExpPct, offer.Cost)
 		m.logTownAction("📚", T(m.Lang, m.TownEst.AlchemistKey), T(m.Lang, "town.log.elixir_hist", offer.ExpPct, offer.Cost))
 		return true
 	}
