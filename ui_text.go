@@ -95,6 +95,22 @@ func truncateStyledLine(s string, width int) string {
 	return ansi.Truncate(s, width, "…")
 }
 
+// truncateStyledLeft keeps a visible suffix with a leading ellipsis.
+// As with truncateStyledLine, input is complete balanced UI text.
+func truncateStyledLeft(s string, width int) string {
+	if width <= 0 {
+		return ""
+	}
+	w := terminalCellWidth(s)
+	if w <= width {
+		return s
+	}
+	if width == 1 {
+		return "…"
+	}
+	return ansi.TruncateLeft(s, w-width+1, "…")
+}
+
 func shortenItemName(name string, maxLen int) string {
 	return truncateStyledLine(name, maxLen)
 }

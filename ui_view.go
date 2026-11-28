@@ -391,7 +391,7 @@ func (m Model) renderLogBox(innerW, boxH int) string {
 	for i := 0; i < contentH; i++ {
 		curIdx := startIdx + i
 		if curIdx < endIdx && curIdx < totalLogs {
-			logContent.WriteString(fmt.Sprintf("> %s\n", renderShortLogEntry(m.Logs[curIdx], innerW, m.themeStyles())))
+			logContent.WriteString(fmt.Sprintf("> %s\n", renderShortLogEntry(m.Logs[curIdx], max(0, innerW-terminalCellWidth("> ")), m.themeStyles())))
 		} else {
 			logContent.WriteString("\n")
 		}
