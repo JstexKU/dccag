@@ -1,0 +1,35 @@
+name: UI rendering benchmarks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ui_view_benchmark_test.go'
+      - 'ui_view_dark_benchmark_test.go'
+      - '.github/workflows/ui-benchmark.yml'
+      - 'scripts/benchmark-ui.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Compare baseline and current rendering
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Benchmark on the same runner
+        run: bash scripts/benchmark-ui.sh "$RUNNER_TEMP/dccag-ui-benchmark"
+      - name: Upload benchmark reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-render-benchmarks
+          path: ${{ runner.temp }}/dccag-ui-benchmark/*.txt
