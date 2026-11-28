@@ -58,7 +58,7 @@ The game is keyboard-driven. The on-screen hints show the controls available in 
 | `F` | Attempt to flee from combat |
 | `←` / `→` | Select an enemy target in manual combat |
 
-In manual mode, the Capital still runs automatically; direct movement and combat control apply to the dungeon.
+In manual mode, the player also moves through the Capital and chooses actions inside its buildings. Enter a building by walking through its door; use Esc to leave its service screen. In the dungeon, C starts a camp (when safe and off cooldown), X returns to town from an exit tile, and P opens the potion menu during a hero's turn. Use arrow keys to choose the recipient and 1–9 to select a potion. In paused autopilot mode, N advances a single step.
 
 ## Run
 
@@ -81,13 +81,25 @@ You can also run it directly without creating a binary:
 go run .
 ```
 
+For a reproducible fresh run, use the same game version, seed and tactics and disable profile loading:
+
+```bash
+./dccag -seed 42 -no-save
+```
+
+### Release binaries
+
+The [Releases page](https://github.com/JstexKU/dccag/releases) provides Linux (amd64, arm64), Windows (amd64) and macOS (amd64, arm64) binaries. Download the appropriate binary and verify it against the accompanying `sha256sums.txt` (for example, with `sha256sum -c --ignore-missing sha256sums.txt` on Linux). On Linux or macOS, make the downloaded binary executable before running it.
+
+Pull requests and manual workflow runs build the five targets, verify the Linux amd64 executable's version and help output, and package a checksum-verified artifact without publishing a release. Only a tag push can publish a release, after the Go CI gate and all release builds pass. The published binary's version is injected from the tag.
+
 ## Command-line options
 
 | Option | Description |
 | --- | --- |
 | `-version` | Print the game version and exit |
 | `-manual` | Start in manual control mode |
-| `-seed <number>` | Use a specific random seed for a reproducible run |
+| `-seed <number>` | Use a specific nonzero seed for a reproducible run; 0 chooses a random seed |
 | `-no-save` | Disable reading and writing the optional save file |
 | `-reset-save` | Remove the save file and exit |
 | `-report` | Write an expedition telemetry report to `dccag_report.json` on exit |
@@ -117,7 +129,16 @@ The current project is a single Go package with explicit internal boundaries:
 - `TerminalState` groups presentation state. The shared model still contains gameplay and UI state; this is not yet a separately importable engine package.
 - `architecture_test.go` checks the designated core files for direct Charmbracelet imports and references to the terminal style globals. Shared model methods, character creator code, localized presentation data and town service state remain potential areas for further decoupling.
 
-Run `go test ./...` to check these boundaries alongside the gameplay and replay tests.
+Run these checks locally before opening a pull request:
+
+```bash
+go vet ./...
+go test -count=1 ./...
+go test -race -count=1 ./...
+go test -run '^$' -bench '^BenchmarkDungeonBFS$' -benchmem
+```
+
+The committed replay baseline `testdata/replay_golden.txt` is read-only during testing. Missing, unreadable or different baselines fail the test. Review candidate output and update the file explicitly only for an intentional, verified gameplay change.
 
 ## Project
 
