@@ -84,7 +84,7 @@ func goSources(t *testing.T) map[string]string {
 	return out
 }
 
-var literalKeyCall = regexp.MustCompile(`\bT\(\s*[\w.]+\s*,\s*"([\w.]+)"\s*[,)]`)
+var literalKeyCall = regexp.MustCompile(`\b(?:T|addEvent)\(\s*[\w.]+\s*,\s*"([\w.]+)"\s*[,)]`)
 
 // Любой ключ, который код запрашивает литералом, обязан существовать во всех словарях.
 func TestUsedKeysExist(t *testing.T) {
