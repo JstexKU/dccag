@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.5.0] - Pending release
+
 ### Added
 - Automated Go CI with vet, coverage, race detection, replay checks and navigation benchmarks; releases require the CI gate.
 - Pull-request release build matrix for five targets, version injection, native Linux CLI smoke checks and checksum-verified release artifacts.
