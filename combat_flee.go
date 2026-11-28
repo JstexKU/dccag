@@ -33,7 +33,7 @@ func (m *Model) forceRetreatToTown(reason RetreatReason) {
 	}
 	m.logTownAction("🏃", T(m.Lang, "town.market"), T(m.Lang, "town.log.retreat_penalty", goldPenalty, T(m.Lang, reasonKey)))
 
-	m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.emergency_retreat", goldPenalty)))
+	m.addEvent(logDanger, "combat.log.emergency_retreat", goldPenalty)
 
 	m.Combat = nil
 	m.enterTown(reason)
@@ -92,7 +92,7 @@ func (m *Model) attemptFlee() {
 	roll := m.randomSource().Intn(100)
 	if roll < chance {
 		m.Stats.FleeSuccesses++
-		m.addLog(healStyle.Render(T(m.Lang, "combat.log.flee_success")))
+		m.addEvent(logHeal, "combat.log.flee_success")
 
 		var survivors []*Hero
 		var downed []*Hero
@@ -139,7 +139,7 @@ func (m *Model) attemptFlee() {
 						hero.DeathCauseCode = "combat.log.evac_failed"
 						hero.CauseOfDeath = T(m.Lang, "combat.log.evac_failed")
 						m.recordFallenHero(hero)
-						m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.evac_drop", hero.DisplayName(m.Lang))))
+						m.addEvent(logDanger, "combat.log.evac_drop", hero.DisplayName(m.Lang))
 					}
 				} else {
 					// Не хватило свободных рук
@@ -152,19 +152,19 @@ func (m *Model) attemptFlee() {
 			}
 
 			if rescuedCount > 0 {
-				m.addLog(altarStyle.Render(T(m.Lang, "combat.log.evacuation", rescuedCount)))
+				m.addEvent(logAltar, "combat.log.evacuation", rescuedCount)
 			}
 			if len(downed) > rescuedCount {
-				m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.left_behind", len(downed)-rescuedCount)))
+				m.addEvent(logDanger, "combat.log.left_behind", len(downed)-rescuedCount)
 			}
 		}
 
 		m.Combat = nil
 		m.enterTown(RetreatLowHP)
 		m.TownDialog = T(m.Lang, "combat.log.retreat_dialog")
-		m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.retreat_town")))
+		m.addEvent(logDanger, "combat.log.retreat_town")
 	} else {
-		m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.flee_fail")))
+		m.addEvent(logDanger, "combat.log.flee_fail")
 
 		for _, h := range m.Party {
 			if !h.IsDead && !h.IsDowned {
@@ -187,7 +187,7 @@ func (m *Model) attemptFlee() {
 					h.DeathCauseCode = "combat.log.death_flee"
 					h.CauseOfDeath = T(m.Lang, "combat.log.death_flee")
 					verb := TVerb(m.Lang, h.Gender, "fell_unconscious")
-					m.addLog(dangerStyle.Render(T(m.Lang, "combat.log.hero_downed", h.DisplayName(m.Lang), verb, T(m.Lang, "combat.log.flee_pursuit"))))
+					m.addEvent(logDanger, "combat.log.hero_downed", h.DisplayName(m.Lang), verb, T(m.Lang, "combat.log.flee_pursuit"))
 					m.onLeaderDowned(h)
 				}
 			}
