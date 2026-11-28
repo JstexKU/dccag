@@ -76,7 +76,7 @@ func (m *Model) eventCampfire() {
 			h.Affliction = AfflictionNone
 		}
 	}
-	m.addLog(fountStyle.Render(T(m.Lang, "event.campfire", stressRelief)))
+	m.addEvent(logFount, "event.campfire", stressRelief)
 }
 
 func (m *Model) eventMerchant() {
@@ -90,7 +90,7 @@ func (m *Model) eventMerchant() {
 		}
 	}
 	if buyer == nil {
-		m.addLog(subtleStyle.Render(T(m.Lang, "event.merchant_poor")))
+		m.addEvent(logSubtle, "event.merchant_poor")
 		return
 	}
 
@@ -106,19 +106,19 @@ func (m *Model) eventMerchant() {
 	potion := createPotion(pType, SizeMedium, m.Floor)
 	price := potion.Cost * 3 / 4
 	if m.Gold < price {
-		m.addLog(subtleStyle.Render(T(m.Lang, "event.merchant_poor")))
+		m.addEvent(logSubtle, "event.merchant_poor")
 		return
 	}
 
 	m.Gold -= price
 	m.recordSpend(spendMerchant, price)
 	buyer.Potions = append(buyer.Potions, &potion)
-	m.addLog(potionStyle.Render(T(m.Lang, "event.merchant_buy", getPotionName(potion, m.Lang), price, buyer.DisplayName(m.Lang))))
+	m.addEvent(logPotion, "event.merchant_buy", getPotionName(potion, m.Lang), price, buyer.DisplayName(m.Lang))
 }
 
 func (m *Model) eventIdol() {
 	if !m.Tactics.GambleEvents {
-		m.addLog(subtleStyle.Render(T(m.Lang, "event.idol_refuse")))
+		m.addEvent(logSubtle, "event.idol_refuse")
 		return
 	}
 	h := m.getRandomLivingHero()
@@ -132,7 +132,7 @@ func (m *Model) eventIdol() {
 		const stress = 15
 		h.BaseAtk += atk
 		m.addStress(h, stress)
-		m.addLog(altarStyle.Render(T(m.Lang, "event.idol_boon", name, atk, stress)))
+		m.addEvent(logAltar, "event.idol_boon", name, atk, stress)
 		return
 	}
 
@@ -141,7 +141,7 @@ func (m *Model) eventIdol() {
 	h.HP -= dmg
 	h.Feats.DamageTaken += dmg
 	const curseStress = 35
-	m.addLog(dangerStyle.Render(T(m.Lang, "event.idol_curse", name, dmg, curseStress)))
+	m.addEvent(logDanger, "event.idol_curse", name, dmg, curseStress)
 	m.addStress(h, curseStress)
 }
 
@@ -177,7 +177,7 @@ func (m *Model) eventVault() {
 			lootClass = lh.Class
 		}
 		item := generateItemForClassWithRNG(m.randomSource(), lootClass, m.Floor+1)
-		m.addLog(goldStyle.Render(T(m.Lang, "event.vault_pick", opener.DisplayName(m.Lang), gold, item.DisplayName(m.Lang))))
+		m.addEvent(logGold, "event.vault_pick", opener.DisplayName(m.Lang), gold, item.DisplayName(m.Lang))
 		m.equipOrBag(item)
 
 	case brute != nil:
@@ -188,14 +188,14 @@ func (m *Model) eventVault() {
 		gold := int(float64(20+m.Floor*4) * m.goldMult())
 		m.Gold += gold
 		m.Stats.TotalGoldEarned += gold
-		m.addLog(goldStyle.Render(T(m.Lang, "event.vault_smash", brute.DisplayName(m.Lang), gold, dmg)))
+		m.addEvent(logGold, "event.vault_smash", brute.DisplayName(m.Lang), gold, dmg)
 
 	default:
-		m.addLog(subtleStyle.Render(T(m.Lang, "event.vault_locked")))
+		m.addEvent(logSubtle, "event.vault_locked")
 	}
 }
 
 func (m *Model) eventAmbush(pos Point) {
-	m.addLog(dangerStyle.Render(T(m.Lang, "event.ambush")))
+	m.addEvent(logDanger, "event.ambush")
 	m.startCombat(pos, spawnMonsterPackWithRNG(m.randomSource(), false, m.Floor))
 }
