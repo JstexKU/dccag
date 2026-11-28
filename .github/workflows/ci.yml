@@ -27,6 +27,48 @@ jobs:
         run: go vet ./...
       - name: Test with coverage
         run: go test -count=1 -timeout=20m -coverprofile=coverage.out ./...
+      - name: Navigation benchmarks
+        run: go test -run '^        run: go tool cover -func=coverage.out
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: go-coverage
+          path: coverage.out
+
+  race:
+    name: Go race detector
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Race tests
+        env:
+          CGO_ENABLED: 1
+        run: go test -race -count=1 -timeout=35m ./...
+ -bench '^BenchmarkDungeonBFS        run: go tool cover -func=coverage.out
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: go-coverage
+          path: coverage.out
+
+  race:
+    name: Go race detector
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Race tests
+        env:
+          CGO_ENABLED: 1
+        run: go test -race -count=1 -timeout=35m ./...
+ -benchmem -benchtime=300ms -count=3 ./...
       - name: Coverage summary
         run: go tool cover -func=coverage.out
       - name: Upload coverage
