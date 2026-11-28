@@ -94,13 +94,13 @@ func (m Model) heroIndex(h *Hero) int {
 func (m Model) charStatusTag(h *Hero) string {
 	switch {
 	case h.LostInAbyss:
-		return dangerStyle.Render("[" + T(m.Lang, "char.lost") + "]")
+		return m.themeStyles().Danger.Render("[" + T(m.Lang, "char.lost") + "]")
 	case h.IsDead:
-		return dangerStyle.Render("[" + T(m.Lang, "ui.dead") + "]")
+		return m.themeStyles().Danger.Render("[" + T(m.Lang, "ui.dead") + "]")
 	case h.IsDowned:
-		return stressStyle.Render("[" + T(m.Lang, "char.downed") + "]")
+		return m.themeStyles().Stress.Render("[" + T(m.Lang, "char.downed") + "]")
 	}
-	return healStyle.Render("[" + T(m.Lang, "ui.alive") + "]")
+	return m.themeStyles().Heal.Render("[" + T(m.Lang, "ui.alive") + "]")
 }
 
 // charRacePerks — особенности расы героя.
@@ -159,7 +159,7 @@ func (m Model) charRacePerks(r RaceType) []string {
 func (m Model) charItemLines(slot EquipSlot, it *EquipItem) []string {
 	slotName := T(m.Lang, "slot."+string(slot))
 	if it == nil {
-		return []string{fmt.Sprintf(" • %s %s", padRight(slotName+":", 9), subtleStyle.Render(T(m.Lang, "char.empty_slot")))}
+		return []string{fmt.Sprintf(" • %s %s", padRight(slotName+":", 9), m.themeStyles().Subtle.Render(T(m.Lang, "char.empty_slot")))}
 	}
 
 	statLabel := T(m.Lang, "ui.def_short")
@@ -167,7 +167,7 @@ func (m Model) charItemLines(slot EquipSlot, it *EquipItem) []string {
 		statLabel = T(m.Lang, "ui.atk_short")
 	}
 	out := []string{fmt.Sprintf(" • %s %s (%s %d)", padRight(slotName+":", 9),
-		goldStyle.Render(it.DisplayName(m.Lang)), statLabel, it.TotalStat())}
+		m.themeStyles().Gold.Render(it.DisplayName(m.Lang)), statLabel, it.TotalStat())}
 
 	var parts []string
 	if it.BonusHP > 0 {
@@ -204,17 +204,18 @@ func (m Model) charItemLines(slot EquipSlot, it *EquipItem) []string {
 		parts = append(parts, enchantLabel(m.Lang, it.Enchant.Kind)+" "+fmt.Sprint(it.Enchant.Level))
 	}
 	if len(parts) > 0 {
-		out = append(out, "     "+subtleStyle.Render(strings.Join(parts, " | ")))
+		out = append(out, "     "+m.themeStyles().Subtle.Render(strings.Join(parts, " | ")))
 	}
 	return out
 }
 
 // charSheetLines — все строки карточки героя (без прокрутки и рамки).
 func (m Model) charSheetLines(h *Hero) []string {
+	styles := m.themeStyles()
 	var out []string
 	line := func(s string) { out = append(out, s) }
 	section := func(key string) {
-		out = append(out, "", lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("214")).Render("── "+T(m.Lang, key)+" ──"))
+		out = append(out, "", m.themeStyles().Gold.Render("── "+T(m.Lang, key)+" ──"))
 	}
 	label := func(key string) string { return padRight(T(m.Lang, key), charLabelW) }
 	indent := strings.Repeat(" ", charLabelW)
@@ -229,32 +230,32 @@ func (m Model) charSheetLines(h *Hero) []string {
 
 	// --- Состояние: здоровье, мана, стресс, опыт
 	section("char.sec.vitals")
-	line(label("char.hp") + renderBar(h.HP, h.MaxHP, charBarWidth, "46", "238") + fmt.Sprintf(" %d/%d", h.HP, h.MaxHP))
+	line(label("char.hp") + renderBar(h.HP, h.MaxHP, charBarWidth, styles.SheetHPColor, styles.BarEmpty) + fmt.Sprintf(" %d/%d", h.HP, h.MaxHP))
 	if h.MaxMP > 0 {
-		line(label("char.mp") + renderBar(h.MP, h.MaxMP, charBarWidth, "39", "238") + fmt.Sprintf(" %d/%d", h.MP, h.MaxMP))
+		line(label("char.mp") + renderBar(h.MP, h.MaxMP, charBarWidth, styles.MPColor, styles.BarEmpty) + fmt.Sprintf(" %d/%d", h.MP, h.MaxMP))
 	}
-	stressColor := lipgloss.Color("214")
+	stressColor := styles.SheetStressColor
 	if h.Stress >= 70 {
-		stressColor = lipgloss.Color("196")
+		stressColor = styles.DangerColor
 	}
 	affliction := h.Affliction
 	if affliction == "" {
 		affliction = AfflictionNone
 	}
-	line(label("char.stress") + renderBar(h.Stress, 100, charBarWidth, stressColor, "238") +
+	line(label("char.stress") + renderBar(h.Stress, 100, charBarWidth, stressColor, styles.BarEmpty) +
 		fmt.Sprintf(" %d  (%s)", h.Stress, T(m.Lang, "affliction."+string(affliction))))
 
 	need := max(1, h.NextLevelExp())
-	line(label("char.exp") + renderBar(h.Exp, need, charBarWidth, "177", "238") +
+	line(label("char.exp") + renderBar(h.Exp, need, charBarWidth, styles.ExperienceColor, styles.BarEmpty) +
 		fmt.Sprintf(" %d/%d (%d%%)", h.Exp, need, h.Exp*100/need))
-	line(indent + subtleStyle.Render(T(m.Lang, "char.exp_left", h.Level+1, max(0, need-h.Exp))))
+	line(indent + m.themeStyles().Subtle.Render(T(m.Lang, "char.exp_left", h.Level+1, max(0, need-h.Exp))))
 
 	if h.ExpElixirPct > 0 {
-		line(indent + accentStyle.Render(T(m.Lang, "char.elixir_active", h.ExpElixirPct)))
+		line(indent + m.themeStyles().Accent.Render(T(m.Lang, "char.elixir_active", h.ExpElixirPct)))
 	} else if idx := m.heroIndex(h); idx >= 0 && !h.IsDead && !h.LostInAbyss {
 		if offer := m.elixirOffer(idx, h); offer.Gap >= 1 {
-			line(indent + dangerStyle.Render(T(m.Lang, "char.lagging", offer.Gap)))
-			line(indent + subtleStyle.Render(T(m.Lang, "char.elixir_hint", offer.ExpPct, offer.Cost)))
+			line(indent + m.themeStyles().Danger.Render(T(m.Lang, "char.lagging", offer.Gap)))
+			line(indent + m.themeStyles().Subtle.Render(T(m.Lang, "char.elixir_hint", offer.ExpPct, offer.Cost)))
 		}
 	}
 
@@ -291,7 +292,7 @@ func (m Model) charSheetLines(h *Hero) []string {
 		}
 		line(" • " + T(m.Lang, "char.skill", T(m.Lang, h.SkillNameKey), h.SkillCost, state))
 	} else {
-		line(" • " + subtleStyle.Render(T(m.Lang, "char.skill_none")))
+		line(" • " + m.themeStyles().Subtle.Render(T(m.Lang, "char.skill_none")))
 	}
 	if h.IsLeader && h.Calling != "" {
 		c := string(h.Calling)
@@ -374,7 +375,7 @@ func (m Model) charSheetLines(h *Hero) []string {
 		states = append(states, T(m.Lang, "char.state.revive", h.ReviveCooldown))
 	}
 	if len(states) == 0 {
-		states = append(states, subtleStyle.Render(T(m.Lang, "char.state.none")))
+		states = append(states, m.themeStyles().Subtle.Render(T(m.Lang, "char.state.none")))
 	}
 	for _, s := range states {
 		line(" • " + s)
@@ -395,7 +396,7 @@ func (m Model) charSheetLines(h *Hero) []string {
 	section("char.sec.belt")
 	line(" " + T(m.Lang, "char.belt", len(h.Potions), m.MaxPotionSlots()))
 	if len(h.Potions) == 0 {
-		line("   " + subtleStyle.Render(T(m.Lang, "char.belt_empty")))
+		line("   " + m.themeStyles().Subtle.Render(T(m.Lang, "char.belt_empty")))
 	}
 	for _, p := range h.Potions {
 		if p != nil {
@@ -423,7 +424,7 @@ func (m Model) charSheetLines(h *Hero) []string {
 		}
 	}
 	if recorded == 0 {
-		line(" " + subtleStyle.Render(T(m.Lang, "char.rec_none")))
+		line(" " + m.themeStyles().Subtle.Render(T(m.Lang, "char.rec_none")))
 	}
 	return out
 }
@@ -435,9 +436,9 @@ func (m Model) charTabStrip() string {
 		label := fmt.Sprintf(" %d %s ", i+1, shortenItemName(h.DisplayName(m.Lang), 10))
 		switch {
 		case i == m.CharIndex:
-			parts = append(parts, accentStyle.Bold(true).Reverse(true).Render(label))
+			parts = append(parts, m.themeStyles().Accent.Bold(true).Reverse(true).Render(label))
 		case h.IsDead || h.LostInAbyss:
-			parts = append(parts, subtleStyle.Render(label))
+			parts = append(parts, m.themeStyles().Subtle.Render(label))
 		default:
 			parts = append(parts, label)
 		}
@@ -465,8 +466,8 @@ func (m Model) renderCharacterScreen() string {
 	idx := max(0, min(m.CharIndex, len(m.Party)-1))
 	h := m.Party[idx]
 
-	title := lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true).Render(T(m.Lang, "char.title") + " [P]")
-	header := title + subtleStyle.Render(fmt.Sprintf("   ◄ %d/%d ►", idx+1, len(m.Party))) + "\n" + m.charTabStrip()
+	title := m.themeStyles().Gold.Render(T(m.Lang, "char.title") + " [P]")
+	header := title + m.themeStyles().Subtle.Render(fmt.Sprintf("   ◄ %d/%d ►", idx+1, len(m.Party))) + "\n" + m.charTabStrip()
 
 	body := m.charSheetLines(h)
 	visible := m.charVisibleLines()
@@ -478,9 +479,9 @@ func (m Model) renderCharacterScreen() string {
 	sb.WriteString(header + "\n")
 	sb.WriteString(strings.Join(shown, "\n"))
 	sb.WriteString(strings.Repeat("\n", visible-len(shown)+1))
-	sb.WriteString(subtleStyle.Render(T(m.Lang, "char.controls")))
+	sb.WriteString(m.themeStyles().Subtle.Render(T(m.Lang, "char.controls")))
 
-	box := statsBoxStyle.Width(max(40, m.TermWidth-4)).Render(sb.String())
+	box := m.themeStyles().StatsBox.Width(max(40, m.TermWidth-4)).Render(sb.String())
 	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
 }
 

@@ -36,6 +36,9 @@ type ThemePalette struct {
 	PaneBorder   lipgloss.Color
 	Passage      lipgloss.Color
 	Lore         lipgloss.Color
+	SheetHP      lipgloss.Color
+	SheetStress  lipgloss.Color
+	Experience   lipgloss.Color
 }
 
 func classicPalette() ThemePalette {
@@ -70,6 +73,9 @@ func classicPalette() ThemePalette {
 		PaneBorder:   "63",
 		Passage:      "45",
 		Lore:         "220",
+		Experience:   "177",
+		SheetStress:  "214",
+		SheetHP:      "46",
 	}
 }
 
@@ -105,6 +111,9 @@ func darkFantasyPalette() ThemePalette {
 		PaneBorder:   "#777364",
 		Passage:      "#85B9C6",
 		Lore:         "#DFC18A",
+		Experience:   "#C9AD74",
+		SheetStress:  "#AE8ABD",
+		SheetHP:      "#80AC83",
 	}
 }
 
@@ -138,6 +147,9 @@ type ThemeStyles struct {
 	MPColor      lipgloss.Color
 	StressColor  lipgloss.Color
 	DangerColor  lipgloss.Color
+	SheetHPColor lipgloss.Color
+	SheetStressColor lipgloss.Color
+	ExperienceColor lipgloss.Color
 	StatText     lipgloss.Style
 	Lore         lipgloss.Style
 	Passage      lipgloss.Style
@@ -185,6 +197,9 @@ func newThemeStyles(p ThemePalette) ThemeStyles {
 		MPColor:    p.Fount,
 		StressColor: p.Stress,
 		DangerColor: p.Danger,
+		SheetHPColor: p.SheetHP,
+		SheetStressColor: p.SheetStress,
+		ExperienceColor: p.Experience,
 		StatText:   lipgloss.NewStyle().Foreground(p.StatText),
 		Lore:       bold(p.Lore),
 		Passage:    bold(p.Passage),

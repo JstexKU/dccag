@@ -284,12 +284,12 @@ func (m Model) renderFallenSection(icon, headerKey, emptyKey string, list []Fall
 func (m Model) renderArmoryScreen() string {
 	var sb strings.Builder
 
-	header := lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true).Render(T(m.Lang, "armory.title") + " [E]")
+	header := m.themeStyles().Gold.Render(T(m.Lang, "armory.title") + " [E]")
 	sb.WriteString(header + "\n\n")
 
 	renderSlotInfo := func(slotName string, it *EquipItem) string {
 		if it == nil {
-			return fmt.Sprintf("   • %-7s: %s\n", slotName, subtleStyle.Render("-"))
+			return fmt.Sprintf("   • %-7s: %s\n", slotName, m.themeStyles().Subtle.Render("-"))
 		}
 		statLabel := T(m.Lang, "ui.def_short")
 		if it.Slot == SlotWeapon {
@@ -300,18 +300,18 @@ func (m Model) renderArmoryScreen() string {
 			upg = fmt.Sprintf("+%d ", it.UpgradeLevel)
 		}
 		return fmt.Sprintf("   • %-7s: %s%s (%s %d)\n",
-			slotName, upg, goldStyle.Render(shortenItemName(T(m.Lang, it.BaseNameKey), 18)), statLabel, it.TotalStat())
+			slotName, upg, m.themeStyles().Gold.Render(shortenItemName(T(m.Lang, it.BaseNameKey), 18)), statLabel, it.TotalStat())
 	}
 
 	for _, h := range m.Party {
-		status := healStyle.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.alive")))
+		status := m.themeStyles().Heal.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.alive")))
 		if h.IsDead {
-			status = dangerStyle.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.dead")))
+			status = m.themeStyles().Danger.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.dead")))
 		}
 
 		heroTitle := shortenItemName(h.FullName(m.Lang), 20)
 		if h.TitleKey != "" {
-			heroTitle = titleStyle.Render(heroTitle)
+			heroTitle = m.themeStyles().Title.Render(heroTitle)
 		}
 
 		sb.WriteString(fmt.Sprintf("👤 %s (%s, %s %d) %s\n", heroTitle, h.RaceName(m.Lang), h.ShortClass(m.Lang), h.Level, status))
@@ -322,7 +322,7 @@ func (m Model) renderArmoryScreen() string {
 		sb.WriteString("\n")
 	}
 
-	sb.WriteString(subtleStyle.Render("[↑/↓/PgUp/PgDn] " + T(m.Lang, "ui.scroll") + " | [E/Esc] " + T(m.Lang, "ui.btn_back") + " | [L] " + T(m.Lang, "ui.lang_short") + " | [Q] " + T(m.Lang, "ui.quit")))
+	sb.WriteString(m.themeStyles().Subtle.Render("[↑/↓/PgUp/PgDn] " + T(m.Lang, "ui.scroll") + " | [E/Esc] " + T(m.Lang, "ui.btn_back") + " | [L] " + T(m.Lang, "ui.lang_short") + " | [Q] " + T(m.Lang, "ui.quit")))
 
 	lines := strings.Split(sb.String(), "\n")
 	maxVisibleLines := max(8, m.TermHeight-4)
@@ -337,6 +337,6 @@ func (m Model) renderArmoryScreen() string {
 	endIdx := min(len(lines), m.StatsScroll+maxVisibleLines)
 	visibleLines := lines[m.StatsScroll:endIdx]
 
-	box := statsBoxStyle.Width(max(40, m.TermWidth-4)).Render(strings.Join(visibleLines, "\n"))
+	box := m.themeStyles().StatsBox.Width(max(40, m.TermWidth-4)).Render(strings.Join(visibleLines, "\n"))
 	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
 }
