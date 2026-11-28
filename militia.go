@@ -103,7 +103,7 @@ func (m *Model) createMilitiaForGuild(class HeroClass) *Hero {
 	// Ополчению даём только половину бонуса: город оружие выдаёт, но по остаточному принципу.
 	militiaSmithy := m.Legacy.SmithyLevel / 2
 
-	h := createHero(class, floorEquiv, militiaSmithy)
+	h := createHeroWithRNG(m.randomSource(), class, floorEquiv, militiaSmithy)
 	h.TitleKey = tier.TitleKey
 	return h
 }
