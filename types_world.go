@@ -92,12 +92,19 @@ type FallenHeroRecord struct {
 	FullName string
 	Class    HeroClass
 	Cause    string
+	CauseCode string // Stable telemetry identifier, independent of UI language.
 	Floor    int
 	Revived  bool
 }
 
 type RunStats struct {
 	TotalGoldEarned int
+	GoldSpentBreakdown map[string]int
+	FleeAttempts int
+	FleeSuccesses int
+	EmergencyRetreats int
+	DamageGuarded int
+	EnrageProcs int
 	FloorsCleared   int
 	ChestsOpened    int
 	AltarsUsed      int
@@ -117,6 +124,7 @@ type RunStats struct {
 func newStats() RunStats {
 	return RunStats{
 		MonsterKills: make(map[MonsterType]int),
+		GoldSpentBreakdown: make(map[string]int),
 		FallenHeroes: []FallenHeroRecord{},
 	}
 }
