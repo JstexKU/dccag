@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math/rand"
 	"strings"
 	"unicode"
 )
@@ -241,14 +242,22 @@ const partySize = 5
 
 // createLeaderHero собирает героя-лидера из чертежа.
 func createLeaderHero(bp HeroBlueprint, smithyLvl int) *Hero {
-	return createCustomHero(bp, smithyLvl, true)
+	return createLeaderHeroWithRNG(rng, bp, smithyLvl)
+}
+
+func createLeaderHeroWithRNG(random *rand.Rand, bp HeroBlueprint, smithyLvl int) *Hero {
+	return createCustomHeroWithRNG(random, bp, smithyLvl, true)
 }
 
 // createCustomHero собирает героя 1-го уровня из чертежа. Призвание и особые права
 // лидера получает только leader == true.
 func createCustomHero(bp HeroBlueprint, smithyLvl int, leader bool) *Hero {
+	return createCustomHeroWithRNG(rng, bp, smithyLvl, leader)
+}
+
+func createCustomHeroWithRNG(random *rand.Rand, bp HeroBlueprint, smithyLvl int, leader bool) *Hero {
 	bp = bp.Sanitized()
-	h := buildHero(bp.Class, bp.Race, "", bp.Gender, 1, smithyLvl)
+	h := buildHeroWithRNG(random, bp.Class, bp.Race, "", bp.Gender, 1, smithyLvl)
 	h.CustomName = bp.Name
 	h.IsLeader = leader
 	if leader {
@@ -271,21 +280,25 @@ func createCustomHero(bp HeroBlueprint, smithyLvl int, leader bool) *Hero {
 // лидер, следом — созданные игроком спутники (до четырёх), а свободные места
 // добираются случайными героями тех классов, которых в отряде ещё нет.
 func buildStartingParty(smithyLvl int, bp *HeroBlueprint, companions ...HeroBlueprint) []*Hero {
+	return buildStartingPartyWithRNG(rng, smithyLvl, bp, companions...)
+}
+
+func buildStartingPartyWithRNG(random *rand.Rand, smithyLvl int, bp *HeroBlueprint, companions ...HeroBlueprint) []*Hero {
 	if bp == nil || !bp.Valid() {
 		// Перемешиваем все 10 классов и отбираем ровно 5 уникальных
 		shuffled := make([]HeroClass, len(AllClasses))
 		copy(shuffled, AllClasses)
-		rng.Shuffle(len(shuffled), func(i, j int) {
+		random.Shuffle(len(shuffled), func(i, j int) {
 			shuffled[i], shuffled[j] = shuffled[j], shuffled[i]
 		})
 		var heroes []*Hero
 		for _, c := range shuffled[:partySize] {
-			heroes = append(heroes, createHero(c, 1, smithyLvl))
+			heroes = append(heroes, createHeroWithRNG(random, c, 1, smithyLvl))
 		}
 		return heroes
 	}
 
-	heroes := []*Hero{createLeaderHero(*bp, smithyLvl)}
+	heroes := []*Hero{createLeaderHeroWithRNG(random, *bp, smithyLvl)}
 	used := map[HeroClass]bool{bp.Sanitized().Class: true}
 
 	for _, c := range companions {
@@ -296,7 +309,7 @@ func buildStartingParty(smithyLvl int, bp *HeroBlueprint, companions ...HeroBlue
 		if !c.Valid() {
 			continue
 		}
-		heroes = append(heroes, createCustomHero(c, smithyLvl, false))
+		heroes = append(heroes, createCustomHeroWithRNG(random, c, smithyLvl, false))
 		used[c.Class] = true
 	}
 
@@ -306,32 +319,36 @@ func buildStartingParty(smithyLvl int, bp *HeroBlueprint, companions ...HeroBlue
 			pool = append(pool, c)
 		}
 	}
-	rng.Shuffle(len(pool), func(i, j int) {
+	random.Shuffle(len(pool), func(i, j int) {
 		pool[i], pool[j] = pool[j], pool[i]
 	})
 	for _, c := range pool {
 		if len(heroes) >= partySize {
 			break
 		}
-		heroes = append(heroes, createHero(c, 1, smithyLvl))
+		heroes = append(heroes, createHeroWithRNG(random, c, 1, smithyLvl))
 	}
 	return heroes
 }
 
 // randomPartyBlueprints — пять случайных героев разных классов (кнопка «Случайный отряд»).
 func randomPartyBlueprints(lang Language) [partySize]HeroBlueprint {
+	return randomPartyBlueprintsWithRNG(rng, lang)
+}
+
+func randomPartyBlueprintsWithRNG(random *rand.Rand, lang Language) [partySize]HeroBlueprint {
 	classes := make([]HeroClass, len(AllClasses))
 	copy(classes, AllClasses)
-	rng.Shuffle(len(classes), func(i, j int) {
+	random.Shuffle(len(classes), func(i, j int) {
 		classes[i], classes[j] = classes[j], classes[i]
 	})
 
 	var out [partySize]HeroBlueprint
 	for i := range out {
-		bp := randomBlueprint(lang)
+		bp := randomBlueprintWithRNG(random, lang)
 		bp.Class = classes[i]
-		bp.Race = PickRaceForClass(bp.Class)
-		nameDef := getRandomHeroName(bp.Race, bp.Gender)
+		bp.Race = PickRaceForClassWithRNG(random, bp.Class)
+		nameDef := getRandomHeroNameWithRNG(random, bp.Race, bp.Gender)
 		bp.Name = cleanName(T(lang, nameDef.NameKey))
 		out[i] = bp.Sanitized()
 	}
@@ -340,24 +357,28 @@ func randomPartyBlueprints(lang Language) [partySize]HeroBlueprint {
 
 // randomBlueprint — случайный, но полностью допустимый герой (кнопка «Случайно»).
 func randomBlueprint(lang Language) HeroBlueprint {
+	return randomBlueprintWithRNG(rng, lang)
+}
+
+func randomBlueprintWithRNG(random *rand.Rand, lang Language) HeroBlueprint {
 	gender := GenderMale
-	if rng.Intn(2) == 1 {
+	if random.Intn(2) == 1 {
 		gender = GenderFemale
 	}
-	class := AllClasses[rng.Intn(len(AllClasses))]
-	race := PickRaceForClass(class)
+	class := AllClasses[random.Intn(len(AllClasses))]
+	race := PickRaceForClassWithRNG(random, class)
 
-	nameDef := getRandomHeroName(race, gender)
+	nameDef := getRandomHeroNameWithRNG(random, race, gender)
 
 	bp := HeroBlueprint{
 		Name:    cleanName(T(lang, nameDef.NameKey)),
 		Gender:  gender,
 		Race:    race,
 		Class:   class,
-		Calling: AllCallings[rng.Intn(len(AllCallings))],
+		Calling: AllCallings[random.Intn(len(AllCallings))],
 	}
 	for left := creatorPoints; left > 0; {
-		if bp.AdjustPoint(rng.Intn(statCount), 1) {
+		if bp.AdjustPoint(random.Intn(statCount), 1) {
 			left--
 		}
 	}
