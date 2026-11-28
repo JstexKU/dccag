@@ -1,11 +1,6 @@
 package main
 
-import (
-	"math/rand"
-	"time"
-
-	tea "github.com/charmbracelet/bubbletea"
-)
+import "math/rand"
 
 type GameState int
 
@@ -110,14 +105,6 @@ type Model struct {
 	MenuGen           int  // поколение таймера меню: устаревшие тики игнорируются
 }
 
-type (
-	// TickMsg несёт номер поколения цепочки тиков (см. Model.restartTicks).
-	TickMsg        struct{ Gen int }
-	RestartTickMsg time.Time
-	// MenuTickMsg несёт номер поколения таймера меню (см. Model.MenuGen).
-	MenuTickMsg struct{ Gen int }
-)
-
 func initialModelWithLegacy(legacy TownLegacy) Model {
 	return initialModelWith(legacy, nil)
 }
@@ -200,12 +187,8 @@ func initialModel() Model {
 	}, nil)
 }
 
-func (m Model) Init() tea.Cmd {
-	return tea.Batch(tea.EnterAltScreen, menuTickCmd(m.MenuGen))
-}
-
-
-func resetGameStatic(m Model) (Model, tea.Cmd) {
+// resetExpedition prepares the next expedition without scheduling UI commands.
+func resetExpedition(m Model) Model {
 	if *debugReportFlag {
 		m.accumulateDebugReport()
 		saveDebugReportToFile()
@@ -224,13 +207,7 @@ func resetGameStatic(m Model) (Model, tea.Cmd) {
 	fresh.Tactics = m.Tactics
 	fresh.ManualMode = m.ManualMode
 	fresh.TickGen = m.TickGen + 1
-	fresh.TerminalState = m.TerminalState.terminalStateForRestart(fresh.CameraPos)
 	fresh.relocalizeStart()
 
-	// Новая экспедиция начинается с меню-заставки; цепочку игровых тиков запустит выход из меню.
-	return fresh, menuTickCmd(fresh.MenuGen)
-}
-
-func (m Model) resetGame() (Model, tea.Cmd) {
-	return resetGameStatic(m)
+	return fresh
 }
