@@ -1,6 +1,12 @@
 package main
 
+import "math/rand"
+
 func spawnMonsterPack(isBoss bool, floor int) *MonsterPack {
+	return spawnMonsterPackWithRNG(rng, isBoss, floor)
+}
+
+func spawnMonsterPackWithRNG(random *rand.Rand, isBoss bool, floor int) *MonsterPack {
 	pack := &MonsterPack{IsBoss: isBoss}
 	scaleMult := 1 + (floor / 8)
 
@@ -25,7 +31,7 @@ func spawnMonsterPack(isBoss bool, floor int) *MonsterPack {
 	}
 
 	// 2. Спавн Мини-босса (шанс 20% на этажах от 3-го)
-	isMiniBoss := isBoss || (floor >= 3 && rng.Intn(100) < 20)
+	isMiniBoss := isBoss || (floor >= 3 && random.Intn(100) < 20)
 	if isMiniBoss {
 		pack.IsMiniBoss = true
 		mb := getBiomeDef(floor).MiniBoss
@@ -55,21 +61,21 @@ func spawnMonsterPack(isBoss bool, floor int) *MonsterPack {
 	if maxExtra > 4 {
 		maxExtra = 4
 	}
-	packSize := rng.Intn(3) + 3 + maxExtra
+	packSize := random.Intn(3) + 3 + maxExtra
 	affixes := []MonsterAffix{AffixNone, AffixFire, AffixPoison, AffixFrost, AffixStone, AffixVampiric}
 
 	for i := 1; i <= packSize; i++ {
 		mobLvl := floor
-		if rng.Intn(100) < 35 {
+		if random.Intn(100) < 35 {
 			mobLvl++
 		}
 		aff := AffixNone
-		if floor >= 2 && rng.Intn(100) < (25+(floor*5)) {
-			aff = affixes[rng.Intn(len(affixes))]
+		if floor >= 2 && random.Intn(100) < (25+(floor*5)) {
+			aff = affixes[random.Intn(len(affixes))]
 		}
 
 		mobs := getBiomeDef(floor).Mobs
-		mob := mobs[rng.Intn(len(mobs))]
+		mob := mobs[random.Intn(len(mobs))]
 		mType, glyph, color := mob.Type, mob.Glyph, mob.Color
 		baseAtk, baseDef, baseHP := mob.Atk, mob.Def, mob.HP
 

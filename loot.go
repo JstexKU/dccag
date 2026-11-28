@@ -2,9 +2,14 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
 )
 
 func generateItemForClassSlot(class HeroClass, slot EquipSlot, floor int) EquipItem {
+	return generateItemForClassSlotWithRNG(rng, class, slot, floor)
+}
+
+func generateItemForClassSlotWithRNG(random *rand.Rand, class HeroClass, slot EquipSlot, floor int) EquipItem {
 	matIdx := floor / 4
 	if matIdx > 3 {
 		matIdx = 3
@@ -16,49 +21,49 @@ func generateItemForClassSlot(class HeroClass, slot EquipSlot, floor int) EquipI
 	switch class {
 	case ClassTank, ClassWarrior, ClassPaladin:
 		cat = ArmorHeavy
-		mat = MetalMaterials[rng.Intn(matIdx+1)]
+		mat = MetalMaterials[random.Intn(matIdx+1)]
 	case ClassMage, ClassWarlock:
 		cat = ArmorLight
 		if slot == SlotWeapon {
-			mat = MageWeaponMaterials[rng.Intn(matIdx+1)]
+			mat = MageWeaponMaterials[random.Intn(matIdx+1)]
 		} else {
-			mat = ClothMaterials[rng.Intn(matIdx+1)]
+			mat = ClothMaterials[random.Intn(matIdx+1)]
 		}
 	case ClassMonk:
 		cat = ArmorLight
-		mat = ClothMaterials[rng.Intn(matIdx+1)]
+		mat = ClothMaterials[random.Intn(matIdx+1)]
 	case ClassRogue, ClassRanger:
 		cat = ArmorMedium
-		mat = LeatherMaterials[rng.Intn(matIdx+1)]
+		mat = LeatherMaterials[random.Intn(matIdx+1)]
 	case ClassCleric, ClassBard:
 		cat = ArmorMedium
 		if slot == SlotWeapon {
-			mat = MetalMaterials[rng.Intn(matIdx+1)]
+			mat = MetalMaterials[random.Intn(matIdx+1)]
 		} else {
-			mat = LeatherMaterials[rng.Intn(matIdx+1)]
+			mat = LeatherMaterials[random.Intn(matIdx+1)]
 		}
 	default:
 		cat = ArmorMedium
-		mat = LeatherMaterials[rng.Intn(matIdx+1)]
+		mat = LeatherMaterials[random.Intn(matIdx+1)]
 	}
 
 	upg := 0
-	if rng.Intn(100) > 75 {
-		upg = rng.Intn(floor/3 + 1)
+	if random.Intn(100) > 75 {
+		upg = random.Intn(floor/3 + 1)
 		if upg > 3 {
 			upg = 3
 		}
 	}
 
 	var pfx *PrefixDef
-	if rng.Intn(100) > 60 {
-		p := Prefixes[rng.Intn(len(Prefixes))]
+	if random.Intn(100) > 60 {
+		p := Prefixes[random.Intn(len(Prefixes))]
 		pfx = &p
 	}
 
 	var sfx *SuffixDef
-	if rng.Intn(100) > 70 {
-		s := Suffixes[rng.Intn(len(Suffixes))]
+	if random.Intn(100) > 70 {
+		s := Suffixes[random.Intn(len(Suffixes))]
 		if pfx != nil && pfx.Element == ElemFrost && s.Effect == SuffFury {
 			s = Suffixes[2]
 		}
@@ -69,7 +74,7 @@ func generateItemForClassSlot(class HeroClass, slot EquipSlot, floor int) EquipI
 	if tier > 3 {
 		tier = 3
 	}
-	if rng.Intn(100) < 25 && tier < 3 {
+	if random.Intn(100) < 25 && tier < 3 {
 		tier++
 	}
 
@@ -271,7 +276,11 @@ func generateItemForClassSlot(class HeroClass, slot EquipSlot, floor int) EquipI
 }
 
 func generateItemForClass(class HeroClass, floor int) EquipItem {
+	return generateItemForClassWithRNG(rng, class, floor)
+}
+
+func generateItemForClassWithRNG(random *rand.Rand, class HeroClass, floor int) EquipItem {
 	slots := []EquipSlot{SlotWeapon, SlotHead, SlotChest, SlotLegs}
-	chosenSlot := slots[rng.Intn(len(slots))]
-	return generateItemForClassSlot(class, chosenSlot, floor)
+	chosenSlot := slots[random.Intn(len(slots))]
+	return generateItemForClassSlotWithRNG(random, class, chosenSlot, floor)
 }
