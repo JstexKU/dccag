@@ -131,14 +131,14 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 
 		// Ручное управление на улицах города: стрелки, вход через дверь.
-		if m.ManualMode && m.InTown && !m.manualDungeon() && m.TownWalking {
+		if m.State == StatePlaying && m.ManualMode && m.InTown && m.TownWalking {
 			if m.handleTownWalkKey(key) {
 				return m, nil
 			}
 		}
 
 		// Выход из заведения на улицу (Esc); у Врат Esc в списке этажей сначала возвращает в меню Врат.
-		if m.ManualMode && m.InTown && m.TownVisit && key == "esc" {
+		if m.State == StatePlaying && m.ManualMode && m.InTown && m.TownVisit && key == "esc" {
 			if m.TownPhase == TownPhaseDepart && m.GateState.Mode == gateModeFloors {
 				m.GateState.Mode = gateModeMain
 				return m, nil
@@ -148,7 +148,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 
 		// Ручное управление в заведениях города (когда отряд не исследует подземелье).
-		if m.ManualMode && m.InTown && !m.manualDungeon() && !m.TownWalking {
+		if m.State == StatePlaying && m.ManualMode && m.InTown && !m.TownWalking {
 			var cmd tea.Cmd
 			var handled bool
 			phaseBefore := m.TownPhase
@@ -334,7 +334,14 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 		case "n":
 			if m.State == StatePlaying && !m.AutoMode && !m.awaitingCommand() {
+				// Ручной режим не должен запускать автопилот по N.
+				if m.ManualMode && (m.InTown || m.Combat == nil) {
+					return m, nil
+				}
 				m.step()
+				if m.State == StateDefeat {
+					return m, restartTickCmd()
+				}
 			}
 		}
 
