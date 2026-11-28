@@ -774,6 +774,7 @@ var dictRU = map[string]string{
 	"dungeon.log.bag_stored":            "📦 %s сложен в сумку.",
 	"dungeon.log.martyr_crown":          "👑 [Корона] Ярость павшего усилила живых (+4 Atk)!",
 	"dungeon.log.collision_break":       "⚠️ [Коллизия] Экстренный прорыв к свободному залу.",
+	"dungeon.log.navigation_retreat":   "⚠️ Маршрут заблокирован. Отряд экстренно возвращается в столицу.",
 	"dungeon.log.floor_cleared":         "Этаж %d пройден! Спуск глубже.",
 	"dungeon.log.floor_cleared_boss":    "🌟 ЭТАЖ %d ПРОЙДЕН! Бездна зовет...",
 	"dungeon.log.stairs_descend":        "Спуск на этаж %d!",

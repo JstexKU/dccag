@@ -764,6 +764,7 @@ var dictBE = map[string]string{
 	"dungeon.log.bag_stored":            "📦 %s пакладзены ў заплечнік.",
 	"dungeon.log.martyr_crown":          "👑 [Карона] Лютасць палага ўзмацніла жывых (+4 Atk)!",
 	"dungeon.log.collision_break":       "⚠️ [Калізія] Экстраны прарыў да свабоднай залы.",
+	"dungeon.log.navigation_retreat":   "⚠️ Маршрут заблакаваны. Атрад экстрана вяртаецца ў сталіцу.",
 	"dungeon.log.floor_cleared":         "Паверх %d пройдзены! Спуск глыбей.",
 	"dungeon.log.floor_cleared_boss":    "🌟 ПАВЕРХ %d ПРОЙДЗЕНЫ! Бездань кліча...",
 	"dungeon.log.stairs_descend":        "Спуск на паверх %d!",

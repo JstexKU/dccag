@@ -145,8 +145,16 @@ func (m *Model) stepMove() {
 
 	if m.LoopDetectCount >= loopForceThreshold {
 		targetTile := TileStairs
-		if m.evaluateRetreat() != RetreatNone || m.isAutoTraining() {
+		if m.evaluateRetreat() != RetreatNone || m.isAutoTraining() || m.purgeBlocksDescent() {
 			targetTile = TileExit
+		}
+		if m.Grid[m.PartyPos.Y][m.PartyPos.X] == targetTile {
+			if targetTile == TileExit {
+				m.breakLoop()
+			} else {
+				m.walkOnStairs(m.PartyPos)
+			}
+			return
 		}
 		forcedStep, found := m.findEmergencyStep(targetTile)
 		if !found {
@@ -169,6 +177,12 @@ func (m *Model) stepMove() {
 		m.PathHistory = m.PathHistory[1:]
 	}
 
+	if next == m.PartyPos {
+		// Отсутствие маршрута не является спуском. Следующий тик
+		// попробует аварийный маршрут к лестнице или выходу.
+		m.LoopDetectCount = max(m.LoopDetectCount, loopForceThreshold)
+		return
+	}
 	m.moveTo(next)
 	m.stepPacks()
 }
@@ -199,13 +213,14 @@ func (m *Model) trackLoop(next Point) {
 	}
 }
 
-// breakLoop — выход из тупика: тренировка завершается, иначе отряд уходит на этаж ниже.
+// breakLoop — аварийное возвращение без начисления пройденного этажа.
 func (m *Model) breakLoop() {
 	if m.isAutoTraining() {
 		m.enterTown(RetreatTrainingDone)
 		return
 	}
-	m.descend("")
+	m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.navigation_retreat")))
+	m.enterTown(m.evaluateRetreat())
 }
 
 // descend переводит отряд на следующий этаж. normalKey — ключ записи в журнале
@@ -317,13 +332,23 @@ func (m *Model) walkOnEvent(at Point) bool {
 	return false
 }
 
+func (m *Model) purgeBlocksDescent() bool {
+	return m.CurrentQuest.Type == QuestPurgeBiome && !m.CurrentQuest.Completed && len(m.Packs) > 0
+}
+
 func (m *Model) walkOnStairs(at Point) bool {
 	if m.isAutoTraining() {
 		return false
 	}
 
 	// Блокировка: если цель — полная зачистка, а монстры ещё живы, не спускаемся
-	if m.CurrentQuest.Type == QuestPurgeBiome && !m.CurrentQuest.Completed && len(m.Packs) > 0 {
+	if m.purgeBlocksDescent() {
+		return false
+	}
+
+	// Автопилот может пересечь лестницу по пути к выходу, не спускаясь.
+	if !m.ManualMode && m.evaluateRetreat() != RetreatNone &&
+		!(m.CurrentQuest.Type == QuestEscapeTrap && !m.CurrentQuest.Completed) {
 		return false
 	}
 
@@ -348,11 +373,6 @@ func (m *Model) moveTo(next Point) {
 	}
 
 	if next == m.PartyPos {
-		if m.isAutoTraining() {
-			m.enterTown(RetreatTrainingDone)
-			return
-		}
-		m.descend("dungeon.log.floor_cleared")
 		return
 	}
 
