@@ -71,10 +71,10 @@ func (m *Model) handleAltar() {
 			target.CauseOfDeath = T(m.Lang, "dungeon.death.altar")
 			m.hazardDeath(target)
 			verb := TVerb(m.Lang, target.Gender, "fall")
-			m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.altar_death", hName, verb)))
+			m.addEvent(logDanger, "dungeon.log.altar_death", hName, verb)
 		} else {
 			verb := TVerb(m.Lang, target.Gender, "sacrifice")
-			m.addLog(altarStyle.Render(T(m.Lang, "dungeon.log.altar_success", hName, verb, bloodCost)))
+			m.addEvent(logAltar, "dungeon.log.altar_success", hName, verb, bloodCost)
 		}
 	}
 }
@@ -99,7 +99,7 @@ func (m *Model) handleFountain() {
 			h.IsAura = false
 		}
 	}
-	m.addLog(fountStyle.Render(T(m.Lang, "dungeon.log.fountain")))
+	m.addEvent(logFount, "dungeon.log.fountain")
 }
 
 func (m *Model) handleTrappedChest() {
@@ -138,10 +138,10 @@ func (m *Model) handleTrappedChest() {
 			m.checkAndAwardTitle(lh)
 		}
 		rareItem := generateItemForClassWithRNG(m.randomSource(), targetClass, m.Floor+1)
-		m.addLog(goldStyle.Render(T(m.Lang, "dungeon.log.trapped_chest_success", gold, rareItem.DisplayName(m.Lang))))
+		m.addEvent(logGold, "dungeon.log.trapped_chest_success", gold, rareItem.DisplayName(m.Lang))
 		m.equipOrBag(rareItem)
 	} else {
-		m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.trapped_chest_boom", d20)))
+		m.addEvent(logDanger, "dungeon.log.trapped_chest_boom", d20)
 		for _, h := range m.Party {
 			if !h.IsDead {
 				trapDmg := m.randomSource().Intn(12) + 10
@@ -173,13 +173,13 @@ func (m *Model) handleRelicTile() {
 
 	if m.Relic == nil || newRelic.Level > m.Relic.Level {
 		m.Relic = &newRelic
-		m.addLog(relicTileStyle.Render(T(m.Lang, "dungeon.log.relic_found", T(m.Lang, newRelic.NameKey))))
+		m.addEvent(logRelicTile, "dungeon.log.relic_found", T(m.Lang, newRelic.NameKey))
 	} else {
 		m.Gold += 80
 		m.Stats.TotalGoldEarned += 80
 		// Квест «Золотая лихорадка»: компенсация за дубликат реликвии
 		m.checkQuestProgress(QuestCollectGold, "", 80)
-		m.addLog(goldStyle.Render(T(m.Lang, "dungeon.log.relic_salvaged")))
+		m.addEvent(logGold, "dungeon.log.relic_salvaged")
 	}
 }
 
@@ -221,11 +221,11 @@ func (m *Model) handleLoreTile() {
 	// 2. Вывод в журнал событий
 	titleText := T(m.Lang, chosen.TitleKey)
 	if isNew {
-		m.addLog(titleStyle.Render(T(m.Lang, "dungeon.log.lore_discovered", titleText)))
+		m.addEvent(logTitle, "dungeon.log.lore_discovered", titleText)
 	} else {
-		m.addLog(accentStyle.Render(T(m.Lang, "dungeon.log.lore_reread", titleText)))
+		m.addEvent(logAccent, "dungeon.log.lore_reread", titleText)
 	}
-	m.addLog(subtleStyle.Render("\"" + T(m.Lang, chosen.ExcerptKey) + "\""))
+	m.addTextLog(logSubtle, "\"" + T(m.Lang, chosen.ExcerptKey) + "\"")
 
 	// 3. Активация бонуса найденного свитка/книги
 	switch chosen.Bonus.Type {
