@@ -23,8 +23,8 @@ func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
 				hpText = T(m.Lang, "ui.dead")
 			}
 			barWidth := 4
-			mobBar := renderBar(mob.HP, mob.MaxHP, barWidth, m.themeColor("196", "#D7796D"), m.themeColor("238", "#414743"))
-			hpBadge := lipgloss.NewStyle().Foreground(lipgloss.Color("252")).Render(fmt.Sprintf("[%s]", hpText))
+			mobBar := renderBar(mob.HP, mob.MaxHP, barWidth, m.themeStyles().DangerColor, m.themeStyles().BarEmpty)
+			hpBadge := m.themeStyles().StatText.Render(fmt.Sprintf("[%s]", hpText))
 			rightBlock := fmt.Sprintf("%s %s", mobBar, hpBadge)
 			rightBlockWidth := (barWidth + 2) + 1 + (runewidth.StringWidth(hpText) + 2)
 			availName := max(4, innerRightW-rightBlockWidth-3)
@@ -190,7 +190,7 @@ func (m Model) renderLandscape(termW, termH int) string {
 	mapLines := truncateLines(mapStr, boxInnerH)
 	leftMapBox := lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(m.themeColor("63", "#777364")).
+		BorderForeground(m.themeStyles().PaneBorder).
 		Width(boxInnerW).
 		Height(boxInnerH).
 		Render(mapLines)
@@ -224,7 +224,7 @@ func (m Model) renderLandscape(termW, termH int) string {
 
 	rightPane := lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(m.themeColor("63", "#777364")).
+		BorderForeground(m.themeStyles().PaneBorder).
 		Width(sidebarInnerW).
 		Height(boxInnerH).
 		Render(sidebarContent)
@@ -278,7 +278,7 @@ func (m Model) renderPortraitWide(termW, termH int) string {
 	mapStr := m.renderMap(usableW-2, mapInnerH)
 	mapBox := lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(m.themeColor("63", "#777364")).
+		BorderForeground(m.themeStyles().PaneBorder).
 		Width(usableW - 2).
 		Height(mapInnerH).
 		Render(truncateLines(mapStr, mapInnerH))
@@ -338,7 +338,7 @@ func (m Model) renderPortrait(termW, termH int) string {
 	mapStr := m.renderMap(usableW-2, mapInnerH)
 	mapBox := lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(m.themeColor("63", "#777364")).
+		BorderForeground(m.themeStyles().PaneBorder).
 		Width(usableW - 2).
 		Height(mapInnerH).
 		Render(truncateLines(mapStr, mapInnerH))
@@ -392,7 +392,7 @@ func (m Model) renderLogBox(innerW, boxH int) string {
 	for i := 0; i < contentH; i++ {
 		curIdx := startIdx + i
 		if curIdx < endIdx && curIdx < totalLogs {
-			logContent.WriteString(fmt.Sprintf("> %s\n", shortenItemName(renderLogEntryWithTheme(m.Logs[curIdx], m.themeStyles()), innerW)))
+			logContent.WriteString(fmt.Sprintf("> %s\n", renderShortLogEntry(m.Logs[curIdx], innerW, m.themeStyles())))
 		} else {
 			logContent.WriteString("\n")
 		}
@@ -412,7 +412,7 @@ func (m Model) renderLogBox(innerW, boxH int) string {
 
 	return lipgloss.NewStyle().
 		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(m.themeColor("242", "#777364")).
+		BorderForeground(m.themeStyles().LogBorder).
 		Width(innerW).
 		Height(boxH - 1).
 		Render(truncateLines(body, boxH-1))

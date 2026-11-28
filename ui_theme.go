@@ -32,6 +32,10 @@ type ThemePalette struct {
 	DownedBorder lipgloss.Color
 	BarEmpty     lipgloss.Color
 	StatText     lipgloss.Color
+	LogBorder    lipgloss.Color
+	PaneBorder   lipgloss.Color
+	Passage      lipgloss.Color
+	Lore         lipgloss.Color
 }
 
 func classicPalette() ThemePalette {
@@ -62,6 +66,10 @@ func classicPalette() ThemePalette {
 		DownedBorder: "208",
 		BarEmpty:     "238",
 		StatText:     "252",
+		LogBorder:    "242",
+		PaneBorder:   "63",
+		Passage:      "45",
+		Lore:         "220",
 	}
 }
 
@@ -93,6 +101,10 @@ func darkFantasyPalette() ThemePalette {
 		DownedBorder: "#D4A163",
 		BarEmpty:     "#777364",
 		StatText:     "#D4CABB",
+		LogBorder:    "#777364",
+		PaneBorder:   "#777364",
+		Passage:      "#85B9C6",
+		Lore:         "#DFC18A",
 	}
 }
 
@@ -127,6 +139,10 @@ type ThemeStyles struct {
 	StressColor  lipgloss.Color
 	DangerColor  lipgloss.Color
 	StatText     lipgloss.Style
+	Lore         lipgloss.Style
+	Passage      lipgloss.Style
+	PaneBorder   lipgloss.Color
+	LogBorder    lipgloss.Color
 	StatsBox     lipgloss.Style
 	MenuBox      lipgloss.Style
 }
@@ -170,6 +186,10 @@ func newThemeStyles(p ThemePalette) ThemeStyles {
 		StressColor: p.Stress,
 		DangerColor: p.Danger,
 		StatText:   lipgloss.NewStyle().Foreground(p.StatText),
+		Lore:       bold(p.Lore),
+		Passage:    bold(p.Passage),
+		PaneBorder: p.PaneBorder,
+		LogBorder:  p.LogBorder,
 		StatsBox: lipgloss.NewStyle().
 			BorderStyle(lipgloss.DoubleBorder()).
 			BorderForeground(p.StatsBorder).

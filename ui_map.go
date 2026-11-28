@@ -64,7 +64,22 @@ func (m Model) renderMap(viewW, viewH int) string {
 	biome := getBiome(m.Floor)
 	customWall := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.WallColor)).Render("#")
 	customFloor := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(string(biome.FloorRune))
-	loreTileStyle := lipgloss.NewStyle().Foreground(lipgloss.Color("220")).Bold(true)
+	styles := m.themeStyles()
+	// Terrain and monsters retain biome-specific colors; only shared object
+	// roles use the selected theme. Render fixed glyphs once per frame.
+	partyGlyph := styles.Party.Render("@")
+	objects := map[Tile]string{
+		TileChest:        styles.Gold.Render("$"),
+		TileRelic:        styles.RelicTile.Render("*"),
+		TileAltar:        styles.Altar.Render("_"),
+		TileFountain:     styles.Fount.Render("~"),
+		TileTrappedChest: styles.TrappedChest.Render("T"),
+		TileBarrel:       styles.Barrel.Render("o"),
+		TileLore:         styles.Lore.Render("§"),
+		TileEvent:        styles.EventTile.Render("?"),
+		TileStairs:       styles.Passage.Render(">"),
+		TileExit:         styles.Passage.Render("<"),
+	}
 
 	startX, startY := m.updateCamera(viewW, viewH)
 
@@ -79,7 +94,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 				continue
 			}
 			if mapX == m.PartyPos.X && mapY == m.PartyPos.Y {
-				sb.WriteString(partyStyle.Render("@"))
+				sb.WriteString(partyGlyph)
 				continue
 			}
 			if !m.Explored[mapY][mapX] {
@@ -105,28 +120,13 @@ func (m Model) renderMap(viewW, viewH int) string {
 				sb.WriteString(customWall)
 			case TileFloor:
 				sb.WriteString(customFloor)
-			case TileChest:
-				sb.WriteString(goldStyle.Render("$"))
-			case TileRelic:
-				sb.WriteString(relicTileStyle.Render("*"))
-			case TileAltar:
-				sb.WriteString(altarStyle.Render("_"))
-			case TileFountain:
-				sb.WriteString(fountStyle.Render("~"))
-			case TileTrappedChest:
-				sb.WriteString(trappedChestStyle.Render("T"))
-			case TileBarrel:
-				sb.WriteString(barrelStyle.Render("o"))
-			case TileLore:
-				sb.WriteString(loreTileStyle.Render("§"))
-			case TileEvent:
-				sb.WriteString(eventTileStyle.Render("?"))
-			case TileStairs:
-				sb.WriteString(lipgloss.NewStyle().Foreground(lipgloss.Color("45")).Bold(true).Render(">"))
-			case TileExit:
-				sb.WriteString(lipgloss.NewStyle().Foreground(lipgloss.Color("45")).Bold(true).Render("<"))
 			default:
-				sb.WriteRune(rune(m.Grid[mapY][mapX]))
+				tile := m.Grid[mapY][mapX]
+				if glyph, ok := objects[tile]; ok {
+					sb.WriteString(glyph)
+				} else {
+					sb.WriteRune(rune(tile))
+				}
 			}
 		}
 		out[y] = sb.String()
