@@ -92,6 +92,8 @@ go run .
 | `-reset-save` | Remove the save file and exit |
 | `-report` | Write an expedition telemetry report to `dccag_report.json` on exit |
 
+With `-report`, telemetry aggregates expeditions in the current process (including the final expedition on exit). `max_floor_reached` is the deepest floor visited, including runs that end during training. `total_gold_spent` is gross recorded outflow, including retreat penalties and dungeon merchant purchases; the category breakdown sums to that total. `death_causes` uses stable identifiers rather than translated labels and excludes revived heroes. `flee_attempts` and `flee_successes` refer to regular escape attempts; forced combat retreats are counted separately in `emergency_retreats`. The report is replaced on each successful write; write failures are printed to stderr.
+
 The save file is optional; it is used to carry persistent profile progress and custom hero data between sessions. The core game loop is an expedition-based roguelike and does not require a save file.
 
 The profile is stored in `dccag/save.json` under the OS user configuration directory. A successful overwrite retains the previous valid profile as `save.json.bak`. Invalid or unsupported saves are not overwritten; errors are printed to standard error. To recover manually, close the game, move the damaged file aside, and copy the backup to `save.json`. The explicit `-reset-save` option removes the primary profile, leaving any backup intact. Avoid running multiple saving instances against the same profile simultaneously.
