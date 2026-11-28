@@ -4,14 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
 	"github.com/mattn/go-runewidth"
 )
 
-var heroCardDowned = lipgloss.NewStyle().
-	BorderStyle(lipgloss.RoundedBorder()).
-	BorderForeground(lipgloss.Color("208")).
-	Padding(0, 1)
+var heroCardDowned = classicStyles.HeroDowned
 
 // resolveCardMode считает внутреннюю ширину карточки, ширину текста и режим отображения;
 // явно переданный режим (forceMode) главнее автоопределения по ширине.
@@ -49,14 +45,14 @@ func (m Model) renderHeroCard(h *Hero, cardWidth int, forceMode ...CardMode) str
 	nameRaw := shortenItemName(fullName, textWidth)
 	nameStr := nameRaw
 	if h.TitleKey != "" {
-		nameStr = titleStyle.Render(nameRaw)
+		nameStr = m.themeStyles().Title.Render(nameRaw)
 	}
 	sb.WriteString(padRightTruncate(nameStr, textWidth) + "\n")
 
 	if h.IsDead {
-		sb.WriteString(renderDeadHeroCard(h, textWidth, mode, m.Lang))
+		sb.WriteString(renderDeadHeroCardThemed(h, textWidth, mode, m.Lang, m.themeStyles()))
 	} else if h.IsDowned {
-		sb.WriteString(renderDownedHeroCard(h, textWidth, mode, m.Lang))
+		sb.WriteString(renderDownedHeroCardThemed(h, textWidth, mode, m.Lang, m.themeStyles()))
 	} else {
 		switch mode {
 		case CardWide:
@@ -70,13 +66,13 @@ func (m Model) renderHeroCard(h *Hero, cardWidth int, forceMode ...CardMode) str
 
 	normalizedBody := normalizeLines(sb.String(), textWidth, targetLines)
 
-	baseStyle := heroCardStyle
+	baseStyle := m.themeStyles().HeroCard
 	if h.IsDead {
-		baseStyle = heroCardDead
+		baseStyle = m.themeStyles().HeroDead
 	} else if h.IsDowned {
-		baseStyle = heroCardDowned
+		baseStyle = m.themeStyles().HeroDowned
 	} else if isActiveTurn {
-		baseStyle = heroCardActive
+		baseStyle = m.themeStyles().HeroActive
 	}
 
 	return baseStyle.
@@ -87,25 +83,33 @@ func (m Model) renderHeroCard(h *Hero, cardWidth int, forceMode ...CardMode) str
 }
 
 func renderDeadHeroCard(h *Hero, textWidth int, mode CardMode, lang Language) string {
+	return renderDeadHeroCardThemed(h, textWidth, mode, lang, &classicStyles)
+}
+
+func renderDeadHeroCardThemed(h *Hero, textWidth int, mode CardMode, lang Language, styles *ThemeStyles) string {
 	var sb strings.Builder
 
 	infoLine := fmt.Sprintf("[%s | %s]", h.RaceName(lang), h.ShortClass(lang))
-	sb.WriteString(subtleStyle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
-	sb.WriteString(dangerStyle.Render(padRightTruncate(fmt.Sprintf("[%s]", T(lang, "ui.dead")), textWidth)) + "\n")
-	sb.WriteString(subtleStyle.Render(padRightTruncate(h.CauseOfDeath, textWidth)) + "\n")
-	sb.WriteString(subtleStyle.Render(padRightTruncate(fmt.Sprintf("[%s]", T(lang, "ui.left_in_abyss_status")), textWidth)))
+	sb.WriteString(styles.Subtle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
+	sb.WriteString(styles.Danger.Render(padRightTruncate(fmt.Sprintf("[%s]", T(lang, "ui.dead")), textWidth)) + "\n")
+	sb.WriteString(styles.Subtle.Render(padRightTruncate(h.CauseOfDeath, textWidth)) + "\n")
+	sb.WriteString(styles.Subtle.Render(padRightTruncate(fmt.Sprintf("[%s]", T(lang, "ui.left_in_abyss_status")), textWidth)))
 
 	return sb.String()
 }
 
 func renderDownedHeroCard(h *Hero, textWidth int, mode CardMode, lang Language) string {
+	return renderDownedHeroCardThemed(h, textWidth, mode, lang, &classicStyles)
+}
+
+func renderDownedHeroCardThemed(h *Hero, textWidth int, mode CardMode, lang Language, styles *ThemeStyles) string {
 	var sb strings.Builder
 
 	infoLine := fmt.Sprintf("[%s | %s %d]", h.RaceName(lang), h.ShortClass(lang), h.Level)
-	sb.WriteString(subtleStyle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
-	sb.WriteString(goldStyle.Render(padRightTruncate(fmt.Sprintf("[%s]", T(lang, "ui.downed")), textWidth)) + "\n")
-	sb.WriteString(dangerStyle.Render(padRightTruncate(fmt.Sprintf("%s: 0/%d", T(lang, "ui.hp_short"), h.MaxHP), textWidth)) + "\n")
-	sb.WriteString(subtleStyle.Render(padRightTruncate(fmt.Sprintf("[%s]", T(lang, "ui.awaiting_evac")), textWidth)))
+	sb.WriteString(styles.Subtle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
+	sb.WriteString(styles.Gold.Render(padRightTruncate(fmt.Sprintf("[%s]", T(lang, "ui.downed")), textWidth)) + "\n")
+	sb.WriteString(styles.Danger.Render(padRightTruncate(fmt.Sprintf("%s: 0/%d", T(lang, "ui.hp_short"), h.MaxHP), textWidth)) + "\n")
+	sb.WriteString(styles.Subtle.Render(padRightTruncate(fmt.Sprintf("[%s]", T(lang, "ui.awaiting_evac")), textWidth)))
 
 	return sb.String()
 }
@@ -114,32 +118,32 @@ func renderWideHeroCard(h *Hero, textWidth int, m Model) string {
 	var sb strings.Builder
 
 	infoLine := shortenItemName(fmt.Sprintf("[%s | %s %d]", h.RaceName(m.Lang), h.ShortClass(m.Lang), h.Level), textWidth)
-	sb.WriteString(subtleStyle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
+	sb.WriteString(m.themeStyles().Subtle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
 
 	barLen := textWidth - 15
 	if barLen < 3 {
 		barLen = 3
 	}
 
-	hpBar := renderBar(h.HP, h.MaxHP, barLen, lipgloss.Color("82"), lipgloss.Color("238"))
+	hpBar := renderBar(h.HP, h.MaxHP, barLen, m.themeStyles().HPColor, m.themeStyles().BarEmpty)
 	sb.WriteString(padRightTruncate(fmt.Sprintf("%s%s%d/%d", T(m.Lang, "ui.hp_short"), hpBar, h.HP, h.MaxHP), textWidth) + "\n")
 
-	mpBar := renderBar(h.MP, h.MaxMP, barLen, lipgloss.Color("39"), lipgloss.Color("238"))
+	mpBar := renderBar(h.MP, h.MaxMP, barLen, m.themeStyles().MPColor, m.themeStyles().BarEmpty)
 	sb.WriteString(padRightTruncate(fmt.Sprintf("%s%s%d/%d", T(m.Lang, "ui.mp_short"), mpBar, h.MP, h.MaxMP), textWidth) + "\n")
 
-	stressColor := lipgloss.Color("135")
+	stressColor := m.themeStyles().StressColor
 	if h.Stress >= 140 {
-		stressColor = lipgloss.Color("196")
+		stressColor = m.themeStyles().DangerColor
 	}
-	stBar := renderBar(h.Stress, 200, barLen, stressColor, lipgloss.Color("238"))
+	stBar := renderBar(h.Stress, 200, barLen, stressColor, m.themeStyles().BarEmpty)
 	sb.WriteString(padRightTruncate(fmt.Sprintf("%s%s%d/200", T(m.Lang, "ui.stress_short"), stBar, h.Stress), textWidth) + "\n")
 
 	sb.WriteString(renderBeltAndStats(h, textWidth, m) + "\n")
 
-	sb.WriteString(renderEquipLine("⚔", h.Weapon, textWidth, m.Lang))
-	sb.WriteString(renderEquipLine("🛡", h.Chest, textWidth, m.Lang))
-	sb.WriteString(renderEquipLine("🪖", h.Head, textWidth, m.Lang))
-	sb.WriteString(renderEquipLine("🥾", h.Legs, textWidth, m.Lang))
+	sb.WriteString(renderEquipLineThemed("⚔", h.Weapon, textWidth, m.Lang, m.themeStyles()))
+	sb.WriteString(renderEquipLineThemed("🛡", h.Chest, textWidth, m.Lang, m.themeStyles()))
+	sb.WriteString(renderEquipLineThemed("🪖", h.Head, textWidth, m.Lang, m.themeStyles()))
+	sb.WriteString(renderEquipLineThemed("🥾", h.Legs, textWidth, m.Lang, m.themeStyles()))
 
 	return sb.String()
 }
@@ -148,24 +152,24 @@ func renderMediumHeroCard(h *Hero, textWidth int, m Model) string {
 	var sb strings.Builder
 
 	infoLine := shortenItemName(fmt.Sprintf("[%s | %s %d]", h.RaceName(m.Lang), h.ShortClass(m.Lang), h.Level), textWidth)
-	sb.WriteString(subtleStyle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
+	sb.WriteString(m.themeStyles().Subtle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
 
 	barLen := textWidth - 9
 	if barLen < 3 {
 		barLen = 3
 	}
 
-	hpBar := renderBar(h.HP, h.MaxHP, barLen, lipgloss.Color("82"), lipgloss.Color("238"))
+	hpBar := renderBar(h.HP, h.MaxHP, barLen, m.themeStyles().HPColor, m.themeStyles().BarEmpty)
 	sb.WriteString(padRightTruncate(fmt.Sprintf("%s%s%d", T(m.Lang, "ui.hp_short"), hpBar, h.HP), textWidth) + "\n")
 
-	mpBar := renderBar(h.MP, h.MaxMP, barLen, lipgloss.Color("39"), lipgloss.Color("238"))
+	mpBar := renderBar(h.MP, h.MaxMP, barLen, m.themeStyles().MPColor, m.themeStyles().BarEmpty)
 	sb.WriteString(padRightTruncate(fmt.Sprintf("%s%s%d", T(m.Lang, "ui.mp_short"), mpBar, h.MP), textWidth) + "\n")
 
-	stressColor := lipgloss.Color("135")
+	stressColor := m.themeStyles().StressColor
 	if h.Stress >= 140 {
-		stressColor = lipgloss.Color("196")
+		stressColor = m.themeStyles().DangerColor
 	}
-	stBar := renderBar(h.Stress, 200, barLen, stressColor, lipgloss.Color("238"))
+	stBar := renderBar(h.Stress, 200, barLen, stressColor, m.themeStyles().BarEmpty)
 	sb.WriteString(padRightTruncate(fmt.Sprintf("%s%s%d", T(m.Lang, "ui.stress_short"), stBar, h.Stress), textWidth) + "\n")
 
 	sb.WriteString(renderBeltAndStats(h, textWidth, m) + "\n")
@@ -175,11 +179,11 @@ func renderMediumHeroCard(h *Hero, textWidth int, m Model) string {
 
 	wCell := formatEquipCell("⚔", h.Weapon, halfW, m.Lang)
 	cCell := formatEquipCell("🛡", h.Chest, rightW, m.Lang)
-	sb.WriteString(goldStyle.Render(wCell) + goldStyle.Render(cCell) + "\n")
+	sb.WriteString(m.themeStyles().Gold.Render(wCell) + m.themeStyles().Gold.Render(cCell) + "\n")
 
 	hCell := formatEquipCell("🪖", h.Head, halfW, m.Lang)
 	lCell := formatEquipCell("🥾", h.Legs, rightW, m.Lang)
-	sb.WriteString(goldStyle.Render(hCell) + goldStyle.Render(lCell))
+	sb.WriteString(m.themeStyles().Gold.Render(hCell) + m.themeStyles().Gold.Render(lCell))
 
 	return sb.String()
 }
@@ -188,11 +192,27 @@ func renderCompactHeroCard(h *Hero, textWidth int, m Model) string {
 	var sb strings.Builder
 
 	infoLine := shortenItemName(fmt.Sprintf("[%s %d]", h.ShortClass(m.Lang), h.Level), textWidth)
-	sb.WriteString(subtleStyle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
+	sb.WriteString(m.themeStyles().Subtle.Render(padRightTruncate(infoLine, textWidth)) + "\n")
 
-	sb.WriteString(padRightTruncate(fmt.Sprintf("HP %d/%d", h.HP, h.MaxHP), textWidth) + "\n")
-	sb.WriteString(padRightTruncate(fmt.Sprintf("MP %d/%d", h.MP, h.MaxMP), textWidth) + "\n")
-	sb.WriteString(padRightTruncate(fmt.Sprintf("ST %d/200", h.Stress), textWidth) + "\n")
+	hpLine := padRightTruncate(fmt.Sprintf("HP %d/%d", h.HP, h.MaxHP), textWidth)
+	if m.Theme.normalized() == ThemeDarkFantasy {
+		hpLine = m.themeStyles().Heal.Render(hpLine)
+	}
+	sb.WriteString(hpLine + "\n")
+	mpLine := padRightTruncate(fmt.Sprintf("MP %d/%d", h.MP, h.MaxMP), textWidth)
+	if m.Theme.normalized() == ThemeDarkFantasy {
+		mpLine = m.themeStyles().Fount.Render(mpLine)
+	}
+	sb.WriteString(mpLine + "\n")
+	stLine := padRightTruncate(fmt.Sprintf("ST %d/200", h.Stress), textWidth)
+	if m.Theme.normalized() == ThemeDarkFantasy {
+		style := m.themeStyles().Stress
+		if h.Stress >= 140 {
+			style = m.themeStyles().Danger
+		}
+		stLine = style.Render(stLine)
+	}
+	sb.WriteString(stLine + "\n")
 
 	potSlot := beltSymbols(h, m.MaxPotionSlots())
 	leftBlock := fmt.Sprintf("[%s]", potSlot)
@@ -214,7 +234,7 @@ func renderCompactHeroCard(h *Hero, textWidth int, m Model) string {
 		gapW = 1
 	}
 	sb.WriteString(leftBlock + strings.Repeat(" ", gapW) +
-		lipgloss.NewStyle().Foreground(lipgloss.Color("252")).Render(statText) + "\n")
+		m.themeStyles().StatText.Render(statText) + "\n")
 
 	wName := "-"
 	if h.Weapon != nil {
@@ -224,7 +244,7 @@ func renderCompactHeroCard(h *Hero, textWidth int, m Model) string {
 	if h.Chest != nil {
 		cName = shortenItemName(T(m.Lang, h.Chest.BaseNameKey), 6)
 	}
-	sb.WriteString(goldStyle.Render(padRightTruncate(fmt.Sprintf("⚔%s 🛡%s", wName, cName), textWidth)))
+	sb.WriteString(m.themeStyles().Gold.Render(padRightTruncate(fmt.Sprintf("⚔%s 🛡%s", wName, cName), textWidth)))
 
 	return sb.String()
 }
@@ -242,51 +262,59 @@ func beltSymbols(h *Hero, maxSlots int) string {
 }
 
 func buffBadge(h *Hero) string {
+	return buffBadgeThemed(h, &classicStyles)
+}
+
+func buffBadgeThemed(h *Hero, styles *ThemeStyles) string {
 	switch {
 	case h.IsDowned:
-		return goldStyle.Render("[💤]")
+		return styles.Gold.Render("[💤]")
 	case h.ReviveCooldown > 0:
-		return subtleStyle.Render("[⏳]")
+		return styles.Subtle.Render("[⏳]")
 	case h.PoisonTurns > 0:
-		return stressStyle.Render("[☣]")
+		return styles.Stress.Render("[☣]")
 	case h.ChilledTurns > 0:
-		return fountStyle.Render("[❄]")
+		return styles.Fount.Render("[❄]")
 	case h.Affliction != AfflictionNone:
-		return stressStyle.Render("[👁]")
+		return styles.Stress.Render("[👁]")
 	case h.IsGuarding:
-		return healStyle.Render("[🛡]")
+		return styles.Heal.Render("[🛡]")
 	case h.IsBerserk:
-		return fireStyle.Render("[⚔]")
+		return styles.Fire.Render("[⚔]")
 	case h.IsStealthed:
-		return accentStyle.Render("[🗡]")
+		return styles.Accent.Render("[🗡]")
 	case h.IsCharged:
-		return accentStyle.Render("[🔮]")
+		return styles.Accent.Render("[🔮]")
 	case h.IsAura:
-		return fountStyle.Render("[✨]")
+		return styles.Fount.Render("[✨]")
 	case h.ExpElixirPct > 0:
-		return accentStyle.Render("[📚]")
+		return styles.Accent.Render("[📚]")
 	default:
-		return subtleStyle.Render("[-]")
+		return styles.Subtle.Render("[-]")
 	}
 }
 
 func renderBeltAndStats(h *Hero, innerWidth int, m Model) string {
 	potSlot := beltSymbols(h, m.MaxPotionSlots())
-	styledBuff := buffBadge(h)
+	styledBuff := buffBadgeThemed(h, m.themeStyles())
 	leftBlock := fmt.Sprintf("[%s] %s", potSlot, styledBuff)
 
 	atkStr := fmt.Sprintf("%d", h.TotalAtk())
 	defStr := fmt.Sprintf("%d", h.TotalDef())
 	statText := fmt.Sprintf("⚔%s 🛡%s", atkStr, defStr)
-	styledStats := lipgloss.NewStyle().Foreground(lipgloss.Color("252")).Render(statText)
+	styledStats := m.themeStyles().StatText.Render(statText)
 
 	line := leftBlock + " " + styledStats
 	return padRightTruncate(line, innerWidth)
 }
 
 func renderEquipLine(icon string, it *EquipItem, innerWidth int, lang Language) string {
+	return renderEquipLineThemed(icon, it, innerWidth, lang, &classicStyles)
+}
+
+func renderEquipLineThemed(icon string, it *EquipItem, innerWidth int, lang Language, styles *ThemeStyles) string {
 	if it == nil {
-		return subtleStyle.Render(padRightTruncate(icon+" -", innerWidth)) + "\n"
+		return styles.Subtle.Render(padRightTruncate(icon+" -", innerWidth)) + "\n"
 	}
 	const iconW = 2
 	statVal := fmt.Sprintf("%d", it.TotalStat())
@@ -297,7 +325,7 @@ func renderEquipLine(icon string, it *EquipItem, innerWidth int, lang Language) 
 	}
 	name := shortenItemName(T(lang, it.BaseNameKey), maxNameLen)
 
-	line := goldStyle.Render(icon+" "+name) + " " + subtleStyle.Render(statVal)
+	line := styles.Gold.Render(icon+" "+name) + " " + styles.Subtle.Render(statVal)
 	return padRightTruncate(line, innerWidth) + "\n"
 }
 
@@ -332,38 +360,38 @@ func (m Model) renderPartyBanner(cardWidth int, forceMode ...CardMode) string {
 	if mode == CardCompact {
 		titleText = "👑 " + shortenItemName(T(m.Lang, "ui.party_and_relic"), textWidth-2)
 	}
-	sb.WriteString(goldStyle.Render(shortenItemName(titleText, textWidth)) + "\n")
+	sb.WriteString(m.themeStyles().Gold.Render(shortenItemName(titleText, textWidth)) + "\n")
 
 	switch mode {
 	case CardWide:
 		sb.WriteString(shortenItemName(fmt.Sprintf("%s: %s", T(m.Lang, "ui.relic_short"), relicName), textWidth) + "\n")
-		sb.WriteString(subtleStyle.Render(shortenItemName(relicDesc, textWidth)) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(relicDesc, textWidth)) + "\n")
 		sb.WriteString("\n")
 		sb.WriteString(shortenItemName(fmt.Sprintf("🎒 %s: %d/%d %s", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity(), T(m.Lang, "ui.slots_short")), textWidth) + "\n")
-		sb.WriteString(healStyle.Render(shortenItemName(fmt.Sprintf("🏛️ +%dG (%s)", legacyPart, T(m.Lang, "ui.treasury")), textWidth)) + "\n")
-		sb.WriteString(subtleStyle.Render(shortenItemName(T(m.Lang, "town.tax_active"), textWidth)) + "\n")
+		sb.WriteString(m.themeStyles().Heal.Render(shortenItemName(fmt.Sprintf("🏛️ +%dG (%s)", legacyPart, T(m.Lang, "ui.treasury")), textWidth)) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(T(m.Lang, "town.tax_active"), textWidth)) + "\n")
 		sb.WriteString("\n\n")
 
 	case CardMedium:
 		sb.WriteString(shortenItemName(fmt.Sprintf("%s: %s", T(m.Lang, "ui.relic_short"), relicName), textWidth) + "\n")
-		sb.WriteString(subtleStyle.Render(shortenItemName(relicDesc, textWidth)) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(relicDesc, textWidth)) + "\n")
 		sb.WriteString("\n")
 		sb.WriteString(shortenItemName(fmt.Sprintf("🎒 %s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity()), textWidth) + "\n")
-		sb.WriteString(healStyle.Render(shortenItemName(fmt.Sprintf("🏛️ +%dG", legacyPart), textWidth)) + "\n")
-		sb.WriteString(subtleStyle.Render(shortenItemName(T(m.Lang, "town.tax_active"), textWidth)) + "\n")
+		sb.WriteString(m.themeStyles().Heal.Render(shortenItemName(fmt.Sprintf("🏛️ +%dG", legacyPart), textWidth)) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(T(m.Lang, "town.tax_active"), textWidth)) + "\n")
 		sb.WriteString("\n")
 
 	default: // CardCompact
 		sb.WriteString(shortenItemName(relicName, textWidth) + "\n")
 		sb.WriteString(shortenItemName(fmt.Sprintf("🎒 %d/%d", len(m.Bag), m.currentBagCapacity()), textWidth) + "\n")
-		sb.WriteString(healStyle.Render(shortenItemName(fmt.Sprintf("🏛️ +%dG", legacyPart), textWidth)) + "\n")
-		sb.WriteString(subtleStyle.Render(shortenItemName(T(m.Lang, "town.tax_active"), textWidth)) + "\n")
+		sb.WriteString(m.themeStyles().Heal.Render(shortenItemName(fmt.Sprintf("🏛️ +%dG", legacyPart), textWidth)) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(T(m.Lang, "town.tax_active"), textWidth)) + "\n")
 		sb.WriteString("\n")
 	}
 
 	normalizedBody := normalizeLines(sb.String(), textWidth, targetLines)
 
-	return heroCardStyle.
+	return m.themeStyles().HeroCard.
 		Width(innerWidth).
 		Height(targetLines).
 		MaxHeight(targetLines + 2).
