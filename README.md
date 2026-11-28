@@ -108,6 +108,17 @@ The interface is available in:
 
 Use `L` to switch languages in-game.
 
+## Development architecture
+
+The current project is a single Go package with explicit internal boundaries:
+
+- Gameplay rules, generation, navigation and economy live in the core files; logical input, timer transitions and journal entries are in `engine_action.go`, `engine_tick.go` and `engine_log.go`.
+- Terminal rendering and key/timer adapters live in the UI files, including `ui_gate.go`, `ui_tactics.go`, `ui_town_input.go` and `ui_lifecycle.go`.
+- `TerminalState` groups presentation state. The shared model still contains gameplay and UI state; this is not yet a separately importable engine package.
+- `architecture_test.go` checks the designated core files for direct Charmbracelet imports and references to the terminal style globals. Shared model methods, character creator code, localized presentation data and town service state remain potential areas for further decoupling.
+
+Run `go test ./...` to check these boundaries alongside the gameplay and replay tests.
+
 ## Project
 
 - **Repository:** [JstexKU/dccag](https://github.com/JstexKU/dccag)
