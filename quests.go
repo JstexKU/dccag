@@ -1,6 +1,12 @@
 package main
 
+import "math/rand"
+
 func generateAutoQuest(curFloor int) AutoQuest {
+	return generateAutoQuestWithRNG(rng, curFloor)
+}
+
+func generateAutoQuestWithRNG(random *rand.Rand, curFloor int) AutoQuest {
 	var candidates []QuestType
 
 	// 1. Базовые и боевые контракты, доступные всегда
@@ -51,13 +57,13 @@ func generateAutoQuest(curFloor int) AutoQuest {
 		candidates = append(candidates, QuestHuntBoss, QuestHuntBoss)
 	}
 
-	qType := candidates[rng.Intn(len(candidates))]
+	qType := candidates[random.Intn(len(candidates))]
 
 	switch qType {
 	case QuestHuntMonster:
 		pool := biomeTable[biomeCycle].MobTypes()
-		target := pool[rng.Intn(len(pool))]
-		count := rng.Intn(3) + 3
+		target := pool[random.Intn(len(pool))]
+		count := random.Intn(3) + 3
 		return AutoQuest{
 			Type: QuestHuntMonster, TargetMob: target, TargetCount: count,
 			TitleKey: "quest.hunt.title", DescKey: "quest.hunt.desc",
@@ -72,7 +78,7 @@ func generateAutoQuest(curFloor int) AutoQuest {
 		}
 
 	case QuestOpenChests:
-		count := rng.Intn(2) + 2
+		count := random.Intn(2) + 2
 		return AutoQuest{
 			Type: QuestOpenChests, TargetCount: count,
 			TitleKey: "quest.chest.title", DescKey: "quest.chest.desc",
@@ -161,7 +167,7 @@ func generateAutoQuest(curFloor int) AutoQuest {
 		}
 
 	case QuestAffixBounty:
-		count := rng.Intn(2) + 2
+		count := random.Intn(2) + 2
 		return AutoQuest{
 			Type: QuestAffixBounty, TargetCount: count,
 			TitleKey: "quest.affix.title", DescKey: "quest.affix.desc",
@@ -169,7 +175,7 @@ func generateAutoQuest(curFloor int) AutoQuest {
 		}
 
 	case QuestPyromania:
-		count := rng.Intn(2) + 2
+		count := random.Intn(2) + 2
 		return AutoQuest{
 			Type: QuestPyromania, TargetCount: count,
 			TitleKey: "quest.pyro.title", DescKey: "quest.pyro.desc",
@@ -185,7 +191,7 @@ func generateAutoQuest(curFloor int) AutoQuest {
 		}
 
 	case QuestCriticalStrikes:
-		count := 8 + rng.Intn(5)
+		count := 8 + random.Intn(5)
 		return AutoQuest{
 			Type: QuestCriticalStrikes, TargetCount: count,
 			TitleKey: "quest.crit.title", DescKey: "quest.crit.desc",
@@ -193,7 +199,7 @@ func generateAutoQuest(curFloor int) AutoQuest {
 		}
 
 	default: // QuestBreakArmor
-		count := 6 + rng.Intn(5)
+		count := 6 + random.Intn(5)
 		return AutoQuest{
 			Type: QuestBreakArmor, TargetCount: count,
 			TitleKey: "quest.guard.title", DescKey: "quest.guard.desc",
