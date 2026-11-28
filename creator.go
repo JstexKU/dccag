@@ -370,16 +370,16 @@ func (m Model) renderCreatorScreen() string {
 	}
 
 	var sb strings.Builder
-	sb.WriteString(lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true).Render(T(m.Lang, "creator.title")) + "\n")
+	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "creator.title")) + "\n")
 	if !tight {
-		sb.WriteString(subtleStyle.Render(T(m.Lang, "creator.subtitle")) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(T(m.Lang, "creator.subtitle")) + "\n")
 	}
 	sb.WriteString(gap)
 
 	row := func(idx int, label, value string) {
 		marker := "  "
 		if c.Row == idx {
-			marker = accentStyle.Render("▶ ")
+			marker = m.themeStyles().Accent.Render("▶ ")
 		}
 		sb.WriteString(marker + fmt.Sprintf("%-12s", label) + " " + value + "\n")
 	}
@@ -408,11 +408,11 @@ func (m Model) renderCreatorScreen() string {
 		cell := label + " " + name
 		switch {
 		case i == c.Slot:
-			cell = accentStyle.Render("[" + cell + "]")
+			cell = m.themeStyles().Accent.Render("[" + cell + "]")
 		case name == "—":
-			cell = subtleStyle.Render(cell)
+			cell = m.themeStyles().Subtle.Render(cell)
 		default:
-			cell = healStyle.Render(cell)
+			cell = m.themeStyles().Heal.Render(cell)
 		}
 		slotParts = append(slotParts, cell)
 	}
@@ -422,21 +422,21 @@ func (m Model) renderCreatorScreen() string {
 	row(rowName, T(m.Lang, "creator.field.name"), nameBox)
 	row(rowGender, T(m.Lang, "creator.field.gender"), arrows(m.genderLabel(d.Gender)))
 	row(rowRace, T(m.Lang, "creator.field.race"),
-		arrows(m.raceLabel(d.Race))+"  "+subtleStyle.Render(T(m.Lang, "creator.race."+string(d.Race))))
+		arrows(m.raceLabel(d.Race))+"  "+m.themeStyles().Subtle.Render(T(m.Lang, "creator.race."+string(d.Race))))
 	row(rowClass, T(m.Lang, "creator.field.class"),
-		arrows(m.classLabel(d.Class))+"  "+subtleStyle.Render(T(m.Lang, prev.SkillKey)))
+		arrows(m.classLabel(d.Class))+"  "+m.themeStyles().Subtle.Render(T(m.Lang, prev.SkillKey)))
 	if c.Slot == 0 {
 		row(rowCalling, T(m.Lang, "creator.field.calling"),
-			arrows(m.callingLabel(d.Calling))+"  "+subtleStyle.Render(T(m.Lang, "calling."+string(d.Calling)+".desc", callingValue(d.Calling))))
+			arrows(m.callingLabel(d.Calling))+"  "+m.themeStyles().Subtle.Render(T(m.Lang, "calling."+string(d.Calling)+".desc", callingValue(d.Calling))))
 	} else {
-		row(rowCalling, T(m.Lang, "creator.field.calling"), subtleStyle.Render("— "+T(m.Lang, "creator.calling_leader_only")))
+		row(rowCalling, T(m.Lang, "creator.field.calling"), m.themeStyles().Subtle.Render("— "+T(m.Lang, "creator.calling_leader_only")))
 	}
 
 	pointsLine := T(m.Lang, "creator.points", d.PointsLeft(), creatorPoints)
 	if d.PointsLeft() > 0 {
-		pointsLine = accentStyle.Render(pointsLine)
+		pointsLine = m.themeStyles().Accent.Render(pointsLine)
 	} else {
-		pointsLine = subtleStyle.Render(pointsLine)
+		pointsLine = m.themeStyles().Subtle.Render(pointsLine)
 	}
 	sb.WriteString("  " + pointsLine + "\n")
 
@@ -453,13 +453,13 @@ func (m Model) renderCreatorScreen() string {
 
 	confirm := "[ " + T(m.Lang, "creator.confirm") + " ]"
 	if c.Row == rowConfirm {
-		confirm = healStyle.Render(confirm)
+		confirm = m.themeStyles().Heal.Render(confirm)
 	} else {
-		confirm = subtleStyle.Render(confirm)
+		confirm = m.themeStyles().Subtle.Render(confirm)
 	}
 	marker := "  "
 	if c.Row == rowConfirm {
-		marker = accentStyle.Render("▶ ")
+		marker = m.themeStyles().Accent.Render("▶ ")
 	}
 	sb.WriteString(gap + marker + confirm + "\n")
 
@@ -476,13 +476,13 @@ func (m Model) renderCreatorScreen() string {
 
 	if !tight {
 		rules := lipgloss.NewStyle().Width(innerW).Render(T(m.Lang, "creator.rules"))
-		sb.WriteString("\n" + subtleStyle.Render(rules) + "\n")
+		sb.WriteString("\n" + m.themeStyles().Subtle.Render(rules) + "\n")
 	}
 	if c.Err != "" {
-		sb.WriteString("\n" + dangerStyle.Render(T(m.Lang, c.Err)) + "\n")
+		sb.WriteString("\n" + m.themeStyles().Danger.Render(T(m.Lang, c.Err)) + "\n")
 	}
-	sb.WriteString(gap + subtleStyle.Render(T(m.Lang, "creator.controls")))
+	sb.WriteString(gap + m.themeStyles().Subtle.Render(T(m.Lang, "creator.controls")))
 
-	box := statsBoxStyle.Width(boxW).Render(sb.String())
+	box := m.themeStyles().StatsBox.Width(boxW).Render(sb.String())
 	return lipgloss.Place(max(38, m.TermWidth), max(20, m.TermHeight), lipgloss.Center, lipgloss.Center, box)
 }
