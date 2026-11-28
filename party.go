@@ -136,6 +136,7 @@ func (m *Model) checkHeartAttack(h *Hero) {
 		h.IsStealthed = false
 		h.IsCharged = false
 		h.IsAura = false
+		h.DeathCauseCode = "dungeon.death.heart_attack"
 		h.CauseOfDeath = T(m.Lang, "dungeon.death.heart_attack", T(m.Lang, "affliction."+string(h.Affliction)))
 		m.addLog(dangerStyle.Render(T(m.Lang, "dungeon.log.heart_attack_death", h.DisplayName(m.Lang))))
 		m.onLeaderDowned(h)
@@ -481,6 +482,7 @@ func (m *Model) recordFallenHero(h *Hero) {
 		FullName: h.FullName(m.Lang),
 		Class:    h.Class,
 		Cause:    h.CauseOfDeath,
+		CauseCode: h.DeathCauseCode,
 		Floor:    m.Floor,
 	})
 
