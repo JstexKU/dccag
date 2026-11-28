@@ -3,7 +3,7 @@ package main
 import "testing"
 
 func TestStructuredLogCapturesEventLanguageAndArguments(t *testing.T) {
-	m := Model{Lang: LangEN, LogScroll: 4}
+	m := Model{Lang: LangEN, TerminalState: TerminalState{LogScroll: 4}}
 	args := []any{37}
 	m.addEvent(logGold, "town.log.market_sold", args...)
 	args[0] = 99
