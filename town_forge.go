@@ -142,7 +142,7 @@ func (m *Model) executeUpgrade(svc upgradeService, offer UpgradeOffer) bool {
 	it.UpgradeLevel++
 	h.SetItemInSlot(offer.Slot, it)
 	m.Stats.UpgradesForged++
-	globalDebugReport.GoldSpentBreakdown[svc.spend] += offer.Cost
+	m.recordSpend(svc.spend, offer.Cost)
 
 	svc.logDone(m, offer)
 	return true
@@ -180,7 +180,7 @@ func (m *Model) ExecuteBagUpgrade() bool {
 
 	m.Gold -= nextBag.Cost
 	m.BagLevel++
-	globalDebugReport.GoldSpentBreakdown[spendBags] += nextBag.Cost
+	m.recordSpend(spendBags, nextBag.Cost)
 
 	tanneryName := T(m.Lang, m.TownEst.TanneryKey)
 	bagName := T(m.Lang, nextBag.NameKey)
