@@ -2,16 +2,21 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
 )
 
 func generateTownEstablishments() TownEstablishments {
+	return generateTownEstablishmentsWithRNG(rng)
+}
+
+func generateTownEstablishmentsWithRNG(random *rand.Rand) TownEstablishments {
 	return TownEstablishments{
-		SmithyKey:    fmt.Sprintf("town.smithy.%d", rng.Intn(5)+1),
-		TanneryKey:   fmt.Sprintf("town.tannery.%d", rng.Intn(5)+1),
-		TavernKey:    fmt.Sprintf("town.tavern.%d", rng.Intn(5)+1),
-		GuildKey:     fmt.Sprintf("town.guild.%d", rng.Intn(5)+1),
-		AlchemistKey: fmt.Sprintf("town.alchemist.%d", rng.Intn(5)+1),
-		ChurchKey:    fmt.Sprintf("town.church.%d", rng.Intn(5)+1),
+		SmithyKey:    fmt.Sprintf("town.smithy.%d", random.Intn(5)+1),
+		TanneryKey:   fmt.Sprintf("town.tannery.%d", random.Intn(5)+1),
+		TavernKey:    fmt.Sprintf("town.tavern.%d", random.Intn(5)+1),
+		GuildKey:     fmt.Sprintf("town.guild.%d", random.Intn(5)+1),
+		AlchemistKey: fmt.Sprintf("town.alchemist.%d", random.Intn(5)+1),
+		ChurchKey:    fmt.Sprintf("town.church.%d", random.Intn(5)+1),
 	}
 }
 

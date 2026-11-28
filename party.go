@@ -1,5 +1,7 @@
 package main
 
+import "math/rand"
+
 func (m *Model) currentBagCapacity() int {
 	return bagUpgrades[m.BagLevel].Capacity
 }
@@ -308,16 +310,24 @@ func baseStatsFor(class HeroClass) classBase {
 
 // createHero создаёт героя заданного класса, подбирая синергичную расу и аутентичное имя
 func createHero(class HeroClass, floor int, smithyLvl int) *Hero {
-	race := PickRaceForClass(class)
+	return createHeroWithRNG(rng, class, floor, smithyLvl)
+}
+
+func createHeroWithRNG(random *rand.Rand, class HeroClass, floor int, smithyLvl int) *Hero {
+	race := PickRaceForClassWithRNG(random, class)
 	gender := GenderMale
-	if rng.Intn(2) == 1 {
+	if random.Intn(2) == 1 {
 		gender = GenderFemale
 	}
-	nameDef := getRandomHeroName(race, gender)
-	return buildHero(class, race, nameDef.NameKey, gender, floor, smithyLvl)
+	nameDef := getRandomHeroNameWithRNG(random, race, gender)
+	return buildHeroWithRNG(random, class, race, nameDef.NameKey, gender, floor, smithyLvl)
 }
 
 func buildHero(class HeroClass, race RaceType, nameKey string, gender Gender, floor int, smithyLvl int) *Hero {
+	return buildHeroWithRNG(rng, class, race, nameKey, gender, floor, smithyLvl)
+}
+
+func buildHeroWithRNG(random *rand.Rand, class HeroClass, race RaceType, nameKey string, gender Gender, floor int, smithyLvl int) *Hero {
 	targetLevel := max(1, floor/2)
 
 	base := baseStatsFor(class)
@@ -361,15 +371,15 @@ func buildHero(class HeroClass, race RaceType, nameKey string, gender Gender, fl
 	}
 
 	itemFloor := max(1, floor)
-	w := generateItemForClassSlot(class, SlotWeapon, itemFloor)
+	w := generateItemForClassSlotWithRNG(random, class, SlotWeapon, itemFloor)
 	w.UpgradeLevel = smithyLvl
 	h.Weapon = &w
 
-	head := generateItemForClassSlot(class, SlotHead, itemFloor)
+	head := generateItemForClassSlotWithRNG(random, class, SlotHead, itemFloor)
 	h.Head = &head
-	ch := generateItemForClassSlot(class, SlotChest, itemFloor)
+	ch := generateItemForClassSlotWithRNG(random, class, SlotChest, itemFloor)
 	h.Chest = &ch
-	legs := generateItemForClassSlot(class, SlotLegs, itemFloor)
+	legs := generateItemForClassSlotWithRNG(random, class, SlotLegs, itemFloor)
 	h.Legs = &legs
 	h.refreshGearBonuses() // здоровье и мана со стартовой экипировки
 

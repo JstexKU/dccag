@@ -1,5 +1,7 @@
 package main
 
+import "math/rand"
+
 // ============================================================
 // КАРТА ГОРОДА
 // ============================================================
@@ -114,16 +116,24 @@ var (
 )
 
 func townGrass() TownCell {
+	return townGrassWithRNG(rng)
+}
+
+func townGrassWithRNG(random *rand.Rand) TownCell {
 	c := TownCell{R: ' ', Block: true, Grass: true, Bld: -1}
-	if rng.Intn(100) < 28 {
-		c.R = townTuftRunes[rng.Intn(len(townTuftRunes))]
-		c.Color = townTuftColors[rng.Intn(len(townTuftColors))]
+	if random.Intn(100) < 28 {
+		c.R = townTuftRunes[random.Intn(len(townTuftRunes))]
+		c.Color = townTuftColors[random.Intn(len(townTuftColors))]
 	}
 	return c
 }
 
 func townRoadCell() TownCell {
-	if rng.Intn(100) < 22 {
+	return townRoadCellWithRNG(rng)
+}
+
+func townRoadCellWithRNG(random *rand.Rand) TownCell {
+	if random.Intn(100) < 22 {
 		return TownCell{R: '▒', Color: 238, Bld: -1}
 	}
 	return TownCell{R: '░', Color: 240, Bld: -1}
@@ -131,12 +141,16 @@ func townRoadCell() TownCell {
 
 // generateTown создаёт карту города: улицы, здания с вывесками и украшения.
 func generateTown() *TownMap {
+	return generateTownWithRNG(rng)
+}
+
+func generateTownWithRNG(random *rand.Rand) *TownMap {
 	t := &TownMap{W: townW, H: townH}
 	t.Cells = make([][]TownCell, townH)
 	for y := range t.Cells {
 		t.Cells[y] = make([]TownCell, townW)
 		for x := range t.Cells[y] {
-			t.Cells[y][x] = townGrass()
+			t.Cells[y][x] = townGrassWithRNG(random)
 		}
 	}
 
@@ -152,20 +166,20 @@ func generateTown() *TownMap {
 
 	// Улицы.
 	for _, top := range townRowTops {
-		t.paintRoad(townStreetCols[0], top+townBldH, townStreetCols[3]+1, top+townBldH+1)
+		t.paintRoadWithRNG(random, townStreetCols[0], top+townBldH, townStreetCols[3]+1, top+townBldH+1)
 	}
 	for _, x := range townStreetCols {
-		t.paintRoad(x, townRowTops[0]+townBldH, x+1, townRowTops[2]+townBldH+1)
+		t.paintRoadWithRNG(random, x, townRowTops[0]+townBldH, x+1, townRowTops[2]+townBldH+1)
 	}
 
 	// Здания; колонны меняются местами при «зеркальном» городе, а сами здания слегка смещаются.
-	mirror := rng.Intn(2) == 1
+	mirror := random.Intn(2) == 1
 	for i, spec := range townSpecs {
 		col := spec.Col
 		if mirror {
 			col = 2 - col
 		}
-		x := townColCenters[col] - townBldW/2 + rng.Intn(5) - 2
+		x := townColCenters[col] - townBldW/2 + random.Intn(5) - 2
 		t.placeBuilding(i, spec, x, townRowTops[spec.Row])
 	}
 	t.Gate = len(townSpecs) - 1
@@ -181,11 +195,11 @@ func generateTown() *TownMap {
 			if !c.Grass {
 				continue
 			}
-			switch roll := rng.Intn(100); {
+			switch roll := random.Intn(100); {
 			case roll < 6:
-				*c = TownCell{R: '♣', Color: townTreeColors[rng.Intn(len(townTreeColors))], Block: true, Bld: -1}
+				*c = TownCell{R: '♣', Color: townTreeColors[random.Intn(len(townTreeColors))], Block: true, Bld: -1}
 			case roll < 8:
-				*c = TownCell{R: '*', Color: townFlowerColor[rng.Intn(len(townFlowerColor))], Block: true, Bld: -1}
+				*c = TownCell{R: '*', Color: townFlowerColor[random.Intn(len(townFlowerColor))], Block: true, Bld: -1}
 			}
 		}
 	}
@@ -202,12 +216,16 @@ func (t *TownMap) setDecor(x, y int, r rune, color uint8) {
 
 // paintRoad мостит прямоугольник улицей (границы включительно), не затрагивая стену.
 func (t *TownMap) paintRoad(x1, y1, x2, y2 int) {
+	t.paintRoadWithRNG(rng, x1, y1, x2, y2)
+}
+
+func (t *TownMap) paintRoadWithRNG(random *rand.Rand, x1, y1, x2, y2 int) {
 	for y := y1; y <= y2; y++ {
 		for x := x1; x <= x2; x++ {
 			if x <= 0 || y <= 0 || x >= townW-1 || y >= townH-1 {
 				continue
 			}
-			t.Cells[y][x] = townRoadCell()
+			t.Cells[y][x] = townRoadCellWithRNG(random)
 		}
 	}
 }
