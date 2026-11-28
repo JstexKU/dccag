@@ -5,7 +5,6 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
-	"github.com/mattn/go-runewidth"
 )
 
 // terminalCellWidth measures a single rendered line in terminal cells, using
@@ -16,64 +15,28 @@ func terminalCellWidth(s string) int {
 	return ansi.StringWidth(s)
 }
 
+// padRightTruncate returns a fixed-width rendered line. Preserve SGR when
+// shortening, and pad any gap left by a wide grapheme after truncation.
 func padRightTruncate(s string, targetWidth int) string {
 	if targetWidth <= 0 {
 		return ""
 	}
-	w := runewidth.StringWidth(stripANSI(s))
-	if w > targetWidth {
-		return truncatePlain(s, targetWidth)
+	if terminalCellWidth(s) > targetWidth {
+		s = truncateStyledLine(s, targetWidth)
 	}
-	if w == targetWidth {
-		return s
-	}
-	return s + strings.Repeat(" ", targetWidth-w)
+	return padRight(s, targetWidth)
 }
 
-// stripANSI убирает из строки только SGR-последовательности (цвет и стиль, оканчиваются на «m»).
-// Прочие управляющие последовательности (перемещение курсора, очистка) не поддерживаются:
-// они нужны лишь в тестах, где вывод lipgloss приводится к простому тексту.
+// stripANSI removes terminal escape sequences for plain-text comparisons.
+// It is not a sanitizer for arbitrary untrusted terminal input.
 func stripANSI(s string) string {
-	var sb strings.Builder
-	inEsc := false
-	for i := 0; i < len(s); i++ {
-		c := s[i]
-		if c == 0x1b {
-			inEsc = true
-			continue
-		}
-		if inEsc {
-			if c == 'm' {
-				inEsc = false
-			}
-			continue
-		}
-		sb.WriteByte(c)
-	}
-	return sb.String()
+	return ansi.Strip(s)
 }
 
+// truncatePlain is deliberately color-free. Use truncateStyledLine for
+// rendered text whose colors must be preserved.
 func truncatePlain(s string, maxW int) string {
-	if maxW <= 0 {
-		return ""
-	}
-	plain := stripANSI(s)
-	if runewidth.StringWidth(plain) <= maxW {
-		return plain
-	}
-	var sb strings.Builder
-	curW := 0
-	target := maxW - 1
-	for _, r := range plain {
-		rw := runewidth.RuneWidth(r)
-		if curW+rw > target {
-			break
-		}
-		sb.WriteRune(r)
-		curW += rw
-	}
-	sb.WriteString("…")
-	return sb.String()
+	return truncateStyledLine(stripANSI(s), maxW)
 }
 
 func truncateLines(s string, n int) string {
@@ -133,25 +96,24 @@ func truncateStyledLine(s string, width int) string {
 }
 
 func shortenItemName(name string, maxLen int) string {
-	if maxLen <= 0 {
+	return truncateStyledLine(name, maxLen)
+}
+
+// wrapStyledBlock wraps complete balanced rendered text as one continuous
+// block. SGR may span the inserted newlines, so do not render or scroll its
+// lines independently. Callers that need separately styled rows should wrap
+// plain text first and style each resulting row.
+func wrapStyledBlock(s string, width int) string {
+	if width < 2 {
 		return ""
 	}
-	w := runewidth.StringWidth(name)
-	if w <= maxLen {
-		return name
-	}
-	runes := []rune(name)
-	res := ""
-	curW := 0
-	for _, r := range runes {
-		rw := runewidth.RuneWidth(r)
-		if curW+rw >= maxLen {
-			break
-		}
-		res += string(r)
-		curW += rw
-	}
-	return res + "…"
+	return ansi.Wrap(s, width, "")
+}
+
+// splitLongWord handles a single plain word without introducing hyphen-based
+// breakpoints or discarding graphemes.
+func splitLongWord(s string, width int) []string {
+	return strings.Split(ansi.Hardwrap(s, width, true), "\n")
 }
 
 func padRight(s string, targetWidth int) string {

@@ -163,28 +163,40 @@ func (m Model) renderLibraryScreen(viewW, viewH int) string {
 	return padTownLines(sb.String(), viewW, viewH)
 }
 
-// wordWrap разбивает длинные абзацы текста по границам слов под ширину колонки.
-// Ширина считается в ячейках терминала (широкие символы занимают две), а не в рунах.
+// wordWrap collapses whitespace in plain lore paragraphs as before. Long
+// words are split only at grapheme boundaries instead of overflowing the
+// column. The returned lines are safe to scroll independently.
 func wordWrap(text string, limit int) []string {
-	if limit <= 4 {
-		limit = 4
-	}
+	limit = max(4, limit)
 	words := strings.Fields(text)
 	if len(words) == 0 {
 		return nil
 	}
 
 	var lines []string
-	curr := words[0]
-
-	for _, w := range words[1:] {
-		if terminalCellWidth(curr)+1+terminalCellWidth(w) <= limit {
-			curr += " " + w
+	var curr string
+	for _, word := range words {
+		if terminalCellWidth(word) > limit {
+			if curr != "" {
+				lines = append(lines, curr)
+				curr = ""
+			}
+			chunks := splitLongWord(word, limit)
+			lines = append(lines, chunks[:len(chunks)-1]...)
+			curr = chunks[len(chunks)-1]
+			continue
+		}
+		if curr == "" {
+			curr = word
+		} else if terminalCellWidth(curr)+1+terminalCellWidth(word) <= limit {
+			curr += " " + word
 		} else {
 			lines = append(lines, curr)
-			curr = w
+			curr = word
 		}
 	}
-	lines = append(lines, curr)
+	if curr != "" {
+		lines = append(lines, curr)
+	}
 	return lines
 }
