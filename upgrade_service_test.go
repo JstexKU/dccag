@@ -55,13 +55,13 @@ func TestUpgradeServicesPriceAndPartition(t *testing.T) {
 		o := upgrades[0]
 		it := m.Party[o.HeroIdx].GetItemInSlot(o.Slot)
 		level, gold := it.UpgradeLevel, m.Gold
-		forged, spent := m.Stats.UpgradesForged, globalDebugReport.GoldSpentBreakdown[spendForge]
+		forged, spent := m.Stats.UpgradesForged, m.Stats.GoldSpentBreakdown[spendForge]
 
 		if !m.ExecuteSmithyUpgrade(o) {
 			t.Fatal("улучшение не выполнено")
 		}
 		if it.UpgradeLevel != level+1 || m.Gold != gold-o.Cost || m.Stats.UpgradesForged != forged+1 ||
-			globalDebugReport.GoldSpentBreakdown[spendForge] != spent+o.Cost {
+			m.Stats.GoldSpentBreakdown[spendForge] != spent+o.Cost {
 			t.Error("после улучшения уровень, золото или счётчики не сошлись")
 		}
 	}
