@@ -220,7 +220,7 @@ func (m *Model) checkQuestProgress(action QuestType, targetMob MonsterType, val 
 			if val >= m.CurrentQuest.TargetCount {
 				m.CurrentQuest.Current = m.CurrentQuest.TargetCount
 				m.CurrentQuest.Completed = true
-				m.addLog(questStyle.Render(T(m.Lang, "dungeon.log.quest_done", T(m.Lang, m.CurrentQuest.TitleKey))))
+				m.addEvent(logQuest, "dungeon.log.quest_done", T(m.Lang, m.CurrentQuest.TitleKey))
 			}
 			return
 		}
@@ -228,7 +228,7 @@ func (m *Model) checkQuestProgress(action QuestType, targetMob MonsterType, val 
 		if m.CurrentQuest.Current >= m.CurrentQuest.TargetCount {
 			m.CurrentQuest.Current = m.CurrentQuest.TargetCount
 			m.CurrentQuest.Completed = true
-			m.addLog(questStyle.Render(T(m.Lang, "dungeon.log.quest_done", T(m.Lang, m.CurrentQuest.TitleKey))))
+			m.addEvent(logQuest, "dungeon.log.quest_done", T(m.Lang, m.CurrentQuest.TitleKey))
 		}
 	}
 }
