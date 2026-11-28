@@ -17,6 +17,26 @@ func (m *Model) calculateDungeonSize(floor int) (int, int) {
 	return w, h
 }
 
+// cloneFloorPacks отделяет изменяемое состояние монстров от снимка этажа.
+// PoisonBy намеренно остаётся ссылкой на настоящего героя: опыт за яд
+// должен получать тот же герой, а не его копия.
+func cloneFloorPacks(packs map[Point]*MonsterPack) map[Point]*MonsterPack {
+	out := make(map[Point]*MonsterPack, len(packs))
+	for pos, pack := range packs {
+		if pack == nil || pack.LivingCount() == 0 {
+			continue
+		}
+		cloned := *pack
+		cloned.Members = make([]*Monster, len(pack.Members))
+		for i, member := range pack.Members {
+			mob := *member
+			cloned.Members[i] = &mob
+		}
+		out[pos] = &cloned
+	}
+	return out
+}
+
 // saveCurrentFloorState сохраняет снимок текущего этажа в память
 func (m *Model) saveCurrentFloorState() {
 	if m.MapWidth == 0 || m.MapHeight == 0 || len(m.Grid) == 0 {
@@ -35,12 +55,7 @@ func (m *Model) saveCurrentFloorState() {
 		copy(exploredCopy[y], m.Explored[y])
 	}
 
-	packsCopy := make(map[Point]*MonsterPack, len(m.Packs))
-	for pt, pack := range m.Packs {
-		if pack != nil && pack.LivingCount() > 0 {
-			packsCopy[pt] = pack
-		}
-	}
+	packsCopy := cloneFloorPacks(m.Packs)
 
 	var exitPos, stairsPos Point
 	for y := 0; y < m.MapHeight; y++ {
@@ -79,12 +94,7 @@ func (m *Model) restoreFloorState(st *FloorState) {
 		copy(m.Explored[y], st.Explored[y])
 	}
 
-	m.Packs = make(map[Point]*MonsterPack, len(st.Packs))
-	for pt, pack := range st.Packs {
-		if pack != nil && pack.LivingCount() > 0 {
-			m.Packs[pt] = pack
-		}
-	}
+	m.Packs = cloneFloorPacks(st.Packs)
 	m.Combat = nil
 }
 
@@ -106,6 +116,9 @@ func (m *Model) initDungeonForFloor(floor int) {
 			for _, d := range dirs {
 				np := Point{saved.ExitPos.X + d.X, saved.ExitPos.Y + d.Y}
 				if np.X >= 0 && np.X < m.MapWidth && np.Y >= 0 && np.Y < m.MapHeight && m.Grid[np.Y][np.X] == TileFloor {
+					if _, occupied := m.Packs[np]; occupied {
+						continue
+					}
 					m.PartyPos = np
 					placed = true
 					break
