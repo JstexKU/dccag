@@ -66,7 +66,7 @@ type Model struct {
 	TownHistory      []string
 	TownEst          TownEstablishments
 	Combat           *ActiveCombat
-	Logs             []string
+	Logs             []logEntry
 	AutoMode         bool
 	SpeedMs          int
 	TownDelayMs      int
@@ -169,7 +169,7 @@ func initialModelWithRNG(session *rand.Rand, legacy TownLegacy, bp *HeroBlueprin
 		TownHistory:      []string{},
 		TownEst:          generateTownEstablishmentsWithRNG(random),
 		Combat:           nil,
-		Logs:             []string{},
+		Logs:             []logEntry{},
 		AutoMode:         true,
 		SpeedMs:          260,
 		TownDelayMs:      500,
@@ -200,7 +200,7 @@ func initialModelWithRNG(session *rand.Rand, legacy TownLegacy, bp *HeroBlueprin
 // relocalizeStart обновляет стартовые тексты под текущий язык (нужно после смены Lang).
 func (m *Model) relocalizeStart() {
 	m.TownDialog = T(m.Lang, "town.log.enter_gate")
-	m.Logs = []string{T(m.Lang, "dungeon.log.start")}
+	m.Logs = []logEntry{{Tone: logPlain, Language: m.Lang, Key: "dungeon.log.start"}}
 }
 
 func initialModel() Model {
@@ -218,13 +218,6 @@ func (m Model) Init() tea.Cmd {
 	return tea.Batch(tea.EnterAltScreen, menuTickCmd(m.MenuGen))
 }
 
-func (m *Model) addLog(msg string) {
-	m.Logs = append(m.Logs, msg)
-	if len(m.Logs) > 100 {
-		m.Logs = m.Logs[len(m.Logs)-100:]
-	}
-	m.LogScroll = 0
-}
 
 func resetGameStatic(m Model) (Model, tea.Cmd) {
 	if *debugReportFlag {
