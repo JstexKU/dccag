@@ -151,3 +151,43 @@ func TestLastTravelDirection(t *testing.T) {
 		t.Fatalf("unexecuted destination changed direction: %v", got)
 	}
 }
+
+func TestEmergencyRouteUsesRealStairs(t *testing.T) {
+	m := newPlayingModel(t)
+	m.MapWidth, m.MapHeight = 5, 3
+	m.Grid = [][]Tile{
+		{TileWall, TileWall, TileWall, TileWall, TileWall},
+		{TileWall, TileExit, TileFloor, TileStairs, TileWall},
+		{TileWall, TileWall, TileWall, TileWall, TileWall},
+	}
+	m.Explored = [][]bool{make([]bool, 5), make([]bool, 5), make([]bool, 5)}
+	m.PartyPos = Point{2, 1}
+	m.Packs = make(map[Point]*MonsterPack)
+	m.CurrentQuest = AutoQuest{Type: QuestReachFloor}
+	m.LoopDetectCount = loopForceThreshold
+	floor := m.Floor
+	m.stepMove()
+	if m.Floor != floor+1 || m.Stats.FloorsCleared != 1 || m.InTown {
+		t.Fatal("reachable stairs must still permit normal progression")
+	}
+}
+
+func TestEmergencyRouteMissingDoesNotDescend(t *testing.T) {
+	m := newPlayingModel(t)
+	m.MapWidth, m.MapHeight = 3, 3
+	m.Grid = [][]Tile{
+		{TileWall, TileWall, TileWall},
+		{TileWall, TileFloor, TileWall},
+		{TileWall, TileWall, TileWall},
+	}
+	m.Explored = [][]bool{make([]bool, 3), make([]bool, 3), make([]bool, 3)}
+	m.PartyPos = Point{1, 1}
+	m.Packs = make(map[Point]*MonsterPack)
+	m.CurrentQuest = AutoQuest{Type: QuestReachFloor}
+	m.LoopDetectCount = loopForceThreshold
+	floor := m.Floor
+	m.stepMove()
+	if !m.InTown || m.Floor != floor || m.Stats.FloorsCleared != 0 {
+		t.Fatal("missing route must not grant floor progression")
+	}
+}
