@@ -1,0 +1,161 @@
+package main
+
+import "github.com/charmbracelet/lipgloss"
+
+// ThemePalette contains presentation-only semantic colors. Terminal backgrounds
+// are intentionally left to the user's terminal. Lip Gloss handles color-profile
+// conversion; explicit fallback and contrast verification follow in UX-002.02.
+type ThemePalette struct {
+	Party        lipgloss.Color
+	Danger       lipgloss.Color
+	Heal         lipgloss.Color
+	Accent       lipgloss.Color
+	Gold         lipgloss.Color
+	Quest        lipgloss.Color
+	Subtle       lipgloss.Color
+	TownArt      lipgloss.Color
+	Altar        lipgloss.Color
+	Fount        lipgloss.Color
+	TrappedChest lipgloss.Color
+	Barrel       lipgloss.Color
+	Potion       lipgloss.Color
+	RelicTile    lipgloss.Color
+	EventTile    lipgloss.Color
+	Stress       lipgloss.Color
+	Title        lipgloss.Color
+	Fire         lipgloss.Color
+	CardBorder   lipgloss.Color
+	FocusBorder  lipgloss.Color
+	DeadBorder   lipgloss.Color
+	StatsBorder  lipgloss.Color
+	MenuBorder   lipgloss.Color
+}
+
+func classicPalette() ThemePalette {
+	return ThemePalette{
+		Party:        "226",
+		Danger:       "196",
+		Heal:         "82",
+		Accent:       "205",
+		Gold:         "214",
+		Quest:        "51",
+		Subtle:       "241",
+		TownArt:      "221",
+		Altar:        "165",
+		Fount:        "39",
+		TrappedChest: "208",
+		Barrel:       "172",
+		Potion:       "43",
+		RelicTile:    "220",
+		EventTile:    "141",
+		Stress:       "135",
+		Title:        "220",
+		Fire:         "202",
+		CardBorder:   "62",
+		FocusBorder:  "226",
+		DeadBorder:   "238",
+		StatsBorder:  "214",
+		MenuBorder:   "205",
+	}
+}
+
+func darkFantasyPalette() ThemePalette {
+	return ThemePalette{
+		Party:        "#E6D3A1",
+		Danger:       "#D7796D",
+		Heal:         "#80AC83",
+		Accent:       "#C6A1CC",
+		Gold:         "#DFC18A",
+		Quest:        "#85B9C6",
+		Subtle:       "#A0A59B",
+		TownArt:      "#D5B67A",
+		Altar:        "#B691BE",
+		Fount:        "#6BA6CB",
+		TrappedChest: "#D4A163",
+		Barrel:       "#B49A75",
+		Potion:       "#8FB89E",
+		RelicTile:    "#DFC18A",
+		EventTile:    "#AE8ABD",
+		Stress:       "#AE8ABD",
+		Title:        "#DFC18A",
+		Fire:         "#D98A62",
+		CardBorder:   "#777364",
+		FocusBorder:  "#E6D3A1",
+		DeadBorder:   "#696D6A",
+		StatsBorder:  "#A38A5F",
+		MenuBorder:   "#A38A5F",
+	}
+}
+
+// ThemeStyles is a value built from one palette. Construct it outside the
+// render loop; selecting a palette does not mutate the game or its RNG.
+type ThemeStyles struct {
+	Party        lipgloss.Style
+	Danger       lipgloss.Style
+	Heal         lipgloss.Style
+	Accent       lipgloss.Style
+	Gold         lipgloss.Style
+	Quest        lipgloss.Style
+	Subtle       lipgloss.Style
+	TownArt      lipgloss.Style
+	Altar        lipgloss.Style
+	Fount        lipgloss.Style
+	TrappedChest lipgloss.Style
+	Barrel       lipgloss.Style
+	Potion       lipgloss.Style
+	RelicTile    lipgloss.Style
+	EventTile    lipgloss.Style
+	Stress       lipgloss.Style
+	Title        lipgloss.Style
+	Fire         lipgloss.Style
+	HeroCard     lipgloss.Style
+	HeroActive   lipgloss.Style
+	HeroDead     lipgloss.Style
+	StatsBox     lipgloss.Style
+	MenuBox      lipgloss.Style
+}
+
+func newThemeStyles(p ThemePalette) ThemeStyles {
+	bold := func(c lipgloss.Color) lipgloss.Style {
+		return lipgloss.NewStyle().Foreground(c).Bold(true)
+	}
+	card := func(c lipgloss.Color) lipgloss.Style {
+		return lipgloss.NewStyle().
+			BorderStyle(lipgloss.RoundedBorder()).
+			BorderForeground(c).
+			Padding(0, 1)
+	}
+	return ThemeStyles{
+		Party:        bold(p.Party),
+		Danger:       bold(p.Danger),
+		Heal:         bold(p.Heal),
+		Accent:       bold(p.Accent),
+		Gold:         bold(p.Gold),
+		Quest:        bold(p.Quest),
+		Subtle:       lipgloss.NewStyle().Foreground(p.Subtle),
+		TownArt:      bold(p.TownArt),
+		Altar:        bold(p.Altar),
+		Fount:        bold(p.Fount),
+		TrappedChest: bold(p.TrappedChest),
+		Barrel:       bold(p.Barrel),
+		Potion:       bold(p.Potion),
+		RelicTile:    bold(p.RelicTile),
+		EventTile:    bold(p.EventTile),
+		Stress:       bold(p.Stress),
+		Title:        bold(p.Title),
+		Fire:         bold(p.Fire),
+		HeroCard:   card(p.CardBorder),
+		HeroActive: card(p.FocusBorder),
+		HeroDead:   card(p.DeadBorder),
+		StatsBox: lipgloss.NewStyle().
+			BorderStyle(lipgloss.DoubleBorder()).
+			BorderForeground(p.StatsBorder).
+			Padding(1, 2).
+			Align(lipgloss.Left),
+		MenuBox: lipgloss.NewStyle().
+			BorderStyle(lipgloss.DoubleBorder()).
+			BorderForeground(p.MenuBorder).
+			Padding(1, 3).
+			Align(lipgloss.Center),
+	}
+}
