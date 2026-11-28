@@ -94,6 +94,8 @@ go run .
 
 The save file is optional; it is used to carry persistent profile progress and custom hero data between sessions. The core game loop is an expedition-based roguelike and does not require a save file.
 
+The profile is stored in `dccag/save.json` under the OS user configuration directory. A successful overwrite retains the previous valid profile as `save.json.bak`. Invalid or unsupported saves are not overwritten; errors are printed to standard error. To recover manually, close the game, move the damaged file aside, and copy the backup to `save.json`. The explicit `-reset-save` option removes the primary profile, leaving any backup intact. Avoid running multiple saving instances against the same profile simultaneously.
+
 ## Languages
 
 The interface is available in:

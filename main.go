@@ -43,8 +43,18 @@ func main() {
 		saveEnabled = false
 	}
 	if *resetSaveFlag {
-		if path, err := savePath(); err == nil {
-			_ = os.Remove(path)
+		path, err := savePath()
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "Cannot locate save:", err)
+			os.Exit(1)
+		}
+		if err := os.Remove(path); err != nil {
+			if !os.IsNotExist(err) {
+				fmt.Fprintln(os.Stderr, "Cannot remove save:", err)
+				os.Exit(1)
+			}
+			fmt.Println("No save file:", path)
+		} else {
 			fmt.Println("Save file removed:", path)
 		}
 		return

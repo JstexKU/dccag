@@ -229,3 +229,71 @@ func writeTestFile(t *testing.T, path, content string) {
 		t.Fatal(err)
 	}
 }
+
+// Сбой чтения не должен превращаться в молчаливую потерю профиля.
+func TestInvalidSaveIsNeverOverwritten(t *testing.T) {
+	for _, raw := range []string{"{broken", "null", "{}", `{"version":-1}`, `{"version":999,"future_field":"keep me"}`} {
+		t.Run(raw, func(t *testing.T) {
+			path := useTempSave(t)
+			writeTestFile(t, path, raw)
+			if _, ok := loadSave(); ok {
+				t.Fatal("unsupported or damaged save was accepted")
+			}
+			if err := writeSave(SaveData{Lang: LangEN}); err == nil {
+				t.Fatal("invalid existing save was overwritten")
+			}
+			got, err := os.ReadFile(path)
+			if err != nil || string(got) != raw {
+				t.Fatalf("original changed: %q, %v", got, err)
+			}
+		})
+	}
+}
+
+func TestSaveBackupKeepsPreviousProfile(t *testing.T) {
+	path := useTempSave(t)
+	first := SaveData{Lang: LangEN, Legacy: TownLegacy{TreasuryGold: 123}, Tactics: DefaultTactics()}
+	if err := writeSave(first); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := writeSave(SaveData{Lang: LangRU, Tactics: DefaultTactics()}); err != nil {
+		t.Fatal(err)
+	}
+	backup, err := os.ReadFile(path + ".bak")
+	if err != nil || string(backup) != string(before) {
+		t.Fatalf("backup differs from previous profile: %q, %v", backup, err)
+	}
+	got, ok := loadSave()
+	if !ok || got.Lang != LangRU {
+		t.Fatal("new profile was not saved")
+	}
+	files, err := filepath.Glob(filepath.Join(filepath.Dir(path), ".dccag-save-*"))
+	if err != nil || len(files) != 0 {
+		t.Fatalf("temporary files remain: %v, %v", files, err)
+	}
+}
+
+func TestBackupFailurePreservesPrimarySave(t *testing.T) {
+	path := useTempSave(t)
+	if err := writeSave(SaveData{Lang: LangEN}); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(path+".bak", 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeSave(SaveData{Lang: LangRU}); err == nil {
+		t.Fatal("expected backup failure")
+	}
+	after, err := os.ReadFile(path)
+	if err != nil || string(after) != string(before) {
+		t.Fatalf("primary changed after backup failure: %q, %v", after, err)
+	}
+}
