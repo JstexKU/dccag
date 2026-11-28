@@ -160,7 +160,7 @@ func (m Model) renderTownMap(viewW, viewH int) string {
 			if row[i].fg == 0 && row[i].bg == 0 && !row[i].bold {
 				sb.WriteString(run.String())
 			} else {
-				sb.WriteString(townStyle(row[i]).Render(run.String()))
+				sb.WriteString(m.townMapStyle(row[i]).Render(run.String()))
 			}
 			i = j
 		}

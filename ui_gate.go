@@ -53,11 +53,11 @@ func (m *Model) handleGateKey(key string) bool {
 func (m Model) weakMark(h *Hero) string {
 	mark := ""
 	if h.ExpElixirPct > 0 {
-		mark = accentStyle.Render(" 📚") // действует Эликсир Усердия
+		mark = m.themeStyles().Accent.Render(" 📚") // действует Эликсир Усердия
 	}
 	for _, w := range m.weakHeroes() {
 		if w == h {
-			return mark + dangerStyle.Render(" ⚠")
+			return mark + m.themeStyles().Danger.Render(" ⚠")
 		}
 	}
 	return mark
@@ -68,26 +68,26 @@ func (m Model) renderGateScreen(viewW, viewH int) string {
 	innerW := max(34, viewW)
 	var sb strings.Builder
 
-	title := lipgloss.NewStyle().Foreground(lipgloss.Color("214")).Bold(true).Render("🕳 " + T(m.Lang, "town.gate"))
-	sb.WriteString(fmt.Sprintf("%s  |  %s\n", title, subtleStyle.Render(T(m.Lang, "gate.deepest", max(1, m.MaxFloor)))))
+	title := m.themeStyles().Gold.Render("🕳 " + T(m.Lang, "town.gate"))
+	sb.WriteString(fmt.Sprintf("%s  |  %s\n", title, m.themeStyles().Subtle.Render(T(m.Lang, "gate.deepest", max(1, m.MaxFloor)))))
 
 	if m.ManualMode {
 		key := "gate.controls"
 		if st.Mode == gateModeFloors {
 			key = "gate.controls_floors"
 		}
-		sb.WriteString(subtleStyle.Render(shortenItemName(T(m.Lang, key), innerW)) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(T(m.Lang, key), innerW)) + "\n")
 	} else {
 		sb.WriteString(m.renderAutoBanner(st.ActionSummary, innerW) + "\n")
 	}
-	sb.WriteString(subtleStyle.Render(strings.Repeat("─", innerW)) + "\n")
+	sb.WriteString(m.themeStyles().Subtle.Render(strings.Repeat("─", innerW)) + "\n")
 
 	if st.Mode == gateModeMain {
 		sb.WriteString(m.gateOption(0, st.Cursor == 0, true,
 			T(m.Lang, "gate.opt.continue", max(1, m.MaxFloor), recommendedLevel(max(1, m.MaxFloor)))) + "\n")
 		sb.WriteString(m.gateOption(1, st.Cursor == 1, len(st.Floors) > 0, T(m.Lang, "gate.opt.training")) + "\n")
 		if len(st.Floors) == 0 {
-			sb.WriteString(subtleStyle.Render("    "+T(m.Lang, "gate.no_floors")) + "\n")
+			sb.WriteString(m.themeStyles().Subtle.Render("    "+T(m.Lang, "gate.no_floors")) + "\n")
 		}
 	} else {
 		sb.WriteString(lipgloss.NewStyle().Bold(true).Render(T(m.Lang, "gate.pick_floor")) + "\n")
@@ -96,10 +96,10 @@ func (m Model) renderGateScreen(viewW, viewH int) string {
 		for i := from; i < len(st.Floors) && i < from+visible; i++ {
 			fi := st.Floors[i]
 			marker := "  "
-			style := subtleStyle
+			style := m.themeStyles().Subtle
 			if i == st.FloorCursor {
-				marker = accentStyle.Render("▶ ")
-				style = lipgloss.NewStyle().Foreground(lipgloss.Color("255")).Bold(true)
+				marker = m.themeStyles().Accent.Render("▶ ")
+				style = m.townThemeStyles().RowText.Bold(true)
 			}
 			line := T(m.Lang, "gate.floor_row", fi.Floor, T(m.Lang, "biome."+string(fi.Biome)), fi.RecLevel, fi.Packs, fi.Explored)
 			sb.WriteString(marker + style.Render(shortenItemName(line, innerW-4)) + "\n")
@@ -114,23 +114,23 @@ func (m Model) renderGateScreen(viewW, viewH int) string {
 			continue
 		}
 		sb.WriteString(fmt.Sprintf("  %s %s%s\n", padRight(shortenItemName(h.FullName(m.Lang), 22), 22),
-			subtleStyle.Render(fmt.Sprintf("%s.%d", T(m.Lang, "ui.level_short"), h.Level)), m.weakMark(h)))
+			m.themeStyles().Subtle.Render(fmt.Sprintf("%s.%d", T(m.Lang, "ui.level_short"), h.Level)), m.weakMark(h)))
 	}
 	if st.Plan.Training && m.ManualMode {
-		sb.WriteString("\n" + healStyle.Render("✓ "+T(m.Lang, st.Plan.Reason, st.Plan.Args...)) + "\n")
+		sb.WriteString("\n" + m.themeStyles().Heal.Render("✓ "+T(m.Lang, st.Plan.Reason, st.Plan.Args...)) + "\n")
 	}
 	return padTownLines(sb.String(), viewW, viewH)
 }
 
 func (m Model) gateOption(idx int, selected, enabled bool, text string) string {
 	marker := "  "
-	style := lipgloss.NewStyle().Foreground(lipgloss.Color("255"))
+	style := m.townThemeStyles().RowText
 	if selected {
-		marker = accentStyle.Render("▶ ")
+		marker = m.themeStyles().Accent.Render("▶ ")
 		style = style.Bold(true).Underline(true)
 	}
 	if !enabled {
-		style = subtleStyle
+		style = m.themeStyles().Subtle
 	}
 	return fmt.Sprintf("%s[%d] %s", marker, idx+1, style.Render(text))
 }
