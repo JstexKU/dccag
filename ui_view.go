@@ -93,10 +93,10 @@ func (m Model) View() string {
 		return m.renderMenuScreen()
 	}
 	if m.State == StateDefeat {
-		return m.renderStatsScreen(T(m.Lang, "defeat.title"), lipgloss.Color("196"))
+		return m.renderStatsScreen(T(m.Lang, "defeat.title"), m.themeStyles().DangerColor)
 	}
 	if m.State == StateStatsManual {
-		return m.renderStatsScreen(T(m.Lang, "stats.manual_title"), lipgloss.Color("214"))
+		return m.renderStatsScreen(T(m.Lang, "stats.manual_title"), m.themeStyles().GoldColor)
 	}
 	if m.State == StateInfoBook {
 		return m.renderInfoBookScreen()

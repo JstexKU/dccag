@@ -142,18 +142,18 @@ func (m Model) renderStatsScreen(title string, titleColor lipgloss.Color) string
 	sb.WriteString(m.renderStatsSurvivors())
 
 	deadForever, savedList := splitFallenHeroes(m.Stats.FallenHeroes)
-	sb.WriteString(m.renderFallenSection("☠️", "stats.fallen_heroes", "stats.no_fallen", deadForever, dangerStyle,
+	sb.WriteString(m.renderFallenSection("☠️", "stats.fallen_heroes", "stats.no_fallen", deadForever, m.themeStyles().Danger,
 		func(f FallenHeroRecord) string { return f.Cause }))
 	sb.WriteString("\n")
-	sb.WriteString(m.renderFallenSection("✨", "stats.saved_heroes", "stats.no_saved", savedList, healStyle,
+	sb.WriteString(m.renderFallenSection("✨", "stats.saved_heroes", "stats.no_saved", savedList, m.themeStyles().Heal,
 		func(FallenHeroRecord) string { return T(m.Lang, "ui.stabilized") }))
 
 	if m.State == StateDefeat {
-		countdownStr := dangerStyle.Render(fmt.Sprintf(T(m.Lang, "defeat.restart_timer"), m.RestartCountdown))
+		countdownStr := m.themeStyles().Danger.Render(fmt.Sprintf(T(m.Lang, "defeat.restart_timer"), m.RestartCountdown))
 		sb.WriteString("\n" + countdownStr + "\n")
 	}
 
-	sb.WriteString(subtleStyle.Render("\n[↑/↓/PgUp/PgDn] " + T(m.Lang, "ui.scroll") + " | [R] " + T(m.Lang, "ui.btn_restart") + " | [S] " + T(m.Lang, "ui.btn_back") + " | [L] " + T(m.Lang, "ui.lang_short") + " | [Q] " + T(m.Lang, "ui.quit")))
+	sb.WriteString(m.themeStyles().Subtle.Render("\n[↑/↓/PgUp/PgDn] " + T(m.Lang, "ui.scroll") + " | [R] " + T(m.Lang, "ui.btn_restart") + " | [S] " + T(m.Lang, "ui.btn_back") + " | [L] " + T(m.Lang, "ui.lang_short") + " | [Q] " + T(m.Lang, "ui.quit")))
 
 	lines := strings.Split(sb.String(), "\n")
 	maxVisibleLines := max(8, m.TermHeight-4)
@@ -168,7 +168,7 @@ func (m Model) renderStatsScreen(title string, titleColor lipgloss.Color) string
 	endIdx := min(len(lines), m.StatsScroll+maxVisibleLines)
 	visibleLines := lines[m.StatsScroll:endIdx]
 
-	box := statsBoxStyle.
+	box := m.themeStyles().StatsBox.
 		Width(max(40, m.TermWidth-4)).
 		Height(maxVisibleLines).
 		Render(strings.Join(visibleLines, "\n"))
@@ -187,7 +187,7 @@ func (m Model) renderStatsLegacy() string {
 	sb.WriteString("\n")
 	sb.WriteString(fmt.Sprintf(" • %s: %s\n",
 		T(m.Lang, "stats.legacy_treasury"),
-		goldStyle.Render(fmt.Sprintf("%dG", int(float64(m.Gold)*LegacyTaxRate)))))
+		m.themeStyles().Gold.Render(fmt.Sprintf("%dG", int(float64(m.Gold)*LegacyTaxRate)))))
 	sb.WriteString(fmt.Sprintf(" • %s «%s»: %s.%d | %s «%s»: %s.%d\n",
 		T(m.Lang, "town.smithy"), T(m.Lang, m.TownEst.SmithyKey), T(m.Lang, "ui.level_short"), m.Legacy.SmithyLevel,
 		T(m.Lang, "town.tannery"), T(m.Lang, m.TownEst.TanneryKey), T(m.Lang, "ui.level_short"), m.Legacy.TanneryLevel))
@@ -198,7 +198,7 @@ func (m Model) renderStatsLegacy() string {
 	tier := militiaTierForInvestment(m.Legacy.TotalInvested)
 	militiaLine := fmt.Sprintf(" • %s: %s (%dG)",
 		T(m.Lang, "stats.militia_tier"),
-		titleStyle.Render(T(m.Lang, tier.TitleKey)),
+		m.themeStyles().Title.Render(T(m.Lang, tier.TitleKey)),
 		m.Legacy.TotalInvested)
 	if nxt := nextMilitiaTier(m.Legacy.TotalInvested); nxt != nil {
 		militiaLine += fmt.Sprintf(" → %s (%dG)",
@@ -218,7 +218,7 @@ func (m Model) renderStatsAchievements() string {
 	sb.WriteString(fmt.Sprintf(" • %s: %d | %s: %d | %s: %s\n",
 		T(m.Lang, "stats.floors_cleared"), m.Stats.FloorsCleared,
 		T(m.Lang, "stats.total_steps"), m.Stats.TotalSteps,
-		T(m.Lang, "stats.gold_earned"), goldStyle.Render(fmt.Sprintf("%dG", m.Stats.TotalGoldEarned))))
+		T(m.Lang, "stats.gold_earned"), m.themeStyles().Gold.Render(fmt.Sprintf("%dG", m.Stats.TotalGoldEarned))))
 	sb.WriteString(fmt.Sprintf(" • %s: %d | %s: %d | %s: %d\n\n",
 		T(m.Lang, "stats.contracts_closed"), m.Stats.QuestsCompleted,
 		T(m.Lang, "stats.upgrades_forged"), m.Stats.UpgradesForged,
@@ -240,7 +240,7 @@ func (m Model) renderStatsSurvivors() string {
 			raceStr := h.RaceName(m.Lang)
 			sb.WriteString(fmt.Sprintf(" • %s (%s %s %d) [%s] (%s:%2d %s:%2d)\n",
 				paddedName,
-				raceStr, h.ShortClass(m.Lang), h.Level, healStyle.Render(T(m.Lang, "ui.alive")),
+				raceStr, h.ShortClass(m.Lang), h.Level, m.themeStyles().Heal.Render(T(m.Lang, "ui.alive")),
 				T(m.Lang, "ui.atk_short"), h.TotalAtk(), T(m.Lang, "ui.def_short"), h.TotalDef()))
 		}
 	}
@@ -268,7 +268,7 @@ func (m Model) renderFallenSection(icon, headerKey, emptyKey string, list []Fall
 	sb.WriteString(lipgloss.NewStyle().Bold(true).Render(fmt.Sprintf("%s %s (%d):", icon, T(m.Lang, headerKey), len(list))))
 	sb.WriteString("\n")
 	if len(list) == 0 {
-		sb.WriteString("   " + subtleStyle.Render(T(m.Lang, emptyKey)) + "\n")
+		sb.WriteString("   " + m.themeStyles().Subtle.Render(T(m.Lang, emptyKey)) + "\n")
 		return sb.String()
 	}
 	for _, f := range list {
@@ -276,7 +276,7 @@ func (m Model) renderFallenSection(icon, headerKey, emptyKey string, list []Fall
 		rawName := shortenItemName(f.FullName, statsNameColWidth)
 		sb.WriteString(fmt.Sprintf(" • %s (%s) | %s:%d | %s\n",
 			nameStyle.Render(padRight(rawName, statsNameColWidth)),
-			clsStr, T(m.Lang, "ui.floor"), f.Floor, subtleStyle.Render(cause(f))))
+			clsStr, T(m.Lang, "ui.floor"), f.Floor, m.themeStyles().Subtle.Render(cause(f))))
 	}
 	return sb.String()
 }
