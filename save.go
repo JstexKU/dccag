@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 )
@@ -60,15 +62,33 @@ func loadSave() (SaveData, bool) {
 	}
 	path, err := savePath()
 	if err != nil {
+		fmt.Fprintf(os.Stderr, "Cannot locate save: %v\n", err)
 		return SaveData{}, false
 	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
+		if !errors.Is(err, os.ErrNotExist) {
+			fmt.Fprintf(os.Stderr, "Cannot read save %s: %v\n", path, err)
+		}
 		return SaveData{}, false
 	}
+	sd, err := decodeSave(raw)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Cannot load save %s (original preserved): %v\n", path, err)
+		return SaveData{}, false
+	}
+	return sd, true
+}
+
+// decodeSave проверяет формат и нормализует поддерживаемые данные.
+// Версия 0 не объявлялась поддерживаемым форматом: существующие 2.x/3.x пишут 1.
+func decodeSave(raw []byte) (SaveData, error) {
 	var sd SaveData
 	if err := json.Unmarshal(raw, &sd); err != nil {
-		return SaveData{}, false
+		return SaveData{}, err
+	}
+	if sd.Version != saveVersion {
+		return SaveData{}, fmt.Errorf("unsupported save version %d (expected %d)", sd.Version, saveVersion)
 	}
 	if sd.Tactics == (Tactics{}) {
 		sd.Tactics = DefaultTactics()
@@ -99,7 +119,7 @@ func loadSave() (SaveData, bool) {
 		}
 	}
 	sd.Companions = sanitizeCompanions(sd.Hero, sd.Companions)
-	return sd, true
+	return sd, nil
 }
 
 // writeSave атомарно записывает сохранение (через временный файл).
@@ -116,8 +136,39 @@ func writeSave(sd SaveData) error {
 	if err != nil {
 		return err
 	}
-	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, raw, 0o644); err != nil {
+	// Не затираем повреждённые или более новые профили. Игрок может
+	// вручную восстановить резервную копию либо явно сбросить профиль.
+	old, err := os.ReadFile(path)
+	if err == nil {
+		if _, err := decodeSave(old); err != nil {
+			return fmt.Errorf("refusing to overwrite existing save: %w", err)
+		}
+		if err := replaceSaveFile(path+".bak", old); err != nil {
+			return fmt.Errorf("backup save: %w", err)
+		}
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("read existing save: %w", err)
+	}
+	return replaceSaveFile(path, raw)
+}
+
+// replaceSaveFile пишет в уникальный временный файл в той же директории.
+// При ошибке временный файл удаляется, исходный путь не удаляется заранее.
+func replaceSaveFile(path string, raw []byte) error {
+	f, err := os.CreateTemp(filepath.Dir(path), ".dccag-save-*")
+	if err != nil {
+		return err
+	}
+	tmp := f.Name()
+	defer os.Remove(tmp)
+	defer f.Close()
+	if _, err := f.Write(raw); err != nil {
+		return err
+	}
+	if err := f.Sync(); err != nil {
+		return err
+	}
+	if err := f.Close(); err != nil {
 		return err
 	}
 	return os.Rename(tmp, path)
@@ -128,7 +179,9 @@ func persistState(lang Language, legacy TownLegacy, t Tactics, hero *HeroBluepri
 	if !saveEnabled {
 		return
 	}
-	_ = writeSave(SaveData{Lang: lang, Legacy: legacy, Tactics: t, Hero: hero, Companions: sanitizeCompanions(hero, companions)})
+	if err := writeSave(SaveData{Lang: lang, Legacy: legacy, Tactics: t, Hero: hero, Companions: sanitizeCompanions(hero, companions)}); err != nil {
+		fmt.Fprintf(os.Stderr, "Cannot save profile: %v\n", err)
+	}
 }
 
 // legacyAfterRun считает наследие, которое достанется следующему забегу:
