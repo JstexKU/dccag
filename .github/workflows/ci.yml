@@ -27,6 +27,16 @@ jobs:
         run: go vet ./...
       - name: Test with coverage
         run: go test -count=1 -timeout=20m -coverprofile=coverage.out ./...
+      - name: Build and smoke test Linux amd64
+        env:
+          CGO_ENABLED: 0
+          GOOS: linux
+          GOARCH: amd64
+        run: |
+          set -euo pipefail
+          go build -trimpath -ldflags="-s -w -X main.version=v0.0.0-ci" -o "$RUNNER_TEMP/dccag-ci" .
+          test "$("$RUNNER_TEMP/dccag-ci" -version)" = "dccag v0.0.0-ci"
+          "$RUNNER_TEMP/dccag-ci" -h
       - name: Navigation benchmarks
         run: go test -run '^$' -bench '^BenchmarkDungeonBFS$' -benchmem -benchtime=300ms -count=3 ./...
       - name: Coverage summary

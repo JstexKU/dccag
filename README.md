@@ -97,7 +97,7 @@ For a reproducible fresh run, use the same game version, seed and tactics and di
 
 The [Releases page](https://github.com/JstexKU/dccag/releases) provides Linux (amd64, arm64), Windows (amd64) and macOS (amd64, arm64) binaries. Download the appropriate binary and verify it against the accompanying `sha256sums.txt` (for example, with `sha256sum -c --ignore-missing sha256sums.txt` on Linux). On Linux or macOS, make the downloaded binary executable before running it.
 
-Pull requests and manual workflow runs build the five targets, verify the Linux amd64 executable's version and help output, and package a checksum-verified artifact without publishing a release. Only a tag push can publish a release, after the Go CI gate and all release builds pass. The published binary's version is injected from the tag.
+Pull requests and pushes to main run Go CI (dependency verification, vet, tests, race detector, benchmarks, and a Linux amd64 build with version/help smoke checks). The separate **Build Release Binaries** workflow runs on release tags or manually through Actions → Build Release Binaries → Run workflow. It builds the five targets, verifies the native Linux executable, and packages a checksum-verified bundle. Manual runs never publish releases; only a tag push can publish, after Go CI and all release builds pass. The published binary's version is injected from the tag. Run the full matrix manually for changes to dependencies, Go versions or platform-specific code and before a release when needed.
 
 ## Command-line options
 
