@@ -1,11 +1,6 @@
 package main
 
-import (
-	"math/rand"
-	"time"
-
-	tea "github.com/charmbracelet/bubbletea"
-)
+import "math/rand"
 
 type GameState int
 
@@ -37,14 +32,14 @@ const (
 )
 
 type Model struct {
+	TerminalState // presentation and input-navigation state
+
 	pathScratch *bfsWorkspace // Reused by sequential dungeon searches.
 	random *rand.Rand // Session-owned random stream; nil only for legacy test models.
 
 	Lang             Language
 	State            GameState
 	MenuCountdown    int
-	TermWidth        int
-	TermHeight       int
 	MapWidth         int
 	MapHeight        int
 	Grid             [][]Tile
@@ -52,7 +47,6 @@ type Model struct {
 	Packs            map[Point]*MonsterPack
 	VisitedFloors    map[int]*FloorState // Кэш посещённых этажей подземелья
 	PartyPos         Point
-	CameraPos        Point // Плавная позиция центра камеры (устранение тряски экрана)
 	PathHistory      []Point
 	LoopDetectCount  int
 	Party            []*Hero
@@ -70,10 +64,6 @@ type Model struct {
 	AutoMode         bool
 	SpeedMs          int
 	TownDelayMs      int
-	StatsScroll      int
-	CharIndex        int // герой, открытый в окне «Персонажи»
-	LogScroll        int
-	CodexTab         int
 	RestartCountdown int
 	CurrentQuest     AutoQuest
 	Relic            *PartyRelic
@@ -83,7 +73,6 @@ type Model struct {
 	RestTurnsLeft    int  // сколько шагов отряд ещё сидит на привале (0 — не на привале)
 	TickGen          int  // поколение цепочки тиков: устаревшие тики игнорируются
 	Tactics          Tactics
-	TacticsSel       int
 	ManualMode       bool // ручное управление: игрок ходит по карте и командует в бою
 	ManualLastCamp   int  // Stats.TotalSteps на момент последнего ручного привала
 	MarketState      MarketServiceState
@@ -94,7 +83,6 @@ type Model struct {
 	SmithyState      ForgeServiceState
 	TanneryState     ForgeServiceState
 	AlchemistState   AlchemistServiceState
-	LibraryState     LibraryState
 
 	// Герой-лидер, созданный игроком (Blueprint == nil — отряд случайный), экран создания и меню.
 	Blueprint         *HeroBlueprint
@@ -114,18 +102,8 @@ type Model struct {
 	TripStartMaxFloor int              // MaxFloor на момент выхода из города
 	FailStreak        int              // вылазок подряд, закончившихся отступлением без продвижения
 
-	Creator           CreatorState
 	MenuGen           int  // поколение таймера меню: устаревшие тики игнорируются
-	MenuConfirmRemove bool // в меню нажат X: ждём подтверждения удаления героя
 }
-
-type (
-	// TickMsg несёт номер поколения цепочки тиков (см. Model.restartTicks).
-	TickMsg        struct{ Gen int }
-	RestartTickMsg time.Time
-	// MenuTickMsg несёт номер поколения таймера меню (см. Model.MenuGen).
-	MenuTickMsg struct{ Gen int }
-)
 
 func initialModelWithLegacy(legacy TownLegacy) Model {
 	return initialModelWith(legacy, nil)
@@ -150,6 +128,7 @@ func initialModelWithRNG(session *rand.Rand, legacy TownLegacy, bp *HeroBlueprin
 	activeRelic := generateRelicWithRNG(random, 1)
 
 	m := Model{
+		TerminalState: newTerminalState(),
 		random:           session,
 		Lang:             LangRU,
 		State:            StateMenu,
@@ -173,9 +152,6 @@ func initialModelWithRNG(session *rand.Rand, legacy TownLegacy, bp *HeroBlueprin
 		AutoMode:         true,
 		SpeedMs:          260,
 		TownDelayMs:      500,
-		StatsScroll:      0,
-		LogScroll:        0,
-		CodexTab:         0,
 		RestartCountdown: 10,
 		CurrentQuest:     generateAutoQuestWithRNG(random, 1),
 		Relic:            &activeRelic,
@@ -183,12 +159,9 @@ func initialModelWithRNG(session *rand.Rand, legacy TownLegacy, bp *HeroBlueprin
 		Stats:            newStats(),
 		Packs:            make(map[Point]*MonsterPack),
 		VisitedFloors:    make(map[int]*FloorState),
-		TermWidth:        120,
-		TermHeight:       36,
 		RunCounted:       false,
 		RestTurnsLeft:    0,
 		Tactics:          DefaultTactics(),
-		LibraryState:     LibraryState{},
 	}
 	m.relocalizeStart()
 	m.Stats.TotalGoldEarned = 50 + legacy.TreasuryGold
@@ -214,12 +187,8 @@ func initialModel() Model {
 	}, nil)
 }
 
-func (m Model) Init() tea.Cmd {
-	return tea.Batch(tea.EnterAltScreen, menuTickCmd(m.MenuGen))
-}
-
-
-func resetGameStatic(m Model) (Model, tea.Cmd) {
+// resetExpedition prepares the next expedition without scheduling UI commands.
+func resetExpedition(m Model) Model {
 	if *debugReportFlag {
 		m.accumulateDebugReport()
 		saveDebugReportToFile()
@@ -238,14 +207,7 @@ func resetGameStatic(m Model) (Model, tea.Cmd) {
 	fresh.Tactics = m.Tactics
 	fresh.ManualMode = m.ManualMode
 	fresh.TickGen = m.TickGen + 1
-	fresh.TermWidth = m.TermWidth
-	fresh.TermHeight = m.TermHeight
 	fresh.relocalizeStart()
 
-	// Новая экспедиция начинается с меню-заставки; цепочку игровых тиков запустит выход из меню.
-	return fresh, menuTickCmd(fresh.MenuGen)
-}
-
-func (m Model) resetGame() (Model, tea.Cmd) {
-	return resetGameStatic(m)
+	return fresh
 }
