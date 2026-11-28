@@ -124,9 +124,9 @@ func (m *Model) stepCamp() bool {
 		return false
 	}
 
-	m.RestTurnsLeft = rng.Intn(5) + 4 // 4..8 шагов
+	m.RestTurnsLeft = m.randomSource().Intn(5) + 4 // 4..8 шагов
 	biome := getBiome(m.Floor)
-	variant := rng.Intn(4) + 1
+	variant := m.randomSource().Intn(4) + 1
 	key := fmt.Sprintf("dungeon.log.rest.%s.%d", biome.Name, variant)
 	m.addLog(healStyle.Render(T(m.Lang, key)))
 	return true
@@ -287,7 +287,7 @@ func (m *Model) walkOnChest(at Point) bool {
 	}
 	m.Stats.ChestsOpened++
 	m.checkQuestProgress(QuestOpenChests, "", 1)
-	gold := int(float64(rng.Intn(16)+10+(m.Floor*2)) * m.goldMult())
+	gold := int(float64(m.randomSource().Intn(16)+10+(m.Floor*2)) * m.goldMult())
 	m.Gold += gold
 	m.Stats.TotalGoldEarned += gold
 
@@ -300,7 +300,7 @@ func (m *Model) walkOnChest(at Point) bool {
 		lh.AddTreasure()
 		m.checkAndAwardTitle(lh)
 	}
-	item := generateItemForClass(targetClass, m.Floor)
+	item := generateItemForClassWithRNG(m.randomSource(), targetClass, m.Floor)
 	m.addLog(goldStyle.Render(T(m.Lang, "dungeon.log.chest_open", gold, item.DisplayName(m.Lang))))
 	m.equipOrBag(item)
 	m.Grid[at.Y][at.X] = TileFloor
