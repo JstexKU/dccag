@@ -246,6 +246,28 @@ func (m *Model) explorationRatio() float64 {
 	return float64(exploredWalkable) / float64(totalWalkable)
 }
 
+// lastTravelDirection uses the previous distinct adjacent position, not the
+// last proposed destination (normally equal to PartyPos).
+func (m *Model) lastTravelDirection() Point {
+	seenCurrent := false
+	for i := len(m.PathHistory) - 1; i >= 0; i-- {
+		p := m.PathHistory[i]
+		if p == m.PartyPos {
+			seenCurrent = true
+			continue
+		}
+		if !seenCurrent {
+			continue
+		}
+		dx, dy := m.PartyPos.X-p.X, m.PartyPos.Y-p.Y
+		if absInt(dx)+absInt(dy) == 1 {
+			return Point{dx, dy}
+		}
+		break
+	}
+	return Point{1, 0}
+}
+
 func (m *Model) findNextStep() Point {
 	retreatReason := m.evaluateRetreat()
 	retreat := retreatReason != RetreatNone
@@ -258,15 +280,7 @@ func (m *Model) findNextStep() Point {
 	totalCells := m.MapWidth * m.MapHeight
 
 	// Вычисляем вектор последнего шага для сохранения инерции (чтобы не вихлять по коридорам)
-	lastDir := Point{1, 0}
-	if len(m.PathHistory) >= 1 {
-		prev := m.PathHistory[len(m.PathHistory)-1]
-		dx := m.PartyPos.X - prev.X
-		dy := m.PartyPos.Y - prev.Y
-		if dx != 0 || dy != 0 {
-			lastDir = Point{dx, dy}
-		}
-	}
+	lastDir := m.lastTravelDirection()
 
 	baseDirs := []Point{{0, -1}, {0, 1}, {-1, 0}, {1, 0}}
 	var searchDirs []Point
