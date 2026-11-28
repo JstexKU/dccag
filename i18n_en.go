@@ -774,6 +774,7 @@ var dictEN = map[string]string{
 	"dungeon.log.bag_stored":            "📦 %s placed into backpack.",
 	"dungeon.log.martyr_crown":          "👑 [Crown] Fallen ally's rage empowered the living (+4 Atk)!",
 	"dungeon.log.collision_break":       "⚠️ [Collision] Emergency breakout into an open hall.",
+	"dungeon.log.navigation_retreat":   "⚠️ Navigation blocked. The party makes an emergency return to the Capital.",
 	"dungeon.log.floor_cleared":         "Floor %d cleared! Descending deeper.",
 	"dungeon.log.floor_cleared_boss":    "🌟 FLOOR %d CLEARED! The Abyss beckons...",
 	"dungeon.log.stairs_descend":        "Descending to Floor %d!",
