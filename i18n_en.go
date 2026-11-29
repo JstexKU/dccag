@@ -8,6 +8,8 @@ var dictEN = map[string]string{
 	"viewport.small.auto": "Automatic play may continue",
 	"viewport.small.quit": "[Q] Quit",
 	"viewport.roster": "[H] Party",
+	"viewport.char.keys1": "[Tab/←→] Hero [1-9] Select",
+	"viewport.char.keys2": "[↑↓/PgUp/PgDn] [Esc] [L] [Q]",
 	"ui.floor":           "Floor",
 	"ui.bag":             "Backpack",
 	"ui.dead":            "DEAD",

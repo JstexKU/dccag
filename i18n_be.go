@@ -8,6 +8,8 @@ var dictBE = map[string]string{
 	"viewport.small.auto": "Аўтапілот можа працягвацца",
 	"viewport.small.quit": "[Q] Выхад",
 	"viewport.roster": "[H] Атрад",
+	"viewport.char.keys1": "[Tab/←→] Герой [1-9] Выбар",
+	"viewport.char.keys2": "[↑↓/PgUp/PgDn] [Esc] [L] [Q]",
 	"ui.floor":           "Паверх",
 	"ui.bag":             "Заплечнік",
 	"ui.dead":            "ПАЎ",

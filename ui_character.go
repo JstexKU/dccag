@@ -217,8 +217,12 @@ func (m Model) charSheetLines(h *Hero) []string {
 	section := func(key string) {
 		out = append(out, "", m.themeStyles().Gold.Render("── "+T(m.Lang, key)+" ──"))
 	}
-	label := func(key string) string { return padRight(T(m.Lang, key), charLabelW) }
-	indent := strings.Repeat(" ", charLabelW)
+	// Leave room for the value and numeric suffix in a narrow sheet.
+	innerW := max(2, m.TermWidth-m.themeStyles().StatsBox.GetHorizontalFrameSize())
+	labelW := min(charLabelW, max(12, innerW/3))
+	barW := min(charBarWidth, max(2, innerW-labelW-16))
+	label := func(key string) string { return padRight(T(m.Lang, key), labelW) }
+	indent := strings.Repeat(" ", labelW)
 
 	// --- Шапка героя
 	name := h.FullName(m.Lang)
@@ -230,9 +234,9 @@ func (m Model) charSheetLines(h *Hero) []string {
 
 	// --- Состояние: здоровье, мана, стресс, опыт
 	section("char.sec.vitals")
-	line(label("char.hp") + renderBar(h.HP, h.MaxHP, charBarWidth, styles.SheetHPColor, styles.BarEmpty) + fmt.Sprintf(" %d/%d", h.HP, h.MaxHP))
+	line(label("char.hp") + renderBar(h.HP, h.MaxHP, barW, styles.SheetHPColor, styles.BarEmpty) + fmt.Sprintf(" %d/%d", h.HP, h.MaxHP))
 	if h.MaxMP > 0 {
-		line(label("char.mp") + renderBar(h.MP, h.MaxMP, charBarWidth, styles.MPColor, styles.BarEmpty) + fmt.Sprintf(" %d/%d", h.MP, h.MaxMP))
+		line(label("char.mp") + renderBar(h.MP, h.MaxMP, barW, styles.MPColor, styles.BarEmpty) + fmt.Sprintf(" %d/%d", h.MP, h.MaxMP))
 	}
 	stressColor := styles.SheetStressColor
 	if h.Stress >= 70 {
@@ -242,11 +246,11 @@ func (m Model) charSheetLines(h *Hero) []string {
 	if affliction == "" {
 		affliction = AfflictionNone
 	}
-	line(label("char.stress") + renderBar(h.Stress, 100, charBarWidth, stressColor, styles.BarEmpty) +
+	line(label("char.stress") + renderBar(h.Stress, 100, barW, stressColor, styles.BarEmpty) +
 		fmt.Sprintf(" %d  (%s)", h.Stress, T(m.Lang, "affliction."+string(affliction))))
 
 	need := max(1, h.NextLevelExp())
-	line(label("char.exp") + renderBar(h.Exp, need, charBarWidth, styles.ExperienceColor, styles.BarEmpty) +
+	line(label("char.exp") + renderBar(h.Exp, need, barW, styles.ExperienceColor, styles.BarEmpty) +
 		fmt.Sprintf(" %d/%d (%d%%)", h.Exp, need, h.Exp*100/need))
 	line(indent + m.themeStyles().Subtle.Render(T(m.Lang, "char.exp_left", h.Level+1, max(0, need-h.Exp))))
 
@@ -446,9 +450,14 @@ func (m Model) charTabStrip() string {
 	return strings.Join(parts, " ")
 }
 
-// charVisibleLines — сколько строк карточки помещается под шапкой и над подсказкой.
+// The fixed header and footer each consume two rows inside the frame.
 func (m Model) charVisibleLines() int {
-	return max(6, m.TermHeight-9)
+	return max(1, m.TermHeight-m.themeStyles().StatsBox.GetVerticalFrameSize()-4)
+}
+
+func (m Model) charBodyRows(h *Hero) []string {
+	width := max(2, m.TermWidth-m.themeStyles().StatsBox.GetHorizontalFrameSize())
+	return wrapScrollableRows(m.charSheetLines(h), width)
 }
 
 func (m Model) charMaxScroll() int {
@@ -456,7 +465,7 @@ func (m Model) charMaxScroll() int {
 		return 0
 	}
 	idx := max(0, min(m.CharIndex, len(m.Party)-1))
-	return max(0, len(m.charSheetLines(m.Party[idx]))-m.charVisibleLines())
+	return max(0, len(m.charBodyRows(m.Party[idx]))-m.charVisibleLines())
 }
 
 func (m Model) renderCharacterScreen() string {
@@ -465,24 +474,39 @@ func (m Model) renderCharacterScreen() string {
 	}
 	idx := max(0, min(m.CharIndex, len(m.Party)-1))
 	h := m.Party[idx]
+	s := m.themeStyles()
+	width := max(2, m.TermWidth-s.StatsBox.GetHorizontalFrameSize())
 
-	title := m.themeStyles().Gold.Render(T(m.Lang, "char.title") + " [P]")
-	header := title + m.themeStyles().Subtle.Render(fmt.Sprintf("   ◄ %d/%d ►", idx+1, len(m.Party))) + "\n" + m.charTabStrip()
+	// Keep the active index at the right, even when the title is long.
+	suffix := fmt.Sprintf(" ◄ %d/%d ►", idx+1, len(m.Party))
+	title := s.Gold.Render(truncatePlain(T(m.Lang, "char.title")+" [P]", max(0,width-terminalCellWidth(suffix))))
+	header := []string{title+s.Subtle.Render(suffix)}
+	tabs := m.charTabStrip()
+	if terminalCellWidth(tabs) > width {
+		prefix := fmt.Sprintf("[%d] ", idx+1)
+		tabs = s.Accent.Render(prefix+truncatePlain(h.DisplayName(m.Lang),max(0,width-terminalCellWidth(prefix))))
+	}
+	header = append(header, tabs)
 
-	body := m.charSheetLines(h)
+	footer, ok := fitControlRows(T(m.Lang, "char.controls"), width)
+	if !ok {
+		footer = []string{T(m.Lang,"viewport.char.keys1"),T(m.Lang,"viewport.char.keys2")}
+	}
+	for i, row := range footer {
+		footer[i] = s.Subtle.Render(truncatePlain(row, width))
+	}
+
+	body := m.charBodyRows(h)
 	visible := m.charVisibleLines()
 	scroll := max(0, min(m.StatsScroll, max(0, len(body)-visible)))
 	end := min(len(body), scroll+visible)
-	shown := body[scroll:end]
-
-	var sb strings.Builder
-	sb.WriteString(header + "\n")
-	sb.WriteString(strings.Join(shown, "\n"))
-	sb.WriteString(strings.Repeat("\n", visible-len(shown)+1))
-	sb.WriteString(m.themeStyles().Subtle.Render(T(m.Lang, "char.controls")))
-
-	box := m.themeStyles().StatsBox.Width(max(40, m.TermWidth-4)).Render(sb.String())
-	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
+	content := strings.Join(header,"\n")+"\n"+
+		normalizeLines(strings.Join(body[scroll:end],"\n"),width,visible)+"\n"+
+		strings.Join(footer,"\n")
+	box := s.StatsBox.Width(width).
+		Height(visible+4).
+		Render(normalizeLines(content,width,visible+4))
+	return lipgloss.Place(m.TermWidth,m.TermHeight,lipgloss.Center,lipgloss.Center,box)
 }
 
 // openCharacterSheet открывает окно (последний просмотренный герой запоминается).
