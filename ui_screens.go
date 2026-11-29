@@ -63,7 +63,7 @@ func (m Model) renderMenuScreen() string {
 			" • " + T(m.Lang, "menu.feature.evac") + "\n\n" +
 			m.themeStyles().Danger.Render(T(m.Lang, "menu.autostart", m.MenuCountdown)+"\n\n") +
 			m.themeStyles().Heal.Render(T(m.Lang, "menu.start_now")) + "\n" +
-			m.renderMenuModeToggle() + "\n" + m.themeHint() + "\n" +
+			m.renderMenuModeToggle() + "\n" + m.themeHint() + "  " + m.symbolHint() + "\n" +
 			m.themeStyles().Accent.Render(T(m.Lang, "menu.switch_lang")) + "   " + m.menuHeroKeys() + "\n" +
 			m.themeStyles().Subtle.Render(T(m.Lang, "menu.speed_quit"))
 		sb.WriteString(lipgloss.NewStyle().Align(lipgloss.Left).Render(textBlock))
@@ -94,7 +94,7 @@ func (m Model) renderMenuScreen() string {
 		startBtn := m.themeStyles().Heal.Render(T(m.Lang, "menu.start.medium"))
 
 		sb.WriteString(startBtn + "    " + timerStr + "\n")
-		sb.WriteString(m.renderMenuModeToggle() + "\n" + m.themeHint() + "\n\n")
+		sb.WriteString(m.renderMenuModeToggle() + "\n" + m.themeHint() + "  " + m.symbolHint() + "\n\n")
 		if line := m.menuHeroLine(); line != "" {
 			sb.WriteString(line + "\n")
 		}
@@ -116,7 +116,7 @@ func (m Model) renderMenuScreen() string {
 
 		timerStr := m.themeStyles().Danger.Render(T(m.Lang, "menu.timer.compact", m.MenuCountdown))
 		sb.WriteString(timerStr + "\n")
-		sb.WriteString(m.renderMenuModeToggle() + "\n" + m.themeHint() + "\n\n")
+		sb.WriteString(m.renderMenuModeToggle() + "\n" + m.themeHint() + "\n" + m.symbolHint() + "\n\n")
 		if line := m.menuHeroLine(); line != "" {
 			sb.WriteString(line + "\n")
 		}

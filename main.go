@@ -29,7 +29,7 @@ var (
 	manualFlag      = flag.Bool("manual", false, "Start in manual control mode (toggle with M)")
 	debugReportFlag = flag.Bool("report", false, "Collect telemetry and write dccag_report.json")
 	themeFlag = flag.String("theme", "", "Terminal theme: classic or dark-fantasy (overrides preference for this session)")
-	symbolsFlag = flag.String("symbols", "unicode", "Graphic symbol profile: unicode or ascii (map fallback)")
+	symbolsFlag = flag.String("symbols", "unicode", "Graphic symbol profile: unicode or ascii")
 )
 
 // initialModelFromSave chooses the profile before consuming any randomness.

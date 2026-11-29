@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // SymbolProfile is independent of the color profile and language. The zero
 // value preserves the original Unicode graphics in old models and fixtures.
@@ -112,4 +115,79 @@ func (m Model) townDisplaySymbol(g rune) rune {
 	default:
 		return g
 	}
+}
+
+func (m *Model) toggleSymbols() {
+	if m.Symbols.normalized() == SymbolASCII {
+		m.Symbols = SymbolUnicode
+	} else {
+		m.Symbols = SymbolASCII
+	}
+}
+
+func (m Model) symbolHint() string {
+	key := "symbols.unicode"
+	if m.Symbols.normalized() == SymbolASCII {
+		key = "symbols.ascii"
+	}
+	return m.themeStyles().Subtle.Render(T(m.Lang, "menu.symbols", T(m.Lang, key)))
+}
+
+// Explicit inventory of UI graphic symbols and typographic punctuation.
+// ASCII substitutes occupy exactly the same cells as the original grapheme.
+// This is applied only at View's output boundary, never to game data or
+// localized letters. Known map graphics already have context-specific
+// substitutions in renderMap/renderTownMap.
+var graphicSymbolPairs = [][2]string{
+	{"─", "-"}, {"━", "-"}, {"═", "="}, {"┄", "-"},
+	{"│", "|"}, {"┃", "|"}, {"║", "|"},
+	{"╭", "+"}, {"╮", "+"}, {"╰", "+"}, {"╯", "+"},
+	{"┌", "+"}, {"┐", "+"}, {"└", "+"}, {"┘", "+"},
+	{"╔", "+"}, {"╗", "+"}, {"╚", "+"}, {"╝", "+"},
+	{"├", "+"}, {"┤", "+"}, {"┬", "+"}, {"┴", "+"}, {"┼", "+"},
+	{"╠", "+"}, {"╣", "+"}, {"╦", "+"}, {"╩", "+"}, {"╬", "+"},
+	{"█", "#"}, {"▓", "#"}, {"▒", ":"}, {"░", "."},
+	{"▄", "#"}, {"▀", "#"}, {"◘", "O"},
+	{"▲", "^"}, {"▼", "v"}, {"▶", ">"}, {"►", ">"}, {"◀", "<"}, {"◄", "<"},
+	{"↑", "^"}, {"↓", "v"}, {"←", "<"}, {"→", ">"},
+	{"·", "."}, {"•", "*"}, {"…", "."}, {"—", "-"}, {"–", "-"}, {"−", "-"},
+	{"×", "x"}, {"«", "\""}, {"»", "\""}, {"§", "L"},
+	{"≈", "~"}, {"◊", ":"}, {"♣", "Y"}, {"≡", "="}, {"†", "+"}, {"¤", ":"},
+	{"★", "*"}, {"✓", "+"}, {"⚠", "!"}, {"⚔", "S"}, {"🛡", "D"}, {"🪖", "H"}, {"🥾", "B"},
+	{"💤", "z"}, {"⏳", "t"}, {"☣", "P"}, {"❄", "I"}, {"👁", "E"},
+	{"🗡", "S"}, {"🔮", "M"}, {"✨", "*"}, {"📚", "L"}, {"👑", "K"},
+	{"🎒", "B"}, {"🏛", "C"}, {"⚒", "F"}, {"🍻", "T"}, {"🏰", "C"},
+	{"💰", "$"}, {"📜", "L"}, {"⚖", "="}, {"⛪", "+"}, {"🧪", "V"},
+	{"⚙", "G"}, {"📦", "B"}, {"🛒", "$"}, {"🎖", "*"}, {"🕳", "O"},
+	{"📖", "L"}, {"☠", "X"}, {"👤", "H"}, {"🏚", "H"}, {"🤝", "+"},
+	{"⚗", "V"}, {"💀", "X"}, {"💨", "~"}, {"🕊", "+"}, {"💥", "!"},
+	{"👊", "F"}, {"✋", "H"}, {"🧘", "M"}, {"🕸", "W"}, {"🏹", "A"},
+	{"🎯", "O"}, {"🎶", "N"}, {"🪕", "N"}, {"🎵", "N"}, {"🔥", "F"},
+	{"⚡", "Z"}, {"🩸", "B"}, {"🏃", "R"}, {"⭐", "*"}, {"🌟", "*"},
+	{"🎁", "G"}, {"💔", "!"}, {"💧", "~"}, {"🗝", "K"}, {"🪨", "#"},
+	{"🌿", "Y"}, {"🗿", "M"}, {"🔨", "F"}, {"🚪", "D"}, {"🎮", "G"},
+	{"🤖", "A"}, {"⛺", "T"}, {"🛏", "Z"}, {"💢", "!"}, {"🌑", "O"},
+	{"🟢", "G"}, {"🔵", "B"}, {"🟣", "P"},
+}
+
+func newGraphicSymbolReplacer() *strings.Replacer {
+	var pairs []string
+	for _, pair := range graphicSymbolPairs {
+		// Match presentation selectors before the bare symbol so a
+		// two-cell emoji variant is not left with a stray selector.
+		for _, suffix := range []string{"\ufe0f", "\ufe0e", ""} {
+			glyph := pair[0] + suffix
+			pairs = append(pairs, glyph, padRight(pair[1], terminalCellWidth(glyph)))
+		}
+	}
+	return strings.NewReplacer(pairs...)
+}
+
+var asciiGraphicSymbols = newGraphicSymbolReplacer()
+
+func (m Model) applySymbolProfile(frame string) string {
+	if m.Symbols.normalized() == SymbolASCII {
+		return asciiGraphicSymbols.Replace(frame)
+	}
+	return frame
 }
