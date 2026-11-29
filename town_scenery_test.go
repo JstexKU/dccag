@@ -35,7 +35,7 @@ func TestTownSceneryRespectsExistingGeometry(t *testing.T) {
 				case '▫','▪':
 					paved++
 					if c.Block || absInt(x-gate.Front.X)>5 || y<gate.Front.Y || y>gate.Front.Y+1 { t.Fatal("false walkable plaza") }
-				case '·','∙':
+				case '░','∙':
 					roads++
 					if c.Block { t.Fatal("blocked cell rendered as road") }
 				case '†':
@@ -45,7 +45,7 @@ func TestTownSceneryRespectsExistingGeometry(t *testing.T) {
 					fountains++
 					if !c.Block || c.R!='≈' { t.Fatal("fountain moved") }
 				}
-				if !c.Block && !c.Door && g.r!='▫' && g.r!='▪' && g.r!='·' && g.r!='∙' {
+				if !c.Block && !c.Door && g.r!='▫' && g.r!='▪' && g.r!='░' && g.r!='∙' {
 					t.Fatalf("walkable cell %v not recognizable as paving: %q",p,g.r)
 				}
 				m.Symbols = SymbolASCII
@@ -109,5 +109,32 @@ func TestTownSceneryWorldAnchoredInViewport(t *testing.T) {
 		}
 	}
 	m.Symbols=SymbolASCII
-	if m.townDisplaySymbol('▥')==m.townDisplaySymbol('▓') || m.townDisplaySymbol('▥')==m.townDisplaySymbol('▫') || m.townDisplaySymbol('†')==m.townDisplaySymbol('·') { t.Fatal("monochrome scenery semantics collapsed") }
+	if m.townDisplaySymbol('▥')==m.townDisplaySymbol('▓') || m.townDisplaySymbol('▥')==m.townDisplaySymbol('▫') || m.townDisplaySymbol('†')==m.townDisplaySymbol('░') { t.Fatal("monochrome scenery semantics collapsed") }
+}
+
+
+func TestTownMaterialsAndSceneryForegroundOnly(t *testing.T) {
+	town:=generateTownWithRNG(rand.New(rand.NewSource(42)))
+	grass,visibleGrass,trees,roads:=0,0,0,0
+	for y,row:=range town.Cells {
+		for x,c:=range row {
+			p:=Point{x,y}
+			g:=townSceneryGlyph(town,c,p)
+			if g.bg!=0 {t.Fatal("scenery background fill")}
+			if c.Grass && c.R!=' ' {
+				grass++
+				if g.r!=' ' {visibleGrass++}
+			}
+			if c.R=='♣' && c.Bld<0 && g.r!='†' {
+				trees++
+				if g.r!='♣' || g.fg!=65 || g.bold {t.Fatal("tree must remain a muted foliage marker")}
+			}
+			if !c.Block && !c.Door && (g.r=='░' || g.r=='∙') {
+				roads++
+				if g.r=='░' && g.fg!=249 || g.r=='∙' && g.fg!=247 {t.Fatal("road contrast lost")}
+			}
+			if c.Block && c.Bld<0 && c.R=='≈' && (g.r!='◉' || g.fg!=109) {t.Fatal("fountain palette lost")}
+		}
+	}
+	if grass==0 || visibleGrass==0 || visibleGrass*2>=grass || trees==0 || roads==0 {t.Fatalf("unexpected scenery density: %d/%d trees=%d roads=%d",visibleGrass,grass,trees,roads)}
 }

@@ -177,3 +177,23 @@ func TestTownGateRenderSlotsDoNotCoverPassage(t *testing.T) {
 		}
 	}
 }
+
+
+func TestTownRoofMaterialsRemainDistinctAndRenderOnly(t *testing.T) {
+	m:=townRenderModel(t)
+	seen:=map[uint8]bool{}
+	for _,b:=range m.Town.Buildings {
+		roof:=townRoofMaterial(b)
+		if seen[roof] {t.Fatalf("duplicate material color %d",roof)}
+		seen[roof]=true
+		if roof==b.Roof || roof==208 || roof==135 || roof==202 || roof==124 {t.Fatalf("legacy saturated roof %d",roof)}
+		for y:=0;y<4;y++ {
+			for x:=0;x<b.W;x++ {
+				p:=Point{b.X+x,b.Y+y}
+				c:=m.Town.Cells[p.Y][p.X]
+				g:=townFacadeGlyph(b,c,p)
+				if g.bg!=0 || m.Town.Cells[p.Y][p.X]!=c {t.Fatal("roof changed logical cell or filled background")}
+			}
+		}
+	}
+}

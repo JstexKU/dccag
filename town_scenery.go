@@ -50,7 +50,7 @@ func townSceneryGlyph(t *TownMap, c TownCell, p Point) townGlyph {
 					return townGlyph{r: '†', fg: 220, bold: true}
 				}
 				if dx >= 2 && dx <= 4 && c.Grass {
-					return townGlyph{r: '"', fg: 70}
+					return townGlyph{r: '"', fg: 65}
 				}
 			}
 		}
@@ -59,15 +59,28 @@ func townSceneryGlyph(t *TownMap, c TownCell, p Point) townGlyph {
 	// Cobblestone joints form staggered rows anchored to world coordinates,
 	// so the pattern does not move when the camera pans.
 	if !c.Block && (c.R == '░' || c.R == '▒') {
-		g.r, g.fg = '·', 245
+		// Light stone texture is easier to see than isolated dots.
+		// Staggered joints remain lower contrast than the stone itself.
+		g.r, g.fg = '░', 249
 		if (p.X+2*(p.Y%2))%4 == 0 {
-			g.r = '∙'
+			g.r, g.fg = '∙', 247
 		}
 		return g
 	}
 	// Both existing fountains retain their blocked cells and water color.
 	if c.Block && c.R == '≈' {
-		return townGlyph{r: '◉', fg: 45, bold: true}
+		return townGlyph{r: '◉', fg: 109, bold: true}
+	}
+	// Keep every tree, but use foliage and flower colors that do not
+	// compete with signs or the party. Thin only the visual grass tufts;
+	// coordinate-based selection keeps the pattern stable under panning.
+	if c.Block && c.R == '♣' {
+		g.fg,g.bold=65,false
+	} else if c.Block && c.R == '*' {
+		g.fg,g.bold=180,false
+		if (p.X+3*p.Y)%3!=0 {g=townGlyph{r:' '}}
+	} else if c.Grass && c.R!=' ' {
+		if (p.X+3*p.Y)%4!=0 {g=townGlyph{r:' '}} else {g.fg,g.bold=59,false}
 	}
 	return g
 }
