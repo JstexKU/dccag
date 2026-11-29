@@ -8,67 +8,115 @@ import (
 	"testing"
 )
 
-// Снимок экрана статистики: три языка, обычный режим и поражение, разные размеры терминала
-// и прокрутка. Эталон testdata/stats_screen_golden.txt создаётся при первом запуске.
+// The historical visual snapshot predates the bounded viewport. Preserve
+// its complete statistics content as an independent baseline, and test the
+// new frame geometry and actual visible rows separately.
 func TestStatsScreenMatchesGolden(t *testing.T) {
-	var b strings.Builder
-	sizes := [][2]int{{100, 40}, {70, 20}}
+	golden, err := os.ReadFile(filepath.Join("testdata", "stats_screen_golden.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, lang := range []Language{LangRU, LangEN, LangBE} {
+		// The old wide, unscrolled snapshot contains all statistics.
+		marker := fmt.Sprintf("=== lang=%s defeat=false size=100x40 scroll=0\n", lang)
+		_, snapshot, ok := strings.Cut(string(golden), marker)
+		if !ok {
+			t.Fatalf("missing historical snapshot for %s", lang)
+		}
+		snapshot, _, _ = strings.Cut(snapshot, "\n=== ")
+		var want []string
+		for _, line := range strings.Split(snapshot, "\n") {
+			line = strings.TrimSpace(line)
+			if !strings.HasPrefix(line, "║") || !strings.HasSuffix(line, "║") {
+				continue
+			}
+			line = strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(line, "║"), "║"))
+			if line == "" || strings.HasPrefix(line, "═══") || strings.HasPrefix(line, "[↑/↓/PgUp/PgDn]") {
+				continue
+			}
+			want = append(want, strings.Join(strings.Fields(line), " "))
+		}
+		if len(want) == 0 {
+			t.Fatalf("empty historical content for %s", lang)
+		}
 		for _, defeat := range []bool{false, true} {
-			for _, size := range sizes {
-				for _, scroll := range []int{0, 6} {
-					seedRNG(41)
-					m := initialModel()
-					m.Lang = lang
-					m.TermWidth, m.TermHeight = size[0], size[1]
+			seedRNG(41)
+			m := initialModel()
+			m.Lang = lang
+			m.State = StateStatsManual
+			m.Gold = 1234
+			m.Stats.FloorsCleared, m.Stats.TotalSteps, m.Stats.TotalGoldEarned = 7, 4200, 9876
+			m.Stats.QuestsCompleted, m.Stats.UpgradesForged, m.Stats.ChestsOpened = 3, 5, 21
+			m.Legacy.SmithyLevel, m.Legacy.TanneryLevel, m.Legacy.TotalInvested = 2, 1, 450
+			m.Stats.FallenHeroes = []FallenHeroRecord{
+				{FullName: "Тест Первый", Class: ClassWarrior, Cause: "яд", Floor: 4},
+				{FullName: "Test Second", Class: ClassMage, Cause: "stress", Floor: 7, Revived: true},
+				{FullName: "Третий с очень длинным именем героя", Class: ClassRogue, Cause: "ловушка", Floor: 9},
+			}
+			if defeat {
+				m.State, m.RestartCountdown = StateDefeat, 7
+			}
+
+			var got []string
+			for _, row := range strings.Split(stripANSI(m.statsBody()), "\n") {
+				if fields := strings.Fields(row); len(fields) != 0 {
+					got = append(got, strings.Join(fields, " "))
+				}
+			}
+			if strings.Join(got, "\n") != strings.Join(want, "\n") {
+				t.Fatalf("%s defeat=%v: historical statistics content changed\nwant:\n%s\ngot:\n%s",
+					lang, defeat, strings.Join(want, "\n"), strings.Join(got, "\n"))
+			}
+
+			// Verify the old fixture at wide and narrow supported sizes,
+			// including every physical body row at every scroll offset.
+			for _, size := range [][2]int{{100, 40}, {70, 24}, {40, 24}} {
+				m.TermWidth, m.TermHeight = size[0], size[1]
+				width, visible := m.secondaryViewportSize()
+				body := m.secondaryBodyRows()
+				limit := m.secondaryMaxScroll()
+				first := 1 + m.themeStyles().StatsBox.GetPaddingTop() + 1
+				if defeat {
+					first++
+				}
+				for scroll := 0; scroll <= limit; scroll++ {
 					m.StatsScroll = scroll
-					m.Gold = 1234
-					m.Stats.FloorsCleared, m.Stats.TotalSteps, m.Stats.TotalGoldEarned = 7, 4200, 9876
-					m.Stats.QuestsCompleted, m.Stats.UpgradesForged, m.Stats.ChestsOpened = 3, 5, 21
-					m.Legacy.SmithyLevel, m.Legacy.TanneryLevel, m.Legacy.TotalInvested = 2, 1, 450
-					m.Stats.FallenHeroes = []FallenHeroRecord{
-						{FullName: "Тест Первый", Class: ClassWarrior, Cause: "яд", Floor: 4},
-						{FullName: "Test Second", Class: ClassMage, Cause: "stress", Floor: 7, Revived: true},
-						{FullName: "Третий с очень длинным именем героя", Class: ClassRogue, Cause: "ловушка", Floor: 9},
+					frame := strings.Split(stripANSI(m.View()), "\n")
+					if len(frame) != size[1] {
+						t.Fatalf("%s/%v/%d: frame height %d", lang, size, scroll, len(frame))
 					}
-					if defeat {
-						m.State, m.RestartCountdown = StateDefeat, 7
+					for _, row := range frame {
+						if terminalCellWidth(row) != size[0] {
+							t.Fatalf("%s/%v/%d: wrong row width %q", lang, size, scroll, row)
+						}
 					}
-					out := stripANSI(m.renderStatsScreen("Итоги", "214"))
-					fmt.Fprintf(&b, "=== lang=%s defeat=%v size=%dx%d scroll=%d\n", lang, defeat, size[0], size[1], scroll)
-					for _, line := range strings.Split(out, "\n") {
-						b.WriteString(strings.TrimRight(line, " "))
-						b.WriteByte('\n')
+					end := min(len(body), scroll+visible)
+					expected := strings.Split(normalizeLines(strings.Join(body[scroll:end], "\n"), width, visible), "\n")
+					for j, row := range expected {
+						actual := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(frame[first+j], "║"), "║"))
+						if actual != strings.TrimSpace(stripANSI(row)) {
+							t.Fatalf("%s/%v/%d: body row %d: got %q, want %q", lang, size, scroll, j, actual, stripANSI(row))
+						}
+					}
+					footer := strings.Join(frame[first+visible:first+visible+2], "\n")
+					for _, key := range []string{"PgUp", "PgDn", "[R]", "[L]", "[Q]"} {
+						if !strings.Contains(footer, key) {
+							t.Fatalf("%s/%v/%d: missing %s", lang, size, scroll, key)
+						}
+					}
+					if defeat && !strings.Contains(frame[first-1], "7") {
+						t.Fatal("restart countdown missing")
+					}
+					if !defeat && !strings.Contains(footer, "[S/Esc]") {
+						t.Fatal("statistics back control missing")
 					}
 				}
 			}
-		}
-	}
-	got := b.String()
-
-	path := filepath.Join("testdata", "stats_screen_golden.txt")
-	want, err := os.ReadFile(path)
-	if err != nil {
-		if err := os.MkdirAll("testdata", 0o755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(path, []byte(got), 0o644); err != nil {
-			t.Fatal(err)
-		}
-		t.Skipf("создан эталон %s — закоммить его и запусти тест снова", path)
-	}
-	if string(want) != got {
-		wl, gl := strings.Split(string(want), "\n"), strings.Split(got, "\n")
-		header := ""
-		for i := 0; i < len(wl) && i < len(gl); i++ {
-			if strings.HasPrefix(wl[i], "=== ") {
-				header = wl[i]
-			}
-			if wl[i] != gl[i] {
-				t.Fatalf("экран статистики разошёлся с эталоном\n%s\nстрока %d:\nожидалось: %q\nполучено:  %q", header, i+1, wl[i], gl[i])
+			m.TermWidth, m.TermHeight = 70, 20
+			if frame := m.View(); len(strings.Split(frame, "\n")) > 20 || !strings.Contains(stripANSI(frame), "[Q]") {
+				t.Fatal("undersized viewport failed")
 			}
 		}
-		t.Fatalf("снимки разошлись по длине: %d != %d строк", len(wl), len(gl))
 	}
 }
 
