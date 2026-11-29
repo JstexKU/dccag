@@ -300,5 +300,5 @@ func (m Model) themeHint() string {
 	if m.Theme.normalized() == ThemeDarkFantasy {
 		key = "theme.dark_fantasy"
 	}
-	return m.themeStyles().Subtle.Render(T(m.Lang, "menu.theme", T(m.Lang, key)))
+	return m.themeStyles().StatText.Render(T(m.Lang, "menu.theme", T(m.Lang, key)))
 }

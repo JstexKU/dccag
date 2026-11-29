@@ -1315,8 +1315,14 @@ var dictEN = map[string]string{
 	"spend.alchemy":     "Alchemy and potions",
 
 	// --- Главное меню ---
-	"menu.mode.auto":       "⚙️ Auto-play",
-	"menu.mode.manual":     "🎮 Manual control",
+	"menu.party_count_short": " +%d",
+	"menu.remove_compact": "[X] Confirm removal",
+	"menu.edit_compact": "[C] Edit  [X] Remove",
+	"menu.launch": "[Enter/Space] Embark",
+	"menu.countdown": "Autostart: %d s",
+	"menu.speed_value": "[+/-] Speed: %d ms/tick",
+	"menu.mode.auto":       "Auto-play",
+	"menu.mode.manual":     "Manual control",
 	"menu.mode.prefix":     "[M] Mode:",
 	"menu.theme": "[V] Theme: %s",
 	"menu.symbols": "[U] Symbols: %s",

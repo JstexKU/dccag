@@ -1315,8 +1315,14 @@ var dictRU = map[string]string{
 	"spend.alchemy":     "Алхимия и зелья",
 
 	// --- Главное меню ---
-	"menu.mode.auto":       "⚙️ Автоигра",
-	"menu.mode.manual":     "🎮 Ручное управление",
+	"menu.party_count_short": " +%d",
+	"menu.remove_compact": "[X] Подтвердить удаление",
+	"menu.edit_compact": "[C] Править  [X] Удалить",
+	"menu.launch": "[Enter/Пробел] В поход",
+	"menu.countdown": "Автостарт: %d с",
+	"menu.speed_value": "[+/-] Скорость: %d мс/тик",
+	"menu.mode.auto":       "Автоигра",
+	"menu.mode.manual":     "Ручное управление",
 	"menu.mode.prefix":     "[M] Режим:",
 	"menu.theme": "[V] Тема: %s",
 	"menu.symbols": "[U] Символы: %s",
