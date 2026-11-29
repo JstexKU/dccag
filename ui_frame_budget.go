@@ -35,7 +35,7 @@ func planFrameBudget(width, height int, combat bool, requestedPartyRows int) Fra
 	b.HeaderRows = 1
 	b.ControlRows = 2
 	if combat {
-		b.TargetRows = 1
+		b.TargetRows = 2
 	}
 	b.MapRows = minMapRows
 	b.LogRows = minLogRows

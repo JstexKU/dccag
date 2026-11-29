@@ -62,6 +62,9 @@ func menuTickCmd(gen int) tea.Cmd {
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	next, cmd := m.updateTerminal(msg)
+	if next.State != StatePlaying || next.Combat != m.Combat {
+		next.CombatOverview = false
+	}
 	if next.State == StatePlaying && !next.InTown {
 		floorChanged := next.Floor != m.Floor || m.InTown
 		if floorChanged {
@@ -112,6 +115,11 @@ func (m Model) updateTerminal(msg tea.Msg) (Model, tea.Cmd) {
 
 		// Для всех игровых экранов нормализуем раскладку клавиш (ЙЦУКЕН -> QWERTY)
 		key = normalizeKey(key)
+
+		if m.State == StatePlaying && m.Combat != nil && key == "o" {
+			m.CombatOverview = !m.CombatOverview
+			return m, nil
+		}
 
 		if m.State == StateMenu {
 			if cmd, handled := m.handleMenuKey(key); handled {
