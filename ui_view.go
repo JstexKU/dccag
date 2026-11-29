@@ -137,8 +137,7 @@ func (m Model) renderFrame() string {
 		output = m.renderPortrait(termW, termH)
 	}
 
-	cleanOutput := strings.ReplaceAll(output, "\r\n", "\n")
-	return truncateLines(cleanOutput, termH)
+	return m.withFixedControls(output, planFrameBudget(termW, termH, m.Combat != nil, 0))
 }
 
 func (m Model) renderLandscape(termW, termH int) string {
@@ -168,7 +167,8 @@ func (m Model) renderLandscape(termW, termH int) string {
 	middleTier := lipgloss.JoinVertical(lipgloss.Left, cardRows...)
 	middleH := lipgloss.Height(middleTier)
 
-	controlsH := 1
+	budget := planFrameBudget(termW, termH, m.Combat != nil, 0)
+	controlsH := budget.ControlRows + budget.TargetRows
 
 	logH := 6
 	if termH >= 38 {
@@ -237,20 +237,19 @@ func (m Model) renderLandscape(termW, termH int) string {
 
 	topTier := lipgloss.JoinHorizontal(lipgloss.Top, leftMapBox, rightPane)
 	logBox := m.renderLogBox(usableW-2, logH)
-	controls := m.renderControls(termW - 2)
 
 	return lipgloss.JoinVertical(
 		lipgloss.Left,
 		topTier,
 		middleTier,
 		logBox,
-		controls,
 	)
 }
 
 func (m Model) renderPortraitWide(termW, termH int) string {
 	usableW := termW - 2
-	controlsH := 1
+	budget := planFrameBudget(termW, termH, m.Combat != nil, 0)
+	controlsH := budget.ControlRows + budget.TargetRows
 
 	cols := 2
 	cardW := usableW / cols
@@ -305,7 +304,6 @@ func (m Model) renderPortraitWide(termW, termH int) string {
 	cardsBlock := lipgloss.JoinVertical(lipgloss.Left, cardRows...)
 
 	logBox := m.renderLogBox(usableW-2, logH)
-	controls := m.renderControls(termW - 2)
 
 	return lipgloss.JoinVertical(
 		lipgloss.Left,
@@ -314,13 +312,13 @@ func (m Model) renderPortraitWide(termW, termH int) string {
 		enemyStrip,
 		cardsBlock,
 		logBox,
-		controls,
 	)
 }
 
 func (m Model) renderPortrait(termW, termH int) string {
 	usableW := termW - 2
-	controlsH := 1
+	budget := planFrameBudget(termW, termH, m.Combat != nil, 0)
+	controlsH := budget.ControlRows + budget.TargetRows
 
 	cols := 2
 	cardW := usableW / cols
@@ -365,7 +363,6 @@ func (m Model) renderPortrait(termW, termH int) string {
 	cardsBlock := lipgloss.JoinVertical(lipgloss.Left, cardRows...)
 
 	logBox := m.renderLogBox(usableW-2, logH)
-	controls := m.renderControls(termW - 2)
 
 	return lipgloss.JoinVertical(
 		lipgloss.Left,
@@ -374,7 +371,6 @@ func (m Model) renderPortrait(termW, termH int) string {
 		enemyStrip,
 		cardsBlock,
 		logBox,
-		controls,
 	)
 }
 

@@ -1139,6 +1139,17 @@ var dictRU = map[string]string{
 	"ctl.bar.combat":  "⚔ Ход: %s | [A] Удар | [Space] Навык | [D] Защита | [P] Зелье | [F] Побег | [←/→] Цель | [H] Герои | [M] Авто",
 	"ctl.bar.potion":  "🧪 %s: %s | [←/→] Кому: %s | [Esc] Отмена",
 	"ctl.bar.wait":    "⏳ Ходят противники… | [F] Побег | [←/→] Цель | [M] Авто | [Q] Выход",
+	"ctl.fixed.combat.1": "[A] Удар [Space] Навык [D] Защита",
+	"ctl.fixed.combat.2": "[P] Зелье [F] Побег [←/→] [H][M][Q]",
+	"ctl.fixed.wait.1": "Ходят враги… [F] Побег",
+	"ctl.fixed.wait.2": "[←/→] Цель [M] Авто [Q] Выход",
+	"ctl.fixed.explore.1": "[←↑↓→] Идти [C] Привал [X] Выход",
+	"ctl.fixed.explore.2": "[M][T][P][E][I][S][L] [Q] Выход",
+	"ctl.fixed.town.1": "[←↑↓→] Идти / войти в дверь",
+	"ctl.fixed.town.2": "[M][T][P][E][I][S] [Q] Выход",
+	"ctl.fixed.auto.1": "[Space] Пауза [F] Побег [M] Ручной",
+	"ctl.fixed.auto.2": "[T][P][E][I][B][S][+/-][L] [Q] Выход",
+	"ctl.fixed.shop": "[Esc] Назад | [Q] Выход",
 
 	// --- Герой-лидер (v3.0) ---
 	"creator.title":           "═══ СОЗДАНИЕ ОТРЯДА",
