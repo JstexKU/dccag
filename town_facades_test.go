@@ -97,3 +97,39 @@ func TestTownArchitectureRenderPreservesMapAndEntries(t *testing.T) {
 		}
 	}
 }
+
+
+func TestTownFacadeLowerSilhouettesDiffer(t *testing.T) {
+	for _,symbols:=range []SymbolProfile{SymbolUnicode,SymbolASCII} {
+		m:=Model{}
+		m.Symbols=symbols
+		seen:=map[string]TownPhase{}
+		for phase,rows:=range townFacadeRows {
+			var lower []string
+			for _,row:=range rows[4:] {lower=append(lower,strings.Map(m.townDisplaySymbol,row))}
+			key:=strings.Join(lower,"\n")
+			if other,ok:=seen[key];ok {t.Fatalf("%s: identical lower facades %v/%v",symbols,phase,other)}
+			seen[key]=phase
+		}
+	}
+}
+
+func TestTownScalePairUsesSingleVerticalAndConnectedCorners(t *testing.T) {
+	m:=townRenderModel(t)
+	town:=m.Town
+	b:=town.Buildings[0]
+	for _,tc:=range []struct{ r rune; right bool; want string }{
+		{'║',false,"║ "},{'║',true," ║"},{'│',false,"│ "},{'│',true," │"},
+		{'╔',false,"╔═"},{'╗',true,"═╗"},{'╚',false,"╚═"},{'╝',true,"═╝"},
+		{'└',false,"└─"},{'┘',true,"─┘"},{'□',false,"□ "},{'X',true,"X "},
+		{'█',false,"██"},{'═',true,"══"},
+	} {
+		x:=b.X+1
+		if tc.right {x=b.X+b.W-2}
+		p:=Point{x,b.Y+6}
+		c:=town.Cells[p.Y][p.X]
+		g:=townGlyph{r:tc.r,fg:250}
+		a,z:=townScaleGlyphPair(town,c,p,g)
+		if string([]rune{a.r,z.r})!=tc.want || a.fg!=g.fg || z.fg!=g.fg {t.Fatalf("%q: got %q/%q",tc.r,a.r,z.r)}
+	}
+}
