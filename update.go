@@ -75,6 +75,15 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case tea.KeyMsg:
 		key := msg.String()
+		// The undersized viewport hides normal controls. Do not route
+		// unseen actions into a shop, battle or name field. Timers and
+		// resize messages retain their usual behavior.
+		if planFrameBudget(m.TermWidth, m.TermHeight, m.Combat != nil, 0).TooSmall {
+			if key == "ctrl+c" || (!msg.Paste && !msg.Alt && normalizeKey(key) == "q") {
+				return m, tea.Quit
+			}
+			return m, nil
+		}
 
 		// Экран создания героя забирает все клавиши без нормализации: буквы — это текст имени.
 		if m.State == StateCreator {

@@ -27,7 +27,7 @@ func TestThemeSelectionMenuAndRestart(t *testing.T) {
 	}
 	for _, lang := range SupportedLanguages {
 		chosen.Lang = lang
-		for _, size := range [][2]int{{140, 46}, {90, 30}, {50, 22}} {
+		for _, size := range [][2]int{{140, 46}, {90, 30}, {50, 24}} {
 			chosen.TermWidth, chosen.TermHeight = size[0], size[1]
 			if !strings.Contains(stripANSI(chosen.View()), T(lang, "menu.theme", T(lang, "theme.dark_fantasy"))) {
 				t.Fatalf("theme hint missing for %s at %v", lang, size)

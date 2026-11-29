@@ -320,7 +320,7 @@ func TestRestartKeepsLeader(t *testing.T) {
 func TestCreatorAndMenuScreensRender(t *testing.T) {
 	useTempSave(t)
 	seedRNG(51)
-	sizes := [][2]int{{38, 20}, {60, 24}, {80, 30}, {120, 40}, {160, 50}}
+	sizes := [][2]int{{40, 24}, {60, 24}, {80, 30}, {120, 40}, {160, 50}}
 	for _, lang := range []Language{LangRU, LangEN} {
 		for _, sz := range sizes {
 			m := initialModel()
