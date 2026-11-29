@@ -3,6 +3,10 @@ package main
 var dictBE = map[string]string{
 	// --- Галоўны інтэрфейс і кнопкі ---
 	"ui.quit":            "Выхад",
+	"viewport.small.title": "Акно занадта малое",
+	"viewport.small.resize": "Павялічце акно да %dx%d",
+	"viewport.small.auto": "Аўтапілот можа працягвацца",
+	"viewport.small.quit": "[Q] Выхад",
 	"ui.floor":           "Паверх",
 	"ui.bag":             "Заплечнік",
 	"ui.dead":            "ПАЎ",

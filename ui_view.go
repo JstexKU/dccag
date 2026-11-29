@@ -92,6 +92,9 @@ func (m Model) View() string {
 }
 
 func (m Model) renderFrame() string {
+	if b := planFrameBudget(m.TermWidth, m.TermHeight, m.Combat != nil, 0); b.TooSmall {
+		return m.renderSmallViewport(b)
+	}
 	if m.State == StateMenu {
 		return m.renderMenuScreen()
 	}
@@ -120,8 +123,8 @@ func (m Model) renderFrame() string {
 		return m.renderCreatorScreen()
 	}
 
-	termW := max(38, m.TermWidth)
-	termH := max(22, m.TermHeight)
+	termW := m.TermWidth
+	termH := m.TermHeight
 
 	layout := detectLayout(termW, termH)
 	var output string

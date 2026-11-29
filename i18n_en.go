@@ -3,6 +3,10 @@ package main
 var dictEN = map[string]string{
 	// --- Main UI & Buttons ---
 	"ui.quit":            "Quit",
+	"viewport.small.title": "Window too small",
+	"viewport.small.resize": "Resize to at least %dx%d",
+	"viewport.small.auto": "Automatic play may continue",
+	"viewport.small.quit": "[Q] Quit",
 	"ui.floor":           "Floor",
 	"ui.bag":             "Backpack",
 	"ui.dead":            "DEAD",

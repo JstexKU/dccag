@@ -273,7 +273,7 @@ func TestMenuFollowsTheLanguage(t *testing.T) {
 	useTempSave(t)
 	seedRNG(5)
 	russianOnly := []string{"Quit", "Start Expedition", "Language", "Auto-play", "Manual control", "[Space] Start", "[Q] Quit"}
-	for _, size := range [][2]int{{140, 46}, {90, 30}, {50, 22}} {
+	for _, size := range [][2]int{{140, 46}, {90, 30}, {50, 24}} {
 		m := initialModel()
 		m.TermWidth, m.TermHeight = size[0], size[1]
 

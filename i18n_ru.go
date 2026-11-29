@@ -3,6 +3,10 @@ package main
 var dictRU = map[string]string{
 	// --- Главный интерфейс и кнопки ---
 	"ui.quit":            "Выход",
+	"viewport.small.title": "Окно слишком маленькое",
+	"viewport.small.resize": "Увеличьте окно до %dx%d",
+	"viewport.small.auto": "Автопилот может продолжаться",
+	"viewport.small.quit": "[Q] Выход",
 	"ui.floor":           "Этаж",
 	"ui.bag":             "Рюкзак",
 	"ui.dead":            "ПАЛ",
