@@ -8,6 +8,8 @@ var dictRU = map[string]string{
 	"viewport.small.auto": "Автопилот может продолжаться",
 	"viewport.small.quit": "[Q] Выход",
 	"viewport.roster": "[H] Отряд",
+	"viewport.char.keys1": "[Tab/←→] Герой [1-9] Выбор",
+	"viewport.char.keys2": "[↑↓/PgUp/PgDn] [Esc] [L] [Q]",
 	"ui.floor":           "Этаж",
 	"ui.bag":             "Рюкзак",
 	"ui.dead":            "ПАЛ",
