@@ -60,6 +60,10 @@ func (m Model) renderMap(viewW, viewH int) string {
 		return m.renderTownHub(viewW, viewH)
 	}
 
+	return m.renderDungeonMap(viewW,viewH,1)
+}
+
+func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 	biome := getBiome(m.Floor)
 	wall := newDungeonTerrain("#", biome.WallColor)
 	floor := newDungeonTerrain(string(m.dungeonFloorSymbol(biome)), biome.FloorColor)
@@ -67,6 +71,11 @@ func (m Model) renderMap(viewW, viewH int) string {
 	// Terrain and monsters retain biome-specific colors; only shared object
 	// roles use the selected theme. Render fixed glyphs once per frame.
 	partyGlyph := styles.Party.Render("@")
+	// Objects retain one readable marker per world cell; only terrain
+	// is repeated. Fog stays transparent at both scales.
+	writeObject := func(sb *strings.Builder, glyph string) {
+		if scale==1 {sb.WriteString(glyph)} else {sb.WriteString(padRightTruncate(glyph,scale))}
+	}
 	objects := map[Tile]string{
 		TileChest:        styles.Gold.Render("$"),
 		TileRelic:        styles.RelicTile.Render("*"),
@@ -86,7 +95,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 	for y := 0; y < viewH; y++ {
 		mapY := startY + y
 		var sb strings.Builder
-		sb.Grow(viewW)
+		sb.Grow(viewW*scale)
 		var terrain *dungeonTerrain
 		writeTerrain := func(next *dungeonTerrain) {
 			if terrain != next {
@@ -99,24 +108,24 @@ func (m Model) renderMap(viewW, viewH int) string {
 				}
 			}
 			if terrain != nil {
-				sb.WriteString(terrain.glyph)
+				for i:=0;i<scale;i++ {sb.WriteString(terrain.glyph)}
 			}
 		}
 		for x := 0; x < viewW; x++ {
 			mapX := startX + x
 			if mapX >= m.MapWidth || mapY >= m.MapHeight {
 				writeTerrain(nil)
-				sb.WriteByte(' ')
+				for i:=0;i<scale;i++ {sb.WriteByte(' ')}
 				continue
 			}
 			if mapX == m.PartyPos.X && mapY == m.PartyPos.Y {
 				writeTerrain(nil)
-				sb.WriteString(partyGlyph)
+				writeObject(&sb,partyGlyph)
 				continue
 			}
 			if !m.Explored[mapY][mapX] {
 				writeTerrain(nil)
-				sb.WriteByte(' ')
+				for i:=0;i<scale;i++ {sb.WriteByte(' ')}
 				continue
 			}
 			pos := Point{mapX, mapY}
@@ -132,7 +141,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 					if pack.Chasing {
 						packStyle = packStyle.Reverse(true) // стая заметила отряд и преследует его
 					}
-					sb.WriteString(packStyle.Render(string(m.dungeonMonsterSymbol(first.Glyph))))
+					writeObject(&sb,packStyle.Render(string(m.dungeonMonsterSymbol(first.Glyph))))
 				} else {
 					writeTerrain(&floor)
 				}
@@ -147,9 +156,9 @@ func (m Model) renderMap(viewW, viewH int) string {
 				writeTerrain(nil)
 				tile := m.Grid[mapY][mapX]
 				if glyph, ok := objects[tile]; ok {
-					sb.WriteString(glyph)
+					writeObject(&sb,glyph)
 				} else {
-					sb.WriteRune(rune(tile))
+					writeObject(&sb,string(rune(tile)))
 				}
 			}
 		}

@@ -74,11 +74,12 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			next.CameraPos = next.PartyPos
 		}
 		if floorChanged || next.PartyPos != m.PartyPos ||
-			next.TermWidth != m.TermWidth || next.TermHeight != m.TermHeight ||
+			next.TermWidth != m.TermWidth || next.TermHeight != m.TermHeight || next.MapScale != m.MapScale ||
 			(next.Combat == nil) != (m.Combat == nil) || m.State != StatePlaying {
 			budget := next.planPlayingFrame(next.TermWidth, next.TermHeight).Budget
 			if !budget.TooSmall {
-				next.updateCamera(budget.MapColumns-2, budget.MapRows-2)
+				p:=next.planMapPresentation(budget.MapColumns-2,budget.MapRows-2)
+				if p.width>0 && p.height>0 {next.updateCamera(p.width,p.height)}
 			}
 		}
 	}
@@ -121,6 +122,13 @@ func (m Model) updateTerminal(msg tea.Msg) (Model, tea.Cmd) {
 
 		if m.State == StatePlaying && m.handleLogKey(key) {
 			return m, nil
+		}
+
+		// Zoom is only advertised on the exploration map. It is not a
+		// game action and must not intercept a shop or secondary screen.
+		if m.State==StatePlaying && m.Combat==nil && (!m.InTown || (m.TownWalking && m.Town!=nil)) && key=="z" && !msg.Paste && !msg.Alt {
+			m.MapScale=(m.MapScale+1)%3
+			return m,nil
 		}
 
 		if m.State == StatePlaying && m.Combat != nil && key == "o" {
