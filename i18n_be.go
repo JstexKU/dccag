@@ -1336,6 +1336,14 @@ var dictBE = map[string]string{
 	"menu.lang.compact":    "[L] Мова (RU/EN/BE)",
 
 	// --- Карткі ўстаноў ---
+	"shop.tx.sell_all": "Прадаць усё (%d)",
+	"shop.tx.sell": "Прадаць",
+	"shop.tx.buy": "Набыць",
+	"shop.tx.unavailable": "Недаступна",
+	"shop.tx.confirm": "Пацвердзіць",
+	"shop.tx.funds": "Мала золата",
+	"shop.tx.resize": "Дзеянне заблакавана. Павялічце акно.",
+	"shop.tx.select": "Выбар",
 	"shop.market.controls":      "[Tab] Секцыя | [↑/↓] Выбар | [Enter] Угода | [Прабел] Прадаць усё | [Esc] Выйсці",
 	"shop.magistrate.controls":  "[↑/↓] Выбар | [Enter] Інвеставаць | [Esc] Выйсці",
 	"shop.church.controls":      "[↑/↓] Выбар | [Enter] Ацаліць/Ачысціць | [Esc] Выйсці",

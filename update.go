@@ -189,6 +189,9 @@ func (m Model) updateTerminal(msg tea.Msg) (Model, tea.Cmd) {
 
 		// Ручное управление в заведениях города (когда отряд не исследует подземелье).
 		if m.State == StatePlaying && m.ManualMode && m.InTown && !m.TownWalking {
+			if m.blockHiddenTownTransaction(key) {
+				return m, nil
+			}
 			var cmd tea.Cmd
 			var handled bool
 			phaseBefore := m.TownPhase

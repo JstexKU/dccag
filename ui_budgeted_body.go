@@ -89,7 +89,12 @@ func (m Model) renderBudgetedBody(width, height int) (string, FrameBudget) {
 	header = truncateStyledLine(header, b.Width)
 
 	innerW, innerH := b.MapColumns-2, b.MapRows-2
-	mapContent := m.renderPlayingMap(innerW, innerH)
+	var mapContent string
+	if m.manualTownService() {
+		mapContent = m.renderTownTransactionPanel(innerW, innerH)
+	} else {
+		mapContent = m.renderPlayingMap(innerW, innerH)
+	}
 	// Town services are older nested screens and can exceed their proposed
 	// inner sizes. Normalize their contents before drawing the outer frame.
 	// Their own compact navigation is a later screen-specific task.

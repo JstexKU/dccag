@@ -1351,6 +1351,14 @@ var dictRU = map[string]string{
 	"menu.lang.compact":    "[L] Язык (RU/EN)",
 
 	// --- Карточки заведений ---
+	"shop.tx.sell_all": "Продать всё (%d)",
+	"shop.tx.sell": "Продать",
+	"shop.tx.buy": "Купить",
+	"shop.tx.unavailable": "Недоступно",
+	"shop.tx.confirm": "Подтвердить",
+	"shop.tx.funds": "Мало золота",
+	"shop.tx.resize": "Сделка заблокирована. Увеличьте окно.",
+	"shop.tx.select": "Выбор",
 	"shop.market.controls":      "[Tab] Секция | [↑/↓] Выбор | [Enter] Сделка | [Пробел] Продать всё | [Esc] Выйти",
 	"shop.magistrate.controls":  "[↑/↓] Выбор | [Enter] Инвестировать | [Esc] Выйти",
 	"shop.church.controls":      "[↑/↓] Выбор | [Enter] Исцелить/Очистить | [Esc] Выйти",

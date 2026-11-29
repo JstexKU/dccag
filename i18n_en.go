@@ -1351,6 +1351,14 @@ var dictEN = map[string]string{
 	"menu.lang.compact":    "[L] Language (EN/RU)",
 
 	// --- Карточки заведений ---
+	"shop.tx.sell_all": "Sell all (%d)",
+	"shop.tx.sell": "Sell",
+	"shop.tx.buy": "Buy",
+	"shop.tx.unavailable": "Unavailable",
+	"shop.tx.confirm": "Confirm",
+	"shop.tx.funds": "Not enough gold",
+	"shop.tx.resize": "Action blocked. Enlarge the window.",
+	"shop.tx.select": "Select",
 	"shop.market.controls":      "[Tab] Section | [↑/↓] Select | [Enter] Transact | [Space] Sell All | [Esc] Leave",
 	"shop.magistrate.controls":  "[↑/↓] Select Project | [Enter] Invest | [Esc] Leave",
 	"shop.church.controls":      "[↑/↓] Select | [Enter] Heal/Cleanse | [Esc] Leave",

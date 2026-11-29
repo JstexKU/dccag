@@ -77,6 +77,9 @@ func fitControlRows(text string, width int) ([]string, bool) {
 }
 
 func (m Model) fixedControlRows(width int) []string {
+	if m.manualTownService() {
+		return m.townTransactionControls(width)
+	}
 	if m.Combat != nil && !m.InTown {
 		return m.combatControlRows(width)
 	}
