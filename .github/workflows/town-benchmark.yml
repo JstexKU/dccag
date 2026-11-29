@@ -1,0 +1,34 @@
+name: Town rendering benchmarks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'town_render_benchmark_test.go'
+      - 'scripts/benchmark-town.sh'
+      - '.github/workflows/town-benchmark.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Compare town rendering before redesign and optimization
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Compare on the same runner
+        run: bash scripts/benchmark-town.sh "$RUNNER_TEMP/dccag-town-benchmark"
+      - name: Upload benchmark reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: town-render-benchmarks
+          path: ${{ runner.temp }}/dccag-town-benchmark/
