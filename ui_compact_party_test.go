@@ -57,7 +57,7 @@ func TestCompactPartyPreservesAllHeroesAndResources(t *testing.T) {
 						m.Symbols = symbols
 						frame := m.applySymbolProfile(m.renderCompactRoster(width, compactRosterHeight(len(m.Party))))
 						rows := strings.Split(stripANSI(frame), "\n")
-						if len(rows) != 7 || lipgloss.Width(frame) != width {
+						if len(rows) != 8 || lipgloss.Width(frame) != width {
 							t.Fatalf("invalid compact dimensions %d: %q", width, frame)
 						}
 						for _, title := range []string{"[H]", "HP", "MP", "ST"} {

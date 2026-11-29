@@ -220,7 +220,6 @@ func (m Model) charSheetLines(h *Hero) []string {
 	// Leave room for the value and numeric suffix in a narrow sheet.
 	innerW := max(2, m.TermWidth-m.themeStyles().StatsBox.GetHorizontalFrameSize())
 	labelW := min(charLabelW, max(12, innerW/3))
-	barW := min(charBarWidth, max(2, innerW-labelW-16))
 	label := func(key string) string { return padRight(T(m.Lang, key), labelW) }
 	indent := strings.Repeat(" ", labelW)
 
@@ -229,29 +228,34 @@ func (m Model) charSheetLines(h *Hero) []string {
 	if h.IsLeader {
 		name = "★ " + name
 	}
+	if m.partyTurnHero() == h {
+		name = "▶ " + name
+	}
 	line(lipgloss.NewStyle().Bold(true).Render(name))
 	line(fmt.Sprintf("%s · %s · %s %d   %s", h.RaceName(m.Lang), h.ShortClass(m.Lang), T(m.Lang, "char.level"), h.Level, m.charStatusTag(h)))
 
 	// --- Состояние: здоровье, мана, стресс, опыт
 	section("char.sec.vitals")
-	line(label("char.hp") + renderBar(h.HP, h.MaxHP, barW, styles.SheetHPColor, styles.BarEmpty) + fmt.Sprintf(" %d/%d", h.HP, h.MaxHP))
-	if h.MaxMP > 0 {
-		line(label("char.mp") + renderBar(h.MP, h.MaxMP, barW, styles.MPColor, styles.BarEmpty) + fmt.Sprintf(" %d/%d", h.MP, h.MaxMP))
+	if h.CauseOfDeath != "" && (h.IsDowned || h.IsDead || h.LostInAbyss) {
+		line(styles.Danger.Render(h.CauseOfDeath))
 	}
-	stressColor := styles.SheetStressColor
-	if h.Stress >= 70 {
-		stressColor = styles.DangerColor
+	if h.IsDowned && !h.IsDead {
+		line(styles.Subtle.Render(T(m.Lang, "ui.awaiting_evac")))
 	}
-	affliction := h.Affliction
-	if affliction == "" {
-		affliction = AfflictionNone
+	for _, resource := range heroResources(h, styles) {
+		suffix := ""
+		if resource.label == "XP" {
+			suffix = fmt.Sprintf(" (%d%%)", h.Exp*100/resource.limit)
+		}
+		line(resource.render(innerW-terminalCellWidth(suffix), charBarWidth, styles) + suffix)
 	}
-	line(label("char.stress") + renderBar(h.Stress, 100, barW, stressColor, styles.BarEmpty) +
-		fmt.Sprintf(" %d  (%s)", h.Stress, T(m.Lang, "affliction."+string(affliction))))
-
+	line(styles.Subtle.Render(T(m.Lang, "char.vitals.legend")))
+	affliction := T(m.Lang, "ui.none")
+	if h.Affliction != "" && h.Affliction != AfflictionNone {
+		affliction = T(m.Lang, "affliction."+string(h.Affliction))
+	}
+	line(label("char.affliction") + affliction)
 	need := max(1, h.NextLevelExp())
-	line(label("char.exp") + renderBar(h.Exp, need, barW, styles.ExperienceColor, styles.BarEmpty) +
-		fmt.Sprintf(" %d/%d (%d%%)", h.Exp, need, h.Exp*100/need))
 	line(indent + m.themeStyles().Subtle.Render(T(m.Lang, "char.exp_left", h.Level+1, max(0, need-h.Exp))))
 
 	if h.ExpElixirPct > 0 {
@@ -407,7 +411,13 @@ func (m Model) charSheetLines(h *Hero) []string {
 			line(fmt.Sprintf("   • %s %s (%d)", p.Symbol, getPotionName(*p, m.Lang), p.Power))
 		}
 	}
+	section("ui.party_and_relic")
 	line(" " + T(m.Lang, "char.bag", len(m.Bag), m.currentBagCapacity()))
+	line(" " + m.partyTreasuryText())
+	if m.Relic != nil {
+		line(" " + T(m.Lang, "ui.relic_short") + ": " + T(m.Lang, m.Relic.NameKey))
+		line(" " + T(m.Lang, m.Relic.DescKey))
+	}
 
 	// --- Подвиги
 	section("char.sec.records")

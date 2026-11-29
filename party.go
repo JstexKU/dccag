@@ -85,9 +85,14 @@ func (m *Model) applyStressSplash(h *Hero, amt int) {
 	}
 }
 
+const (
+	stressBreakingPoint = 100
+	stressHeartAttack   = 200
+)
+
 // checkBreakingPoint — на 100 стресса здоровый герой либо обретает добродетель, либо ломается.
 func (m *Model) checkBreakingPoint(h *Hero) {
-	if h.Stress < 100 || h.Affliction != AfflictionNone {
+	if h.Stress < stressBreakingPoint || h.Affliction != AfflictionNone {
 		return
 	}
 
@@ -123,10 +128,10 @@ func (m *Model) checkBreakingPoint(h *Hero) {
 // checkHeartAttack — на 200 стресса (если герой не добродетелен) случается сердечный приступ:
 // герой с одним очком здоровья погибает, иначе остаётся на грани.
 func (m *Model) checkHeartAttack(h *Hero) {
-	if h.Stress < 200 || h.Affliction == AfflictionVirtuous {
+	if h.Stress < stressHeartAttack || h.Affliction == AfflictionVirtuous {
 		return
 	}
-	h.Stress = 200
+	h.Stress = stressHeartAttack
 
 	if h.HP <= 1 {
 		h.HP = 0
