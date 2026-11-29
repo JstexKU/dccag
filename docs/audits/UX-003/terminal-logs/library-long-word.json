@@ -1,0 +1,86 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      8605,
+      "key",
+      "0d"
+    ],
+    [
+      8836,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      13217,
+      "key",
+      "6a"
+    ],
+    [
+      14290,
+      "key",
+      "6a"
+    ],
+    [
+      15748,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "library-long-word-80x24",
+      "screen": "80x24",
+      "text": null,
+      "png": "screenshots/unicode/library-long-word-80x24.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "том с синтетическим длинным словом",
+      "session": "library-long-word",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library-long",
+      "symbols": "unicode",
+      "offset": 13217,
+      "visible_lines": 22,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/library-long-word.ansi.gz"
+    },
+    {
+      "frame": "library-long-word-scroll",
+      "screen": "scroll",
+      "text": null,
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "две строки вниз",
+      "session": "library-long-word",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library-long",
+      "symbols": "unicode",
+      "offset": 15748,
+      "visible_lines": 21,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/library-long-word.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 158,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,60 @@
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkView/dungeon/80x24         	     204	   1056535 ns/op	      7907 frame-B	  224085 B/op	    2993 allocs/op
+BenchmarkView/dungeon/80x24         	     148	   1655384 ns/op	      7907 frame-B	  224084 B/op	    2993 allocs/op
+BenchmarkView/dungeon/80x24         	     141	   1453269 ns/op	      7907 frame-B	  224083 B/op	    2993 allocs/op
+BenchmarkView/dungeon/120x40        	      97	   2215049 ns/op	     34981 frame-B	  959044 B/op	    3839 allocs/op
+BenchmarkView/dungeon/120x40        	     100	   2006378 ns/op	     34981 frame-B	  959038 B/op	    3839 allocs/op
+BenchmarkView/dungeon/120x40        	     100	   2050634 ns/op	     34981 frame-B	  959042 B/op	    3839 allocs/op
+BenchmarkView/dungeon/160x50        	      73	   3510265 ns/op	     67233 frame-B	 1811441 B/op	    4369 allocs/op
+BenchmarkView/dungeon/160x50        	      74	   3507708 ns/op	     67233 frame-B	 1811443 B/op	    4369 allocs/op
+BenchmarkView/dungeon/160x50        	      69	   3472904 ns/op	     67233 frame-B	 1811447 B/op	    4369 allocs/op
+BenchmarkView/combat/80x24          	     229	   1138288 ns/op	      8015 frame-B	  226708 B/op	    3097 allocs/op
+BenchmarkView/combat/80x24          	     222	   1014325 ns/op	      8015 frame-B	  226710 B/op	    3097 allocs/op
+BenchmarkView/combat/80x24          	     231	   1087911 ns/op	      8015 frame-B	  226710 B/op	    3097 allocs/op
+BenchmarkView/combat/120x40         	     100	   2750956 ns/op	     35181 frame-B	  966609 B/op	    3976 allocs/op
+BenchmarkView/combat/120x40         	     100	   2206631 ns/op	     35181 frame-B	  966612 B/op	    3976 allocs/op
+BenchmarkView/combat/120x40         	     100	   2301429 ns/op	     35181 frame-B	  966609 B/op	    3976 allocs/op
+BenchmarkView/combat/160x50         	      67	   3452096 ns/op	     67433 frame-B	 1819468 B/op	    4505 allocs/op
+BenchmarkView/combat/160x50         	      73	   3730576 ns/op	     67433 frame-B	 1819469 B/op	    4505 allocs/op
+BenchmarkView/combat/160x50         	      63	   3622633 ns/op	     67433 frame-B	 1819464 B/op	    4505 allocs/op
+BenchmarkView/town/80x24            	     200	   1201577 ns/op	      5929 frame-B	  183442 B/op	    3693 allocs/op
+BenchmarkView/town/80x24            	     180	   1569398 ns/op	      5929 frame-B	  183443 B/op	    3693 allocs/op
+BenchmarkView/town/80x24            	     156	   1380279 ns/op	      5929 frame-B	  183442 B/op	    3693 allocs/op
+BenchmarkView/town/120x40           	      92	   2839336 ns/op	     18041 frame-B	  590887 B/op	    8883 allocs/op
+BenchmarkView/town/120x40           	      81	   3324044 ns/op	     18041 frame-B	  590885 B/op	    8883 allocs/op
+BenchmarkView/town/120x40           	      82	   2810219 ns/op	     18041 frame-B	  590889 B/op	    8883 allocs/op
+BenchmarkView/town/160x50           	      61	   4601717 ns/op	     28985 frame-B	 1003448 B/op	   13434 allocs/op
+BenchmarkView/town/160x50           	      58	   4580369 ns/op	     28985 frame-B	 1003446 B/op	   13434 allocs/op
+BenchmarkView/town/160x50           	      57	   4549996 ns/op	     28985 frame-B	 1003448 B/op	   13434 allocs/op
+BenchmarkViewDarkFantasy/dungeon/80x24         	     168	   1557112 ns/op	      9147 frame-B	  291866 B/op	    6163 allocs/op
+BenchmarkViewDarkFantasy/dungeon/80x24         	     172	   1544907 ns/op	      9147 frame-B	  291865 B/op	    6163 allocs/op
+BenchmarkViewDarkFantasy/dungeon/80x24         	     176	   1666435 ns/op	      9147 frame-B	  291868 B/op	    6163 allocs/op
+BenchmarkViewDarkFantasy/dungeon/120x40        	      82	   2553077 ns/op	     37300 frame-B	 1075524 B/op	    8329 allocs/op
+BenchmarkViewDarkFantasy/dungeon/120x40        	      99	   2896518 ns/op	     37300 frame-B	 1075525 B/op	    8329 allocs/op
+BenchmarkViewDarkFantasy/dungeon/120x40        	     100	   2782939 ns/op	     37300 frame-B	 1075524 B/op	    8329 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50        	      63	   4196714 ns/op	     70069 frame-B	 1894171 B/op	    9587 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50        	      61	   4003011 ns/op	     70069 frame-B	 1894159 B/op	    9587 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50        	      58	   4267662 ns/op	     70069 frame-B	 1894166 B/op	    9587 allocs/op
+BenchmarkViewDarkFantasy/combat/80x24          	     169	   1652738 ns/op	      9297 frame-B	  297825 B/op	    6401 allocs/op
+BenchmarkViewDarkFantasy/combat/80x24          	     172	   1351264 ns/op	      9297 frame-B	  297828 B/op	    6401 allocs/op
+BenchmarkViewDarkFantasy/combat/80x24          	     156	   1378520 ns/op	      9297 frame-B	  297827 B/op	    6401 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40         	     100	   3046317 ns/op	     37566 frame-B	 1085850 B/op	    8656 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40         	     100	   2942685 ns/op	     37566 frame-B	 1085856 B/op	    8656 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40         	     100	   2844897 ns/op	     37566 frame-B	 1085854 B/op	    8656 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50         	      63	   4630676 ns/op	     70335 frame-B	 1905266 B/op	    9913 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50         	      56	   4399046 ns/op	     70335 frame-B	 1905251 B/op	    9913 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50         	      63	   3941194 ns/op	     70335 frame-B	 1905259 B/op	    9913 allocs/op
+BenchmarkViewDarkFantasy/town/80x24            	     163	   1617274 ns/op	      7166 frame-B	  254192 B/op	    6808 allocs/op
+BenchmarkViewDarkFantasy/town/80x24            	     168	   1439691 ns/op	      7166 frame-B	  254191 B/op	    6808 allocs/op
+BenchmarkViewDarkFantasy/town/80x24            	     152	   1399948 ns/op	      7166 frame-B	  254193 B/op	    6808 allocs/op
+BenchmarkViewDarkFantasy/town/120x40           	      82	   3408458 ns/op	     20381 frame-B	  670619 B/op	   13847 allocs/op
+BenchmarkViewDarkFantasy/town/120x40           	      82	   3261775 ns/op	     20381 frame-B	  670625 B/op	   13848 allocs/op
+BenchmarkViewDarkFantasy/town/120x40           	      79	   3486669 ns/op	     20381 frame-B	  670622 B/op	   13848 allocs/op
+BenchmarkViewDarkFantasy/town/160x50           	      54	   4835185 ns/op	     31763 frame-B	 1092252 B/op	   19442 allocs/op
+BenchmarkViewDarkFantasy/town/160x50           	      54	   5172910 ns/op	     31763 frame-B	 1092250 B/op	   19442 allocs/op
+BenchmarkViewDarkFantasy/town/160x50           	      54	   4916133 ns/op	     31763 frame-B	 1092251 B/op	   19442 allocs/op
+PASS
+ok  	dungeon-auto	17.278s

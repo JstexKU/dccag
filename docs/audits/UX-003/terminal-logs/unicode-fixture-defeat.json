@@ -1,0 +1,41 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      8299,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "unicode-fixture-defeat-start",
+      "screen": "start",
+      "text": null,
+      "png": "screenshots/unicode/unicode-fixture-defeat-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "fixture",
+      "session": "unicode-fixture-defeat",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "defeat",
+      "symbols": "unicode",
+      "offset": 8299,
+      "visible_lines": 38,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/unicode-fixture-defeat.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 89,
+  "sgr_256": 0,
+  "sgr_16": 74,
+  "replacement_characters": 0
+}

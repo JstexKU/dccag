@@ -1,0 +1,95 @@
+{
+  "profile": "mono",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols ascii",
+  "events": [
+    [
+      5390,
+      "key",
+      "0d"
+    ],
+    [
+      10583,
+      "key",
+      "68"
+    ],
+    [
+      15968,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-ascii-mono-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-ascii-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 5390,
+      "visible_lines": 39,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-ascii-mono.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-mono-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": "screenshots/ascii/dark-fantasy-ascii-mono-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-ascii-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 10583,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-ascii-mono.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-mono-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-ascii-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 15968,
+      "visible_lines": 38,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-ascii-mono.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

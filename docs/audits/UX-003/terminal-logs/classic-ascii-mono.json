@@ -1,0 +1,95 @@
+{
+  "profile": "mono",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic -symbols ascii",
+  "events": [
+    [
+      5385,
+      "key",
+      "0d"
+    ],
+    [
+      10578,
+      "key",
+      "68"
+    ],
+    [
+      15963,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-ascii-mono-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-ascii-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 5385,
+      "visible_lines": 39,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-ascii-mono.ansi.gz"
+    },
+    {
+      "frame": "classic-ascii-mono-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-ascii-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 10578,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-ascii-mono.ansi.gz"
+    },
+    {
+      "frame": "classic-ascii-mono-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-ascii-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 15963,
+      "visible_lines": 38,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-ascii-mono.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

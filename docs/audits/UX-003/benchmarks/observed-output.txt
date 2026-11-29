@@ -1,0 +1,24 @@
+COLOR profile terminal matrix
+classic-ascii-16 3 0 0 518 0
+classic-ascii-256 3 0 518 0 0
+classic-ascii-mono 3 0 0 0 0
+classic-ascii-rgb 3 0 518 0 0
+classic-unicode-16 3 0 0 518 0
+classic-unicode-256 3 0 518 0 0
+classic-unicode-mono 3 0 0 0 0
+classic-unicode-rgb 3 0 518 0 0
+dark-fantasy-ascii-16 3 0 0 533 0
+dark-fantasy-ascii-256 3 0 533 0 0
+dark-fantasy-ascii-mono 3 0 0 0 0
+dark-fantasy-ascii-rgb 3 422 111 150 0
+dark-fantasy-unicode-16 3 0 0 533 0
+dark-fantasy-unicode-256 3 0 533 0 0
+dark-fantasy-unicode-mono 3 0 0 0 0
+dark-fantasy-unicode-rgb 3 527 111 226 0
+Library active category foreground from terminal cells
+old-dark-fantasy-unicode library-80x24 [1] Мастерство default default default
+old-dark-fantasy-unicode library-40x24 [1] Мастерство default default default
+current-dark-fantasy-unicode library-80x24 [1] Мастерство c6a1cc c6a1cc a0a59b
+current-dark-fantasy-unicode library-40x24 [1] Мастерство c6a1cc c6a1cc a0a59b
+current-dark-fantasy-ascii library-80x24 [1] Мастерство c6a1cc c6a1cc a0a59b
+current-dark-fantasy-ascii library-40x24 [1] Мастерство c6a1cc c6a1cc a0a59b

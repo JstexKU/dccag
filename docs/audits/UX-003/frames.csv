@@ -1,0 +1,775 @@
+source,sha,theme,symbols,language,profile,width,height,seed,screen,state,method,fixture,visible_lines,png,text,raw,offset
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,start,fixture,Linux PTY / pyte,combat,40,screenshots/ascii/ascii-fixture-combat-start.png,,terminal-logs/ascii-fixture-combat.ansi.gz,71313
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,80,42,target,другая цель,Linux PTY / pyte,combat,80,,,terminal-logs/ascii-fixture-combat.ansi.gz,117283
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,hero,шкалы и опыт,Linux PTY / pyte,combat,38,screenshots/ascii/ascii-fixture-combat-hero.png,,terminal-logs/ascii-fixture-combat.ansi.gz,160549
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,start,fixture,Linux PTY / pyte,defeat,38,screenshots/ascii/ascii-fixture-defeat-start.png,,terminal-logs/ascii-fixture-defeat.ansi.gz,7627
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,start,fixture,Linux PTY / pyte,library,37,,,terminal-logs/ascii-fixture-library.ansi.gz,7706
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,open-120x40,открытый том,Linux PTY / pyte,library,37,,,terminal-logs/ascii-fixture-library.ansi.gz,7929
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,scroll-120x40,две строки вниз,Linux PTY / pyte,library,37,,,terminal-logs/ascii-fixture-library.ansi.gz,10349
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,open-80x24,открытый том,Linux PTY / pyte,library,21,screenshots/ascii/ascii-fixture-library-open-80x24.png,,terminal-logs/ascii-fixture-library.ansi.gz,14053
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,scroll-80x24,две строки вниз,Linux PTY / pyte,library,21,,,terminal-logs/ascii-fixture-library.ansi.gz,16269
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,open-40x24,открытый том,Linux PTY / pyte,library,24,,,terminal-logs/ascii-fixture-library.ansi.gz,18812
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,scroll-40x24,две строки вниз,Linux PTY / pyte,library,24,,,terminal-logs/ascii-fixture-library.ansi.gz,20441
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,120x40,последний участник длинной стаи — выбран,Linux PTY / pyte,combat-long,40,,,terminal-logs/ascii-fixture-long-target.ansi.gz,35758
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,80,42,60x80,тот же фокус,Linux PTY / pyte,combat-long,80,,,terminal-logs/ascii-fixture-long-target.ansi.gz,78600
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,returned,тот же фокус,Linux PTY / pyte,combat-long,40,,,terminal-logs/ascii-fixture-long-target.ansi.gz,114314
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,menu-ru,,Linux PTY / pyte,,21,,,terminal-logs/ascii-language.ansi.gz,3448
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,creator-ru,,Linux PTY / pyte,,23,,,terminal-logs/ascii-language.ansi.gz,6973
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,en,rgb,80,24,42,menu-en,,Linux PTY / pyte,,21,,,terminal-logs/ascii-language.ansi.gz,13354
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,en,rgb,80,24,42,creator-en,,Linux PTY / pyte,,23,,,terminal-logs/ascii-language.ansi.gz,16546
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,be,rgb,80,24,42,menu-be,,Linux PTY / pyte,,21,,,terminal-logs/ascii-language.ansi.gz,22921
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,be,rgb,80,24,42,creator-be,,Linux PTY / pyte,,24,,,terminal-logs/ascii-language.ansi.gz,26557
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,dungeon-ru,,Linux PTY / pyte,,24,,,terminal-logs/ascii-language.ansi.gz,38733
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,codex-ru,,Linux PTY / pyte,,24,,,terminal-logs/ascii-language.ansi.gz,42741
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,library-ru,,Linux PTY / pyte,,21,,,terminal-logs/ascii-language.ansi.gz,51898
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,en,rgb,80,24,42,dungeon-en,,Linux PTY / pyte,,24,,,terminal-logs/ascii-language.ansi.gz,60356
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,en,rgb,80,24,42,codex-en,,Linux PTY / pyte,,24,,,terminal-logs/ascii-language.ansi.gz,63781
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,en,rgb,80,24,42,library-en,,Linux PTY / pyte,,21,,,terminal-logs/ascii-language.ansi.gz,72302
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,be,rgb,80,24,42,dungeon-be,,Linux PTY / pyte,,24,,,terminal-logs/ascii-language.ansi.gz,80758
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,be,rgb,80,24,42,codex-be,,Linux PTY / pyte,,24,,,terminal-logs/ascii-language.ansi.gz,84706
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,be,rgb,80,24,42,library-be,,Linux PTY / pyte,,21,,,terminal-logs/ascii-language.ansi.gz,93838
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,limit,"17 CJK рун вставлено, видимая последняя — 16-я 冬",Linux PTY / pyte,,31,,,terminal-logs/ascii-name-limit.ansi.gz,15557
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,backspace,"удалена 16-я руна 冬, последняя теперь 秋",Linux PTY / pyte,,31,,,terminal-logs/ascii-name-limit.ansi.gz,15805
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,inactive,"начало, ширина 21",Linux PTY / pyte,,31,,,terminal-logs/ascii-name-limit.ansi.gz,16229
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,restored,суффикс и курсор снова видны,Linux PTY / pyte,,31,,,terminal-logs/ascii-name-limit.ansi.gz,16652
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,16,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/classic-ascii-16.ansi.gz,6394
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,16,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-16.ansi.gz,14454
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,16,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/classic-ascii-16.ansi.gz,20731
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,256,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/classic-ascii-256.ansi.gz,7022
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,256,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-256.ansi.gz,16814
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,256,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/classic-ascii-256.ansi.gz,23664
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,mono,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/classic-ascii-mono.ansi.gz,5385
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,mono,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-mono.ansi.gz,10578
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,mono,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/classic-ascii-mono.ansi.gz,15963
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/classic-ascii-rgb.ansi.gz,7022
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-rgb.ansi.gz,16814
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/classic-ascii-rgb.ansi.gz,23664
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,40,24,42,dungeon-40x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,26690
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,40,24,42,codex-40x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,30534
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,40,24,42,codex-scroll-40x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,32390
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,30,42,dungeon-60x30,тот же стартовый кадр,Linux PTY / pyte,,30,,,terminal-logs/classic-ascii-sizes.ansi.gz,39608
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,30,42,codex-60x30,вкладка 7,Linux PTY / pyte,,30,,,terminal-logs/classic-ascii-sizes.ansi.gz,43101
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,30,42,codex-scroll-60x30,прокрутка 1 строка,Linux PTY / pyte,,30,,,terminal-logs/classic-ascii-sizes.ansi.gz,46221
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,80,24,42,dungeon-80x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,54822
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,80,24,42,codex-80x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,58114
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,80,24,42,codex-scroll-80x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,60995
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,100,35,42,dungeon-100x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,72993
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,100,35,42,codex-100x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,78517
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,100,35,42,codex-scroll-100x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,83548
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,dungeon-120x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,100939
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-120x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,108062
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-scroll-120x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,114606
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,160,50,42,dungeon-160x50,тот же стартовый кадр,Linux PTY / pyte,,50,,,terminal-logs/classic-ascii-sizes.ansi.gz,138007
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,160,50,42,codex-160x50,вкладка 7,Linux PTY / pyte,,50,,,terminal-logs/classic-ascii-sizes.ansi.gz,148907
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,160,50,42,codex-scroll-160x50,прокрутка 1 строка,Linux PTY / pyte,,50,,,terminal-logs/classic-ascii-sizes.ansi.gz,159063
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,240,65,42,dungeon-240x65,тот же стартовый кадр,Linux PTY / pyte,,65,,,terminal-logs/classic-ascii-sizes.ansi.gz,196722
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,240,65,42,codex-240x65,вкладка 7,Linux PTY / pyte,,65,,,terminal-logs/classic-ascii-sizes.ansi.gz,216105
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,240,65,42,codex-scroll-240x65,прокрутка 1 строка,Linux PTY / pyte,,65,,,terminal-logs/classic-ascii-sizes.ansi.gz,234422
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,80,42,dungeon-60x80,тот же стартовый кадр,Linux PTY / pyte,,80,,,terminal-logs/classic-ascii-sizes.ansi.gz,269560
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,80,42,codex-60x80,вкладка 7,Linux PTY / pyte,,75,,,terminal-logs/classic-ascii-sizes.ansi.gz,278790
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,80,42,codex-scroll-60x80,прокрутка 1 строка,Linux PTY / pyte,,75,,,terminal-logs/classic-ascii-sizes.ansi.gz,278790
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,75,35,42,dungeon-75x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,295273
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,75,35,42,codex-75x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,299896
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,75,35,42,codex-scroll-75x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,304126
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,76,35,42,dungeon-76x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,316243
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,76,35,42,codex-76x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,320902
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,76,35,42,codex-scroll-76x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/classic-ascii-sizes.ansi.gz,325164
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,116,40,42,dungeon-116x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,341093
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,116,40,42,codex-116x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,348056
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,116,40,42,codex-scroll-116x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,354456
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,117,40,42,dungeon-117x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,373333
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,117,40,42,codex-117x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,380336
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,117,40,42,codex-scroll-117x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,386772
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,55,40,42,dungeon-55x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,401929
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,55,40,42,codex-55x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,406398
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,55,40,42,codex-scroll-55x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,410548
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,56,40,42,dungeon-56x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,421294
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,56,40,42,codex-56x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,425803
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,56,40,42,codex-scroll-56x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-sizes.ansi.gz,429989
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,47,70,42,dungeon-47x70,тот же стартовый кадр,Linux PTY / pyte,,70,,,terminal-logs/classic-ascii-sizes.ansi.gz,443251
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,47,70,42,codex-47x70,вкладка 7,Linux PTY / pyte,,70,,,terminal-logs/classic-ascii-sizes.ansi.gz,450502
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,47,70,42,codex-scroll-47x70,прокрутка 1 строка,Linux PTY / pyte,,70,,,terminal-logs/classic-ascii-sizes.ansi.gz,457475
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,48,64,42,dungeon-48x64,тот же стартовый кадр,Linux PTY / pyte,,64,,,terminal-logs/classic-ascii-sizes.ansi.gz,473080
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,48,64,42,codex-48x64,вкладка 7,Linux PTY / pyte,,64,,,terminal-logs/classic-ascii-sizes.ansi.gz,479807
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,48,64,42,codex-scroll-48x64,прокрутка 1 строка,Linux PTY / pyte,,64,,,terminal-logs/classic-ascii-sizes.ansi.gz,486218
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,66,24,42,dungeon-66x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,497501
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,66,24,42,codex-66x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,500431
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,66,24,42,codex-scroll-66x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,503006
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,65,24,42,dungeon-65x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,510339
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,65,24,42,codex-65x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,513245
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,65,24,42,codex-scroll-65x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/classic-ascii-sizes.ansi.gz,515800
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,27,42,dungeon-120x27,тот же стартовый кадр,Linux PTY / pyte,,27,,,terminal-logs/classic-ascii-sizes.ansi.gz,526732
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,27,42,codex-120x27,вкладка 7,Linux PTY / pyte,,27,,,terminal-logs/classic-ascii-sizes.ansi.gz,531510
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,27,42,codex-scroll-120x27,прокрутка 1 строка,Linux PTY / pyte,,27,,,terminal-logs/classic-ascii-sizes.ansi.gz,535717
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,28,42,dungeon-120x28,тот же стартовый кадр,Linux PTY / pyte,,28,,,terminal-logs/classic-ascii-sizes.ansi.gz,550556
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,28,42,codex-120x28,вкладка 7,Linux PTY / pyte,,28,,,terminal-logs/classic-ascii-sizes.ansi.gz,555528
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,28,42,codex-scroll-120x28,прокрутка 1 строка,Linux PTY / pyte,,28,,,terminal-logs/classic-ascii-sizes.ansi.gz,559923
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,139,110,42,dungeon-139x110,тот же стартовый кадр,Linux PTY / pyte,,110,,,terminal-logs/classic-ascii-sizes.ansi.gz,590142
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,139,110,42,codex-139x110,вкладка 7,Linux PTY / pyte,,74,,,terminal-logs/classic-ascii-sizes.ansi.gz,609930
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,139,110,42,codex-scroll-139x110,прокрутка 1 строка,Linux PTY / pyte,,74,,,terminal-logs/classic-ascii-sizes.ansi.gz,609930
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,140,110,42,dungeon-140x110,тот же стартовый кадр,Linux PTY / pyte,,110,,,terminal-logs/classic-ascii-sizes.ansi.gz,657130
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,140,110,42,codex-140x110,вкладка 7,Linux PTY / pyte,,74,,,terminal-logs/classic-ascii-sizes.ansi.gz,677028
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,140,110,42,codex-scroll-140x110,прокрутка 1 строка,Linux PTY / pyte,,74,,,terminal-logs/classic-ascii-sizes.ansi.gz,677028
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,before,фокус на последнем скелете,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-tail.ansi.gz,57373
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,80,42,hidden,"скелет остаётся выбран, полосе не хватает ширины",Linux PTY / pyte,,80,,,terminal-logs/classic-ascii-tail.ansi.gz,70067
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,restored,выбранный скелет снова виден,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-tail.ansi.gz,81598
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,after-a,игра приняла команду,Linux PTY / pyte,,40,,,terminal-logs/classic-ascii-tail.ansi.gz,85295
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,16,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/classic-unicode-16.ansi.gz,7113
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,16,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-16.ansi.gz,17009
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,16,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/classic-unicode-16.ansi.gz,24146
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,256,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/classic-unicode-256.ansi.gz,7741
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,256,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-256.ansi.gz,19369
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,256,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/classic-unicode-256.ansi.gz,27079
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,mono,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/classic-unicode-mono.ansi.gz,6104
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,mono,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-mono.ansi.gz,13133
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,mono,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/classic-unicode-mono.ansi.gz,19378
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/classic-unicode-rgb.ansi.gz,7787
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-rgb.ansi.gz,19415
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/classic-unicode-rgb.ansi.gz,27125
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,40,24,42,dungeon-40x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,30646
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,40,24,42,codex-40x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,34908
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,40,24,42,codex-scroll-40x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,36940
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,30,42,dungeon-60x30,тот же стартовый кадр,Linux PTY / pyte,,30,,,terminal-logs/classic-unicode-sizes.ansi.gz,45934
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,30,42,codex-60x30,вкладка 7,Linux PTY / pyte,,30,,,terminal-logs/classic-unicode-sizes.ansi.gz,49941
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,30,42,codex-scroll-60x30,прокрутка 1 строка,Linux PTY / pyte,,30,,,terminal-logs/classic-unicode-sizes.ansi.gz,53323
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,80,24,42,dungeon-80x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,64281
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,80,24,42,codex-80x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,68167
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,80,24,42,codex-scroll-80x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,71314
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,100,35,42,dungeon-100x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,86453
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,100,35,42,codex-100x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,92761
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,100,35,42,codex-scroll-100x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,98168
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,dungeon-120x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,119273
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-120x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,127332
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-scroll-120x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,134324
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,160,50,42,dungeon-160x50,тот же стартовый кадр,Linux PTY / pyte,,50,,,terminal-logs/classic-unicode-sizes.ansi.gz,161975
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,160,50,42,codex-160x50,вкладка 7,Linux PTY / pyte,,50,,,terminal-logs/classic-unicode-sizes.ansi.gz,174115
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,160,50,42,codex-scroll-160x50,прокрутка 1 строка,Linux PTY / pyte,,50,,,terminal-logs/classic-unicode-sizes.ansi.gz,184863
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,240,65,42,dungeon-240x65,тот же стартовый кадр,Linux PTY / pyte,,65,,,terminal-logs/classic-unicode-sizes.ansi.gz,229096
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,240,65,42,codex-240x65,вкладка 7,Linux PTY / pyte,,65,,,terminal-logs/classic-unicode-sizes.ansi.gz,250299
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,240,65,42,codex-scroll-240x65,прокрутка 1 строка,Linux PTY / pyte,,65,,,terminal-logs/classic-unicode-sizes.ansi.gz,269464
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,80,42,dungeon-60x80,тот же стартовый кадр,Linux PTY / pyte,,80,,,terminal-logs/classic-unicode-sizes.ansi.gz,310848
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,80,42,codex-60x80,вкладка 7,Linux PTY / pyte,,75,,,terminal-logs/classic-unicode-sizes.ansi.gz,320888
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,80,42,codex-scroll-60x80,прокрутка 1 строка,Linux PTY / pyte,,75,,,terminal-logs/classic-unicode-sizes.ansi.gz,320888
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,75,35,42,dungeon-75x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,340962
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,75,35,42,codex-75x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,346221
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,75,35,42,codex-scroll-75x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,350779
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,76,35,42,dungeon-76x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,365895
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,76,35,42,codex-76x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,371196
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,76,35,42,codex-scroll-76x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/classic-unicode-sizes.ansi.gz,375788
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,116,40,42,dungeon-116x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,395399
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,116,40,42,codex-116x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,403274
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,116,40,42,codex-scroll-116x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,410114
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,117,40,42,dungeon-117x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,432989
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,117,40,42,codex-117x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,440910
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,117,40,42,codex-scroll-117x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,447788
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,55,40,42,dungeon-55x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,466021
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,55,40,42,codex-55x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,471038
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,55,40,42,codex-scroll-55x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,475508
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,56,40,42,dungeon-56x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,488820
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,56,40,42,codex-56x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,493883
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,56,40,42,codex-scroll-56x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-sizes.ansi.gz,498391
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,47,70,42,dungeon-47x70,тот же стартовый кадр,Linux PTY / pyte,,70,,,terminal-logs/classic-unicode-sizes.ansi.gz,514177
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,47,70,42,codex-47x70,вкладка 7,Linux PTY / pyte,,70,,,terminal-logs/classic-unicode-sizes.ansi.gz,522116
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,47,70,42,codex-scroll-47x70,прокрутка 1 строка,Linux PTY / pyte,,70,,,terminal-logs/classic-unicode-sizes.ansi.gz,529587
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,48,64,42,dungeon-48x64,тот же стартовый кадр,Linux PTY / pyte,,64,,,terminal-logs/classic-unicode-sizes.ansi.gz,547654
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,48,64,42,codex-48x64,вкладка 7,Linux PTY / pyte,,64,,,terminal-logs/classic-unicode-sizes.ansi.gz,555043
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,48,64,42,codex-scroll-48x64,прокрутка 1 строка,Linux PTY / pyte,,64,,,terminal-logs/classic-unicode-sizes.ansi.gz,561918
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,66,24,42,dungeon-66x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,575475
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,66,24,42,codex-66x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,578915
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,66,24,42,codex-scroll-66x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,581728
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,65,24,42,dungeon-65x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,591113
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,65,24,42,codex-65x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,594523
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,65,24,42,codex-scroll-65x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/classic-unicode-sizes.ansi.gz,597314
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,27,42,dungeon-120x27,тот же стартовый кадр,Linux PTY / pyte,,27,,,terminal-logs/classic-unicode-sizes.ansi.gz,611002
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,27,42,codex-120x27,вкладка 7,Linux PTY / pyte,,27,,,terminal-logs/classic-unicode-sizes.ansi.gz,616628
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,27,42,codex-scroll-120x27,прокрутка 1 строка,Linux PTY / pyte,,27,,,terminal-logs/classic-unicode-sizes.ansi.gz,621195
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,28,42,dungeon-120x28,тот же стартовый кадр,Linux PTY / pyte,,28,,,terminal-logs/classic-unicode-sizes.ansi.gz,639522
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,28,42,codex-120x28,вкладка 7,Linux PTY / pyte,,28,,,terminal-logs/classic-unicode-sizes.ansi.gz,645350
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,28,42,codex-scroll-120x28,прокрутка 1 строка,Linux PTY / pyte,,28,,,terminal-logs/classic-unicode-sizes.ansi.gz,650113
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,139,110,42,dungeon-139x110,тот же стартовый кадр,Linux PTY / pyte,,110,,,terminal-logs/classic-unicode-sizes.ansi.gz,686984
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,139,110,42,codex-139x110,вкладка 7,Linux PTY / pyte,,74,,,terminal-logs/classic-unicode-sizes.ansi.gz,708050
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,139,110,42,codex-scroll-139x110,прокрутка 1 строка,Linux PTY / pyte,,74,,,terminal-logs/classic-unicode-sizes.ansi.gz,708050
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,140,110,42,dungeon-140x110,тот же стартовый кадр,Linux PTY / pyte,,110,,,terminal-logs/classic-unicode-sizes.ansi.gz,762814
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,140,110,42,codex-140x110,вкладка 7,Linux PTY / pyte,,74,,,terminal-logs/classic-unicode-sizes.ansi.gz,783996
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,140,110,42,codex-scroll-140x110,прокрутка 1 строка,Linux PTY / pyte,,74,,,terminal-logs/classic-unicode-sizes.ansi.gz,783996
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,before,фокус на последнем скелете,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-tail.ansi.gz,62405
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,80,42,hidden,"скелет остаётся выбран, полосе не хватает ширины",Linux PTY / pyte,,80,,,terminal-logs/classic-unicode-tail.ansi.gz,77251
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,restored,выбранный скелет снова виден,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-tail.ansi.gz,90706
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,after-a,игра приняла команду,Linux PTY / pyte,,40,,,terminal-logs/classic-unicode-tail.ansi.gz,95019
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,menu,seed 42,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,7012
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,toggle-1,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,14835
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,toggle-2,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,23171
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,toggle-3,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,30736
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,toggle-4,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,37580
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,toggle-5,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,45145
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,toggle-6,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,53761
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,toggle-7,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,61326
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,toggle-8,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,68170
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,creator,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,74627
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-0,'Иван',Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,75286
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-1,'Alfred',Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,76588
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-2,'Ўладзіслаў',Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,77907
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-3,'José',Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,79211
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-4,'José',Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,80513
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-5,'漢字龍龍龍龍龍龍龍龍龍龍龍龍龍龍終',Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,81825
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-backspace,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,81825
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-inactive,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,82213
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-focus-restored,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,82600
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,name-6,'👩\u200d🚀🇧🇾✈️',Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,83251
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,dungeon,пауза автопилота,Linux PTY / pyte,,40,,,terminal-logs/current-classic-ascii.ansi.gz,99891
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,character,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/current-classic-ascii.ansi.gz,106741
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,armory,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/current-classic-ascii.ansi.gz,123543
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex,обычная сессия,Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,140638
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-1,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,140638
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-2,,Linux PTY / pyte,,29,,,terminal-logs/current-classic-ascii.ansi.gz,146269
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-3,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-ascii.ansi.gz,155461
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-4,,Linux PTY / pyte,,16,,,terminal-logs/current-classic-ascii.ansi.gz,161332
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-5,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-ascii.ansi.gz,171106
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-6,,Linux PTY / pyte,,33,,,terminal-logs/current-classic-ascii.ansi.gz,178668
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-7,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-ascii.ansi.gz,185640
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,80,24,42,codex-80x24,,Linux PTY / pyte,,24,,,terminal-logs/current-classic-ascii.ansi.gz,191668
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,40,24,42,codex-40x24,,Linux PTY / pyte,,24,,,terminal-logs/current-classic-ascii.ansi.gz,193973
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,codex-120x40,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-ascii.ansi.gz,201273
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/current-classic-ascii.ansi.gz,217890
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library-1,,Linux PTY / pyte,,37,,,terminal-logs/current-classic-ascii.ansi.gz,217890
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library-2,,Linux PTY / pyte,,15,,,terminal-logs/current-classic-ascii.ansi.gz,220870
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library-3,,Linux PTY / pyte,,14,,,terminal-logs/current-classic-ascii.ansi.gz,221309
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library-4,,Linux PTY / pyte,,15,,,terminal-logs/current-classic-ascii.ansi.gz,221796
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library-5,,Linux PTY / pyte,,18,,,terminal-logs/current-classic-ascii.ansi.gz,222621
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library-6,,Linux PTY / pyte,,16,,,terminal-logs/current-classic-ascii.ansi.gz,223181
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,80,24,42,library-80x24,,Linux PTY / pyte,,21,,,terminal-logs/current-classic-ascii.ansi.gz,227000
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,40,24,42,library-40x24,,Linux PTY / pyte,,24,,,terminal-logs/current-classic-ascii.ansi.gz,229047
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library-120x40,,Linux PTY / pyte,,37,,,terminal-logs/current-classic-ascii.ansi.gz,235869
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,library-locked,,Linux PTY / pyte,,37,,,terminal-logs/current-classic-ascii.ansi.gz,236084
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,tactics,обычная сессия,Linux PTY / pyte,,27,,,terminal-logs/current-classic-ascii.ansi.gz,252751
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,stats,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/current-classic-ascii.ansi.gz,269415
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,combat-auto,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-ascii.ansi.gz,316775
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,combat-manual,первый ход,Linux PTY / pyte,,40,,,terminal-logs/current-classic-ascii.ansi.gz,317699
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,40,24,42,combat-40x24,тот же ход,Linux PTY / pyte,,24,,,terminal-logs/current-classic-ascii.ansi.gz,320978
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,80,42,combat-60x80,тот же ход,Linux PTY / pyte,,80,,,terminal-logs/current-classic-ascii.ansi.gz,333672
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,60,80,42,combat-next-target,переход на следующую цель,Linux PTY / pyte,,80,,,terminal-logs/current-classic-ascii.ansi.gz,333874
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,combat-120x40,тот же ход,Linux PTY / pyte,,40,,,terminal-logs/current-classic-ascii.ansi.gz,345405
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,combat-after-a,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-ascii.ansi.gz,349091
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,ascii,ru,rgb,120,40,42,restart-menu,рестарт через статистику,Linux PTY / pyte,,39,,,terminal-logs/current-classic-ascii.ansi.gz,362817
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,menu,seed 42,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,7733
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,toggle-1,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,14830
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,toggle-2,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,22445
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,toggle-3,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,29289
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,toggle-4,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,36854
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,toggle-5,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,43698
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,toggle-6,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,51588
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,toggle-7,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,58432
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,toggle-8,,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,65997
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,creator,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,73122
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-0,'Иван',Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,73809
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-1,'Alfred',Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,75169
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-2,'Ўладзіслаў',Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,76548
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-3,'José',Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,77910
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-4,'José',Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,79270
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-5,'漢字龍龍龍龍龍龍龍龍龍龍龍龍龍龍終',Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,80644
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-backspace,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,80644
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-inactive,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,81048
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-focus-restored,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,81451
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,name-6,'👩\u200d🚀🇧🇾✈️',Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,82132
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,dungeon,пауза автопилота,Linux PTY / pyte,,40,,,terminal-logs/current-classic-unicode.ansi.gz,101321
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,character,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/current-classic-unicode.ansi.gz,109031
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,armory,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/current-classic-unicode.ansi.gz,128333
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex,обычная сессия,Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,148120
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-1,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,148120
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-2,,Linux PTY / pyte,,29,,,terminal-logs/current-classic-unicode.ansi.gz,154599
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-3,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-unicode.ansi.gz,164679
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-4,,Linux PTY / pyte,,16,,,terminal-logs/current-classic-unicode.ansi.gz,171338
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-5,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-unicode.ansi.gz,182150
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-6,,Linux PTY / pyte,,33,,,terminal-logs/current-classic-unicode.ansi.gz,190586
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-7,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-unicode.ansi.gz,198490
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,80,24,42,codex-80x24,,Linux PTY / pyte,,24,,,terminal-logs/current-classic-unicode.ansi.gz,205200
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,40,24,42,codex-40x24,,Linux PTY / pyte,,24,,,terminal-logs/current-classic-unicode.ansi.gz,207833
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,codex-120x40,,Linux PTY / pyte,,31,,,terminal-logs/current-classic-unicode.ansi.gz,215997
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/current-classic-unicode.ansi.gz,235173
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library-1,,Linux PTY / pyte,,37,,,terminal-logs/current-classic-unicode.ansi.gz,235173
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library-2,,Linux PTY / pyte,,15,,,terminal-logs/current-classic-unicode.ansi.gz,238153
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library-3,,Linux PTY / pyte,,14,,,terminal-logs/current-classic-unicode.ansi.gz,238592
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library-4,,Linux PTY / pyte,,15,,,terminal-logs/current-classic-unicode.ansi.gz,239079
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library-5,,Linux PTY / pyte,,18,,,terminal-logs/current-classic-unicode.ansi.gz,239904
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library-6,,Linux PTY / pyte,,16,,,terminal-logs/current-classic-unicode.ansi.gz,240464
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,80,24,42,library-80x24,,Linux PTY / pyte,,21,,,terminal-logs/current-classic-unicode.ansi.gz,244780
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,40,24,42,library-40x24,,Linux PTY / pyte,,24,,,terminal-logs/current-classic-unicode.ansi.gz,247148
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library-120x40,,Linux PTY / pyte,,37,,,terminal-logs/current-classic-unicode.ansi.gz,254701
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,library-locked,,Linux PTY / pyte,,37,,,terminal-logs/current-classic-unicode.ansi.gz,254924
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,tactics,обычная сессия,Linux PTY / pyte,,27,,,terminal-logs/current-classic-unicode.ansi.gz,274045
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,stats,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/current-classic-unicode.ansi.gz,293206
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,combat-auto,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-unicode.ansi.gz,344716
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,combat-manual,первый ход,Linux PTY / pyte,,40,,,terminal-logs/current-classic-unicode.ansi.gz,345678
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,40,24,42,combat-40x24,тот же ход,Linux PTY / pyte,,24,,,terminal-logs/current-classic-unicode.ansi.gz,349674
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,80,42,combat-60x80,тот же ход,Linux PTY / pyte,,80,,,terminal-logs/current-classic-unicode.ansi.gz,364522
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,60,80,42,combat-next-target,переход на следующую цель,Linux PTY / pyte,,80,,,terminal-logs/current-classic-unicode.ansi.gz,364728
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,combat-120x40,тот же ход,Linux PTY / pyte,,40,,,terminal-logs/current-classic-unicode.ansi.gz,378183
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,combat-after-a,,Linux PTY / pyte,,40,,,terminal-logs/current-classic-unicode.ansi.gz,382482
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,classic,unicode,ru,rgb,120,40,42,restart-menu,рестарт через статистику,Linux PTY / pyte,,39,,,terminal-logs/current-classic-unicode.ansi.gz,397596
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,menu,seed 42,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,7783
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,toggle-1,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,16119
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,toggle-2,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,23684
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,toggle-3,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,32020
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,toggle-4,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,39635
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,toggle-5,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,47971
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,toggle-6,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,55536
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,toggle-7,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,64152
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,toggle-8,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,71767
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,creator,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,78780
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-0,'Иван',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,79529
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-1,'Alfred',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,81011
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-2,'Ўладзіслаў',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,82510
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-3,'José',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,83994
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-4,'José',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,85476
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-5,'漢字龍龍龍龍龍龍龍龍龍龍龍龍龍龍終',Linux PTY / pyte,,31,screenshots/ascii/current-dark-fantasy-ascii-name-5.png,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,86968
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-backspace,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,86968
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-inactive,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,87392
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-focus-restored,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,87815
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,name-6,'👩\u200d🚀🇧🇾✈️',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,88556
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,dungeon,пауза автопилота,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,108160
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,character,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,115707
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,armory,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,135427
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex,обычная сессия,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,155377
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-1,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,155377
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-2,,Linux PTY / pyte,,29,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,161564
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-3,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,172842
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-4,,Linux PTY / pyte,,16,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,179078
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-5,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,190440
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-6,,Linux PTY / pyte,,33,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,198679
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-7,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,206464
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,codex-80x24,,Linux PTY / pyte,,24,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,213366
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,codex-40x24,,Linux PTY / pyte,,24,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,216130
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-120x40,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,224092
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,243518
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library-1,,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,243518
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library-2,,Linux PTY / pyte,,15,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,246546
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library-3,,Linux PTY / pyte,,14,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,247033
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library-4,,Linux PTY / pyte,,15,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,247584
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library-5,,Linux PTY / pyte,,18,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,248505
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library-6,,Linux PTY / pyte,,16,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,249113
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,library-80x24,,Linux PTY / pyte,,21,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,253356
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,library-40x24,,Linux PTY / pyte,,24,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,255787
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library-120x40,,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,263225
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library-locked,,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,263448
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,tactics,обычная сессия,Linux PTY / pyte,,27,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,282818
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,stats,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,302302
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,combat-auto,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,356778
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,combat-manual,первый ход,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,357794
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,combat-40x24,тот же ход,Linux PTY / pyte,,24,screenshots/ascii/current-dark-fantasy-ascii-combat-40x24.png,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,362059
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,80,42,combat-60x80,тот же ход,Linux PTY / pyte,,80,screenshots/ascii/current-dark-fantasy-ascii-combat-60x80.png,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,377170
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,80,42,combat-next-target,переход на следующую цель,Linux PTY / pyte,,80,,screenshots/ascii/current-dark-fantasy-ascii-combat-next-target.txt,terminal-logs/current-dark-fantasy-ascii.ansi.gz,377380
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,combat-120x40,тот же ход,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,391209
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,combat-after-a,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,396245
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,restart-menu,рестарт через статистику,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-ascii.ansi.gz,411369
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,menu,seed 42,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,8504
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,toggle-1,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,16119
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,toggle-2,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,22963
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,toggle-3,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,30578
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,toggle-4,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,38914
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,toggle-5,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,46529
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,toggle-6,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,53626
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,toggle-7,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,61241
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,toggle-8,,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,69577
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,creator,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,77258
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-0,'Иван',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,78035
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-1,'Alfred',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,79575
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-2,'Ўладзіслаў',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,81134
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-3,'José',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,82676
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-4,'José',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,84216
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-5,'漢字龍龍龍龍龍龍龍龍龍龍龍龍龍龍終',Linux PTY / pyte,,31,screenshots/unicode/current-dark-fantasy-unicode-name-5.png,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,85770
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-backspace,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,85770
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-inactive,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,86210
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-focus-restored,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,86649
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,name-6,'👩\u200d🚀🇧🇾✈️',Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,87420
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,dungeon,пауза автопилота,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,109573
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,character,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,117980
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,armory,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,140200
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex,обычная сессия,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,162842
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-1,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,162842
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-2,,Linux PTY / pyte,,29,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,169877
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-3,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,182043
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-4,,Linux PTY / pyte,,16,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,189067
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-5,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,201467
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-6,,Linux PTY / pyte,,33,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,210580
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-7,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,219297
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,codex-80x24,,Linux PTY / pyte,,24,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,226881
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,codex-40x24,,Linux PTY / pyte,,24,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,229973
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-120x40,,Linux PTY / pyte,,31,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,238799
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,260784
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library-1,,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,260784
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library-2,,Linux PTY / pyte,,15,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,263812
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library-3,,Linux PTY / pyte,,14,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,264299
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library-4,,Linux PTY / pyte,,15,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,264850
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library-5,,Linux PTY / pyte,,18,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,265771
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library-6,,Linux PTY / pyte,,16,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,266379
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,library-80x24,,Linux PTY / pyte,,21,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,271119
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,library-40x24,,Linux PTY / pyte,,24,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,273871
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library-120x40,,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,282040
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library-locked,,Linux PTY / pyte,,37,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,282271
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,tactics,обычная сессия,Linux PTY / pyte,,27,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,304095
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,stats,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,326076
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,combat-auto,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,384702
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,combat-manual,первый ход,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,385756
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,combat-40x24,тот же ход,Linux PTY / pyte,,24,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,390738
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,80,42,combat-60x80,тот же ход,Linux PTY / pyte,,80,screenshots/unicode/current-dark-fantasy-unicode-combat-60x80.png,screenshots/unicode/current-dark-fantasy-unicode-combat-60x80.txt,terminal-logs/current-dark-fantasy-unicode.ansi.gz,408003
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,80,42,combat-next-target,переход на следующую цель,Linux PTY / pyte,,80,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,408217
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,combat-120x40,тот же ход,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,423970
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,combat-after-a,,Linux PTY / pyte,,40,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,429619
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,restart-menu,рестарт через статистику,Linux PTY / pyte,,39,,,terminal-logs/current-dark-fantasy-unicode.ansi.gz,446131
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,27,42,default,без -symbols,Linux PTY / pyte,,21,,screenshots/responsive/current-menu-120x27-default.txt,terminal-logs/current-menu-120x27.ansi.gz,5589
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,28,42,default,без -symbols,Linux PTY / pyte,,28,screenshots/responsive/current-menu-120x28-default.png,,terminal-logs/current-menu-120x28.ansi.gz,6073
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,29,42,default,без -symbols,Linux PTY / pyte,,29,,,terminal-logs/current-menu-120x29.ansi.gz,6296
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,default,без -symbols,Linux PTY / pyte,,39,,,terminal-logs/current-menu-120x40.ansi.gz,8512
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,default,без -symbols,Linux PTY / pyte,,18,,,terminal-logs/current-menu-40x24.ansi.gz,2434
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,65,24,42,default,без -symbols,Linux PTY / pyte,,16,,,terminal-logs/current-menu-65x24.ansi.gz,2992
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,66,24,42,default,без -symbols,Linux PTY / pyte,,21,screenshots/responsive/current-menu-66x24-default.png,,terminal-logs/current-menu-66x24.ansi.gz,3869
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,67,24,42,default,без -symbols,Linux PTY / pyte,,21,,,terminal-logs/current-menu-67x24.ansi.gz,3897
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,75,24,42,default,без -symbols,Linux PTY / pyte,,21,,,terminal-logs/current-menu-75x24.ansi.gz,4143
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,default,без -symbols,Linux PTY / pyte,,21,,,terminal-logs/current-menu-80x24.ansi.gz,4263
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,16,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/dark-fantasy-ascii-16.ansi.gz,6399
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,16,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-16.ansi.gz,14624
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,16,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/dark-fantasy-ascii-16.ansi.gz,20901
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,256,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/dark-fantasy-ascii-256.ansi.gz,7029
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,256,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-256.ansi.gz,17241
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,256,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/dark-fantasy-ascii-256.ansi.gz,24093
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,mono,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/dark-fantasy-ascii-mono.ansi.gz,5390
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,mono,120,40,42,dungeon,,Linux PTY / pyte,,40,screenshots/ascii/dark-fantasy-ascii-mono-dungeon.png,,terminal-logs/dark-fantasy-ascii-mono.ansi.gz,10583
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,mono,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/dark-fantasy-ascii-mono.ansi.gz,15968
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/dark-fantasy-ascii-rgb.ansi.gz,7793
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-rgb.ansi.gz,19778
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/dark-fantasy-ascii-rgb.ansi.gz,27325
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,dungeon-40x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,23738
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,codex-40x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,28362
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,codex-scroll-40x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,30611
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,30,42,dungeon-60x30,тот же стартовый кадр,Linux PTY / pyte,,30,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,39977
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,30,42,codex-60x30,вкладка 7,Linux PTY / pyte,,30,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,44077
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,30,42,codex-scroll-60x30,прокрутка 1 строка,Linux PTY / pyte,,30,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,47754
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,dungeon-80x24,тот же стартовый кадр,Linux PTY / pyte,,24,screenshots/responsive/dark-fantasy-ascii-sizes-dungeon-80x24.png,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,58791
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,codex-80x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,62582
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,80,24,42,codex-scroll-80x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,65920
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,100,35,42,dungeon-100x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,80916
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,100,35,42,codex-100x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,87165
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,100,35,42,codex-scroll-100x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,92879
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,dungeon-120x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,114236
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-120x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,122186
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,codex-scroll-120x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,129515
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,160,50,42,dungeon-160x50,тот же стартовый кадр,Linux PTY / pyte,,50,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,157662
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,160,50,42,codex-160x50,вкладка 7,Linux PTY / pyte,,50,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,169593
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,160,50,42,codex-scroll-160x50,прокрутка 1 строка,Linux PTY / pyte,,50,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,180738
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,240,65,42,dungeon-240x65,тот же стартовый кадр,Linux PTY / pyte,,65,screenshots/responsive/dark-fantasy-ascii-sizes-dungeon-240x65.png,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,224574
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,240,65,42,codex-240x65,вкладка 7,Linux PTY / pyte,,65,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,245294
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,240,65,42,codex-scroll-240x65,прокрутка 1 строка,Linux PTY / pyte,,65,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,264907
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,80,42,dungeon-60x80,тот же стартовый кадр,Linux PTY / pyte,,80,screenshots/responsive/dark-fantasy-ascii-sizes-dungeon-60x80.png,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,306057
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,80,42,codex-60x80,вкладка 7,Linux PTY / pyte,,75,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,316821
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,80,42,codex-scroll-60x80,прокрутка 1 строка,Linux PTY / pyte,,75,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,316821
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,75,35,42,dungeon-75x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,337140
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,75,35,42,codex-75x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,342480
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,75,35,42,codex-scroll-75x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,347385
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,76,35,42,dungeon-76x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,362723
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,76,35,42,codex-76x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,368099
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,76,35,42,codex-scroll-76x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,373036
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,116,40,42,dungeon-116x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,392643
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,116,40,42,codex-116x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,400433
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,116,40,42,codex-scroll-116x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,407618
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,117,40,42,dungeon-117x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,430593
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,117,40,42,codex-117x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,438423
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,117,40,42,codex-scroll-117x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,445644
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,55,40,42,dungeon-55x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,464479
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,55,40,42,codex-55x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,469759
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,55,40,42,codex-scroll-55x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,474678
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,56,40,42,dungeon-56x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,488520
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,56,40,42,codex-56x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,493840
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,56,40,42,codex-scroll-56x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,498795
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,47,70,42,dungeon-47x70,тот же стартовый кадр,Linux PTY / pyte,,70,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,515685
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,47,70,42,codex-47x70,вкладка 7,Linux PTY / pyte,,70,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,524344
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,47,70,42,codex-scroll-47x70,прокрутка 1 строка,Linux PTY / pyte,,70,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,532683
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,48,64,42,dungeon-48x64,тот же стартовый кадр,Linux PTY / pyte,,64,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,552214
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,48,64,42,codex-48x64,вкладка 7,Linux PTY / pyte,,64,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,560240
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,48,64,42,codex-scroll-48x64,прокрутка 1 строка,Linux PTY / pyte,,64,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,567900
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,66,24,42,dungeon-66x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,582029
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,66,24,42,codex-66x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,585450
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,66,24,42,codex-scroll-66x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,588474
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,65,24,42,dungeon-65x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,597681
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,65,24,42,codex-65x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,601078
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,65,24,42,codex-scroll-65x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,604082
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,27,42,dungeon-120x27,тот же стартовый кадр,Linux PTY / pyte,,27,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,617716
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,27,42,codex-120x27,вкладка 7,Linux PTY / pyte,,27,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,623051
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,27,42,codex-scroll-120x27,прокрутка 1 строка,Linux PTY / pyte,,27,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,627773
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,28,42,dungeon-120x28,тот же стартовый кадр,Linux PTY / pyte,,28,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,646178
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,28,42,codex-120x28,вкладка 7,Linux PTY / pyte,,28,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,651729
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,28,42,codex-scroll-120x28,прокрутка 1 строка,Linux PTY / pyte,,28,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,656661
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,139,110,42,dungeon-139x110,тот же стартовый кадр,Linux PTY / pyte,,110,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,691609
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,139,110,42,codex-139x110,вкладка 7,Linux PTY / pyte,,74,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,712925
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,139,110,42,codex-scroll-139x110,прокрутка 1 строка,Linux PTY / pyte,,74,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,712925
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,140,110,42,dungeon-140x110,тот же стартовый кадр,Linux PTY / pyte,,110,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,767766
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,140,110,42,codex-140x110,вкладка 7,Linux PTY / pyte,,74,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,789192
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,140,110,42,codex-scroll-140x110,прокрутка 1 строка,Linux PTY / pyte,,74,,,terminal-logs/dark-fantasy-ascii-sizes.ansi.gz,789192
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,before,фокус на последнем скелете,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-tail.ansi.gz,65592
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,60,80,42,hidden,"скелет остаётся выбран, полосе не хватает ширины",Linux PTY / pyte,,80,,,terminal-logs/dark-fantasy-ascii-tail.ansi.gz,80703
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,restored,выбранный скелет снова виден,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-tail.ansi.gz,94532
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,after-a,игра приняла команду,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-tail.ansi.gz,99579
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,mono,120,40,42,gate,"город, перед Вратами",Linux PTY / pyte,,40,screenshots/ascii/dark-fantasy-ascii-town-mono-gate.png,,terminal-logs/dark-fantasy-ascii-town-mono.ansi.gz,15085
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,mono,120,40,42,inside,после входа в дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-town-mono.ansi.gz,18110
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,town,,Linux PTY / pyte,,40,screenshots/ascii/dark-fantasy-ascii-town-town.png,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,36815
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,market,вход через дверь,Linux PTY / pyte,,40,screenshots/ascii/dark-fantasy-ascii-town-market.png,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,255103
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,magistrate,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,361837
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,church,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,407854
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,tavern,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,613119
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,guild,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,753598
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,smithy,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,804843
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,tannery,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,912523
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,alchemist,вход через дверь,Linux PTY / pyte,,40,screenshots/ascii/dark-fantasy-ascii-town-alchemist.png,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,1051447
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,gate,вход через дверь,Linux PTY / pyte,,40,screenshots/ascii/dark-fantasy-ascii-town-gate.png,,terminal-logs/dark-fantasy-ascii-town.ansi.gz,1159753
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,16,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/dark-fantasy-unicode-16.ansi.gz,7118
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,16,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-16.ansi.gz,17179
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,16,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/dark-fantasy-unicode-16.ansi.gz,24316
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,256,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/dark-fantasy-unicode-256.ansi.gz,7748
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,256,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-256.ansi.gz,19796
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,256,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/dark-fantasy-unicode-256.ansi.gz,27508
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,mono,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/dark-fantasy-unicode-mono.ansi.gz,6109
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,mono,120,40,42,dungeon,,Linux PTY / pyte,,40,screenshots/unicode/dark-fantasy-unicode-mono-dungeon.png,,terminal-logs/dark-fantasy-unicode-mono.ansi.gz,13138
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,mono,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/dark-fantasy-unicode-mono.ansi.gz,19383
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,menu,,Linux PTY / pyte,,39,,,terminal-logs/dark-fantasy-unicode-rgb.ansi.gz,16855
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,dungeon,,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-rgb.ansi.gz,30676
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,character,,Linux PTY / pyte,,38,,,terminal-logs/dark-fantasy-unicode-rgb.ansi.gz,39083
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,dungeon-40x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,35318
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,codex-40x24,вкладка 7,Linux PTY / pyte,,24,,screenshots/responsive/dark-fantasy-unicode-sizes-codex-40x24.txt,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,40360
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,codex-scroll-40x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,42785
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,30,42,dungeon-60x30,тот же стартовый кадр,Linux PTY / pyte,,30,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,53927
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,30,42,codex-60x30,вкладка 7,Linux PTY / pyte,,30,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,58541
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,30,42,codex-scroll-60x30,прокрутка 1 строка,Linux PTY / pyte,,30,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,62480
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,dungeon-80x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,75874
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,codex-80x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,80259
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,codex-scroll-80x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,83863
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,100,35,42,dungeon-100x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,102000
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,100,35,42,codex-100x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,109033
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,100,35,42,codex-scroll-100x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,115123
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,dungeon-120x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,140194
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-120x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,149080
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,codex-scroll-120x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,156857
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,160,50,42,dungeon-160x50,тот же стартовый кадр,Linux PTY / pyte,,50,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,189254
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,160,50,42,codex-160x50,вкладка 7,Linux PTY / pyte,,50,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,202425
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,160,50,42,codex-scroll-160x50,прокрутка 1 строка,Linux PTY / pyte,,50,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,214162
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,240,65,42,dungeon-240x65,тот же стартовый кадр,Linux PTY / pyte,,65,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,264572
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,240,65,42,codex-240x65,вкладка 7,Linux PTY / pyte,,65,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,287112
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,240,65,42,codex-scroll-240x65,прокрутка 1 строка,Linux PTY / pyte,,65,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,307573
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,80,42,dungeon-60x80,тот же стартовый кадр,Linux PTY / pyte,,80,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,354969
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,80,42,codex-60x80,вкладка 7,Linux PTY / pyte,,75,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,366543
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,80,42,codex-scroll-60x80,прокрутка 1 строка,Linux PTY / pyte,,75,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,366543
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,75,35,42,dungeon-75x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,390453
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,75,35,42,codex-75x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,396429
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,75,35,42,codex-scroll-75x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,401662
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,76,35,42,dungeon-76x35,тот же стартовый кадр,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,419999
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,76,35,42,codex-76x35,вкладка 7,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,426017
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,76,35,42,codex-scroll-76x35,прокрутка 1 строка,Linux PTY / pyte,,35,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,431284
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,116,40,42,dungeon-116x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,454573
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,116,40,42,codex-116x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,463275
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,116,40,42,codex-scroll-116x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,470900
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,117,40,42,dungeon-117x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,497873
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,117,40,42,codex-117x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,506621
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,117,40,42,codex-scroll-117x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,514284
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,55,40,42,dungeon-55x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,536195
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,55,40,42,codex-55x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,542023
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,55,40,42,codex-scroll-55x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,547262
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,56,40,42,dungeon-56x40,тот же стартовый кадр,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,563670
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,56,40,42,codex-56x40,вкладка 7,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,569544
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,56,40,42,codex-scroll-56x40,прокрутка 1 строка,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,574821
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,47,70,42,dungeon-47x70,тот же стартовый кадр,Linux PTY / pyte,,70,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,594235
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,47,70,42,codex-47x70,вкладка 7,Linux PTY / pyte,,70,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,603582
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,47,70,42,codex-scroll-47x70,прокрутка 1 строка,Linux PTY / pyte,,70,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,612419
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,48,64,42,dungeon-48x64,тот же стартовый кадр,Linux PTY / pyte,,64,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,634412
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,48,64,42,codex-48x64,вкладка 7,Linux PTY / pyte,,64,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,643100
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,48,64,42,codex-scroll-48x64,прокрутка 1 строка,Linux PTY / pyte,,64,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,651224
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,66,24,42,dungeon-66x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,667627
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,66,24,42,codex-66x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,671558
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,66,24,42,codex-scroll-66x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,674820
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,65,24,42,dungeon-65x24,тот же стартовый кадр,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,686079
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,65,24,42,codex-65x24,вкладка 7,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,689980
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,65,24,42,codex-scroll-65x24,прокрутка 1 строка,Linux PTY / pyte,,24,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,693220
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,27,42,dungeon-120x27,тот же стартовый кадр,Linux PTY / pyte,,27,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,709610
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,27,42,codex-120x27,вкладка 7,Linux PTY / pyte,,27,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,715793
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,27,42,codex-scroll-120x27,прокрутка 1 строка,Linux PTY / pyte,,27,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,720875
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,28,42,dungeon-120x28,тот же стартовый кадр,Linux PTY / pyte,,28,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,742768
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,28,42,codex-120x28,вкладка 7,Linux PTY / pyte,,28,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,749175
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,28,42,codex-scroll-120x28,прокрутка 1 строка,Linux PTY / pyte,,28,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,754475
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,139,110,42,dungeon-139x110,тот же стартовый кадр,Linux PTY / pyte,,110,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,796075
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,139,110,42,codex-139x110,вкладка 7,Linux PTY / pyte,,74,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,818669
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,139,110,42,codex-scroll-139x110,прокрутка 1 строка,Linux PTY / pyte,,74,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,818669
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,140,110,42,dungeon-140x110,тот же стартовый кадр,Linux PTY / pyte,,110,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,881074
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,140,110,42,codex-140x110,вкладка 7,Linux PTY / pyte,,74,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,903784
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,140,110,42,codex-scroll-140x110,прокрутка 1 строка,Linux PTY / pyte,,74,,,terminal-logs/dark-fantasy-unicode-sizes.ansi.gz,903784
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,before,фокус на последнем скелете,Linux PTY / pyte,,40,screenshots/unicode/dark-fantasy-unicode-tail-before.png,,terminal-logs/dark-fantasy-unicode-tail.ansi.gz,70624
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,80,42,hidden,"скелет остаётся выбран, полосе не хватает ширины",Linux PTY / pyte,,80,screenshots/unicode/dark-fantasy-unicode-tail-hidden.png,,terminal-logs/dark-fantasy-unicode-tail.ansi.gz,87887
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,restored,выбранный скелет снова виден,Linux PTY / pyte,,40,,screenshots/unicode/dark-fantasy-unicode-tail-restored.txt,terminal-logs/dark-fantasy-unicode-tail.ansi.gz,103640
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,after-a,игра приняла команду,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-tail.ansi.gz,109303
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,mono,120,40,42,gate,"город, перед Вратами",Linux PTY / pyte,,40,screenshots/unicode/dark-fantasy-unicode-town-mono-gate.png,,terminal-logs/dark-fantasy-unicode-town-mono.ansi.gz,19422
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,mono,120,40,42,inside,после входа в дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town-mono.ansi.gz,22867
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,town,,Linux PTY / pyte,,40,screenshots/unicode/dark-fantasy-unicode-town-town.png,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,41152
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,market,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,301930
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,magistrate,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,423116
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,church,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,476258
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,tavern,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,708162
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,guild,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,866559
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,smithy,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,925725
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,tannery,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,1049157
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,alchemist,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,1207801
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,gate,вход через дверь,Linux PTY / pyte,,40,,,terminal-logs/dark-fantasy-unicode-town.ansi.gz,1331328
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,end,"замер PTY, без визуального таймера",Linux PTY / pyte,,24,,,terminal-logs/latency-dark-ascii.ansi.gz,308272
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,80x24,том с синтетическим длинным словом,Linux PTY / pyte,library-long,22,screenshots/unicode/library-long-word-80x24.png,,terminal-logs/library-long-word.ansi.gz,13217
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,scroll,две строки вниз,Linux PTY / pyte,library-long,21,,,terminal-logs/library-long-word.ansi.gz,15748
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,menu,seed 42,Linux PTY / pyte,,39,,,terminal-logs/old-classic-unicode.ansi.gz,7711
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,creator,,Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,14836
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-0,'Иван',Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,15523
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-1,'Alfred',Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,16883
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-2,'Ўладзіслаў',Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,18262
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-3,'José',Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,19624
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-4,'José',Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,20984
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-5,'漢字龍龍龍龍龍龍龍龍龍龍龍龍龍龍終',Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,22365
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-backspace,,Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,22605
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-inactive,,Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,23014
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-focus-restored,,Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,23423
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,name-6,'👩\u200d🚀🇧🇾✈️',Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,24104
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,dungeon,пауза автопилота,Linux PTY / pyte,,40,,,terminal-logs/old-classic-unicode.ansi.gz,43271
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,character,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/old-classic-unicode.ansi.gz,50981
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,armory,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/old-classic-unicode.ansi.gz,70283
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex,обычная сессия,Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,90070
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex-1,,Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,90070
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex-2,,Linux PTY / pyte,,29,,,terminal-logs/old-classic-unicode.ansi.gz,96549
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex-3,,Linux PTY / pyte,,40,,,terminal-logs/old-classic-unicode.ansi.gz,106629
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex-4,,Linux PTY / pyte,,16,,,terminal-logs/old-classic-unicode.ansi.gz,113288
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex-5,,Linux PTY / pyte,,40,,,terminal-logs/old-classic-unicode.ansi.gz,124100
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex-6,,Linux PTY / pyte,,33,,,terminal-logs/old-classic-unicode.ansi.gz,132536
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex-7,,Linux PTY / pyte,,40,,,terminal-logs/old-classic-unicode.ansi.gz,140440
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,80,24,42,codex-80x24,,Linux PTY / pyte,,24,,,terminal-logs/old-classic-unicode.ansi.gz,147150
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,40,24,42,codex-40x24,,Linux PTY / pyte,,24,,,terminal-logs/old-classic-unicode.ansi.gz,149783
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,codex-120x40,,Linux PTY / pyte,,31,,,terminal-logs/old-classic-unicode.ansi.gz,157947
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/old-classic-unicode.ansi.gz,177123
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library-1,,Linux PTY / pyte,,37,,,terminal-logs/old-classic-unicode.ansi.gz,177123
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library-2,,Linux PTY / pyte,,15,,,terminal-logs/old-classic-unicode.ansi.gz,180103
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library-3,,Linux PTY / pyte,,14,,,terminal-logs/old-classic-unicode.ansi.gz,180542
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library-4,,Linux PTY / pyte,,15,,,terminal-logs/old-classic-unicode.ansi.gz,181029
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library-5,,Linux PTY / pyte,,18,,,terminal-logs/old-classic-unicode.ansi.gz,181854
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library-6,,Linux PTY / pyte,,16,,,terminal-logs/old-classic-unicode.ansi.gz,182414
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,80,24,42,library-80x24,,Linux PTY / pyte,,21,,,terminal-logs/old-classic-unicode.ansi.gz,186415
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,40,24,42,library-40x24,,Linux PTY / pyte,,24,,,terminal-logs/old-classic-unicode.ansi.gz,188047
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library-120x40,,Linux PTY / pyte,,37,,,terminal-logs/old-classic-unicode.ansi.gz,195600
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,library-locked,,Linux PTY / pyte,,37,,,terminal-logs/old-classic-unicode.ansi.gz,195823
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,tactics,обычная сессия,Linux PTY / pyte,,27,,,terminal-logs/old-classic-unicode.ansi.gz,214944
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,stats,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/old-classic-unicode.ansi.gz,234105
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,combat-auto,,Linux PTY / pyte,,40,,,terminal-logs/old-classic-unicode.ansi.gz,285615
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,combat-manual,первый ход,Linux PTY / pyte,,40,,,terminal-logs/old-classic-unicode.ansi.gz,286577
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,40,24,42,combat-40x24,тот же ход,Linux PTY / pyte,,24,,,terminal-logs/old-classic-unicode.ansi.gz,290591
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,60,80,42,combat-60x80,тот же ход,Linux PTY / pyte,,80,,,terminal-logs/old-classic-unicode.ansi.gz,305450
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,60,80,42,combat-next-target,переход на следующую цель,Linux PTY / pyte,,80,,,terminal-logs/old-classic-unicode.ansi.gz,305649
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,combat-120x40,тот же ход,Linux PTY / pyte,,40,,,terminal-logs/old-classic-unicode.ansi.gz,319104
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,combat-after-a,,Linux PTY / pyte,,40,,,terminal-logs/old-classic-unicode.ansi.gz,323403
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,classic,unicode,ru,rgb,120,40,42,restart-menu,рестарт через статистику,Linux PTY / pyte,,39,,,terminal-logs/old-classic-unicode.ansi.gz,338495
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,menu,seed 42,Linux PTY / pyte,,39,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,8474
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,creator,,Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,16435
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-0,'Иван',Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,17212
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-1,'Alfred',Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,18752
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-2,'Ўладзіслаў',Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,20311
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-3,'José',Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,21853
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-4,'José',Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,23393
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-5,'漢字龍龍龍龍龍龍龍龍龍龍龍龍龍龍終',Linux PTY / pyte,,31,,screenshots/comparisons/old-dark-fantasy-unicode-name-5.txt,terminal-logs/old-dark-fantasy-unicode.ansi.gz,24954
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-backspace,,Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,25216
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-inactive,,Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,25661
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-focus-restored,,Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,26106
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,name-6,'👩\u200d🚀🇧🇾✈️',Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,26877
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,dungeon,пауза автопилота,Linux PTY / pyte,,40,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,49000
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,character,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,57407
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,armory,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,79627
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex,обычная сессия,Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,102269
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex-1,,Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,102269
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex-2,,Linux PTY / pyte,,29,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,109304
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex-3,,Linux PTY / pyte,,40,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,121470
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex-4,,Linux PTY / pyte,,16,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,128494
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex-5,,Linux PTY / pyte,,40,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,140894
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex-6,,Linux PTY / pyte,,33,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,150007
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex-7,,Linux PTY / pyte,,40,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,158724
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,80,24,42,codex-80x24,,Linux PTY / pyte,,24,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,166308
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,40,24,42,codex-40x24,,Linux PTY / pyte,,24,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,169400
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,codex-120x40,,Linux PTY / pyte,,31,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,178226
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library,обычная сессия,Linux PTY / pyte,,37,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,200211
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library-1,,Linux PTY / pyte,,37,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,200211
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library-2,,Linux PTY / pyte,,15,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,203239
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library-3,,Linux PTY / pyte,,14,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,203726
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library-4,,Linux PTY / pyte,,15,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,204277
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library-5,,Linux PTY / pyte,,18,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,205198
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library-6,,Linux PTY / pyte,,16,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,205806
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,80,24,42,library-80x24,,Linux PTY / pyte,,21,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,210135
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,40,24,42,library-40x24,,Linux PTY / pyte,,24,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,211767
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library-120x40,,Linux PTY / pyte,,37,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,219936
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library-locked,,Linux PTY / pyte,,37,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,220167
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,tactics,обычная сессия,Linux PTY / pyte,,27,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,241991
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,stats,обычная сессия,Linux PTY / pyte,,38,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,263972
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,combat-auto,,Linux PTY / pyte,,40,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,319568
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,combat-manual,первый ход,Linux PTY / pyte,,40,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,323652
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,40,24,42,combat-40x24,тот же ход,Linux PTY / pyte,,24,,screenshots/comparisons/old-dark-fantasy-unicode-combat-40x24.txt,terminal-logs/old-dark-fantasy-unicode.ansi.gz,328660
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,60,80,42,combat-60x80,тот же ход,Linux PTY / pyte,,80,screenshots/comparisons/old-dark-fantasy-unicode-combat-60x80.png,screenshots/comparisons/old-dark-fantasy-unicode-combat-60x80.txt,terminal-logs/old-dark-fantasy-unicode.ansi.gz,345940
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,60,80,42,combat-next-target,переход на следующую цель,Linux PTY / pyte,,80,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,346141
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,combat-120x40,тот же ход,Linux PTY / pyte,,40,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,361894
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,combat-after-a,,Linux PTY / pyte,,40,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,367543
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,restart-menu,рестарт через статистику,Linux PTY / pyte,,39,,,terminal-logs/old-dark-fantasy-unicode.ansi.gz,384025
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,27,42,default,без -symbols,Linux PTY / pyte,,21,,,terminal-logs/old-menu-120x27.ansi.gz,5559
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,28,42,default,без -symbols,Linux PTY / pyte,,28,,screenshots/responsive/old-menu-120x28-default.txt,terminal-logs/old-menu-120x28.ansi.gz,14359
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,29,42,default,без -symbols,Linux PTY / pyte,,29,,,terminal-logs/old-menu-120x29.ansi.gz,6266
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,default,без -symbols,Linux PTY / pyte,,39,,,terminal-logs/old-menu-120x40.ansi.gz,8482
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,40,24,42,default,без -symbols,Linux PTY / pyte,,17,,,terminal-logs/old-menu-40x24.ansi.gz,2356
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,65,24,42,default,без -symbols,Linux PTY / pyte,,15,,,terminal-logs/old-menu-65x24.ansi.gz,2914
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,66,24,42,default,без -symbols,Linux PTY / pyte,,21,,,terminal-logs/old-menu-66x24.ansi.gz,12155
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,67,24,42,default,без -symbols,Linux PTY / pyte,,21,,,terminal-logs/old-menu-67x24.ansi.gz,3867
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,75,24,42,default,без -symbols,Linux PTY / pyte,,21,,,terminal-logs/old-menu-75x24.ansi.gz,4113
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,80,24,42,default,без -symbols,Linux PTY / pyte,,21,,,terminal-logs/old-menu-80x24.ansi.gz,4233
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,start,fixture,Linux PTY / pyte,combat,40,,,terminal-logs/unicode-fixture-combat.ansi.gz,76067
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,80,42,target,другая цель,Linux PTY / pyte,combat,80,,,terminal-logs/unicode-fixture-combat.ansi.gz,124676
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,hero,шкалы и опыт,Linux PTY / pyte,combat,38,,,terminal-logs/unicode-fixture-combat.ansi.gz,171179
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,start,fixture,Linux PTY / pyte,defeat,38,screenshots/unicode/unicode-fixture-defeat-start.png,,terminal-logs/unicode-fixture-defeat.ansi.gz,8299
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,start,fixture,Linux PTY / pyte,library,37,,,terminal-logs/unicode-fixture-library.ansi.gz,8556
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,open-120x40,открытый том,Linux PTY / pyte,library,37,,,terminal-logs/unicode-fixture-library.ansi.gz,8787
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,scroll-120x40,две строки вниз,Linux PTY / pyte,library,37,,,terminal-logs/unicode-fixture-library.ansi.gz,11211
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,open-80x24,открытый том,Linux PTY / pyte,library,21,,,terminal-logs/unicode-fixture-library.ansi.gz,15491
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,scroll-80x24,две строки вниз,Linux PTY / pyte,library,21,,,terminal-logs/unicode-fixture-library.ansi.gz,17711
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,open-40x24,открытый том,Linux PTY / pyte,library,24,screenshots/unicode/unicode-fixture-library-open-40x24.png,,terminal-logs/unicode-fixture-library.ansi.gz,20606
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,scroll-40x24,две строки вниз,Linux PTY / pyte,library,24,,,terminal-logs/unicode-fixture-library.ansi.gz,22297
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,120x40,последний участник длинной стаи — выбран,Linux PTY / pyte,combat-long,40,,,terminal-logs/unicode-fixture-long-target.ansi.gz,38141
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,60,80,42,60x80,тот же фокус,Linux PTY / pyte,combat-long,80,screenshots/unicode/unicode-fixture-long-target-60x80.png,,terminal-logs/unicode-fixture-long-target.ansi.gz,83507
+fixture,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,returned,тот же фокус,Linux PTY / pyte,combat-long,40,,,terminal-logs/unicode-fixture-long-target.ansi.gz,121604
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,menu-ru,,Linux PTY / pyte,,21,,,terminal-logs/unicode-language.ansi.gz,4263
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,creator-ru,,Linux PTY / pyte,,23,,,terminal-logs/unicode-language.ansi.gz,8254
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,en,rgb,80,24,42,menu-en,,Linux PTY / pyte,,21,,,terminal-logs/unicode-language.ansi.gz,16205
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,en,rgb,80,24,42,creator-en,,Linux PTY / pyte,,23,,,terminal-logs/unicode-language.ansi.gz,19863
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,be,rgb,80,24,42,menu-be,,Linux PTY / pyte,,21,,,terminal-logs/unicode-language.ansi.gz,27804
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,be,rgb,80,24,42,creator-be,,Linux PTY / pyte,,24,,,terminal-logs/unicode-language.ansi.gz,31910
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,dungeon-ru,,Linux PTY / pyte,,24,,,terminal-logs/unicode-language.ansi.gz,46975
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,codex-ru,,Linux PTY / pyte,,24,,,terminal-logs/unicode-language.ansi.gz,51559
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,80,24,42,library-ru,,Linux PTY / pyte,,21,,,terminal-logs/unicode-language.ansi.gz,62474
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,en,rgb,80,24,42,dungeon-en,,Linux PTY / pyte,,24,,,terminal-logs/unicode-language.ansi.gz,72437
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,en,rgb,80,24,42,codex-en,,Linux PTY / pyte,,24,,,terminal-logs/unicode-language.ansi.gz,76436
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,en,rgb,80,24,42,library-en,,Linux PTY / pyte,,21,,,terminal-logs/unicode-language.ansi.gz,86713
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,be,rgb,80,24,42,dungeon-be,,Linux PTY / pyte,,24,,,terminal-logs/unicode-language.ansi.gz,96674
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,be,rgb,80,24,42,codex-be,,Linux PTY / pyte,,24,,screenshots/unicode/unicode-language-codex-be.txt,terminal-logs/unicode-language.ansi.gz,101196
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,be,rgb,80,24,42,library-be,,Linux PTY / pyte,,21,,,terminal-logs/unicode-language.ansi.gz,112086
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,limit,"17 CJK рун вставлено, видимая последняя — 16-я 冬",Linux PTY / pyte,,31,,,terminal-logs/unicode-name-limit.ansi.gz,16976
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,backspace,"удалена 16-я руна 冬, последняя теперь 秋",Linux PTY / pyte,,31,,,terminal-logs/unicode-name-limit.ansi.gz,17232
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,inactive,"начало, ширина 21",Linux PTY / pyte,,31,,,terminal-logs/unicode-name-limit.ansi.gz,17672
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,restored,суффикс и курсор снова видны,Linux PTY / pyte,,31,,,terminal-logs/unicode-name-limit.ansi.gz,18111
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,menu,до старта; выбран ручной режим,xterm 398 / Xvfb / import,,,screenshots/xterm/old-dark-fantasy-unicode-120x40-menu.png,,,
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,creator,исходная анкета лидера,xterm 398 / Xvfb / import,,,screenshots/xterm/old-dark-fantasy-unicode-120x40-creator.png,,,
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,dungeon,первый кадр ручной разведки,xterm 398 / Xvfb / import,,,screenshots/xterm/old-dark-fantasy-unicode-120x40-dungeon.png,,,
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,120,40,42,library,"первый раздел, закрытые тома",xterm 398 / Xvfb / import,,,screenshots/xterm/old-dark-fantasy-unicode-120x40-library.png,,,
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,40,24,42,dungeon,первый кадр ручной разведки,xterm 398 / Xvfb / import,,,screenshots/xterm/old-dark-fantasy-unicode-40x24-dungeon.png,,,
+old,e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb,dark-fantasy,unicode,ru,rgb,40,24,42,library,"первый раздел, закрытые тома",xterm 398 / Xvfb / import,,,screenshots/xterm/old-dark-fantasy-unicode-40x24-library.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,menu,до старта; выбран ручной режим,xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-unicode-120x40-menu.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,creator,исходная анкета лидера,xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-unicode-120x40-creator.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,dungeon,первый кадр ручной разведки,xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-unicode-120x40-dungeon.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,120,40,42,library,"первый раздел, закрытые тома",xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-unicode-120x40-library.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,dungeon,первый кадр ручной разведки,xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-unicode-40x24-dungeon.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,unicode,ru,rgb,40,24,42,library,"первый раздел, закрытые тома",xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-unicode-40x24-library.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,menu,до старта; выбран ручной режим,xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-ascii-120x40-menu.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,creator,исходная анкета лидера,xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-ascii-120x40-creator.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,dungeon,первый кадр ручной разведки,xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-ascii-120x40-dungeon.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,120,40,42,library,"первый раздел, закрытые тома",xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-ascii-120x40-library.png,,,
+current,a1fa3b5335c3950157f5547e87d2fd6973fd4736,dark-fantasy,ascii,ru,rgb,40,24,42,library,"первый раздел, закрытые тома",xterm 398 / Xvfb / import,,,screenshots/xterm/current-dark-fantasy-ascii-40x24-library.png,,,
+,,,,,,,,,battle60x80,,Составной кадр,,,screenshots/comparisons/battle60x80.png,,,
+,,,,,,,,,library40x24,,Составной кадр,,,screenshots/comparisons/library40x24.png,,,

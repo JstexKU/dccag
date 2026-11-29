@@ -1,0 +1,83 @@
+{
+  "profile": "mono",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      6109,
+      "key",
+      "0d"
+    ],
+    [
+      13138,
+      "key",
+      "1b5b44"
+    ],
+    [
+      15028,
+      "key",
+      "78"
+    ],
+    [
+      19422,
+      "key",
+      "1b5b41"
+    ],
+    [
+      22867,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-unicode-town-mono-gate",
+      "screen": "gate",
+      "text": null,
+      "png": "screenshots/unicode/dark-fantasy-unicode-town-mono-gate.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "город, перед Вратами",
+      "session": "dark-fantasy-unicode-town-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 19422,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-unicode-town-mono.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-unicode-town-mono-inside",
+      "screen": "inside",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "после входа в дверь",
+      "session": "dark-fantasy-unicode-town-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 22867,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-unicode-town-mono.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

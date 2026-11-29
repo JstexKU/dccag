@@ -1,0 +1,100 @@
+old repeat=1
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     144	   2598573 ns/op	     37300 frame-B	 1075526 B/op	    8329 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	      91	   3818363 ns/op	     70069 frame-B	 1894174 B/op	    9587 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     144	   2535540 ns/op	     37566 frame-B	 1085855 B/op	    8656 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      92	   3960405 ns/op	     70335 frame-B	 1905256 B/op	    9913 allocs/op
+PASS
+current repeat=1
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     165	   2319407 ns/op	     37300 frame-B	 1065383 B/op	    7803 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	      98	   3432414 ns/op	     70069 frame-B	 1891388 B/op	    9291 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     159	   2315792 ns/op	     37566 frame-B	 1075698 B/op	    8130 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      98	   3594964 ns/op	     70335 frame-B	 1902483 B/op	    9617 allocs/op
+PASS
+old repeat=2
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     140	   2696408 ns/op	     37300 frame-B	 1075529 B/op	    8329 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	      91	   3892377 ns/op	     70069 frame-B	 1894173 B/op	    9587 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     140	   2409556 ns/op	     37566 frame-B	 1085848 B/op	    8656 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      92	   3875390 ns/op	     70335 frame-B	 1905261 B/op	    9913 allocs/op
+PASS
+current repeat=2
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     157	   2241321 ns/op	     37300 frame-B	 1065388 B/op	    7803 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	      97	   3651820 ns/op	     70069 frame-B	 1891380 B/op	    9291 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     159	   2248783 ns/op	     37566 frame-B	 1075699 B/op	    8130 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	     100	   3715252 ns/op	     70335 frame-B	 1902484 B/op	    9617 allocs/op
+PASS
+old repeat=3
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     147	   2416021 ns/op	     37300 frame-B	 1075528 B/op	    8329 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	      92	   3871009 ns/op	     70069 frame-B	 1894167 B/op	    9587 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     139	   2499761 ns/op	     37566 frame-B	 1085859 B/op	    8656 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      86	   3842250 ns/op	     70335 frame-B	 1905254 B/op	    9913 allocs/op
+PASS
+current repeat=3
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     148	   2159859 ns/op	     37300 frame-B	 1065382 B/op	    7803 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	     100	   3603049 ns/op	     70069 frame-B	 1891396 B/op	    9291 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     154	   2348838 ns/op	     37566 frame-B	 1075699 B/op	    8130 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      92	   3595901 ns/op	     70335 frame-B	 1902487 B/op	    9617 allocs/op
+PASS
+old repeat=4
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     146	   2600275 ns/op	     37300 frame-B	 1075521 B/op	    8329 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	      94	   3855075 ns/op	     70069 frame-B	 1894159 B/op	    9587 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     144	   2540808 ns/op	     37566 frame-B	 1085856 B/op	    8656 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      88	   3837697 ns/op	     70335 frame-B	 1905263 B/op	    9913 allocs/op
+PASS
+current repeat=4
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     164	   2193946 ns/op	     37300 frame-B	 1065384 B/op	    7803 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	     100	   3539381 ns/op	     70069 frame-B	 1891400 B/op	    9291 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     158	   2282871 ns/op	     37566 frame-B	 1075699 B/op	    8130 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      99	   3519838 ns/op	     70335 frame-B	 1902490 B/op	    9617 allocs/op
+PASS
+old repeat=5
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     136	   2432781 ns/op	     37300 frame-B	 1075520 B/op	    8329 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	      94	   3772869 ns/op	     70069 frame-B	 1894164 B/op	    9587 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     132	   2527584 ns/op	     37566 frame-B	 1085853 B/op	    8656 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      88	   3869497 ns/op	     70335 frame-B	 1905251 B/op	    9913 allocs/op
+PASS
+current repeat=5
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkViewDarkFantasy/dungeon/120x40         	     164	   2148097 ns/op	     37300 frame-B	 1065387 B/op	    7803 allocs/op
+BenchmarkViewDarkFantasy/dungeon/160x50         	      99	   3572713 ns/op	     70069 frame-B	 1891382 B/op	    9291 allocs/op
+BenchmarkViewDarkFantasy/combat/120x40          	     159	   2249956 ns/op	     37566 frame-B	 1075699 B/op	    8130 allocs/op
+BenchmarkViewDarkFantasy/combat/160x50          	      99	   3598501 ns/op	     70335 frame-B	 1902485 B/op	    9617 allocs/op
+PASS

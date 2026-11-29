@@ -1,0 +1,188 @@
+{
+  "profile": "rgb",
+  "manual": false,
+  "command": "-no-save -seed 42 -theme dark-fantasy -symbols ascii",
+  "events": [
+    [
+      7783,
+      "key",
+      "0d"
+    ],
+    [
+      19772,
+      "key",
+      "20"
+    ],
+    [
+      19772,
+      "key",
+      "6e"
+    ],
+    [
+      24595,
+      "key",
+      "6e"
+    ],
+    [
+      29622,
+      "key",
+      "6e"
+    ],
+    [
+      34844,
+      "key",
+      "6e"
+    ],
+    [
+      40263,
+      "key",
+      "6e"
+    ],
+    [
+      45877,
+      "key",
+      "6e"
+    ],
+    [
+      51922,
+      "key",
+      "6e"
+    ],
+    [
+      62259,
+      "key",
+      "6d"
+    ],
+    [
+      63275,
+      "key",
+      "1b5b43"
+    ],
+    [
+      64421,
+      "key",
+      "1b5b43"
+    ],
+    [
+      65592,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      80703,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      94532,
+      "key",
+      "61"
+    ],
+    [
+      99579,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-ascii-tail-before",
+      "screen": "before",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "фокус на последнем скелете",
+      "session": "dark-fantasy-ascii-tail",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 65592,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-ascii-tail.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-tail-hidden",
+      "screen": "hidden",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "скелет остаётся выбран, полосе не хватает ширины",
+      "session": "dark-fantasy-ascii-tail",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 80703,
+      "visible_lines": 80,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-ascii-tail.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-tail-restored",
+      "screen": "restored",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбранный скелет снова виден",
+      "session": "dark-fantasy-ascii-tail",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 94532,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-ascii-tail.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-tail-after-a",
+      "screen": "after-a",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "игра приняла команду",
+      "session": "dark-fantasy-ascii-tail",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 99579,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-ascii-tail.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 1538,
+  "sgr_256": 1731,
+  "sgr_16": 76,
+  "replacement_characters": 0
+}

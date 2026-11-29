@@ -1,0 +1,95 @@
+{
+  "profile": "16",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      7118,
+      "key",
+      "0d"
+    ],
+    [
+      17179,
+      "key",
+      "68"
+    ],
+    [
+      24316,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-unicode-16-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-unicode-16",
+      "profile": "16",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 7118,
+      "visible_lines": 39,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-unicode-16.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-unicode-16-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-unicode-16",
+      "profile": "16",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 17179,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-unicode-16.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-unicode-16-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-unicode-16",
+      "profile": "16",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 24316,
+      "visible_lines": 38,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/dark-fantasy-unicode-16.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 533,
+  "replacement_characters": 0
+}

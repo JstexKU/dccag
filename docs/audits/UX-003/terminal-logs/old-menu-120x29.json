@@ -1,0 +1,41 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy",
+  "events": [
+    [
+      6266,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "old-menu-120x29-default",
+      "screen": "default",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 29,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "без -symbols",
+      "session": "old-menu-120x29",
+      "profile": "rgb",
+      "source": "old",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 6266,
+      "visible_lines": 29,
+      "method": "Linux PTY / pyte",
+      "sha": "e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb",
+      "raw": "terminal-logs/old-menu-120x29.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 77,
+  "sgr_256": 0,
+  "sgr_16": 57,
+  "replacement_characters": 0
+}

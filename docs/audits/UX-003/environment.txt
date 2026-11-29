@@ -1,0 +1,20 @@
+29 ноября 2026, Europe/Moscow
+UX-003: a1fa3b5335c3950157f5547e87d2fd6973fd4736
+UX-002: e4a05dfdcab3c72ef97fce5d3cdf9c5df4a086bb
+v3.5.0: 9173d58ba5cffff5ce002e363e6481209677774e
+PR #44: b9dacd568b41d0e1577b60fe29f61a16c2bc6e27, документация
+Linux Debian 13 amd64, Go 1.24.13; Bubble Tea v1.3.10; Lip Gloss v1.1.0
+xterm 398 / Xvfb 21.1.16 / TrueColor / DejaVu Sans Mono 11 pt
+Linux PTY / pyte 0.8.2 / Pillow 13.0.0 / DejaVu Sans Mono 15 px
+Внешний фон #111416, основной цвет #dddddd, LANG=C.UTF-8, XDG_CONFIG_HOME изолирован
+go mod verify: all modules verified в обоих деревьях
+go build -trimpath: VCS status exit 128 в обоих деревьях. Сборка с -buildvcs=false -trimpath успешна.
+Визуальная проверка: -no-save, -seed 42, -theme classic|dark-fantasy, -symbols unicode|ascii только в UX-003.
+TrueColor: TERM=xterm-256color COLORTERM=truecolor
+ANSI-256: TERM=xterm-256color, COLORTERM исключён
+ANSI-16: TERM=xterm, COLORTERM исключён
+Монохром: TERM=dumb NO_COLOR=1, COLORTERM исключён
+Подготовленные состояния: Go test harness с настоящим Model/View и Bubble Tea. Тестовые исходники вне ветки аудита.
+Локальный бенчмарк: штатный scripts/benchmark-ui.sh, GOMAXPROCS=1, TrueColor, EN, seed 42.
+Повтор после race закреплён на CPU 1. Первый параллельный прогон сохранён отдельно.
+Чередование Dark Fantasy: тот же CPU, 300 мс, пять повторов отдельно для каждого из двух бинарников go test.

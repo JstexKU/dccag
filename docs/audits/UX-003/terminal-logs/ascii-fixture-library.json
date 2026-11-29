@@ -1,0 +1,232 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      7706,
+      "key",
+      "0d"
+    ],
+    [
+      7929,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      7929,
+      "key",
+      "6a"
+    ],
+    [
+      9252,
+      "key",
+      "6a"
+    ],
+    [
+      10349,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      14053,
+      "key",
+      "6a"
+    ],
+    [
+      15248,
+      "key",
+      "6a"
+    ],
+    [
+      16269,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      18812,
+      "key",
+      "6a"
+    ],
+    [
+      19652,
+      "key",
+      "6a"
+    ],
+    [
+      20441,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "ascii-fixture-library-start",
+      "screen": "start",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "fixture",
+      "session": "ascii-fixture-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "symbols": "ascii",
+      "offset": 7706,
+      "visible_lines": 37,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-library.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-library-open-120x40",
+      "screen": "open-120x40",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "открытый том",
+      "session": "ascii-fixture-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "symbols": "ascii",
+      "offset": 7929,
+      "visible_lines": 37,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-library.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-library-scroll-120x40",
+      "screen": "scroll-120x40",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "две строки вниз",
+      "session": "ascii-fixture-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "symbols": "ascii",
+      "offset": 10349,
+      "visible_lines": 37,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-library.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-library-open-80x24",
+      "screen": "open-80x24",
+      "text": null,
+      "png": "screenshots/ascii/ascii-fixture-library-open-80x24.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "открытый том",
+      "session": "ascii-fixture-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "symbols": "ascii",
+      "offset": 14053,
+      "visible_lines": 21,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-library.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-library-scroll-80x24",
+      "screen": "scroll-80x24",
+      "text": null,
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "две строки вниз",
+      "session": "ascii-fixture-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "symbols": "ascii",
+      "offset": 16269,
+      "visible_lines": 21,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-library.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-library-open-40x24",
+      "screen": "open-40x24",
+      "text": null,
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "открытый том",
+      "session": "ascii-fixture-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "symbols": "ascii",
+      "offset": 18812,
+      "visible_lines": 24,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-library.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-library-scroll-40x24",
+      "screen": "scroll-40x24",
+      "text": null,
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "две строки вниз",
+      "session": "ascii-fixture-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "symbols": "ascii",
+      "offset": 20441,
+      "visible_lines": 24,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-library.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 263,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}
