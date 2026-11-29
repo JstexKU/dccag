@@ -7,6 +7,7 @@ var dictEN = map[string]string{
 	"viewport.small.resize": "Resize to at least %dx%d",
 	"viewport.small.auto": "Automatic play may continue",
 	"viewport.small.quit": "[Q] Quit",
+	"viewport.roster": "Party [H] Heroes",
 	"ui.floor":           "Floor",
 	"ui.bag":             "Backpack",
 	"ui.dead":            "DEAD",
