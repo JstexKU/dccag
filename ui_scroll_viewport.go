@@ -37,3 +37,78 @@ func wrapScrollableRows(logical []string, width int) []string {
 	}
 	return out
 }
+
+
+// Secondary screens share the same physical-row contract as the character
+// sheet. A defeat countdown occupies a fixed additional header row.
+func (m Model) secondaryViewportSize() (width, visible int) {
+	frame := m.themeStyles().StatsBox
+	fixed := 3 // title and two control rows
+	if m.State == StateDefeat {
+		fixed++
+	}
+	return max(2, m.TermWidth-frame.GetHorizontalFrameSize()),
+		max(1, m.TermHeight-frame.GetVerticalFrameSize()-fixed)
+}
+
+func (m Model) secondaryBodyRows() []string {
+	width, _ := m.secondaryViewportSize()
+	content := m.statsBody()
+	if m.State == StateArmory {
+		content = m.armoryBody()
+	}
+	return wrapScrollableRows(strings.Split(strings.TrimRight(content, "\n"), "\n"), width)
+}
+
+func (m Model) hasSecondaryViewport() bool {
+	return m.State == StateArmory || m.State == StateStatsManual || m.State == StateDefeat
+}
+
+func (m Model) secondaryMaxScroll() int {
+	_, visible := m.secondaryViewportSize()
+	return max(0, len(m.secondaryBodyRows())-visible)
+}
+
+func (m *Model) scrollSecondary(delta int) {
+	limit := m.secondaryMaxScroll()
+	m.StatsScroll = max(0, min(limit, max(0, min(m.StatsScroll, limit))+delta))
+}
+
+func (m Model) secondaryControls(width int) []string {
+	scroll := "[↑/↓/PgUp/PgDn]"
+	hints := []string{scroll + " " + T(m.Lang, "ui.scroll")}
+	var keys []string
+	switch m.State {
+	case StateArmory:
+		keys = append(keys, "[E/Esc]")
+		hints = append(hints, "[E/Esc] "+T(m.Lang, "ui.btn_back"))
+	case StateStatsManual:
+		keys = append(keys, "[R]", "[S/Esc]")
+		hints = append(hints, "[R] "+T(m.Lang, "ui.btn_restart"), "[S/Esc] "+T(m.Lang, "ui.btn_back"))
+	case StateDefeat:
+		keys = append(keys, "[R]")
+		hints = append(hints, "[R] "+T(m.Lang, "ui.btn_restart"))
+	}
+	keys = append(keys, "[L]", "[Q]")
+	hints = append(hints, "[L] "+T(m.Lang, "ui.lang_short"), "[Q] "+T(m.Lang, "ui.quit"))
+	rows, ok := fitControlRows(strings.Join(hints, " | "), width)
+	if !ok {
+		rows = []string{truncatePlain(hints[0], width), strings.Join(keys, " ")}
+	}
+	for i, row := range rows {
+		rows[i] = m.themeStyles().Subtle.Render(row)
+	}
+	return rows
+}
+
+func (m Model) renderSecondaryViewport(header, body, footer []string) string {
+	width, visible := m.secondaryViewportSize()
+	start := max(0, min(m.StatsScroll, max(0, len(body)-visible)))
+	end := min(len(body), start+visible)
+	content := strings.Join(header, "\n")+"\n"+
+		normalizeLines(strings.Join(body[start:end], "\n"), width, visible)+"\n"+
+		strings.Join(footer, "\n")
+	// Do not set Width or Height on StatsBox: Width includes padding and
+	// would wrap already normalized physical rows for a second time.
+	return m.themeStyles().StatsBox.Render(normalizeLines(content, width, visible+len(header)+len(footer)))
+}

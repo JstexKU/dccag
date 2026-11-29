@@ -10,6 +10,7 @@ var dictEN = map[string]string{
 	"viewport.roster": "[H] Party",
 	"viewport.char.keys1": "[Tab/←→] Hero [1-9] Select",
 	"viewport.char.keys2": "[↑↓/PgUp/PgDn] [Esc] [L] [Q]",
+	"viewport.defeat.timer": "Restart in: %d sec.",
 	"ui.floor":           "Floor",
 	"ui.bag":             "Backpack",
 	"ui.dead":            "DEAD",
