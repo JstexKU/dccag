@@ -29,22 +29,72 @@ func TestMenuViewportAtLayoutBoundaries(t *testing.T) {
 						t.Fatalf("%v %v: invalid width for %q", lang, size, line)
 					}
 				}
-				startKey := "menu.start.compact"
-				if size[0] >= 120 && size[1] >= 28 {
-					startKey = "menu.start_now"
-				} else if size[0] >= 66 {
-					startKey = "menu.start.medium"
-				}
-				startShortcut, _, _ := strings.Cut(T(lang, startKey), "]")
-				for _, text := range []string{startShortcut + "]", "[Q]", "[X]", "[L]", bp.Name} {
+				launch, _, _ := strings.Cut(T(lang, "menu.launch"), "]")
+				for _, text := range []string{launch + "]", "[Q]", "[X]", "[L]", "[+/-]", T(lang, "menu.countdown", m.MenuCountdown), bp.Name} {
 					if !strings.Contains(frame, text) {
 						t.Fatalf("%v %v: missing %q", lang, size, text)
 					}
+				}
+				if size[0] == 40 && !strings.Contains(frame, strings.TrimSpace(compactMenuArt[3])) {
+					t.Fatal("configured party hid the compact illustration")
 				}
 				if !confirm && !strings.Contains(frame, "[C]") {
 					t.Fatalf("%v %v: edit shortcut missing", lang, size)
 				}
 			}
+		}
+	}
+}
+
+func TestMenuArtUsesResponsiveVariants(t *testing.T) {
+	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+	for _, tc := range []struct {
+		width, height int
+		art           []string
+	}{{40, 24, compactMenuArt}, {65, 24, compactMenuArt}, {66, 24, mediumMenuArt},
+		{120, 27, mediumMenuArt}, {120, 28, wideMenuArt}, {160, 50, wideMenuArt}} {
+		m.TermWidth, m.TermHeight = tc.width, tc.height
+		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+			m.Theme = theme
+			for _, symbols := range []SymbolProfile{SymbolUnicode, SymbolASCII} {
+				m.Symbols = symbols
+				plain := stripANSI(m.View())
+				for _, row := range tc.art {
+					if !strings.Contains(plain, strings.TrimSpace(row)) {
+						t.Fatalf("%dx%d %s/%s: missing illustration row %q", tc.width, tc.height, theme, symbols, row)
+					}
+				}
+				if symbols == SymbolASCII {
+					assertASCIIGraphics(t, "menu", plain)
+				}
+			}
+		}
+	}
+}
+
+func TestMenuRefreshesSettingsWithoutRestartingCountdown(t *testing.T) {
+	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+	m.TermWidth, m.TermHeight = 40, 24
+	m.Lang = LangEN
+	count, generation := m.MenuCountdown, m.MenuGen
+	press(&m, "+")
+	if m.SpeedMs != 230 || !strings.Contains(stripANSI(m.View()), "230 ms/tick") {
+		t.Fatal("menu did not reflect the speed shortcut")
+	}
+	press(&m, "2")
+	if m.SpeedMs != 120 || !strings.Contains(stripANSI(m.View()), "120 ms/tick") {
+		t.Fatal("menu did not reflect the fast preset")
+	}
+	press(&m, "m")
+	press(&m, "l")
+	if !m.ManualMode || m.Lang != LangBE || m.MenuCountdown != count || m.MenuGen != generation {
+		t.Fatal("settings changed the countdown or failed to update")
+	}
+	for _, key := range []string{"enter", " "} {
+		copy := m
+		cmd := press(&copy, key)
+		if cmd == nil || copy.State != StatePlaying || !copy.ManualMode || copy.SpeedMs != 120 {
+			t.Fatalf("launch with %q did not preserve the chosen settings", key)
 		}
 	}
 }

@@ -1300,8 +1300,14 @@ var dictBE = map[string]string{
 	"spend.alchemy":     "Алхімія і зеллі",
 
 	// --- Галоўнае меню ---
-	"menu.mode.auto":       "⚙️ Аўтагульня",
-	"menu.mode.manual":     "🎮 Ручны рэжым",
+	"menu.party_count_short": " +%d",
+	"menu.remove_compact": "[X] Пацвердзіць выдаленне",
+	"menu.edit_compact": "[C] Правіць  [X] Выдаліць",
+	"menu.launch": "[Enter/Прабел] У паход",
+	"menu.countdown": "Аўтастарт: %d с",
+	"menu.speed_value": "[+/-] Хуткасць: %d мс/тик",
+	"menu.mode.auto":       "Аўтагульня",
+	"menu.mode.manual":     "Ручны рэжым",
 	"menu.mode.prefix":     "[M] Рэжым:",
 	"menu.theme": "[V] Тэма: %s",
 	"menu.symbols": "[U] Сімвалы: %s",

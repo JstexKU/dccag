@@ -130,7 +130,7 @@ func (m Model) symbolHint() string {
 	if m.Symbols.normalized() == SymbolASCII {
 		key = "symbols.ascii"
 	}
-	return m.themeStyles().Subtle.Render(T(m.Lang, "menu.symbols", T(m.Lang, key)))
+	return m.themeStyles().StatText.Render(T(m.Lang, "menu.symbols", T(m.Lang, key)))
 }
 
 // Explicit inventory of UI graphic symbols and typographic punctuation.

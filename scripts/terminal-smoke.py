@@ -96,6 +96,16 @@ def run(theme, symbols):
         initial = "Классика" if theme == "classic" else "Тёмное фэнтези"
         other = "Тёмное фэнтези" if theme == "classic" else "Классика"
         screen("menu", "[V] Тема: " + initial)
+        screen("menu-minimum", "[Enter/Пробел]", size=(40, 24))
+        screen("menu-speed", "230 мс/тик", b"+")
+        screen("menu-speed-preset", "280 мс/тик", b"1")
+        screen("menu-mode-auto", "Автоигра", b"m")
+        screen("menu-mode-manual", "Ручное управление", b"m")
+        screen("menu-lang-en", "[Enter/Space] Embark", b"l")
+        screen("menu-lang-be", "[Enter/Прабел]", b"l")
+        screen("menu-lang-ru", "[Enter/Пробел]", b"l")
+        screen("menu-medium", "[Enter/Пробел]", size=(66, 24))
+        screen("menu-wide", "[Enter/Пробел]", size=(120, 40))
         screen("toggle", "[V] Тема: " + other, b"v")
         screen("restore", "[V] Тема: " + initial, b"v")
         symbol_name = "Unicode" if symbols == "unicode" else "ASCII"
