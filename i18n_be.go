@@ -7,7 +7,7 @@ var dictBE = map[string]string{
 	"viewport.small.resize": "Павялічце акно да %dx%d",
 	"viewport.small.auto": "Аўтапілот можа працягвацца",
 	"viewport.small.quit": "[Q] Выхад",
-	"viewport.roster": "Атрад [H] Героі",
+	"viewport.roster": "[H] Атрад",
 	"ui.floor":           "Паверх",
 	"ui.bag":             "Заплечнік",
 	"ui.dead":            "ПАЎ",
