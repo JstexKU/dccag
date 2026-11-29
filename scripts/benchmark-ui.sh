@@ -31,17 +31,9 @@ export GOMAXPROCS=1
 ) | tee "$out/baseline.txt"
 (
   cd "$tmp/ux002"
-  go test -run '^
-) | tee "$out/current.txt"
- -bench '^(BenchmarkView|BenchmarkViewDarkFantasy)
-) | tee "$out/current.txt"
- -benchmem -benchtime=200ms -count=3 .
+  go test -run '^$' -bench '^(BenchmarkView|BenchmarkViewDarkFantasy)$' -benchmem -benchtime=200ms -count=3 .
 ) | tee "$out/ux002.txt"
 (
   cd "$root"
-  go test -run '^
-) | tee "$out/current.txt"
- -bench '^(BenchmarkView|BenchmarkViewDarkFantasy|BenchmarkViewASCII|BenchmarkViewDarkFantasyASCII)
-) | tee "$out/current.txt"
- -benchmem -benchtime=200ms -count=3 .
+  go test -run '^$' -bench '^(BenchmarkView|BenchmarkViewDarkFantasy|BenchmarkViewASCII|BenchmarkViewDarkFantasyASCII)$' -benchmem -benchtime=200ms -count=3 .
 ) | tee "$out/current.txt"
