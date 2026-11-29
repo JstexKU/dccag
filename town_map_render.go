@@ -242,7 +242,24 @@ func townScaleGlyphPair(t *TownMap,c TownCell,p Point,g townGlyph) (townGlyph,to
 	right:=p.X==t.W-1
 	if c.Bld>=0 && int(c.Bld)<len(t.Buildings) {
 		building:=t.Buildings[c.Bld]
-		right=p.X>=building.X+building.W/2
+		center := building.X + building.W/2
+		right = p.X >= center
+		if building.Phase == TownPhaseDepart && (g.r == '┬' || g.r == '│') {
+			// The doubled opening has its axis between columns. Place four
+			// bars three columns apart and use the same columns for the joints.
+			if g.r == '┬' {
+				a.r, b.r = '─', '─'
+			} else {
+				a.r, b.r = ' ', ' '
+			}
+			switch p.X - center {
+			case -2, 1:
+				a.r = g.r
+			case -1, 2:
+				b.r = g.r
+			}
+			return a, b
+		}
 	}
 	switch g.r {
 	case '║','│','|':

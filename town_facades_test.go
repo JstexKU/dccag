@@ -197,3 +197,64 @@ func TestTownRoofMaterialsRemainDistinctAndRenderOnly(t *testing.T) {
 		}
 	}
 }
+
+func TestTownGateGrilleScale(t *testing.T) {
+	m := townRenderModel(t)
+	m.ManualMode = true
+	town := m.Town
+	gate := town.Buildings[town.Gate]
+	m.TownPos, m.TownPhase = gate.Front, gate.Phase
+	original := *town
+	original.Buildings = append([]TownBuilding(nil), town.Buildings...)
+	original.Cells = make([][]TownCell, len(town.Cells))
+	for y, row := range town.Cells {
+		original.Cells[y] = append([]TownCell(nil), row...)
+	}
+	before := fingerprint(*m)
+
+	for _, symbols := range []SymbolProfile{SymbolUnicode, SymbolASCII} {
+		m.Symbols = symbols
+		for _, scale := range []int{1, 2} {
+			t.Run(fmt.Sprintf("%s/%dx", symbols, scale), func(t *testing.T) {
+				frame := m.renderTownMapScaled(town.W, town.H, scale)
+				rows := strings.Split(stripANSI(frame), "\n")
+				left, right := gate.X*scale, (gate.X+gate.W)*scale
+				want := []string{
+					"▓▓╔═══════╗▓▓",
+					`▓▓║/┬┬┬┬┬\║▓▓`,
+					"▓▓║ │││││ ║▓▓",
+					"▓▓║▒     ▒║▓▓",
+					"▓▓║░     ░║▓▓",
+				}
+				if scale == 2 {
+					want = []string{
+						"▓▓▓▓╔════════════════╗▓▓▓▓",
+						`▓▓▓▓║  /┬──┬──┬──┬\  ║▓▓▓▓`,
+						"▓▓▓▓║   │  │  │  │   ║▓▓▓▓",
+						"▓▓▓▓║ ▒▒          ▒▒ ║▓▓▓▓",
+						"▓▓▓▓║ ░░          ░░ ║▓▓▓▓",
+					}
+				}
+				for y, line := range want {
+					expected := strings.Map(m.townDisplaySymbol, line)
+					got := string([]rune(rows[gate.Y+3+y])[left:right])
+					if got != expected {
+						t.Errorf("facade row %d = %q, want %q", y+3, got, expected)
+					}
+				}
+				if got := []rune(rows[gate.Door.Y])[gate.Door.X*scale]; got != m.symbolRune('▥', 'D') {
+					t.Errorf("door marker = %q at %v", got, gate.Door)
+				}
+				if got := []rune(rows[gate.Front.Y])[gate.Front.X*scale]; got != '@' {
+					t.Errorf("party marker = %q at the approach %v", got, gate.Front)
+				}
+			})
+		}
+	}
+	if !reflect.DeepEqual(*town, original) || fingerprint(*m) != before {
+		t.Fatal("render mutated town or expedition")
+	}
+	if next, ok := town.pathStep(gate.Front, gate.Door); !ok || next != gate.Door || town.doorAt(gate.Door) != town.Gate {
+		t.Fatal("gate approach or door changed")
+	}
+}
