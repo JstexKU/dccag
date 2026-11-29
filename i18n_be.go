@@ -1528,6 +1528,10 @@ var dictBE = map[string]string{
 	"combat.log.frost_aura": "❄️ Холад мутантаў запавольвае атрад: ініцыятыва -%d",
 
 	// --- Вывескі (да 9 сімвалаў на радок) ---
+	"town.nav.auto": "Аўта:",
+	"town.nav.target": "Мэта:",
+	"town.nav.entry": "Уваход:",
+	"town.nav.walk": "@ — атрад | %s — уваход",
 	"town.sign.market":            "Рынак",
 	"town.sign.magistrate":        "Магіст-\nрат",
 	"town.sign.church":            "Храм",

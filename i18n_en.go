@@ -1543,6 +1543,10 @@ var dictEN = map[string]string{
 	"combat.log.frost_aura": "❄️ The mutants' cold slows the party: initiative -%d",
 
 	// --- Город: вывески, итоги действий автопилота ---
+	"town.nav.auto": "Auto:",
+	"town.nav.target": "Target:",
+	"town.nav.entry": "Entry:",
+	"town.nav.walk": "@ party | %s entrance",
 	"town.sign.market":            "Market",
 	"town.sign.magistrate":        "Town\nHall",
 	"town.sign.church":            "Temple",

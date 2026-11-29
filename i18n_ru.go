@@ -1543,6 +1543,10 @@ var dictRU = map[string]string{
 	"combat.log.frost_aura": "❄️ Холод мутантов замедляет отряд: инициатива -%d",
 
 	// --- Город: вывески, итоги действий автопилота ---
+	"town.nav.auto": "Авто:",
+	"town.nav.target": "Цель:",
+	"town.nav.entry": "Вход:",
+	"town.nav.walk": "@ — отряд | %s — вход",
 	"town.sign.market":            "Рынок",
 	"town.sign.magistrate":        "Магист-\nрат",
 	"town.sign.church":            "Храм",
