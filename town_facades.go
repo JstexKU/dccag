@@ -121,8 +121,24 @@ func buildTownFacades() map[TownPhase][townBldH][townBldW]rune {
 	return out
 }
 
-// Preserve the local roof palette while making masonry, lit windows, smoke,
-// and the dungeon opening distinguishable. No background fill is introduced.
+// Roof materials are deliberately muted 256-color foregrounds. The
+// generated roof IDs remain unchanged for simulation and saved state.
+func townRoofMaterial(b TownBuilding) uint8 {
+	switch b.Phase {
+	case TownPhaseSellLoot: return 137 // weathered canvas
+	case TownPhaseMagistrate: return 103 // slate
+	case TownPhaseChurch: return 249 // limestone
+	case TownPhaseTavern: return 131 // clay tile
+	case TownPhaseGuild: return 95 // dark red-brown
+	case TownPhaseSmithy: return 101 // soot-stained roof
+	case TownPhaseTannery: return 138 // leather and timber
+	case TownPhaseAlchemist: return 65 // aged copper
+	default: return 246 // stone
+	}
+}
+
+// Distinguish roof materials, masonry and lit windows without filling
+// the terminal background. All color changes are presentation-only.
 func townFacadeGlyph(b TownBuilding, c TownCell, p Point) townGlyph {
 	g := townGlyph{r:c.R,fg:c.Color,bold:c.Bold}
 	facade,ok := townFacades[b.Phase]
@@ -147,8 +163,10 @@ func townFacadeGlyph(b TownBuilding, c TownCell, p Point) townGlyph {
 		}
 	case g.r=='$' || g.r=='▲' || g.r=='┼' || g.r=='%' || g.r=='X' || g.r=='*' || g.r=='o':
 		g.fg,g.bold=229,true
+	case b.Phase==TownPhaseSmithy && g.r=='▓':
+		g.fg=246 // stone chimney
 	case y<=3 && (g.r=='█' || g.r=='▄' || g.r=='▓' || g.r=='/' || g.r=='\\' || g.r=='='):
-		g.fg=b.Roof
+		g.fg=townRoofMaterial(b)
 	case b.Phase==TownPhaseSmithy && g.r=='~':
 		g.fg=245
 	case y>=4 && (g.r=='▓' || g.r=='▄'):
