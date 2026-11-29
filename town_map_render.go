@@ -154,8 +154,8 @@ func (m Model) renderTownMapScaled(viewW, viewH, scale int) string {
 			g:=m.townGlyphAt(t,texts,target,p)
 			row[x*scale]=g
 			if scale==2 {
-				second:=g
 				c:=t.Cells[p.Y][p.X]
+				g,second:=townScaleGlyphPair(t,c,p,g)
 				switch {
 				case p==m.TownPos || c.Door || g.r=='>' || g.r=='<':
 					second.r=' '
@@ -233,4 +233,39 @@ func (m Model) townGlyphAt(t *TownMap, texts [][3][]rune, target int, p Point) t
 		}
 	}
 	return g
+}
+
+// Stretch horizontal structure rather than repeating every symbol.
+func townScaleGlyphPair(t *TownMap,c TownCell,p Point,g townGlyph) (townGlyph,townGlyph) {
+	a,b:=g,g
+	if c.Slot!=0 {return a,b}
+	right:=p.X==t.W-1
+	if c.Bld>=0 && int(c.Bld)<len(t.Buildings) {
+		building:=t.Buildings[c.Bld]
+		right=p.X>=building.X+building.W/2
+	}
+	switch g.r {
+	case '║','│','|':
+		if right {a.r=' '} else {b.r=' '}
+	case '╔','╚':
+		b.r='═'
+	case '╗','╝':
+		a.r='═'
+	case '└','┌':
+		b.r='─'
+	case '┘','┐':
+		a.r='─'
+	case '┴':
+		b.r='─'
+	case '╧','╠','╣','╡','╞':
+		b.r='═'
+		if right {a.r,b.r=b.r,a.r}
+	case '/':
+		a.r=' '
+	case '\\':
+		b.r=' '
+	case '◘','□','o','%','X','*','┼','▲','$','◉','†','♣':
+		b.r=' '
+	}
+	return a,b
 }
