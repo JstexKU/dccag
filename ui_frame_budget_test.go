@@ -52,3 +52,22 @@ func TestFrameBudgetResize(t *testing.T) {
 		t.Fatalf("resize plan not deterministic: %+v", got)
 	}
 }
+
+func TestPlayingFrameLayoutBoundaries(t *testing.T) {
+	m := benchmarkViewModel(t, "dungeon", 120, 40)
+	for _, tc := range []struct {
+		w, h, columns int
+		mode          LayoutMode
+	}{
+		{55, 40, 2, LayoutPortraitWide}, {56, 40, 2, LayoutLandscape},
+		{47, 64, 2, LayoutPortrait}, {48, 64, 2, LayoutPortraitWide},
+		{139, 110, 2, LayoutPortraitWide}, {140, 110, 6, LayoutLandscape},
+		{75, 35, 2, LayoutLandscape}, {76, 35, 3, LayoutLandscape},
+		{116, 40, 3, LayoutLandscape}, {117, 40, 6, LayoutLandscape},
+	} {
+		p := m.planPlayingFrame(tc.w, tc.h)
+		if b := p.Budget; b.Mode != tc.mode || p.Columns != tc.columns || b.MapRows < minMapRows || b.LogRows < minLogRows {
+			t.Errorf("%dx%d: unexpected frame plan %+v", tc.w, tc.h, p)
+		}
+	}
+}
