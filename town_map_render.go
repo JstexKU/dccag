@@ -133,6 +133,10 @@ func (m Model) renderTownMap(viewW, viewH int) string {
 	}
 
 	var sb strings.Builder
+	row := make([]townGlyph, viewW)
+	// Cache the ANSI wrappers only within this frame: themes, color
+	// profiles and renderer settings can change between frames.
+	affixes := make(map[townGlyph][2]string)
 	for y := 0; y < viewH; y++ {
 		if y > 0 {
 			sb.WriteString("\n")
@@ -141,27 +145,36 @@ func (m Model) renderTownMap(viewW, viewH int) string {
 			sb.WriteString(strings.Repeat(" ", viewW))
 			continue
 		}
-		row := make([]townGlyph, 0, viewW)
 		for x := 0; x < vw; x++ {
-			row = append(row, m.townGlyphAt(t, texts, target, Point{startX + x, startY + y}))
+			row[x] = m.townGlyphAt(t, texts, target, Point{startX + x, startY + y})
 		}
 		for x := vw; x < viewW; x++ {
-			row = append(row, townGlyph{r: ' '})
+			row[x] = townGlyph{r: ' '}
 		}
 
 		// Склеиваем одинаковые по стилю символы.
 		for i := 0; i < len(row); {
+			g := row[i]
+			key := g
+			// Dark Fantasy has a separate party style. Preserve that
+			// distinction even when the nominal palette values match.
+			if key.r != '@' { key.r = 0 }
+			wrappers, ok := affixes[key]
+			if !ok {
+				if g.fg != 0 || g.bg != 0 || g.bold {
+					rendered := m.townMapStyle(g).Render("x")
+					at := strings.LastIndex(rendered, "x")
+					wrappers = [2]string{rendered[:at], rendered[at+1:]}
+				}
+				affixes[key] = wrappers
+			}
+			sb.WriteString(wrappers[0])
 			j := i
-			var run strings.Builder
-			for j < len(row) && row[j].fg == row[i].fg && row[j].bg == row[i].bg && row[j].bold == row[i].bold {
-				run.WriteRune(m.townDisplaySymbol(row[j].r))
+			for j < len(row) && row[j].fg == g.fg && row[j].bg == g.bg && row[j].bold == g.bold {
+				sb.WriteRune(m.townDisplaySymbol(row[j].r))
 				j++
 			}
-			if row[i].fg == 0 && row[i].bg == 0 && !row[i].bold {
-				sb.WriteString(run.String())
-			} else {
-				sb.WriteString(m.townMapStyle(row[i]).Render(run.String()))
-			}
+			sb.WriteString(wrappers[1])
 			i = j
 		}
 	}
