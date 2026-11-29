@@ -6,6 +6,7 @@ package main
 type TerminalState struct {
 	Theme             ThemeID
 	ThemeDirty        bool
+	Symbols           SymbolProfile
 	TermWidth         int
 	TermHeight        int
 	CameraPos         Point
@@ -29,6 +30,7 @@ func (s TerminalState) terminalStateForRestart(camera Point) TerminalState {
 	return TerminalState{
 		Theme: s.Theme,
 		ThemeDirty: s.ThemeDirty,
+		Symbols: s.Symbols,
 		TermWidth: s.TermWidth,
 		TermHeight: s.TermHeight,
 		CameraPos: camera,
