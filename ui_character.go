@@ -503,10 +503,10 @@ func (m Model) renderCharacterScreen() string {
 	content := strings.Join(header,"\n")+"\n"+
 		normalizeLines(strings.Join(body[scroll:end],"\n"),width,visible)+"\n"+
 		strings.Join(footer,"\n")
-	box := s.StatsBox.Width(width).
-		Height(visible+4).
-		Render(normalizeLines(content,width,visible+4))
-	return lipgloss.Place(m.TermWidth,m.TermHeight,lipgloss.Center,lipgloss.Center,box)
+	// The content already has its exact cell width and physical row count.
+	// Lip Gloss Width includes padding and triggers another word wrap.
+	// Leave Width/Height unset: the style adds only padding and borders.
+	return s.StatsBox.Render(normalizeLines(content, width, visible+4))
 }
 
 // openCharacterSheet открывает окно (последний просмотренный герой запоминается).

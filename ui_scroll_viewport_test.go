@@ -60,8 +60,41 @@ func TestCharacterViewportGeometryAndNavigation(t *testing.T) {
 								frame:=m.View()
 								plain:=stripANSI(frame)
 								label:=fmt.Sprintf("%v/%s/%s/%s/%v/%d/%d",profile,theme,lang,symbols,size,idx,scroll)
-								if lipgloss.Width(frame)>size[0] || lipgloss.Height(frame)!=size[1] {
+								if lipgloss.Width(frame)!=size[0] || lipgloss.Height(frame)!=size[1] {
 									t.Errorf("%s: frame %dx%d",label,lipgloss.Width(frame),lipgloss.Height(frame))
+								}
+								rows := strings.Split(plain, "\n")
+								if len(rows) != size[1] {
+									continue
+								}
+								top, bottom, side := "╔", "╚", "║"
+								topEnd, bottomEnd := "╗", "╝"
+								if symbols == SymbolASCII {
+									top, bottom, side, topEnd, bottomEnd = "+", "+", "|", "+", "+"
+								}
+								if !strings.HasPrefix(rows[0], top) || !strings.HasSuffix(rows[0], topEnd) ||
+									!strings.HasPrefix(rows[len(rows)-1], bottom) || !strings.HasSuffix(rows[len(rows)-1], bottomEnd) {
+									t.Errorf("%s: broken frame corners", label)
+								}
+								for _, row := range rows[1:len(rows)-1] {
+									if terminalCellWidth(row) != size[0] || !strings.HasPrefix(row, side) || !strings.HasSuffix(row, side) {
+										t.Errorf("%s: broken frame row %q", label, row)
+									}
+								}
+								// Compare the actual displayed body against the selected
+								// physical rows. The frame must not wrap or crop them again.
+								body := m.charBodyRows(m.Party[idx])
+								start := min(scroll, maxScroll)
+								end := min(len(body), start+m.charVisibleLines())
+								width := size[0]-m.themeStyles().StatsBox.GetHorizontalFrameSize()
+								want := strings.Split(normalizeLines(strings.Join(body[start:end], "\n"), width, m.charVisibleLines()), "\n")
+								first := m.themeStyles().StatsBox.GetPaddingTop()+3 // border + two header rows
+								for j, row := range want {
+									expected := strings.TrimSpace(stripANSI(m.applySymbolProfile(row)))
+									actual := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(rows[first+j], side), side))
+									if actual != expected {
+										t.Errorf("%s: body row %d: got %q, want %q", label, j, actual, expected)
+									}
 								}
 								for _,key:=range []string{"[Q]","[1-9]",fmt.Sprintf("%d/%d",idx+1,len(m.Party))} {
 									if !strings.Contains(plain,key) {t.Errorf("%s: lost %q",label,key)}
