@@ -7,7 +7,7 @@ var dictRU = map[string]string{
 	"viewport.small.resize": "Увеличьте окно до %dx%d",
 	"viewport.small.auto": "Автопилот может продолжаться",
 	"viewport.small.quit": "[Q] Выход",
-	"viewport.roster": "Отряд [H] Герои",
+	"viewport.roster": "[H] Отряд",
 	"ui.floor":           "Этаж",
 	"ui.bag":             "Рюкзак",
 	"ui.dead":            "ПАЛ",

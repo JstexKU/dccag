@@ -7,8 +7,8 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// All sizes are outer sizes. Use complete card rows, or a small interim
-// roster when the full card block would consume the mandatory map/log area.
+// All sizes are outer sizes. Prefer complete card rows when there is
+// room for the map; otherwise use a compact all-hero roster.
 type playingFramePlan struct {
 	Budget FrameBudget
 	Columns, CardWidth int
@@ -51,9 +51,9 @@ func (m Model) planPlayingFrame(width, height int) playingFramePlan {
 	cardCount := len(m.Party) + 1 // party/relic banner
 	fullRows := ((cardCount + p.Columns - 1) / p.Columns) * cardOuterHeight(p.CardMode)
 	p.Budget = planFrameBudget(width, height, m.Combat != nil, fullRows+extra)
-	if p.Budget.PartyRows < fullRows+extra {
+	if p.Budget.PartyRows < fullRows+extra || (height <= 35 && p.Budget.MapRows < 10) {
 		p.CompactParty = true
-		p.Budget = planFrameBudget(width, height, m.Combat != nil, len(m.Party)+1+extra)
+		p.Budget = planFrameBudget(width, height, m.Combat != nil, compactRosterHeight(len(m.Party))+extra)
 	}
 	return p
 }
@@ -96,7 +96,7 @@ func (m Model) renderBudgetedBody(width, height int) (string, FrameBudget) {
 		partyRows--
 	}
 	if p.CompactParty {
-		blocks = append(blocks, m.renderInterimRoster(b.Width, partyRows))
+		blocks = append(blocks, m.renderCompactRoster(b.Width, partyRows))
 	} else {
 		blocks = append(blocks, m.renderFullPartyRows(p))
 	}
@@ -137,27 +137,3 @@ func (m Model) renderFullPartyRows(p playingFramePlan) string {
 	return strings.Join(rows, "\n")
 }
 
-// Interim compact list: keep every hero addressable until UX-004.03
-// introduces its dedicated compact party component. Do not change stats.
-func (m Model) renderInterimRoster(width, height int) string {
-	s := m.themeStyles()
-	lines := []string{s.Gold.Render(truncatePlain(T(m.Lang, "viewport.roster"), width))}
-	for i, hero := range m.Party {
-		marker := " "
-		if m.Combat != nil && m.pendingHero() == hero {
-			marker = "▶"
-		}
-		prefix := fmt.Sprintf("%s%d ", marker, i+1)
-		status := fmt.Sprintf(" HP %d/%d", hero.HP, hero.MaxHP)
-		style := s.StatText
-		if hero.IsDead {
-			status = " " + T(m.Lang, "ui.dead")
-			style = s.Danger
-		} else if hero.IsDowned {
-			style = s.Danger
-		}
-		name := truncatePlain(hero.FullName(m.Lang), max(0, width-terminalCellWidth(prefix+status)))
-		lines = append(lines, style.Render(truncateStyledLine(prefix+name+status, width)))
-	}
-	return normalizeLines(strings.Join(lines, "\n"), width, height)
-}
