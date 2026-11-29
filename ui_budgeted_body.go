@@ -18,7 +18,9 @@ type playingFramePlan struct {
 }
 
 func (m Model) planPlayingFrame(width, height int) playingFramePlan {
-	base := planFrameBudget(width, height, m.Combat != nil, 0)
+	// Reserve the two status rows even outside combat, so encounter
+	// transitions never move the map, roster or journal.
+	base := planFrameBudget(width, height, true, 0)
 	p := playingFramePlan{Budget: base}
 	if base.TooSmall {
 		return p
@@ -50,10 +52,18 @@ func (m Model) planPlayingFrame(width, height int) playingFramePlan {
 	}
 	cardCount := len(m.Party) + 1 // party/relic banner
 	fullRows := ((cardCount + p.Columns - 1) / p.Columns) * cardOuterHeight(p.CardMode)
-	p.Budget = planFrameBudget(width, height, m.Combat != nil, fullRows+extra)
+	p.Budget = planFrameBudget(width, height, true, fullRows+extra)
 	if p.Budget.PartyRows < fullRows+extra || (height <= 35 && p.Budget.MapRows < 10) {
 		p.CompactParty = true
-		p.Budget = planFrameBudget(width, height, m.Combat != nil, compactRosterHeight(len(m.Party))+extra)
+		p.Budget = planFrameBudget(width, height, true, compactRosterHeight(len(m.Party))+extra)
+	}
+	// Leave one real terminal column unused on wide windows, while
+	// preserving the original responsive breakpoints. This avoids writing
+	// the rightmost cell and reduces terminal autowrap/scroll artifacts.
+	if width >= 80 {
+		p.Budget.Width--
+		p.Budget.MapColumns--
+		p.CardWidth = p.Budget.Width/p.Columns
 	}
 	return p
 }

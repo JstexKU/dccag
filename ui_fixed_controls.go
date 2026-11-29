@@ -20,7 +20,13 @@ func (m Model) withFixedControls(body string, b FrameBudget) string {
 		lines = append(lines, "")
 	}
 	if b.TargetRows > 0 {
-		lines = append(lines, m.combatTurnStatus(b.Width), m.renderFocusedEnemy(b.Width))
+		if m.Combat != nil && !m.InTown {
+			lines = append(lines, m.combatTurnStatus(b.Width), m.renderFocusedEnemy(b.Width))
+		} else {
+			// Do not reclaim these two rows when an encounter ends.
+			// Empty lines are intentional and preserve fixed panel anchors.
+			lines = append(lines, "", "")
+		}
 	}
 	lines = append(lines, m.fixedControlRows(b.Width)...)
 	return strings.Join(lines, "\n")
