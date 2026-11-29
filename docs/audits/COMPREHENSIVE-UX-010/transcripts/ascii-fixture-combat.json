@@ -1,0 +1,98 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      12735,
+      "key",
+      "6f"
+    ],
+    [
+      13515,
+      "key",
+      "68"
+    ],
+    [
+      21312,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "ascii-fixture-combat-start",
+      "screen": "start",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние; источник в scripts/",
+      "session": "ascii-fixture-combat",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "combat",
+      "symbols": "ascii",
+      "offset": 12735,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/ascii-fixture-combat.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-combat-overview",
+      "screen": "overview",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "обзор боя",
+      "session": "ascii-fixture-combat",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "combat",
+      "symbols": "ascii",
+      "offset": 13515,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/ascii-fixture-combat.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-combat-hero",
+      "screen": "hero",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленные HP/MP/ST/XP",
+      "session": "ascii-fixture-combat",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "combat",
+      "symbols": "ascii",
+      "offset": 21312,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/ascii-fixture-combat.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 335,
+  "sgr_256": 183,
+  "sgr_16": 78,
+  "replacement_characters": 0
+}

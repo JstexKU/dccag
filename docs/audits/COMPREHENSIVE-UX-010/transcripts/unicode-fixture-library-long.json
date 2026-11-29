@@ -1,0 +1,142 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      9699,
+      "key",
+      "0d"
+    ],
+    [
+      9970,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      12598,
+      "key",
+      "6a"
+    ],
+    [
+      12598,
+      "key",
+      "6a"
+    ],
+    [
+      12598,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      14253,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "unicode-fixture-library-long-start",
+      "screen": "start",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние; источник в scripts/",
+      "session": "unicode-fixture-library-long",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "library-long",
+      "symbols": "unicode",
+      "offset": 9699,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-fixture-library-long.ansi.gz"
+    },
+    {
+      "frame": "unicode-fixture-library-long-open",
+      "screen": "open",
+      "text": null,
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "открытый том 80×24",
+      "session": "unicode-fixture-library-long",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "library-long",
+      "symbols": "unicode",
+      "offset": 12598,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-fixture-library-long.ansi.gz"
+    },
+    {
+      "frame": "unicode-fixture-library-long-scroll",
+      "screen": "scroll",
+      "text": null,
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "две строки вниз",
+      "session": "unicode-fixture-library-long",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "library-long",
+      "symbols": "unicode",
+      "offset": 12598,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-fixture-library-long.ansi.gz"
+    },
+    {
+      "frame": "unicode-fixture-library-long-narrow",
+      "screen": "narrow",
+      "text": null,
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "открытый том 40×24",
+      "session": "unicode-fixture-library-long",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "library-long",
+      "symbols": "unicode",
+      "offset": 14253,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-fixture-library-long.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 177,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

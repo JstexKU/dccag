@@ -1,0 +1,73 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      10606,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      13241,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "ascii-fixture-goods-start",
+      "screen": "start",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние; источник в scripts/",
+      "session": "ascii-fixture-goods",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "goods",
+      "symbols": "ascii",
+      "offset": 10606,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/ascii-fixture-goods.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-goods-narrow",
+      "screen": "narrow",
+      "text": null,
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "магазин с казной 2000G",
+      "session": "ascii-fixture-goods",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "goods",
+      "symbols": "ascii",
+      "offset": 13241,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/ascii-fixture-goods.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 310,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

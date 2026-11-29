@@ -1,0 +1,98 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      15499,
+      "key",
+      "0d"
+    ],
+    [
+      27072,
+      "key",
+      "68"
+    ],
+    [
+      35728,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-unicode-rgb-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-unicode-rgb",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 15499,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-unicode-rgb.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-unicode-rgb-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-unicode-rgb",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 27072,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-unicode-rgb.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-unicode-rgb-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-unicode-rgb",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 35728,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-unicode-rgb.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 503,
+  "sgr_256": 22,
+  "sgr_16": 214,
+  "replacement_characters": 0
+}

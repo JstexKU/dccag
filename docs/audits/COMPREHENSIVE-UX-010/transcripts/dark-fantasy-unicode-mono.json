@@ -1,0 +1,98 @@
+{
+  "profile": "mono",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      5819,
+      "key",
+      "0d"
+    ],
+    [
+      12310,
+      "key",
+      "68"
+    ],
+    [
+      18601,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-unicode-mono-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-unicode-mono",
+      "profile": "No Color",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 5819,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-unicode-mono.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-unicode-mono-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": "screenshots/profiles/dark-fantasy-unicode-mono-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-unicode-mono",
+      "profile": "No Color",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 12310,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-unicode-mono.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-unicode-mono-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-unicode-mono",
+      "profile": "No Color",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 18601,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-unicode-mono.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

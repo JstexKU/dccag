@@ -1,0 +1,1504 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic -symbols unicode",
+  "events": [
+    [
+      7310,
+      "key",
+      "0d"
+    ],
+    [
+      17068,
+      "resize",
+      [
+        39,
+        23
+      ]
+    ],
+    [
+      17310,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      19900,
+      "key",
+      "69"
+    ],
+    [
+      22590,
+      "key",
+      "37"
+    ],
+    [
+      24276,
+      "key",
+      "1b"
+    ],
+    [
+      26865,
+      "resize",
+      [
+        50,
+        24
+      ]
+    ],
+    [
+      29748,
+      "key",
+      "69"
+    ],
+    [
+      32550,
+      "key",
+      "37"
+    ],
+    [
+      32550,
+      "key",
+      "1b"
+    ],
+    [
+      35432,
+      "resize",
+      [
+        60,
+        30
+      ]
+    ],
+    [
+      39339,
+      "key",
+      "69"
+    ],
+    [
+      43189,
+      "key",
+      "37"
+    ],
+    [
+      43189,
+      "key",
+      "1b"
+    ],
+    [
+      47095,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      51408,
+      "key",
+      "69"
+    ],
+    [
+      55097,
+      "key",
+      "37"
+    ],
+    [
+      55097,
+      "key",
+      "1b"
+    ],
+    [
+      59406,
+      "resize",
+      [
+        100,
+        35
+      ]
+    ],
+    [
+      66114,
+      "key",
+      "69"
+    ],
+    [
+      72310,
+      "key",
+      "37"
+    ],
+    [
+      72310,
+      "key",
+      "1b"
+    ],
+    [
+      79017,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      88776,
+      "key",
+      "69"
+    ],
+    [
+      96683,
+      "key",
+      "37"
+    ],
+    [
+      96683,
+      "key",
+      "1b"
+    ],
+    [
+      106441,
+      "resize",
+      [
+        160,
+        50
+      ]
+    ],
+    [
+      121214,
+      "key",
+      "69"
+    ],
+    [
+      133122,
+      "key",
+      "37"
+    ],
+    [
+      133122,
+      "key",
+      "1b"
+    ],
+    [
+      147894,
+      "resize",
+      [
+        200,
+        50
+      ]
+    ],
+    [
+      165707,
+      "key",
+      "69"
+    ],
+    [
+      179775,
+      "key",
+      "37"
+    ],
+    [
+      179775,
+      "key",
+      "1b"
+    ],
+    [
+      197587,
+      "resize",
+      [
+        240,
+        65
+      ]
+    ],
+    [
+      222659,
+      "key",
+      "69"
+    ],
+    [
+      243470,
+      "key",
+      "37"
+    ],
+    [
+      243470,
+      "key",
+      "1b"
+    ],
+    [
+      268541,
+      "resize",
+      [
+        320,
+        75
+      ]
+    ],
+    [
+      303302,
+      "key",
+      "69"
+    ],
+    [
+      333520,
+      "key",
+      "37"
+    ],
+    [
+      333520,
+      "key",
+      "1b"
+    ],
+    [
+      368280,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      379537,
+      "key",
+      "69"
+    ],
+    [
+      389521,
+      "key",
+      "37"
+    ],
+    [
+      389521,
+      "key",
+      "1b"
+    ],
+    [
+      400777,
+      "resize",
+      [
+        120,
+        24
+      ]
+    ],
+    [
+      406180,
+      "key",
+      "69"
+    ],
+    [
+      411118,
+      "key",
+      "37"
+    ],
+    [
+      411118,
+      "key",
+      "1b"
+    ],
+    [
+      416517,
+      "resize",
+      [
+        79,
+        24
+      ]
+    ],
+    [
+      420351,
+      "key",
+      "69"
+    ],
+    [
+      424012,
+      "key",
+      "37"
+    ],
+    [
+      424012,
+      "key",
+      "1b"
+    ],
+    [
+      427845,
+      "resize",
+      [
+        81,
+        24
+      ]
+    ],
+    [
+      432182,
+      "key",
+      "69"
+    ],
+    [
+      435899,
+      "key",
+      "37"
+    ],
+    [
+      435899,
+      "key",
+      "1b"
+    ],
+    [
+      440235,
+      "resize",
+      [
+        55,
+        40
+      ]
+    ],
+    [
+      446704,
+      "key",
+      "69"
+    ],
+    [
+      451577,
+      "key",
+      "37"
+    ],
+    [
+      451577,
+      "key",
+      "1b"
+    ],
+    [
+      458045,
+      "resize",
+      [
+        56,
+        40
+      ]
+    ],
+    [
+      464645,
+      "key",
+      "69"
+    ],
+    [
+      469562,
+      "key",
+      "37"
+    ],
+    [
+      469562,
+      "key",
+      "1b"
+    ],
+    [
+      476161,
+      "resize",
+      [
+        119,
+        27
+      ]
+    ],
+    [
+      482119,
+      "key",
+      "69"
+    ],
+    [
+      487562,
+      "key",
+      "37"
+    ],
+    [
+      487562,
+      "key",
+      "1b"
+    ],
+    [
+      493516,
+      "resize",
+      [
+        120,
+        27
+      ]
+    ],
+    [
+      499503,
+      "key",
+      "69"
+    ],
+    [
+      504977,
+      "key",
+      "37"
+    ],
+    [
+      504977,
+      "key",
+      "1b"
+    ],
+    [
+      510963,
+      "resize",
+      [
+        120,
+        28
+      ]
+    ],
+    [
+      518481,
+      "key",
+      "69"
+    ],
+    [
+      524157,
+      "key",
+      "37"
+    ],
+    [
+      524157,
+      "key",
+      "1b"
+    ],
+    [
+      531674,
+      "resize",
+      [
+        139,
+        110
+      ]
+    ],
+    [
+      556021,
+      "key",
+      "69"
+    ],
+    [
+      578066,
+      "key",
+      "37"
+    ],
+    [
+      578066,
+      "key",
+      "1b"
+    ],
+    [
+      602412,
+      "resize",
+      [
+        140,
+        110
+      ]
+    ],
+    [
+      628415,
+      "key",
+      "69"
+    ],
+    [
+      650574,
+      "key",
+      "37"
+    ],
+    [
+      650574,
+      "key",
+      "1b"
+    ],
+    [
+      676576,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-unicode-sizes-dungeon-39x23",
+      "screen": "dungeon-39x23",
+      "text": null,
+      "png": null,
+      "width": 39,
+      "height": 23,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 17310,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-40x24",
+      "screen": "dungeon-40x24",
+      "text": null,
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 19900,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-40x24",
+      "screen": "codex-40x24",
+      "text": null,
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 24276,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-50x24",
+      "screen": "dungeon-50x24",
+      "text": null,
+      "png": null,
+      "width": 50,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 29748,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-50x24",
+      "screen": "codex-50x24",
+      "text": null,
+      "png": null,
+      "width": 50,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 32550,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-60x30",
+      "screen": "dungeon-60x30",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 30,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 39339,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-60x30",
+      "screen": "codex-60x30",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 30,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 43189,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-80x24",
+      "screen": "dungeon-80x24",
+      "text": null,
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 51408,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-80x24",
+      "screen": "codex-80x24",
+      "text": null,
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 55097,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-100x35",
+      "screen": "dungeon-100x35",
+      "text": null,
+      "png": null,
+      "width": 100,
+      "height": 35,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 66114,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-100x35",
+      "screen": "codex-100x35",
+      "text": null,
+      "png": null,
+      "width": 100,
+      "height": 35,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 72310,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-120x40",
+      "screen": "dungeon-120x40",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 88776,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-120x40",
+      "screen": "codex-120x40",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 96683,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-160x50",
+      "screen": "dungeon-160x50",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 121214,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-160x50",
+      "screen": "codex-160x50",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 133122,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-200x50",
+      "screen": "dungeon-200x50",
+      "text": null,
+      "png": null,
+      "width": 200,
+      "height": 50,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 165707,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-200x50",
+      "screen": "codex-200x50",
+      "text": null,
+      "png": null,
+      "width": 200,
+      "height": 50,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 179775,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-240x65",
+      "screen": "dungeon-240x65",
+      "text": null,
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 222659,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-240x65",
+      "screen": "codex-240x65",
+      "text": null,
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 243470,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-320x75",
+      "screen": "dungeon-320x75",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 303302,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-320x75",
+      "screen": "codex-320x75",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 333520,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-60x80",
+      "screen": "dungeon-60x80",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 379537,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-60x80",
+      "screen": "codex-60x80",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 389521,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-120x24",
+      "screen": "dungeon-120x24",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 406180,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-120x24",
+      "screen": "codex-120x24",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 411118,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-79x24",
+      "screen": "dungeon-79x24",
+      "text": null,
+      "png": null,
+      "width": 79,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 420351,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-79x24",
+      "screen": "codex-79x24",
+      "text": null,
+      "png": null,
+      "width": 79,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 424012,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-81x24",
+      "screen": "dungeon-81x24",
+      "text": null,
+      "png": null,
+      "width": 81,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 432182,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-81x24",
+      "screen": "codex-81x24",
+      "text": null,
+      "png": null,
+      "width": 81,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 435899,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-55x40",
+      "screen": "dungeon-55x40",
+      "text": null,
+      "png": null,
+      "width": 55,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 446704,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-55x40",
+      "screen": "codex-55x40",
+      "text": null,
+      "png": null,
+      "width": 55,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 451577,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-56x40",
+      "screen": "dungeon-56x40",
+      "text": null,
+      "png": null,
+      "width": 56,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 464645,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-56x40",
+      "screen": "codex-56x40",
+      "text": null,
+      "png": null,
+      "width": 56,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 469562,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-119x27",
+      "screen": "dungeon-119x27",
+      "text": null,
+      "png": null,
+      "width": 119,
+      "height": 27,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 482119,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-119x27",
+      "screen": "codex-119x27",
+      "text": null,
+      "png": null,
+      "width": 119,
+      "height": 27,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 487562,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-120x27",
+      "screen": "dungeon-120x27",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 27,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 499503,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-120x27",
+      "screen": "codex-120x27",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 27,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 504977,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-120x28",
+      "screen": "dungeon-120x28",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 28,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 518481,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-120x28",
+      "screen": "codex-120x28",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 28,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 524157,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-139x110",
+      "screen": "dungeon-139x110",
+      "text": null,
+      "png": null,
+      "width": 139,
+      "height": 110,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 556021,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-139x110",
+      "screen": "codex-139x110",
+      "text": null,
+      "png": null,
+      "width": 139,
+      "height": 110,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 578066,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-dungeon-140x110",
+      "screen": "dungeon-140x110",
+      "text": null,
+      "png": null,
+      "width": 140,
+      "height": 110,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 628415,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-sizes-codex-140x110",
+      "screen": "codex-140x110",
+      "text": null,
+      "png": null,
+      "width": 140,
+      "height": 110,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "classic-unicode-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 650574,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-unicode-sizes.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 11881,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

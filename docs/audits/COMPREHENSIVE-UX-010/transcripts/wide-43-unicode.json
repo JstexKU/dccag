@@ -1,0 +1,113 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 43 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      27285,
+      "key",
+      "0d"
+    ],
+    [
+      65870,
+      "key",
+      "1b5b44"
+    ],
+    [
+      72406,
+      "key",
+      "78"
+    ],
+    [
+      113041,
+      "key",
+      "7a"
+    ],
+    [
+      150551,
+      "key",
+      "7a"
+    ],
+    [
+      190443,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "wide-43-unicode-auto",
+      "screen": "auto",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 43,
+      "state": "широкий город Auto",
+      "session": "wide-43-unicode",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 113041,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/wide-43-unicode.ansi.gz"
+    },
+    {
+      "frame": "wide-43-unicode-1x",
+      "screen": "1x",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 43,
+      "state": "город 1×",
+      "session": "wide-43-unicode",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 150551,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/wide-43-unicode.ansi.gz"
+    },
+    {
+      "frame": "wide-43-unicode-2x",
+      "screen": "2x",
+      "text": null,
+      "png": "screenshots/town/wide-43-unicode-2x.png",
+      "width": 320,
+      "height": 75,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 43,
+      "state": "город 2×",
+      "session": "wide-43-unicode",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 190443,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/wide-43-unicode.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 1216,
+  "sgr_256": 2973,
+  "sgr_16": 89,
+  "replacement_characters": 0
+}

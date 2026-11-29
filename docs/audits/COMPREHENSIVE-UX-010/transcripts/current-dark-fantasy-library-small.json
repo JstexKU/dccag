@@ -1,0 +1,57 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      2786,
+      "key",
+      "0d"
+    ],
+    [
+      5892,
+      "key",
+      "62"
+    ],
+    [
+      8728,
+      "key",
+      "36"
+    ],
+    [
+      9204,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "current-dark-fantasy-library-small-6",
+      "screen": "6",
+      "text": "screenshots/core/current-dark-fantasy-library-small-6.txt",
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "шестой раздел",
+      "session": "current-dark-fantasy-library-small",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 9204,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-library-small.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 184,
+  "sgr_256": 11,
+  "sgr_16": 44,
+  "replacement_characters": 0
+}

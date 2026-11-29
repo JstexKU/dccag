@@ -1,0 +1,60 @@
+before #1
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/town/120x40         	     111	   1842082 ns/op	     17425 frame-B	  454586 B/op	    7025 allocs/op
+BenchmarkAudit/town2/120x40        	     129	   1684509 ns/op	     14396 frame-B	  359706 B/op	    6907 allocs/op
+BenchmarkAudit/town/320x75         	      42	   6278238 ns/op	     56127 frame-B	 1581132 B/op	   14426 allocs/op
+BenchmarkAudit/town2/320x75        	      33	   6501429 ns/op	     58511 frame-B	 1731383 B/op	   14429 allocs/op
+PASS
+current #1
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/town/120x40         	     100	   1888517 ns/op	     17425 frame-B	  454588 B/op	    7025 allocs/op
+BenchmarkAudit/town2/120x40        	     130	   1658226 ns/op	     14394 frame-B	  359709 B/op	    6907 allocs/op
+BenchmarkAudit/town/320x75         	      43	   5254668 ns/op	     56127 frame-B	 1581130 B/op	   14426 allocs/op
+BenchmarkAudit/town2/320x75        	      33	   6768320 ns/op	     58509 frame-B	 1731384 B/op	   14430 allocs/op
+PASS
+before #2
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/town/120x40         	     115	   1882779 ns/op	     17425 frame-B	  454591 B/op	    7025 allocs/op
+BenchmarkAudit/town2/120x40        	     121	   2047965 ns/op	     14396 frame-B	  359713 B/op	    6907 allocs/op
+BenchmarkAudit/town/320x75         	      40	   5572372 ns/op	     56127 frame-B	 1581138 B/op	   14426 allocs/op
+BenchmarkAudit/town2/320x75        	      32	   6549409 ns/op	     58511 frame-B	 1731373 B/op	   14429 allocs/op
+PASS
+current #2
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/town/120x40         	     112	   1768936 ns/op	     17425 frame-B	  454592 B/op	    7025 allocs/op
+BenchmarkAudit/town2/120x40        	     133	   1615261 ns/op	     14394 frame-B	  359714 B/op	    6907 allocs/op
+BenchmarkAudit/town/320x75         	      43	   5275441 ns/op	     56127 frame-B	 1581141 B/op	   14426 allocs/op
+BenchmarkAudit/town2/320x75        	      31	   6592400 ns/op	     58509 frame-B	 1731378 B/op	   14429 allocs/op
+PASS
+before #3
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/town/120x40         	     117	   2224302 ns/op	     17425 frame-B	  454589 B/op	    7025 allocs/op
+BenchmarkAudit/town2/120x40        	     130	   1588022 ns/op	     14396 frame-B	  359715 B/op	    6907 allocs/op
+BenchmarkAudit/town/320x75         	      43	   5148921 ns/op	     56127 frame-B	 1581128 B/op	   14426 allocs/op
+BenchmarkAudit/town2/320x75        	      32	   6545341 ns/op	     58511 frame-B	 1731372 B/op	   14429 allocs/op
+PASS
+current #3
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/town/120x40         	     100	   1811006 ns/op	     17425 frame-B	  454588 B/op	    7025 allocs/op
+BenchmarkAudit/town2/120x40        	     135	   1565978 ns/op	     14394 frame-B	  359712 B/op	    6907 allocs/op
+BenchmarkAudit/town/320x75         	      44	   5072787 ns/op	     56127 frame-B	 1581125 B/op	   14426 allocs/op
+BenchmarkAudit/town2/320x75        	      31	   6343151 ns/op	     58509 frame-B	 1731377 B/op	   14429 allocs/op
+PASS

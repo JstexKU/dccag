@@ -1,0 +1,2002 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      18867,
+      "key",
+      "0d"
+    ],
+    [
+      47367,
+      "key",
+      "1b5b44"
+    ],
+    [
+      52386,
+      "key",
+      "78"
+    ],
+    [
+      85254,
+      "key",
+      "7a"
+    ],
+    [
+      115352,
+      "key",
+      "7a"
+    ],
+    [
+      129685,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      162439,
+      "key",
+      "1b5b44"
+    ],
+    [
+      170187,
+      "key",
+      "1b5b44"
+    ],
+    [
+      177617,
+      "key",
+      "1b5b44"
+    ],
+    [
+      185139,
+      "key",
+      "1b5b44"
+    ],
+    [
+      192804,
+      "key",
+      "1b5b44"
+    ],
+    [
+      200458,
+      "key",
+      "1b5b44"
+    ],
+    [
+      208110,
+      "key",
+      "1b5b44"
+    ],
+    [
+      215632,
+      "key",
+      "1b5b44"
+    ],
+    [
+      222940,
+      "key",
+      "1b5b44"
+    ],
+    [
+      230250,
+      "key",
+      "1b5b44"
+    ],
+    [
+      237577,
+      "key",
+      "1b5b44"
+    ],
+    [
+      244913,
+      "key",
+      "1b5b44"
+    ],
+    [
+      252229,
+      "key",
+      "1b5b44"
+    ],
+    [
+      256324,
+      "key",
+      "1b5b44"
+    ],
+    [
+      266839,
+      "key",
+      "1b5b41"
+    ],
+    [
+      266839,
+      "key",
+      "1b5b41"
+    ],
+    [
+      281768,
+      "key",
+      "1b5b41"
+    ],
+    [
+      281768,
+      "key",
+      "1b5b41"
+    ],
+    [
+      296731,
+      "key",
+      "1b5b41"
+    ],
+    [
+      304611,
+      "key",
+      "1b5b41"
+    ],
+    [
+      312889,
+      "key",
+      "1b5b41"
+    ],
+    [
+      320922,
+      "key",
+      "1b5b41"
+    ],
+    [
+      328660,
+      "key",
+      "1b5b41"
+    ],
+    [
+      336257,
+      "key",
+      "1b5b41"
+    ],
+    [
+      343824,
+      "key",
+      "1b5b41"
+    ],
+    [
+      351326,
+      "key",
+      "1b5b41"
+    ],
+    [
+      358788,
+      "key",
+      "1b5b41"
+    ],
+    [
+      366110,
+      "key",
+      "1b5b41"
+    ],
+    [
+      373319,
+      "key",
+      "1b5b44"
+    ],
+    [
+      380443,
+      "key",
+      "1b5b44"
+    ],
+    [
+      387540,
+      "key",
+      "1b5b44"
+    ],
+    [
+      394585,
+      "key",
+      "1b5b44"
+    ],
+    [
+      401644,
+      "key",
+      "1b5b44"
+    ],
+    [
+      408822,
+      "key",
+      "1b5b44"
+    ],
+    [
+      416003,
+      "key",
+      "1b5b44"
+    ],
+    [
+      423121,
+      "key",
+      "1b5b44"
+    ],
+    [
+      430202,
+      "key",
+      "1b5b44"
+    ],
+    [
+      437271,
+      "key",
+      "1b5b44"
+    ],
+    [
+      444421,
+      "key",
+      "1b5b44"
+    ],
+    [
+      445173,
+      "key",
+      "1b5b44"
+    ],
+    [
+      445940,
+      "key",
+      "1b5b44"
+    ],
+    [
+      446722,
+      "key",
+      "1b5b44"
+    ],
+    [
+      447489,
+      "key",
+      "1b5b44"
+    ],
+    [
+      448241,
+      "key",
+      "1b5b44"
+    ],
+    [
+      449008,
+      "key",
+      "1b5b44"
+    ],
+    [
+      450088,
+      "key",
+      "1b5b41"
+    ],
+    [
+      456129,
+      "key",
+      "09"
+    ],
+    [
+      457271,
+      "key",
+      "6a"
+    ],
+    [
+      458091,
+      "key",
+      "1b"
+    ],
+    [
+      465916,
+      "key",
+      "1b5b43"
+    ],
+    [
+      466985,
+      "key",
+      "1b5b43"
+    ],
+    [
+      467737,
+      "key",
+      "1b5b43"
+    ],
+    [
+      468504,
+      "key",
+      "1b5b43"
+    ],
+    [
+      469286,
+      "key",
+      "1b5b43"
+    ],
+    [
+      470053,
+      "key",
+      "1b5b43"
+    ],
+    [
+      470805,
+      "key",
+      "1b5b43"
+    ],
+    [
+      471572,
+      "key",
+      "1b5b43"
+    ],
+    [
+      478641,
+      "key",
+      "1b5b43"
+    ],
+    [
+      485722,
+      "key",
+      "1b5b43"
+    ],
+    [
+      492840,
+      "key",
+      "1b5b43"
+    ],
+    [
+      500021,
+      "key",
+      "1b5b43"
+    ],
+    [
+      507199,
+      "key",
+      "1b5b43"
+    ],
+    [
+      514258,
+      "key",
+      "1b5b43"
+    ],
+    [
+      521303,
+      "key",
+      "1b5b43"
+    ],
+    [
+      528400,
+      "key",
+      "1b5b43"
+    ],
+    [
+      535524,
+      "key",
+      "1b5b43"
+    ],
+    [
+      542733,
+      "key",
+      "1b5b43"
+    ],
+    [
+      549999,
+      "key",
+      "1b5b43"
+    ],
+    [
+      557274,
+      "key",
+      "1b5b43"
+    ],
+    [
+      564576,
+      "key",
+      "1b5b43"
+    ],
+    [
+      571841,
+      "key",
+      "1b5b43"
+    ],
+    [
+      579077,
+      "key",
+      "1b5b43"
+    ],
+    [
+      586329,
+      "key",
+      "1b5b43"
+    ],
+    [
+      593650,
+      "key",
+      "1b5b43"
+    ],
+    [
+      601013,
+      "key",
+      "1b5b43"
+    ],
+    [
+      608266,
+      "key",
+      "1b5b43"
+    ],
+    [
+      615518,
+      "key",
+      "1b5b43"
+    ],
+    [
+      622683,
+      "key",
+      "1b5b43"
+    ],
+    [
+      629817,
+      "key",
+      "1b5b43"
+    ],
+    [
+      636922,
+      "key",
+      "1b5b43"
+    ],
+    [
+      644079,
+      "key",
+      "1b5b43"
+    ],
+    [
+      651309,
+      "key",
+      "1b5b43"
+    ],
+    [
+      659000,
+      "key",
+      "1b5b41"
+    ],
+    [
+      664620,
+      "key",
+      "1b"
+    ],
+    [
+      672673,
+      "key",
+      "1b5b43"
+    ],
+    [
+      680370,
+      "key",
+      "1b5b43"
+    ],
+    [
+      687773,
+      "key",
+      "1b5b43"
+    ],
+    [
+      695223,
+      "key",
+      "1b5b43"
+    ],
+    [
+      702743,
+      "key",
+      "1b5b43"
+    ],
+    [
+      710226,
+      "key",
+      "1b5b43"
+    ],
+    [
+      716369,
+      "key",
+      "1b5b43"
+    ],
+    [
+      725111,
+      "key",
+      "1b5b43"
+    ],
+    [
+      725111,
+      "key",
+      "1b5b43"
+    ],
+    [
+      740032,
+      "key",
+      "1b5b43"
+    ],
+    [
+      747509,
+      "key",
+      "1b5b43"
+    ],
+    [
+      754987,
+      "key",
+      "1b5b43"
+    ],
+    [
+      759082,
+      "key",
+      "1b5b43"
+    ],
+    [
+      769898,
+      "key",
+      "1b5b43"
+    ],
+    [
+      777303,
+      "key",
+      "1b5b43"
+    ],
+    [
+      784656,
+      "key",
+      "1b5b43"
+    ],
+    [
+      792046,
+      "key",
+      "1b5b43"
+    ],
+    [
+      799416,
+      "key",
+      "1b5b43"
+    ],
+    [
+      806764,
+      "key",
+      "1b5b43"
+    ],
+    [
+      814111,
+      "key",
+      "1b5b43"
+    ],
+    [
+      821361,
+      "key",
+      "1b5b43"
+    ],
+    [
+      828820,
+      "key",
+      "1b5b43"
+    ],
+    [
+      829602,
+      "key",
+      "1b5b43"
+    ],
+    [
+      830399,
+      "key",
+      "1b5b43"
+    ],
+    [
+      831181,
+      "key",
+      "1b5b43"
+    ],
+    [
+      832245,
+      "key",
+      "1b5b41"
+    ],
+    [
+      836913,
+      "key",
+      "1b"
+    ],
+    [
+      845031,
+      "key",
+      "1b5b42"
+    ],
+    [
+      852999,
+      "key",
+      "1b5b43"
+    ],
+    [
+      853765,
+      "key",
+      "1b5b43"
+    ],
+    [
+      854516,
+      "key",
+      "1b5b43"
+    ],
+    [
+      855282,
+      "key",
+      "1b5b43"
+    ],
+    [
+      856063,
+      "key",
+      "1b5b43"
+    ],
+    [
+      856829,
+      "key",
+      "1b5b43"
+    ],
+    [
+      857580,
+      "key",
+      "1b5b43"
+    ],
+    [
+      858346,
+      "key",
+      "1b5b43"
+    ],
+    [
+      859127,
+      "key",
+      "1b5b43"
+    ],
+    [
+      859893,
+      "key",
+      "1b5b43"
+    ],
+    [
+      860644,
+      "key",
+      "1b5b43"
+    ],
+    [
+      861410,
+      "key",
+      "1b5b43"
+    ],
+    [
+      862191,
+      "key",
+      "1b5b42"
+    ],
+    [
+      869940,
+      "key",
+      "1b5b42"
+    ],
+    [
+      877817,
+      "key",
+      "1b5b42"
+    ],
+    [
+      885696,
+      "key",
+      "1b5b42"
+    ],
+    [
+      893657,
+      "key",
+      "1b5b42"
+    ],
+    [
+      901625,
+      "key",
+      "1b5b42"
+    ],
+    [
+      909837,
+      "key",
+      "1b5b42"
+    ],
+    [
+      918289,
+      "key",
+      "1b5b42"
+    ],
+    [
+      926454,
+      "key",
+      "1b5b42"
+    ],
+    [
+      934299,
+      "key",
+      "1b5b42"
+    ],
+    [
+      942204,
+      "key",
+      "1b5b42"
+    ],
+    [
+      950206,
+      "key",
+      "1b5b42"
+    ],
+    [
+      958296,
+      "key",
+      "1b5b42"
+    ],
+    [
+      966372,
+      "key",
+      "1b5b44"
+    ],
+    [
+      967137,
+      "key",
+      "1b5b44"
+    ],
+    [
+      967917,
+      "key",
+      "1b5b44"
+    ],
+    [
+      968682,
+      "key",
+      "1b5b44"
+    ],
+    [
+      969432,
+      "key",
+      "1b5b44"
+    ],
+    [
+      970197,
+      "key",
+      "1b5b44"
+    ],
+    [
+      970977,
+      "key",
+      "1b5b44"
+    ],
+    [
+      971742,
+      "key",
+      "1b5b44"
+    ],
+    [
+      972492,
+      "key",
+      "1b5b44"
+    ],
+    [
+      973257,
+      "key",
+      "1b5b44"
+    ],
+    [
+      974037,
+      "key",
+      "1b5b44"
+    ],
+    [
+      975102,
+      "key",
+      "1b5b41"
+    ],
+    [
+      980710,
+      "key",
+      "1b"
+    ],
+    [
+      989463,
+      "key",
+      "1b5b42"
+    ],
+    [
+      997820,
+      "key",
+      "1b5b43"
+    ],
+    [
+      998570,
+      "key",
+      "1b5b43"
+    ],
+    [
+      999335,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1000115,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1000880,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1001630,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1002395,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1003175,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1003940,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1004690,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1005455,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1006235,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1014350,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1022428,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1030500,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1038607,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1046738,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1055095,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1063655,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1071818,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1079680,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1080710,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1081764,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1082852,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1084114,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1084896,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1085693,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1086475,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1087242,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1088024,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1088821,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1089603,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1090370,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1091152,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1091949,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1093031,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1097695,
+      "key",
+      "1b"
+    ],
+    [
+      1106234,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1107303,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1108085,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1108882,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1109664,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1110431,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1118125,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1125835,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1133591,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1141362,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1149100,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1156720,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1164316,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1171897,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1179523,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1187166,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1194670,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1202109,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1209513,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1216936,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1224345,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1231908,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1239544,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1247211,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1254815,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1262392,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1270119,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1276534,
+      "key",
+      "1b"
+    ],
+    [
+      1284623,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1292258,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1299409,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1306647,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1313904,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1321313,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1328715,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1336074,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1343436,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1350728,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1357814,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1364860,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1371911,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1378998,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1386076,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1393197,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1400347,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1407500,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1414627,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1421696,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1428812,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1436139,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1443508,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1450829,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1458178,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1465529,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1472923,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1473691,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1474474,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1475272,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1476356,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1482177,
+      "key",
+      "1b"
+    ],
+    [
+      1490234,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1491304,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1492087,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1492885,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1493668,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1494436,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1495219,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1496017,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1496800,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1497568,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1498351,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1499149,
+      "key",
+      "1b5b44"
+    ],
+    [
+      1499932,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1501179,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1502149,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1503150,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1504113,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1511809,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1519889,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1527798,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1535441,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1543096,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1550730,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1558347,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1565966,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1573593,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1581253,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1582063,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1582858,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1583638,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1584433,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1585243,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1586038,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1586818,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1587613,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1588423,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1589218,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1590298,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1596009,
+      "key",
+      "1b"
+    ],
+    [
+      1604316,
+      "key",
+      "1b5b42"
+    ],
+    [
+      1612260,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1613041,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1613807,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1614588,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1615384,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1616165,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1623595,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1631004,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1638455,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1645905,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1653219,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1660340,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1667516,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1674832,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1682151,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1689411,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1689411,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1704021,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1704021,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1718673,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1726000,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1733310,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1740618,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1748140,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1755792,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1763446,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1771111,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1778633,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1786063,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1793509,
+      "key",
+      "1b5b43"
+    ],
+    [
+      1801273,
+      "key",
+      "1b5b41"
+    ],
+    [
+      1807709,
+      "key",
+      "32"
+    ],
+    [
+      1808407,
+      "key",
+      "31"
+    ],
+    [
+      1813140,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-auto",
+      "screen": "auto",
+      "text": null,
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "автоматический масштаб",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 85254,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-1x",
+      "screen": "1x",
+      "text": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-1x.txt",
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "город с подхода к Вратам, масштаб 1×",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 115352,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-2x",
+      "screen": "2x",
+      "text": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-2x.txt",
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "город с подхода к Вратам, масштаб 2×",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 129685,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-market",
+      "screen": "market",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-market.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 456129,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-market-selected",
+      "screen": "market-selected",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "смена секции и позиции",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 458091,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-magistrate",
+      "screen": "magistrate",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-magistrate.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 664620,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-church",
+      "screen": "church",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-church.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 836913,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-tavern",
+      "screen": "tavern",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-tavern.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 980710,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-guild",
+      "screen": "guild",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-guild.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 1097695,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-smithy",
+      "screen": "smithy",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-smithy.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 1276534,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-tannery",
+      "screen": "tannery",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-tannery.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 1482177,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-alchemist",
+      "screen": "alchemist",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-alchemist.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 1596009,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-gate",
+      "screen": "gate",
+      "text": null,
+      "png": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-gate.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "вход через дверь, 50G",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 1807709,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-gate-training",
+      "screen": "gate-training",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "обучение при пустом списке этажей",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 1808407,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "current-dark-fantasy-unicode-42-rgb-town-gate-continue",
+      "screen": "gate-continue",
+      "text": "screenshots/town/current-dark-fantasy-unicode-42-rgb-town-gate-continue.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "продолжение спуска из Врат",
+      "session": "current-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 1813140,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/current-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 17984,
+  "sgr_256": 38600,
+  "sgr_16": 313,
+  "replacement_characters": 0
+}

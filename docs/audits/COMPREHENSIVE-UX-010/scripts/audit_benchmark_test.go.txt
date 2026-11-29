@@ -1,0 +1,47 @@
+package main
+
+import (
+ "fmt"
+ "testing"
+ "github.com/charmbracelet/lipgloss"
+ "github.com/muesli/termenv"
+ tea "github.com/charmbracelet/bubbletea"
+)
+func BenchmarkAudit(b *testing.B) {
+ renderer:=lipgloss.DefaultRenderer()
+ previous:=renderer.ColorProfile()
+ renderer.SetColorProfile(termenv.TrueColor)
+ b.Cleanup(func(){renderer.SetColorProfile(previous)})
+ for _,size:=range [][2]int{{120,40},{320,75}} {
+  for _,name:=range []string{"menu","dungeon","combat","town","town2","creator","character","armory","library","codex","tactics","stats","defeat"}{
+   if name=="town2" && !supportsMapScale { continue }
+   b.Run(fmt.Sprintf("%s/%dx%d",name,size[0],size[1]),func(b *testing.B){
+    scene:="dungeon"
+    if name=="combat" {scene="combat"}
+    if name=="town" || name=="town2" {scene="town"}
+    m:=benchmarkViewModel(b,scene,size[0],size[1])
+    m.Theme=ThemeDarkFantasy
+    m.ManualMode=true
+    switch name {
+    case "menu":m.State=StateMenu
+    case "creator":m.openCreator()
+    case "character":m.openCharacterSheet()
+    case "armory":m.State=StateArmory
+    case "library":m.State=StateLibrary
+    case "codex":m.State=StateInfoBook
+    case "tactics":m.State=StateTactics
+    case "stats":m.State=StateStatsManual
+    case "defeat":m.State=StateDefeat
+    }
+    if name=="town" || name=="town2" {
+      for i:=0;i<1;i++ {next,_:=m.Update(tea.KeyMsg{Type:tea.KeyRunes,Runes:[]rune{'z'}});m=next.(Model)}
+      if name=="town2" {next,_:=m.Update(tea.KeyMsg{Type:tea.KeyRunes,Runes:[]rune{'z'}});m=next.(Model)}
+    }
+    frame:=m.View()
+    b.ReportAllocs();b.ResetTimer()
+    for i:=0;i<b.N;i++ {frame=m.View()}
+    b.StopTimer();b.ReportMetric(float64(len(frame)),"frame-B")
+   })
+  }
+ }
+}

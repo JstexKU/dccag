@@ -1,0 +1,1504 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols ascii",
+  "events": [
+    [
+      7547,
+      "key",
+      "0d"
+    ],
+    [
+      17325,
+      "resize",
+      [
+        39,
+        23
+      ]
+    ],
+    [
+      17599,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      20303,
+      "key",
+      "69"
+    ],
+    [
+      23211,
+      "key",
+      "37"
+    ],
+    [
+      25132,
+      "key",
+      "1b"
+    ],
+    [
+      27835,
+      "resize",
+      [
+        50,
+        24
+      ]
+    ],
+    [
+      30754,
+      "key",
+      "69"
+    ],
+    [
+      33677,
+      "key",
+      "37"
+    ],
+    [
+      33677,
+      "key",
+      "1b"
+    ],
+    [
+      36595,
+      "resize",
+      [
+        60,
+        30
+      ]
+    ],
+    [
+      40564,
+      "key",
+      "69"
+    ],
+    [
+      44577,
+      "key",
+      "37"
+    ],
+    [
+      44577,
+      "key",
+      "1b"
+    ],
+    [
+      48545,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      52766,
+      "key",
+      "69"
+    ],
+    [
+      56454,
+      "key",
+      "37"
+    ],
+    [
+      56454,
+      "key",
+      "1b"
+    ],
+    [
+      60671,
+      "resize",
+      [
+        100,
+        35
+      ]
+    ],
+    [
+      67363,
+      "key",
+      "69"
+    ],
+    [
+      73680,
+      "key",
+      "37"
+    ],
+    [
+      73680,
+      "key",
+      "1b"
+    ],
+    [
+      80371,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      90150,
+      "key",
+      "69"
+    ],
+    [
+      98168,
+      "key",
+      "37"
+    ],
+    [
+      98168,
+      "key",
+      "1b"
+    ],
+    [
+      107946,
+      "resize",
+      [
+        160,
+        50
+      ]
+    ],
+    [
+      122645,
+      "key",
+      "69"
+    ],
+    [
+      134644,
+      "key",
+      "37"
+    ],
+    [
+      134644,
+      "key",
+      "1b"
+    ],
+    [
+      149342,
+      "resize",
+      [
+        200,
+        50
+      ]
+    ],
+    [
+      166516,
+      "key",
+      "69"
+    ],
+    [
+      180515,
+      "key",
+      "37"
+    ],
+    [
+      180515,
+      "key",
+      "1b"
+    ],
+    [
+      197688,
+      "resize",
+      [
+        240,
+        65
+      ]
+    ],
+    [
+      222029,
+      "key",
+      "69"
+    ],
+    [
+      242817,
+      "key",
+      "37"
+    ],
+    [
+      242817,
+      "key",
+      "1b"
+    ],
+    [
+      267157,
+      "resize",
+      [
+        320,
+        75
+      ]
+    ],
+    [
+      300483,
+      "key",
+      "69"
+    ],
+    [
+      330491,
+      "key",
+      "37"
+    ],
+    [
+      330491,
+      "key",
+      "1b"
+    ],
+    [
+      363816,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      375558,
+      "key",
+      "69"
+    ],
+    [
+      386374,
+      "key",
+      "37"
+    ],
+    [
+      386374,
+      "key",
+      "1b"
+    ],
+    [
+      398115,
+      "resize",
+      [
+        120,
+        24
+      ]
+    ],
+    [
+      403098,
+      "key",
+      "69"
+    ],
+    [
+      407923,
+      "key",
+      "37"
+    ],
+    [
+      407923,
+      "key",
+      "1b"
+    ],
+    [
+      412902,
+      "resize",
+      [
+        79,
+        24
+      ]
+    ],
+    [
+      416584,
+      "key",
+      "69"
+    ],
+    [
+      420248,
+      "key",
+      "37"
+    ],
+    [
+      420248,
+      "key",
+      "1b"
+    ],
+    [
+      423929,
+      "resize",
+      [
+        81,
+        24
+      ]
+    ],
+    [
+      428166,
+      "key",
+      "69"
+    ],
+    [
+      431878,
+      "key",
+      "37"
+    ],
+    [
+      431878,
+      "key",
+      "1b"
+    ],
+    [
+      436114,
+      "resize",
+      [
+        55,
+        40
+      ]
+    ],
+    [
+      442587,
+      "key",
+      "69"
+    ],
+    [
+      447783,
+      "key",
+      "37"
+    ],
+    [
+      447783,
+      "key",
+      "1b"
+    ],
+    [
+      454255,
+      "resize",
+      [
+        56,
+        40
+      ]
+    ],
+    [
+      460787,
+      "key",
+      "69"
+    ],
+    [
+      466023,
+      "key",
+      "37"
+    ],
+    [
+      466023,
+      "key",
+      "1b"
+    ],
+    [
+      472554,
+      "resize",
+      [
+        119,
+        27
+      ]
+    ],
+    [
+      478162,
+      "key",
+      "69"
+    ],
+    [
+      483538,
+      "key",
+      "37"
+    ],
+    [
+      483538,
+      "key",
+      "1b"
+    ],
+    [
+      489142,
+      "resize",
+      [
+        120,
+        27
+      ]
+    ],
+    [
+      494769,
+      "key",
+      "69"
+    ],
+    [
+      500172,
+      "key",
+      "37"
+    ],
+    [
+      500172,
+      "key",
+      "1b"
+    ],
+    [
+      505798,
+      "resize",
+      [
+        120,
+        28
+      ]
+    ],
+    [
+      513048,
+      "key",
+      "69"
+    ],
+    [
+      518667,
+      "key",
+      "37"
+    ],
+    [
+      518667,
+      "key",
+      "1b"
+    ],
+    [
+      525916,
+      "resize",
+      [
+        139,
+        110
+      ]
+    ],
+    [
+      549320,
+      "key",
+      "69"
+    ],
+    [
+      572229,
+      "key",
+      "37"
+    ],
+    [
+      572229,
+      "key",
+      "1b"
+    ],
+    [
+      595632,
+      "resize",
+      [
+        140,
+        110
+      ]
+    ],
+    [
+      623603,
+      "key",
+      "69"
+    ],
+    [
+      646622,
+      "key",
+      "37"
+    ],
+    [
+      646622,
+      "key",
+      "1b"
+    ],
+    [
+      674592,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-39x23",
+      "screen": "dungeon-39x23",
+      "text": null,
+      "png": null,
+      "width": 39,
+      "height": 23,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 17599,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-40x24",
+      "screen": "dungeon-40x24",
+      "text": null,
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 20303,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-40x24",
+      "screen": "codex-40x24",
+      "text": null,
+      "png": null,
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 25132,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-50x24",
+      "screen": "dungeon-50x24",
+      "text": null,
+      "png": null,
+      "width": 50,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 30754,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-50x24",
+      "screen": "codex-50x24",
+      "text": null,
+      "png": null,
+      "width": 50,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 33677,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-60x30",
+      "screen": "dungeon-60x30",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 30,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 40564,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-60x30",
+      "screen": "codex-60x30",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 30,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 44577,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-80x24",
+      "screen": "dungeon-80x24",
+      "text": null,
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 52766,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-80x24",
+      "screen": "codex-80x24",
+      "text": null,
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 56454,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-100x35",
+      "screen": "dungeon-100x35",
+      "text": null,
+      "png": null,
+      "width": 100,
+      "height": 35,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 67363,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-100x35",
+      "screen": "codex-100x35",
+      "text": null,
+      "png": null,
+      "width": 100,
+      "height": 35,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 73680,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-120x40",
+      "screen": "dungeon-120x40",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 90150,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-120x40",
+      "screen": "codex-120x40",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 98168,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-160x50",
+      "screen": "dungeon-160x50",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 122645,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-160x50",
+      "screen": "codex-160x50",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 134644,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-200x50",
+      "screen": "dungeon-200x50",
+      "text": null,
+      "png": null,
+      "width": 200,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 166516,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-200x50",
+      "screen": "codex-200x50",
+      "text": null,
+      "png": null,
+      "width": 200,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 180515,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-240x65",
+      "screen": "dungeon-240x65",
+      "text": null,
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 222029,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-240x65",
+      "screen": "codex-240x65",
+      "text": null,
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 242817,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-320x75",
+      "screen": "dungeon-320x75",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 300483,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-320x75",
+      "screen": "codex-320x75",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 330491,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-60x80",
+      "screen": "dungeon-60x80",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 375558,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-60x80",
+      "screen": "codex-60x80",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 386374,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-120x24",
+      "screen": "dungeon-120x24",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 403098,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-120x24",
+      "screen": "codex-120x24",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 407923,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-79x24",
+      "screen": "dungeon-79x24",
+      "text": null,
+      "png": null,
+      "width": 79,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 416584,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-79x24",
+      "screen": "codex-79x24",
+      "text": null,
+      "png": null,
+      "width": 79,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 420248,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-81x24",
+      "screen": "dungeon-81x24",
+      "text": null,
+      "png": null,
+      "width": 81,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 428166,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-81x24",
+      "screen": "codex-81x24",
+      "text": null,
+      "png": null,
+      "width": 81,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 431878,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-55x40",
+      "screen": "dungeon-55x40",
+      "text": null,
+      "png": null,
+      "width": 55,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 442587,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-55x40",
+      "screen": "codex-55x40",
+      "text": null,
+      "png": null,
+      "width": 55,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 447783,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-56x40",
+      "screen": "dungeon-56x40",
+      "text": null,
+      "png": null,
+      "width": 56,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 460787,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-56x40",
+      "screen": "codex-56x40",
+      "text": null,
+      "png": null,
+      "width": 56,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 466023,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-119x27",
+      "screen": "dungeon-119x27",
+      "text": null,
+      "png": null,
+      "width": 119,
+      "height": 27,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 478162,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-119x27",
+      "screen": "codex-119x27",
+      "text": null,
+      "png": null,
+      "width": 119,
+      "height": 27,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 483538,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-120x27",
+      "screen": "dungeon-120x27",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 27,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 494769,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-120x27",
+      "screen": "codex-120x27",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 27,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 500172,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-120x28",
+      "screen": "dungeon-120x28",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 28,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 513048,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-120x28",
+      "screen": "codex-120x28",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 28,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 518667,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-139x110",
+      "screen": "dungeon-139x110",
+      "text": null,
+      "png": null,
+      "width": 139,
+      "height": 110,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 549320,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-139x110",
+      "screen": "codex-139x110",
+      "text": null,
+      "png": null,
+      "width": 139,
+      "height": 110,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 572229,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-dungeon-140x110",
+      "screen": "dungeon-140x110",
+      "text": null,
+      "png": null,
+      "width": 140,
+      "height": 110,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "resize без перезапуска",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 623603,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-sizes-codex-140x110",
+      "screen": "codex-140x110",
+      "text": null,
+      "png": null,
+      "width": 140,
+      "height": 110,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбрана вкладка 7",
+      "session": "dark-fantasy-ascii-sizes",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 646622,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-sizes.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 11143,
+  "sgr_256": 738,
+  "sgr_16": 1962,
+  "replacement_characters": 0
+}

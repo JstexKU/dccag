@@ -1,0 +1,12 @@
+--- verify ---
+all modules verified
+--- checks ---
+vet=0
+test=0
+race=0
+--- vet ---
+--- test ---
+ok  	dungeon-auto	109.271s
+--- race ---
+ok  	dungeon-auto	740.658s
+git diff --exit-code HEAD: проверенное рабочее дерево чистое.
