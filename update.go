@@ -62,6 +62,9 @@ func menuTickCmd(gen int) tea.Cmd {
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	next, cmd := m.updateTerminal(msg)
+	if next.State != StatePlaying {
+		next.LogOverview = false
+	}
 	if next.State != StatePlaying || next.Combat != m.Combat {
 		next.CombatOverview = false
 	}
@@ -115,6 +118,10 @@ func (m Model) updateTerminal(msg tea.Msg) (Model, tea.Cmd) {
 
 		// Для всех игровых экранов нормализуем раскладку клавиш (ЙЦУКЕН -> QWERTY)
 		key = normalizeKey(key)
+
+		if m.State == StatePlaying && m.handleLogKey(key) {
+			return m, nil
+		}
 
 		if m.State == StatePlaying && m.Combat != nil && key == "o" {
 			m.CombatOverview = !m.CombatOverview
@@ -319,29 +326,25 @@ func (m Model) updateTerminal(msg tea.Msg) (Model, tea.Cmd) {
 			}
 		case "up", "k":
 			if m.State == StatePlaying {
-				if m.LogScroll < len(m.Logs)-3 {
-					m.LogScroll++
-				}
+				m.scrollLogEvents(1)
 			} else if m.hasSecondaryViewport() {
 				m.scrollSecondary(-1)
 			}
 		case "down", "j":
 			if m.State == StatePlaying {
-				if m.LogScroll > 0 {
-					m.LogScroll--
-				}
+				m.scrollLogEvents(-1)
 			} else if m.hasSecondaryViewport() {
 				m.scrollSecondary(1)
 			}
 		case "pgup":
 			if m.State == StatePlaying {
-				m.LogScroll = max(0, min(len(m.Logs)-3, m.LogScroll+5))
+				m.scrollLogEvents(5)
 			} else if m.hasSecondaryViewport() {
 				m.scrollSecondary(-6)
 			}
 		case "pgdown":
 			if m.State == StatePlaying {
-				m.LogScroll = max(0, m.LogScroll-5)
+				m.scrollLogEvents(-5)
 			} else if m.hasSecondaryViewport() {
 				m.scrollSecondary(6)
 			}

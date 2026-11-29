@@ -34,6 +34,14 @@ var dictEN = map[string]string{
 	"ui.scouting":        "AREA RECON",
 	"ui.treasury":        "Treasury",
 	"ui.turn_in":         "TURN IN",
+	"journal.cat.combat": "Fight",
+	"journal.cat.town": "Town",
+	"journal.cat.quest": "Quest",
+	"journal.cat.recovery": "Recovery",
+	"journal.cat.danger": "Danger",
+	"journal.cat.expedition": "Expedition",
+	"journal.empty": "No events yet",
+	"journal.controls": "[↑/↓] [PgUp/PgDn] [Home/End] [G/Esc][Q]",
 	"ui.chronicles":      "EXPEDITION CHRONICLES",
 
 	// Menu & Defeat

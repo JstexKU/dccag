@@ -34,6 +34,14 @@ var dictBE = map[string]string{
 	"ui.scouting":        "РАЗВЕДКА ТЭРЫТОРЫІ",
 	"ui.treasury":        "Скарбніца",
 	"ui.turn_in":         "ЗДАЦЬ",
+	"journal.cat.combat": "Бой",
+	"journal.cat.town": "Горад",
+	"journal.cat.quest": "Заданне",
+	"journal.cat.recovery": "Лячэнне",
+	"journal.cat.danger": "Небяспека",
+	"journal.cat.expedition": "Паход",
+	"journal.empty": "Падзей пакуль няма",
+	"journal.controls": "[↑/↓] [PgUp/PgDn] [Home/End] [G/Esc][Q]",
 	"ui.chronicles":      "ХРОНІКІ ЭКСПЕДЫЦЫІ",
 
 	// Меню і параза

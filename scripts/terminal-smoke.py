@@ -144,6 +144,25 @@ def run(theme, symbols):
         if "защитную" not in plain(guard):
             raise RuntimeError(f"{label}: guard action missing from the overview")
         screen("combat-auto", "Автобой", b"m")
+        screen("journal-open", "[G/Esc]", b"g")
+        history = screen("journal-history", "[End]", b"\x1b[H")
+        counts = re.findall(r"\+(\d+) \[End\]", plain(history))
+        if not counts:
+            raise RuntimeError(f"{label}: reading position has no newer-event count")
+        count = max(map(int, counts))
+        collected.clear()
+        deadline = time.monotonic() + 3
+        while time.monotonic() < deadline:
+            read_one(0.1)
+            newer = re.findall(r"\+(\d+) \[End\]", plain(collected))
+            if any(int(value) > count for value in newer):
+                break
+        else:
+            raise RuntimeError(f"{label}: new combat events did not update the history count")
+        latest = screen("journal-latest", "[G/Esc]", b"\x1b[F")
+        headings = [line for line in plain(latest).splitlines() if "[G/Esc]" in line and "ХРОНИКИ" in line]
+        if not headings or "[End]" in headings[-1]:
+            raise RuntimeError(f"{label}: End did not resume the latest journal")
         os.write(fd, b"q")
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline:

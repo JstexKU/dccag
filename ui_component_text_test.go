@@ -107,7 +107,7 @@ func TestVIS003LibraryNarrowRetainsActiveTabColor(t *testing.T) {
 
 func TestLogPrefixFitsAndRetainsTone(t *testing.T) {
 	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
-	m.Logs = []logEntry{{Tone: logDanger, Raw: "abcdefghijklmnopqrstu"}}
+	m.Logs = []logEntry{{Tone: logDanger, Language: LangRU, Raw: "abcdefghijklmnopqrstu"}}
 	r := lipgloss.DefaultRenderer()
 	old := r.ColorProfile()
 	t.Cleanup(func() { r.SetColorProfile(old) })
@@ -116,7 +116,7 @@ func TestLogPrefixFitsAndRetainsTone(t *testing.T) {
 		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
 			m.Theme = theme
 			frame := m.renderLogBox(18, 5)
-			want := "> " + m.themeStyles().Danger.Render("abcdefghijklmno…")
+			want := "> " + m.themeStyles().Danger.Render("[Опасность] abc…")
 			if !strings.Contains(frame, want) {
 				t.Errorf("%v/%s: log text or tone lost: %q", profile, theme, frame)
 			}
