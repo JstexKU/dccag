@@ -101,3 +101,38 @@ func TestSmallViewportResizeKeepsCombatAndCreator(t *testing.T) {
 		t.Fatal("pasted quit key must not exit or modify hidden draft")
 	}
 }
+
+func TestSmallViewportSavedHeroAndDraftReturn(t *testing.T) {
+	for _, lang := range SupportedLanguages {
+		m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+		m.Lang = lang
+		m.Blueprint = &HeroBlueprint{Name: "Edan", Gender: GenderMale, Race: RaceElf, Class: ClassMage, Calling: CallingMentor}
+		m.TermWidth, m.TermHeight = 40, 24
+		for _, creator := range []bool{false, true} {
+			if creator {
+				m.openCreator()
+				m.Creator.Draft = *m.Blueprint
+			}
+			if !strings.Contains(stripANSI(m.View()), "Edan") {
+				t.Fatalf("%s creator=%v: saved hero missing at supported minimum", lang, creator)
+			}
+			draft := m.Creator
+			state := m.State
+			bp := *m.Blueprint
+			next, cmd := m.Update(tea.WindowSizeMsg{Width: 38, Height: 20})
+			small := next.(Model)
+			visible := stripANSI(small.View())
+			if cmd != nil || !strings.Contains(visible, T(lang, "viewport.small.title")) ||
+				!strings.Contains(visible, "40x24") || !strings.Contains(visible, "Q") ||
+				strings.Contains(visible, "Edan") {
+				t.Fatalf("%s creator=%v: expected small-window warning: %q", lang, creator, visible)
+			}
+			next, cmd = small.Update(tea.WindowSizeMsg{Width: 40, Height: 24})
+			m = next.(Model)
+			if cmd != nil || m.State != state || m.Creator != draft || *m.Blueprint != bp ||
+				!strings.Contains(stripANSI(m.View()), "Edan") {
+				t.Fatalf("%s creator=%v: saved hero or draft not restored", lang, creator)
+			}
+		}
+	}
+}
