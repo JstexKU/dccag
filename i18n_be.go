@@ -1124,6 +1124,17 @@ var dictBE = map[string]string{
 	"ctl.bar.combat":  "⚔ Ход: %s | [A] Удар | [Space] Навык | [D] Ахова | [P] Зелле | [F] Уцёкі | [←/→] Мэта | [H] Героі | [M] Аўта",
 	"ctl.bar.potion":  "🧪 %s: %s | [←/→] Каму: %s | [Esc] Адмена",
 	"ctl.bar.wait":    "⏳ Ходзяць ворагі… | [F] Уцёкі | [←/→] Мэта | [M] Аўта | [Q] Выхад",
+	"ctl.fixed.combat.1": "[A] Удар [Space] Навык [D] Ахова",
+	"ctl.fixed.combat.2": "[P] Зелле [F] Уцёкі [←/→] [H][M][Q]",
+	"ctl.fixed.wait.1": "Ходзяць ворагі… [F] Уцёкі",
+	"ctl.fixed.wait.2": "[←/→] Мэта [M] Аўта [Q] Выхад",
+	"ctl.fixed.explore.1": "[←↑↓→] Рух [C] Прывал [X] Выхад",
+	"ctl.fixed.explore.2": "[M][T][P][E][I][S][L] [Q] Выхад",
+	"ctl.fixed.town.1": "[←↑↓→] Рух / уваход у дзверы",
+	"ctl.fixed.town.2": "[M][T][P][E][I][S] [Q] Выхад",
+	"ctl.fixed.auto.1": "[Space] Паўза [F] Уцёкі [M] Ручны",
+	"ctl.fixed.auto.2": "[T][P][E][I][B][S][+/-][L] [Q] Выхад",
+	"ctl.fixed.shop": "[Esc] Назад | [Q] Выхад",
 
 	// --- Стварэнне атрада ---
 	"creator.title":           "═══ СТВАРЭННЕ АТРАДА",

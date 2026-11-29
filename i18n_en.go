@@ -1139,6 +1139,17 @@ var dictEN = map[string]string{
 	"ctl.bar.combat":  "⚔ Turn: %s | [A] Strike | [Space] Skill | [D] Guard | [P] Potion | [F] Flee | [←/→] Target | [H] Heroes | [M] Auto",
 	"ctl.bar.potion":  "🧪 %s: %s | [←/→] Give to: %s | [Esc] Cancel",
 	"ctl.bar.wait":    "⏳ Enemies are acting… | [F] Flee | [←/→] Target | [M] Auto | [Q] Quit",
+	"ctl.fixed.combat.1": "[A] Strike [Space] Skill [D] Guard",
+	"ctl.fixed.combat.2": "[P] Potion [F] Flee [←/→] [H][M][Q]",
+	"ctl.fixed.wait.1": "Enemies acting… [F] Flee",
+	"ctl.fixed.wait.2": "[←/→] Target [M] Auto [Q] Quit",
+	"ctl.fixed.explore.1": "[←↑↓→] Move [C] Camp [X] Exit",
+	"ctl.fixed.explore.2": "[M][T][P][E][I][S][L] [Q] Quit",
+	"ctl.fixed.town.1": "[←↑↓→] Walk / enter door",
+	"ctl.fixed.town.2": "[M][T][P][E][I][S] [Q] Quit",
+	"ctl.fixed.auto.1": "[Space] Pause [F] Flee [M] Manual",
+	"ctl.fixed.auto.2": "[T][P][E][I][B][S][+/-][L] [Q] Quit",
+	"ctl.fixed.shop": "[Esc] Back | [Q] Quit",
 
 	// --- Leader hero (v3.0) ---
 	"creator.title":           "═══ CREATE YOUR PARTY",
