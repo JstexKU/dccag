@@ -29,7 +29,9 @@ func TestTownArchitecturalFacades(t *testing.T) {
 				if symbols==SymbolASCII {
 					for _,ch:=range projected { if ch>127 { t.Fatalf("unmapped architectural glyph %q",ch) } }
 				}
-				if y==townSignRow1 || y==townSignRow2 || y==townPlaqRow {
+				signRow:=y==townSignRow1 || y==townSignRow2 || y==townPlaqRow
+				if spec.Phase==TownPhaseDepart {signRow=y<=2}
+				if signRow {
 					for x:=townSignFrom;x<townSignFrom+townSignLen;x++ {
 						if []rune(row)[x]!=' ' { t.Fatal("facade overlaps reserved sign") }
 					}
@@ -48,8 +50,8 @@ func TestTownArchitecturalFacades(t *testing.T) {
 		}
 	}
 	gate:=townFacadeRows[TownPhaseDepart]
-	if !strings.Contains(gate[2],"╔═════╗") || !strings.Contains(gate[3],"║▒▒▒▒▒║") || !strings.Contains(gate[6],"║▒▒▒▒▒║") {
-		t.Fatal("gate must have a stone arch and dark opening")
+	if !strings.Contains(gate[3],"╔═══════╗") || !strings.Contains(gate[4],"┬┬┬┬┬") || !strings.Contains(gate[5],"│││││") || !strings.Contains(gate[6],"║▒     ▒║") || !strings.Contains(gate[7],"║░     ░║") {
+		t.Fatal("gate must have a stone arch, raised iron grille and continuous open passage")
 	}
 }
 
@@ -131,5 +133,47 @@ func TestTownScalePairUsesSingleVerticalAndConnectedCorners(t *testing.T) {
 		g:=townGlyph{r:tc.r,fg:250}
 		a,z:=townScaleGlyphPair(town,c,p,g)
 		if string([]rune{a.r,z.r})!=tc.want || a.fg!=g.fg || z.fg!=g.fg {t.Fatalf("%q: got %q/%q",tc.r,a.r,z.r)}
+	}
+}
+
+
+func TestTownGateRenderSlotsDoNotCoverPassage(t *testing.T) {
+	m:=townRenderModel(t)
+	town:=m.Town
+	b:=town.Buildings[town.Gate]
+	m.TownPos,m.TownPhase=b.Front,b.Phase
+	for y:=0;y<b.H;y++ {
+		for x:=0;x<b.W;x++ {
+			p:=Point{b.X+x,b.Y+y}
+			original:=town.Cells[p.Y][p.X]
+			rendered:=townRenderCell(town,p)
+			want:=uint8(0)
+			if x>=townSignFrom && x<townSignFrom+townSignLen {
+				switch y {case 0:want=3;case 1:want=1;case 2:want=2}
+			}
+			if rendered.Slot!=want || (want!=0 && int(rendered.SlotX)!=x-townSignFrom) {t.Fatalf("gate slot at %v: %+v",p,rendered)}
+			rendered.Slot,rendered.SlotX=original.Slot,original.SlotX
+			if rendered!=original || town.Cells[p.Y][p.X]!=original {t.Fatal("gate projection changed logical cell")}
+			if y>=3 && x>=townSignFrom && x<townSignFrom+townSignLen {
+				g:=m.townGlyphAt(town,nil,-1,p)
+				if g.bg!=0 || g.fg==93 {t.Fatal("gate opening covered by sign or purple window")}
+			}
+		}
+	}
+	for _,symbols:=range []SymbolProfile{SymbolUnicode,SymbolASCII} {
+		m.Symbols=symbols
+		for _,lang:=range SupportedLanguages {
+			m.Lang=lang
+			for _,scale:=range []int{1,2} {
+				before:=fingerprint(*m)
+				frame:=m.renderTownMapScaled(town.W,town.H,scale)
+				lines:=strings.Split(stripANSI(frame),"\n")
+				first,second:=m.townBuildingType(b)
+				for i,name:=range []string{m.townPlaque(b),first,second} {
+					if name!="" && !strings.Contains(lines[b.Y+i],name) {t.Fatalf("gate label missing above opening: %q",name)}
+				}
+				if []rune(lines[b.Door.Y])[b.Door.X*scale]!=m.symbolRune('▥','D') || fingerprint(*m)!=before {t.Fatal("gate marker moved or render changed expedition")}
+			}
+		}
 	}
 }

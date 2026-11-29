@@ -98,7 +98,7 @@ func (m Model) townDisplaySymbol(g rune) rune {
 		return 'O'
 	case '▥':
 		return 'D'
-	case '╧', '╠', '╣', '╡', '╞', '└', '┘', '┌', '┐', '┴':
+	case '╧', '╠', '╣', '╡', '╞', '└', '┘', '┌', '┐', '┴', '┬':
 		return '+'
 	case '▓':
 		return '#'

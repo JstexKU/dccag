@@ -43,7 +43,9 @@ func TestTownProjectionPreservesNamesAndDoors(t *testing.T) {
 					for _,b:=range m.Town.Buildings {
 						a,z:=m.townBuildingType(b)
 						for i,name:=range []string{a,z} {
-							row:=rows[1+2+b.Y+townSignRow1+i]
+							signRow:=townSignRow1+i
+							if b.Phase==TownPhaseDepart {signRow=1+i}
+							row:=rows[1+2+b.Y+signRow]
 							if name!="" && !strings.Contains(row,name) {t.Fatalf("%s: scaled sign missing %q",lang,name)}
 						}
 						x,y:=10+b.Door.X*2,3+b.Door.Y
