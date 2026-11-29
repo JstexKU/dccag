@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 )
 
 func (t Tactics) display(i int, lang Language) string {
@@ -50,28 +49,53 @@ func (m *Model) handleTacticsKey(key string) (tea.Cmd, bool) {
 }
 
 func (m Model) renderTacticsScreen() string {
-	var sb strings.Builder
+	styles := m.themeStyles()
+	width, _ := m.scrollFrameSize(0)
+	selected := max(0, min(m.TacticsSel, tacticsCount-1))
+	header := []string{styles.Gold.Render(T(m.Lang, "tactics.title") + " [T]")}
+	header = append(header, wrapScrollableRows([]string{styles.Subtle.Render(T(m.Lang, "tactics.subtitle"))}, width)...)
 
-	header := m.themeStyles().Gold.Render(T(m.Lang, "tactics.title") + " [T]")
-	sb.WriteString(header + "\n")
-	sb.WriteString(m.themeStyles().Subtle.Render(T(m.Lang, "tactics.subtitle")) + "\n\n")
+	controls, ok := fitControlRows(T(m.Lang, "tactics.controls"), width)
+	if !ok {
+		controls = []string{"[↑/↓] [←/→/Enter]", "[T/Esc] [L] [Q]"}
+	}
+	footer := []string{""}
+	for _, row := range wordWrap(T(m.Lang, tacticRanges[selected].descKey), width) {
+		footer = append(footer, styles.Subtle.Render(row))
+	}
+	for _, row := range controls {
+		footer = append(footer, styles.Subtle.Render(row))
+	}
+	_, visible := m.scrollFrameSize(len(header) + len(footer))
 
-	showDesc := m.TermHeight >= 26
-	for i := 0; i < tacticsCount; i++ {
-		label := T(m.Lang, tacticRanges[i].labelKey)
-		line := padRight(label, 34) + " " + m.Tactics.displayThemed(i, m.Lang, m.themeStyles())
-		if i == m.TacticsSel {
-			sb.WriteString(m.themeStyles().Accent.Render("▶ ") + line + "\n")
-		} else {
-			sb.WriteString("  " + line + "\n")
+	valueWidth := 0
+	values := make([]string, tacticsCount)
+	for i := range values {
+		values[i] = m.Tactics.displayThemed(i, m.Lang, styles)
+		valueWidth = max(valueWidth, terminalCellWidth(values[i]))
+	}
+	labelWidth := width - valueWidth - 3
+
+	var rows []string
+	var selectedEnd int
+	for i, setting := range tacticRanges {
+		marker := "  "
+		if i == selected {
+			marker = styles.Accent.Render("▶ ")
 		}
-		if showDesc {
-			sb.WriteString("    " + m.themeStyles().Subtle.Render(T(m.Lang, tacticRanges[i].descKey)) + "\n")
+		label := T(m.Lang, setting.labelKey)
+		value := values[i]
+		for _, line := range wordWrap(label, labelWidth) {
+			rows = append(rows, marker+padRight(line, labelWidth)+" "+value)
+			marker, value = "  ", ""
+		}
+		if i == selected {
+			selectedEnd = len(rows)
 		}
 	}
 
-	sb.WriteString("\n" + m.themeStyles().Subtle.Render(T(m.Lang, "tactics.controls")))
-
-	box := m.themeStyles().StatsBox.Width(max(40, m.TermWidth-4)).Render(sb.String())
-	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
+	start := max(0, selectedEnd-visible)
+	body := normalizeLines(strings.Join(rows[start:min(len(rows), start+visible)], "\n"), width, visible)
+	content := strings.Join(header, "\n") + "\n" + body + "\n" + strings.Join(footer, "\n")
+	return styles.StatsBox.Render(normalizeLines(content, width, len(header)+visible+len(footer)))
 }
