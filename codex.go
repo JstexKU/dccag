@@ -82,8 +82,9 @@ func (m Model) renderCodexTabWorld() string {
 
 	styles := m.themeStyles()
 	biome := getBiome(m.Floor)
-	wall := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.WallColor)).Render("#")
-	floor := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(string(m.dungeonFloorSymbol(biome)))
+	palette := terrainPalette(biome)
+	wall := lipgloss.NewStyle().Foreground(lipgloss.Color(palette.wall)).Render(string(m.dungeonWallSymbol()))
+	floor := lipgloss.NewStyle().Foreground(lipgloss.Color(palette.floor)).Render(string(m.dungeonFloorSymbol(biome)))
 	sb.WriteString(styles.Quest.Render(T(m.Lang, "map.legend.title")) + "\n")
 	sb.WriteString(T(m.Lang, "map.legend.terrain", styles.Party.Render("@"), wall, floor,
 		styles.Passage.Render("<"), styles.Passage.Render(">")) + "\n")
