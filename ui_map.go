@@ -54,7 +54,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 		return ""
 	}
 	if m.InTown && m.Town != nil && m.TownWalking {
-		return m.renderTownMap(viewW, viewH)
+		return m.renderTownNavigationMap(viewW, viewH)
 	}
 	if m.InTown {
 		return m.renderTownHub(viewW, viewH)

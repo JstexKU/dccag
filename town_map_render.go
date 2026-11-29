@@ -175,7 +175,14 @@ func (m Model) townGlyphAt(t *TownMap, texts [][3][]rune, target int, p Point) t
 	c := t.Cells[p.Y][p.X]
 	g := townSceneryGlyph(t, c, p)
 	if c.Slot == 0 && int(c.Bld) >= 0 && int(c.Bld) < len(t.Buildings) {
-		g = townFacadeGlyph(t.Buildings[c.Bld], c, p)
+		b := t.Buildings[c.Bld]
+		g = townFacadeGlyph(b, c, p)
+		// Use the two existing facade margins as a non-color target
+		// bracket. Never overwrite a sign, door or traversable tile.
+		if int(c.Bld) == target && c.Block && p.Y == b.Y+townSignRow1 {
+			if p.X == b.X { g = townGlyph{r: '>', fg: 220, bold: true} }
+			if p.X == b.X+b.W-1 { g = townGlyph{r: '<', fg: 220, bold: true} }
+		}
 	}
 
 	if c.Slot != 0 && int(c.Bld) >= 0 && int(c.Bld) < len(texts) {
