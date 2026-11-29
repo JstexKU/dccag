@@ -21,13 +21,16 @@ func (m Model) renderMenuModeToggle() string {
 }
 
 func (m Model) renderMenuScreen() string {
-	termW := max(38, m.TermWidth)
-	termH := max(20, m.TermHeight)
+	termW, termH := m.TermWidth, m.TermHeight
+	styles := m.themeStyles()
+	width := termW - styles.MenuBox.GetHorizontalFrameSize()
+	height := termH - styles.MenuBox.GetVerticalFrameSize()
 
 	isFullMode := termW >= 120 && termH >= 28
 	isMediumMode := termW >= 66 && termH >= 24
 
 	var sb strings.Builder
+	var art, intro []string
 
 	switch {
 	case isFullMode:
@@ -51,31 +54,29 @@ func (m Model) renderMenuScreen() string {
 			`|___|___________|___|      |________|__|_|    |     |___|___________|___|`,
 			`  [═══════════════]           /════════\  |___|       [═══════════════]  `,
 		}
-		sb.WriteString(m.themeStyles().TownArt.Render(strings.Join(castleLines, "\n")) + "\n")
-		sb.WriteString(lipgloss.NewStyle().Align(lipgloss.Center).Render(m.themeStyles().Title.Render("       "+T(m.Lang, "menu.title")+" "+displayVersion())) + "\n\n")
+		art = castleLines
+		sb.WriteString(styles.Title.Render(T(m.Lang, "menu.title")+" "+displayVersion()) + "\n")
 
-		textBlock := T(m.Lang, "menu.welcome") + "\n" +
+		introText := T(m.Lang, "menu.welcome") + "\n" +
 			T(m.Lang, "menu.goal") + "\n\n" +
 			m.themeStyles().Quest.Render(T(m.Lang, "menu.features")) + "\n" +
 			" • " + T(m.Lang, "menu.feature.lang") + "\n" +
 			" • " + T(m.Lang, "menu.feature.classes") + "\n" +
 			" • " + T(m.Lang, "menu.feature.places", T(m.Lang, m.TownEst.TavernKey), T(m.Lang, m.TownEst.SmithyKey)) + "\n" +
-			" • " + T(m.Lang, "menu.feature.evac") + "\n\n" +
-			m.themeStyles().Danger.Render(T(m.Lang, "menu.autostart", m.MenuCountdown)+"\n\n") +
+			" • " + T(m.Lang, "menu.feature.evac")
+		intro = wrapScrollableRows(strings.Split(introText, "\n"), width)
+		textBlock := styles.Danger.Render(T(m.Lang, "menu.autostart", m.MenuCountdown)) + "\n" +
 			m.themeStyles().Heal.Render(T(m.Lang, "menu.start_now")) + "\n" +
 			m.renderMenuModeToggle() + "\n" + m.themeHint() + "  " + m.symbolHint() + "\n" +
 			m.themeStyles().Accent.Render(T(m.Lang, "menu.switch_lang")) + "   " + m.menuHeroKeys() + "\n" +
 			m.themeStyles().Subtle.Render(T(m.Lang, "menu.speed_quit"))
-		sb.WriteString(lipgloss.NewStyle().Align(lipgloss.Left).Render(textBlock))
+		sb.WriteString(textBlock)
 		if line := m.menuHeroLine(); line != "" {
 			sb.WriteString("\n" + line)
 		}
 
-		box := m.themeStyles().MenuBox.Render(sb.String())
-		return lipgloss.Place(termW, termH, lipgloss.Center, lipgloss.Center, box)
-
 	case isMediumMode:
-		// 2. Средний режим (66 - 79 колонок)
+		// 2. Средний режим
 		logoLines := []string{
 			`╔══════════════════════════════╗`,
 			`║ ░░░░▄ ▄░░░ ▄░░░  ▄░░░▄ ▄░░░  ║`,
@@ -88,7 +89,8 @@ func (m Model) renderMenuScreen() string {
 			`║ ▓▓▓▓▀ ▀▓▓▓ ▀▓▓▓ ▄▓▓ ▓▓ ▀▓▓▓▓ ║`,
 			`╚══════════════════════════════╝`,
 		}
-		sb.WriteString(m.themeStyles().TownArt.Render(strings.Join(logoLines, "\n")) + "\n\n")
+		art = logoLines
+		sb.WriteString(styles.Title.Render("DCCAG "+displayVersion()) + "\n")
 
 		timerStr := m.themeStyles().Danger.Render(T(m.Lang, "menu.timer.medium", m.MenuCountdown))
 		startBtn := m.themeStyles().Heal.Render(T(m.Lang, "menu.start.medium"))
@@ -101,18 +103,13 @@ func (m Model) renderMenuScreen() string {
 		sb.WriteString(m.themeStyles().Accent.Render(T(m.Lang, "menu.lang.medium")) + "  " + m.menuHeroKeys() + "\n")
 		sb.WriteString(m.themeStyles().Subtle.Render("[Q] " + T(m.Lang, "ui.quit")))
 
-		box := m.themeStyles().MenuBox.Render(sb.String())
-		return lipgloss.Place(termW, termH, lipgloss.Center, lipgloss.Center, box)
-
 	default:
 		// 3. Компактный режим (Ширина < 66 или Высота < 24)
-		innerW := max(34, termW-6)
-
 		headerTitle := "⚔ DCCAG " + displayVersion() + " ⚔"
 		tagline := T(m.Lang, "menu.tagline")
 
-		sb.WriteString(m.themeStyles().Title.Render(padRightTruncate(headerTitle, innerW)) + "\n")
-		sb.WriteString(m.themeStyles().Subtle.Render(padRightTruncate(tagline, innerW)) + "\n\n")
+		sb.WriteString(m.themeStyles().Title.Render(headerTitle) + "\n")
+		sb.WriteString(m.themeStyles().Subtle.Render(tagline) + "\n\n")
 
 		timerStr := m.themeStyles().Danger.Render(T(m.Lang, "menu.timer.compact", m.MenuCountdown))
 		sb.WriteString(timerStr + "\n")
@@ -125,10 +122,28 @@ func (m Model) renderMenuScreen() string {
 		sb.WriteString(m.themeStyles().Heal.Render(T(m.Lang, "menu.start.compact")) + "\n")
 		sb.WriteString(m.themeStyles().Accent.Render(T(m.Lang, "menu.lang.compact")) + "\n")
 		sb.WriteString(m.themeStyles().Subtle.Render("[Q] " + T(m.Lang, "ui.quit")))
-
-		box := m.themeStyles().MenuBox.Width(innerW).Render(sb.String())
-		return lipgloss.Place(termW, termH, lipgloss.Center, lipgloss.Center, box)
 	}
+
+	rows := wrapScrollableRows(strings.Split(sb.String(), "\n"), width)
+	// Keep room for every action and the countdown before adding artwork or help.
+	artFits := len(art) > 0 && len(rows)+len(art)+1 <= height
+	introBudget := height - len(rows)
+	if artFits {
+		introBudget -= len(art) + 1
+	}
+	if len(intro) > 0 && len(intro)+2 <= introBudget {
+		heading := []string{rows[0], ""}
+		rows = append(append(append(heading, intro...), ""), rows[1:]...)
+	}
+	if artFits {
+		styledArt := make([]string, len(art))
+		for i, line := range art {
+			styledArt[i] = styles.TownArt.Render(line)
+		}
+		rows = append(append(styledArt, ""), rows...)
+	}
+	box := styles.MenuBox.Render(strings.Join(rows, "\n"))
+	return lipgloss.Place(termW, termH, lipgloss.Center, lipgloss.Center, box)
 }
 
 func (m Model) statsBody() string {
