@@ -71,11 +71,15 @@ func (m Model) renderBudgetedBody(width, height int) (string, FrameBudget) {
 		floor = fmt.Sprintf("🏰 %s %d: [%s]", T(m.Lang, "ui.floor"), m.Floor, T(m.Lang, "town.camp"))
 	}
 	gold := fmt.Sprintf(" | 💰 %dG", m.Gold)
+	if m.Combat==nil && (!m.InTown || (m.Town!=nil && m.TownWalking)) {
+		p:=m.planMapPresentation(b.MapColumns-2,b.MapRows-2)
+		gold += " | "+m.mapScaleHint(p)
+	}
 	header := styles.Title.Render(truncatePlain(floor, b.Width-terminalCellWidth(gold))) + styles.Gold.Render(gold)
 	header = truncateStyledLine(header, b.Width)
 
 	innerW, innerH := b.MapColumns-2, b.MapRows-2
-	mapContent := m.renderMap(innerW, innerH)
+	mapContent := m.renderPlayingMap(innerW, innerH)
 	// Town services are older nested screens and can exceed their proposed
 	// inner sizes. Normalize their contents before drawing the outer frame.
 	// Their own compact navigation is a later screen-specific task.

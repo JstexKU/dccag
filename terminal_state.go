@@ -10,6 +10,7 @@ type TerminalState struct {
 	TermWidth         int
 	TermHeight        int
 	CameraPos         Point
+	MapScale          MapScale
 	CombatOverview    bool
 	StatsScroll       int
 	CharIndex         int
@@ -38,5 +39,6 @@ func (s TerminalState) terminalStateForRestart(camera Point) TerminalState {
 		TermWidth: s.TermWidth,
 		TermHeight: s.TermHeight,
 		CameraPos: camera,
+		MapScale: s.MapScale,
 	}
 }

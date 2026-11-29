@@ -53,6 +53,7 @@ The game is keyboard-driven. The on-screen hints show the controls available in 
 | Key | Action |
 | --- | --- |
 | `M` | Toggle manual control mode |
+| `Z` | Cycle map scale Auto / 1x / 2x while exploring (two terminal columns per tile at 2x; auto fits the whole world width, narrow terminals fall back to 1x) |
 | `L` | Switch interface language |
 | `B` | Open the Capital Library |
 | `P` | Open the heroes window |

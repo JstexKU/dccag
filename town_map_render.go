@@ -111,6 +111,10 @@ func centerRunes(s string, w int) []rune {
 
 // renderTownMap рисует окно карты города размером viewW×viewH с центром на отряде.
 func (m Model) renderTownMap(viewW, viewH int) string {
+	return m.renderTownMapScaled(viewW,viewH,1)
+}
+
+func (m Model) renderTownMapScaled(viewW, viewH, scale int) string {
 	t := m.Town
 	if t == nil || viewW <= 0 || viewH <= 0 {
 		return ""
@@ -123,9 +127,9 @@ func (m Model) renderTownMap(viewW, viewH int) string {
 	texts := make([][3][]rune, len(t.Buildings))
 	for i, b := range t.Buildings {
 		t1, t2 := m.townBuildingType(b)
-		texts[i][0] = centerRunes(t1, townSignLen)
-		texts[i][1] = centerRunes(t2, townSignLen)
-		texts[i][2] = centerRunes(m.townPlaque(b), townSignLen)
+		texts[i][0] = centerRunes(t1, townSignLen*scale)
+		texts[i][1] = centerRunes(t2, townSignLen*scale)
+		texts[i][2] = centerRunes(m.townPlaque(b), townSignLen*scale)
 	}
 	target := -1 // автопилот подсвечивает здание, к которому идёт отряд
 	if !m.ManualMode {
@@ -133,7 +137,7 @@ func (m Model) renderTownMap(viewW, viewH int) string {
 	}
 
 	var sb strings.Builder
-	row := make([]townGlyph, viewW)
+	row := make([]townGlyph, viewW*scale)
 	// Cache the ANSI wrappers only within this frame: themes, color
 	// profiles and renderer settings can change between frames.
 	affixes := make(map[townGlyph][2]string)
@@ -142,13 +146,28 @@ func (m Model) renderTownMap(viewW, viewH int) string {
 			sb.WriteString("\n")
 		}
 		if y >= vh {
-			sb.WriteString(strings.Repeat(" ", viewW))
+			sb.WriteString(strings.Repeat(" ", viewW*scale))
 			continue
 		}
 		for x := 0; x < vw; x++ {
-			row[x] = m.townGlyphAt(t, texts, target, Point{startX + x, startY + y})
+			p:=Point{startX+x,startY+y}
+			g:=m.townGlyphAt(t,texts,target,p)
+			row[x*scale]=g
+			if scale==2 {
+				second:=g
+				c:=t.Cells[p.Y][p.X]
+				switch {
+				case p==m.TownPos || c.Door || g.r=='>' || g.r=='<':
+					second.r=' '
+				case c.Slot>0 && int(c.Bld)>=0 && int(c.Bld)<len(texts):
+					line:=texts[c.Bld][c.Slot-1]
+					i:=int(c.SlotX)*2
+					if i+1<len(line) {g.r,second.r=line[i],line[i+1]}
+				}
+				row[x*scale],row[x*scale+1]=g,second
+			}
 		}
-		for x := vw; x < viewW; x++ {
+		for x := vw*scale; x < viewW*scale; x++ {
 			row[x] = townGlyph{r: ' '}
 		}
 
