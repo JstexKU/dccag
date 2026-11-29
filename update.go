@@ -364,6 +364,11 @@ func (m Model) applyTickResult(result tickResult) (tea.Model, tea.Cmd) {
 func (m *Model) handleLibraryKey(key string) (tea.Cmd, bool) {
 	st := &m.LibraryState
 	volumes := GetVolumesByCategory(st.ActiveCategory)
+	p := planLibraryViewport(m.TermWidth,m.TermHeight)
+	scrollText := func(delta int) {
+		limit := m.libraryTextLimit(p,volumes)
+		st.TextScrollY = max(0,min(limit,max(0,min(st.TextScrollY,limit))+delta))
+	}
 
 	switch key {
 	case "b", "esc":
@@ -417,42 +422,40 @@ func (m *Model) handleLibraryKey(key string) (tea.Cmd, bool) {
 
 	case "up", "k":
 		if st.ViewingDetails {
-			if st.TextScrollY > 0 {
-				st.TextScrollY--
-			}
+			scrollText(-1)
 		} else if len(volumes) > 0 {
 			st.Cursor = (st.Cursor + len(volumes) - 1) % len(volumes)
-			st.AdjustScroll(len(volumes), 12)
+			st.AdjustScroll(len(volumes), p.pageSize())
 			st.TextScrollY = 0
 		}
 		return nil, true
 
 	case "down", "j":
 		if st.ViewingDetails {
-			st.TextScrollY++
+			scrollText(1)
 		} else if len(volumes) > 0 {
 			st.Cursor = (st.Cursor + 1) % len(volumes)
-			st.AdjustScroll(len(volumes), 12)
+			st.AdjustScroll(len(volumes), p.pageSize())
 			st.TextScrollY = 0
 		}
 		return nil, true
 
 	case "pgup":
 		if st.ViewingDetails {
-			st.TextScrollY = max(0, st.TextScrollY-6)
+			scrollText(-6)
 		} else if len(volumes) > 0 {
 			st.Cursor = max(0, st.Cursor-5)
-			st.AdjustScroll(len(volumes), 12)
+			st.AdjustScroll(len(volumes), p.pageSize())
 			st.TextScrollY = 0
 		}
 		return nil, true
 
 	case "pgdown":
 		if st.ViewingDetails {
-			st.TextScrollY += 6
+			scrollText(6)
 		} else if len(volumes) > 0 {
 			st.Cursor = min(len(volumes)-1, st.Cursor+5)
-			st.AdjustScroll(len(volumes), 12)
+			st.AdjustScroll(len(volumes), p.pageSize())
 			st.TextScrollY = 0
 		}
 		return nil, true

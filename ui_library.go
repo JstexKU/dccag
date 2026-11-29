@@ -7,160 +7,138 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
+// Wide terminals retain the two-pane preview. Narrow terminals show the
+// focused pane at full width without changing the selected volume or focus.
+const librarySplitWidth = 90
+
+type libraryViewport struct {
+	width, rows, listW, readW int
+	split bool
+}
+
+func planLibraryViewport(w, h int) libraryViewport {
+	p := libraryViewport{width: max(1, w), rows: max(2, h-5)}
+	p.split = w >= librarySplitWidth
+	p.listW, p.readW = p.width, p.width
+	if p.split {
+		p.listW = max(26, w/3)
+		p.readW = w-p.listW-3
+	}
+	return p
+}
+
+func (p libraryViewport) pageSize() int { return p.rows-1 }
+
+func libraryCategoryNames(lang Language) []string {
+	var names []string
+	for _, key := range []string{"mastery","genesis","ethnography","belles","diaries","bestiary"} {
+		names = append(names, T(lang, "library.cat."+key))
+	}
+	return names
+}
+
+func (m Model) libraryTabs(width int) string {
+	names := libraryCategoryNames(m.Lang)
+	active := max(0, min(int(m.LibraryState.ActiveCategory), len(names)-1))
+	labels := make([]string,len(names))
+	for i,name := range names {
+		labels[i] = fmt.Sprintf("[%d] %s", i+1,name)
+	}
+	s := m.themeStyles()
+	if terminalCellWidth(strings.Join(labels,"  ")) > width {
+		return s.Accent.Render(truncatePlain(fmt.Sprintf("[%d/6] %s",active+1,names[active]),width))
+	}
+	for i,label := range labels {
+		style := s.Subtle
+		if i==active { style = s.Accent }
+		labels[i] = style.Render(label)
+	}
+	return strings.Join(labels,"  ")
+}
+
+func (m Model) libraryList(p libraryViewport, volumes []LoreVolume) []string {
+	s := m.themeStyles()
+	st := m.LibraryState
+	st.Cursor = max(0,min(st.Cursor,len(volumes)-1))
+	st.AdjustScroll(len(volumes),p.pageSize())
+	header := "📜 "+T(m.Lang,"library.volumes_title")
+	if !st.ViewingDetails { header = "▶ "+header }
+	rows := []string{s.Accent.Render(header)}
+	if len(volumes)==0 {
+		return append(rows,s.Subtle.Render(T(m.Lang,"ui.none")))
+	}
+	for i:=st.ScrollOffset;i<min(len(volumes),st.ScrollOffset+p.pageSize());i++ {
+		vol := volumes[i]
+		marker, itemStyle := "  ",s.Subtle
+		if i==st.Cursor { marker,itemStyle = "▶ ",s.SelectedText.Bold(true) }
+		title, tag := T(m.Lang,"library.locked_tome"),s.Subtle.Render("[?]")
+		if m.Legacy.UnlockedLore.IsUnlocked(vol.ID) {
+			title,tag = T(m.Lang,vol.TitleKey),s.Heal.Render("[✓]")
+		}
+		prefix := marker+tag+" "
+		rows = append(rows,s.Accent.Render(marker)+tag+" "+itemStyle.Render(truncatePlain(title,max(0,p.listW-terminalCellWidth(prefix)))))
+	}
+	return rows
+}
+
+// All reading material, including metadata and bonus, is part of the
+// scrollable document. A locked volume never exposes its contents.
+func (m Model) libraryReadingRows(width int, volumes []LoreVolume) []string {
+	s := m.themeStyles()
+	if len(volumes)==0 { return nil }
+	vol := volumes[max(0,min(m.LibraryState.Cursor,len(volumes)-1))]
+	if !m.Legacy.UnlockedLore.IsUnlocked(vol.ID) {
+		return wrapScrollableRows([]string{"",s.Subtle.Render(T(m.Lang,"library.not_yet_found")),s.Subtle.Render(T(m.Lang,"library.explore_hint"))},width)
+	}
+	lines := []string{
+		s.TownArt.Render(T(m.Lang,vol.TitleKey)),
+		s.Subtle.Render(T(m.Lang,"library.author_prefix")+": "+T(m.Lang,vol.AuthorKey)),
+		s.LoreQuote.Render("\""+T(m.Lang,vol.ExcerptKey)+"\""),"",
+	}
+	for _,row := range wordWrap(T(m.Lang,vol.ContentKey),max(4,width-2)) {
+		lines = append(lines,"  "+row)
+	}
+	if vol.Bonus.Type!=LoreBonusNone && vol.Bonus.DescKey!="" {
+		lines = append(lines,"",s.Heal.Render("★ "+T(m.Lang,vol.Bonus.DescKey)))
+	}
+	return wrapScrollableRows(lines,width)
+}
+
+func (m Model) libraryTextLimit(p libraryViewport, volumes []LoreVolume) int {
+	return max(0,len(m.libraryReadingRows(p.readW,volumes))-p.pageSize())
+}
+
+func (m Model) libraryReading(p libraryViewport, volumes []LoreVolume) []string {
+	s := m.themeStyles()
+	header := "📖 "+T(m.Lang,"library.reading_room")
+	if m.LibraryState.ViewingDetails { header = "▶ "+header }
+	rows := []string{s.Accent.Render(header)}
+	body := m.libraryReadingRows(p.readW,volumes)
+	start := max(0,min(m.LibraryState.TextScrollY,max(0,len(body)-p.pageSize())))
+	return append(rows,body[start:min(len(body),start+p.pageSize())]...)
+}
+
 func (m Model) renderLibraryScreen(viewW, viewH int) string {
-	innerW := max(50, viewW)
-	halfW := max(22, (innerW-5)/2)
-	rightW := max(26, innerW-halfW-5)
-
-	var sb strings.Builder
-
-	// 1. Верхний заголовок и счетчик коллекции
-	titleStr := m.themeStyles().Gold.Render("📖 " + T(m.Lang, "library.header"))
-	unlockedCount := 0
-	if m.Legacy.UnlockedLore != nil {
-		unlockedCount = m.Legacy.UnlockedLore.TotalUnlocked()
-	}
-	totalCount := len(AllLoreVolumes)
-	progressStr := m.themeStyles().Gold.Render(fmt.Sprintf("%s: %d / %d", T(m.Lang, "library.progress"), unlockedCount, totalCount))
-
-	sb.WriteString(fmt.Sprintf("%s  |  %s\n", titleStr, progressStr))
-
-	// 2. Подсказка по клавишам управления
-	controlsStr := T(m.Lang, "library.controls")
-	sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(controlsStr, innerW)) + "\n")
-	sb.WriteString(m.themeStyles().Subtle.Render(strings.Repeat("─", innerW)) + "\n")
-
-	// 3. Таб-бар 6 разделов библиотеки
-	catNames := []string{
-		T(m.Lang, "library.cat.mastery"),
-		T(m.Lang, "library.cat.genesis"),
-		T(m.Lang, "library.cat.ethnography"),
-		T(m.Lang, "library.cat.belles"),
-		T(m.Lang, "library.cat.diaries"),
-		T(m.Lang, "library.cat.bestiary"),
-	}
-	var tabs []string
-	for i, name := range catNames {
-		tabNum := fmt.Sprintf("[%d]", i+1)
-		if LoreCategory(i) == m.LibraryState.ActiveCategory {
-			tabs = append(tabs, m.themeStyles().Accent.Render(tabNum+" "+name))
-		} else {
-			tabs = append(tabs, m.themeStyles().Subtle.Render(tabNum+" "+name))
-		}
-	}
-	sb.WriteString(strings.Join(tabs, "  ") + "\n")
-	sb.WriteString(m.themeStyles().Subtle.Render(strings.Repeat("─", innerW)) + "\n")
-
-	// 4. Формирование списков
-	availRows := max(6, viewH-8)
+	p := planLibraryViewport(viewW,viewH)
+	s := m.themeStyles()
 	volumes := GetVolumesByCategory(m.LibraryState.ActiveCategory)
-
-	// --- ЛЕВАЯ КОЛОНКА: СПИСОК ТОМОВ ---
-	var leftLines []string
-	leftHeader := lipgloss.NewStyle().Bold(true).Render("📜 " + T(m.Lang, "library.volumes_title"))
-	if !m.LibraryState.ViewingDetails {
-		leftHeader = m.themeStyles().Accent.Render("▶ 📜 " + T(m.Lang, "library.volumes_title"))
+	progress := fmt.Sprintf("%s: %d / %d",T(m.Lang,"library.progress"),m.Legacy.UnlockedLore.TotalUnlocked(),len(AllLoreVolumes))
+	header := []string{s.Gold.Render("📖 "+T(m.Lang,"library.header")),s.Gold.Render(progress),m.libraryTabs(p.width)}
+	list := normalizeLines(strings.Join(m.libraryList(p,volumes),"\n"),p.listW,p.rows)
+	read := normalizeLines(strings.Join(m.libraryReading(p,volumes),"\n"),p.readW,p.rows)
+	body := list
+	if p.split {
+		left,right := strings.Split(list,"\n"),strings.Split(read,"\n")
+		for i := range left { left[i] += s.Subtle.Render(" │ ")+right[i] }
+		body = strings.Join(left,"\n")
+	} else if m.LibraryState.ViewingDetails { body = read }
+	hints := T(m.Lang,"library.controls")+" | [L] "+T(m.Lang,"ui.lang_short")+" | [Q] "+T(m.Lang,"ui.quit")
+	footer,ok := fitControlRows(hints,p.width)
+	if !ok {
+		footer = []string{"[1..6/Tab] [↑/↓/PgUp/PgDn]","[Enter/→] [←/Esc/B] [L] [Q]"}
 	}
-	leftLines = append(leftLines, leftHeader, m.themeStyles().Subtle.Render(strings.Repeat("─", halfW)))
-
-	if len(volumes) == 0 {
-		leftLines = append(leftLines, m.themeStyles().Subtle.Render("  ("+T(m.Lang, "ui.none")+")"))
-	} else {
-		pageSize := max(3, availRows-3)
-		m.LibraryState.AdjustScroll(len(volumes), pageSize)
-
-		if m.LibraryState.ScrollOffset > 0 {
-			leftLines = append(leftLines, m.themeStyles().Subtle.Render(T(m.Lang, "ui.scroll_more_above", m.LibraryState.ScrollOffset)))
-		}
-
-		endIdx := min(len(volumes), m.LibraryState.ScrollOffset+pageSize)
-		for i := m.LibraryState.ScrollOffset; i < endIdx; i++ {
-			vol := volumes[i]
-			isUnlocked := m.Legacy.UnlockedLore != nil && m.Legacy.UnlockedLore.IsUnlocked(vol.ID)
-
-			marker := "  "
-			itemStyle := m.themeStyles().Subtle
-			if m.LibraryState.Cursor == i {
-				marker = m.themeStyles().Accent.Render("▶ ")
-				itemStyle = m.themeStyles().SelectedText.Bold(true)
-			}
-
-			titleDisplay := T(m.Lang, "library.locked_tome")
-			statusTag := m.themeStyles().Subtle.Render("[?]")
-			if isUnlocked {
-				titleDisplay = T(m.Lang, vol.TitleKey)
-				statusTag = m.themeStyles().Heal.Render("[✓]")
-			}
-
-			cleanTitle := shortenItemName(titleDisplay, max(8, halfW-9))
-			leftLines = append(leftLines, fmt.Sprintf("%s%s %s", marker, statusTag, itemStyle.Render(padRight(cleanTitle, halfW-9))))
-		}
-
-		if endIdx < len(volumes) {
-			leftLines = append(leftLines, m.themeStyles().Subtle.Render(T(m.Lang, "ui.scroll_more_below", len(volumes)-endIdx)))
-		}
-	}
-
-	// --- ПРАВАЯ КОЛОНКА: ОКНО ЧТЕНИЯ ---
-	var rightLines []string
-	rightHeader := lipgloss.NewStyle().Bold(true).Render("📖 " + T(m.Lang, "library.reading_room"))
-	if m.LibraryState.ViewingDetails {
-		rightHeader = m.themeStyles().Accent.Render("▶ 📖 " + T(m.Lang, "library.reading_room"))
-	}
-	rightLines = append(rightLines, rightHeader, m.themeStyles().Subtle.Render(strings.Repeat("─", rightW)))
-
-	if len(volumes) > 0 && m.LibraryState.Cursor >= 0 && m.LibraryState.Cursor < len(volumes) {
-		curVol := volumes[m.LibraryState.Cursor]
-		isUnlocked := m.Legacy.UnlockedLore != nil && m.Legacy.UnlockedLore.IsUnlocked(curVol.ID)
-
-		if !isUnlocked {
-			rightLines = append(rightLines,
-				"",
-				m.themeStyles().Subtle.Render("  "+T(m.Lang, "library.not_yet_found")),
-				m.themeStyles().Subtle.Render("  "+T(m.Lang, "library.explore_hint")),
-			)
-		} else {
-			// Название и автор
-			titleLine := m.themeStyles().TownArt.Render(T(m.Lang, curVol.TitleKey))
-			authorLine := m.themeStyles().Subtle.Render(T(m.Lang, "library.author_prefix") + ": " + T(m.Lang, curVol.AuthorKey))
-			rightLines = append(rightLines, titleLine, authorLine, m.themeStyles().Subtle.Render(strings.Repeat("┄", rightW)))
-
-			// Цитата курсивом / акцентом
-			excerptLine := m.themeStyles().LoreQuote.Render("\"" + T(m.Lang, curVol.ExcerptKey) + "\"")
-			rightLines = append(rightLines, excerptLine, "")
-
-			// Полный текст с учетом TextScrollY
-			fullText := T(m.Lang, curVol.ContentKey)
-			wrapped := wordWrap(fullText, rightW-2)
-			startLine := min(m.LibraryState.TextScrollY, max(0, len(wrapped)-1))
-
-			maxTextLines := max(2, availRows-len(rightLines)-3)
-			for i := startLine; i < min(len(wrapped), startLine+maxTextLines); i++ {
-				rightLines = append(rightLines, "  "+wrapped[i])
-			}
-
-			// Индикатор бонуса тома
-			if curVol.Bonus.Type != LoreBonusNone && curVol.Bonus.DescKey != "" {
-				rightLines = append(rightLines, "", m.themeStyles().Heal.Render("★ "+T(m.Lang, curVol.Bonus.DescKey)))
-			}
-		}
-	}
-
-	maxRows := max(len(leftLines), len(rightLines))
-	for len(leftLines) < maxRows {
-		leftLines = append(leftLines, strings.Repeat(" ", halfW))
-	}
-	for len(rightLines) < maxRows {
-		rightLines = append(rightLines, strings.Repeat(" ", rightW))
-	}
-
-	sb.WriteString(lipgloss.JoinHorizontal(lipgloss.Top,
-		lipgloss.NewStyle().Width(halfW).Render(strings.Join(leftLines, "\n")),
-		" │ ",
-		lipgloss.NewStyle().Width(rightW).Render(strings.Join(rightLines, "\n")),
-	))
-
-	return padTownLines(sb.String(), viewW, viewH)
+	for i,row := range footer { footer[i]=s.Subtle.Render(row) }
+	return normalizeLines(strings.Join(header,"\n")+"\n"+body+"\n"+strings.Join(footer,"\n"),p.width,viewH)
 }
 
 // wordWrap collapses whitespace in plain lore paragraphs as before. Long
