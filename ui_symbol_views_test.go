@@ -1,9 +1,12 @@
 package main
 
 import (
+	"fmt"
+	"regexp"
 	"strings"
 	"testing"
 	"unicode"
+	"unicode/utf8"
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
@@ -70,6 +73,7 @@ func assertASCIIGraphics(t *testing.T, label, frame string) {
 }
 
 func TestASCIISymbolViews(t *testing.T) {
+	sgr := regexp.MustCompile(`\x1b\[[0-9;]*m`)
 	r := lipgloss.DefaultRenderer()
 	old := r.ColorProfile()
 	t.Cleanup(func(){ r.SetColorProfile(old) })
@@ -95,17 +99,38 @@ func TestASCIISymbolViews(t *testing.T) {
 					case "stats": m.State = StateStatsManual
 					case "defeat": m.State = StateDefeat
 					}
-					before := fingerprint(m)
-					m.Symbols = SymbolASCII
-					raw := m.renderFrame()
-					frame := m.View()
-					if strings.TrimSpace(stripANSI(frame)) == "" || lipgloss.Width(raw) != lipgloss.Width(frame) || lipgloss.Height(raw) != lipgloss.Height(frame) {
-						t.Errorf("%s: empty or resized frame", scenario)
-					}
-					assertASCIIGraphics(t, scenario, frame)
-					assertThemeSGR(t, scenario, frame, profile)
-					if fingerprint(m) != before {
-						t.Fatal("view changed expedition")
+					for _, size := range [][2]int{{40, 24}, {60, 30}, {80, 24}, {100, 35}, {120, 40}, {160, 50}, {240, 65}, {60, 80}} {
+						m.TermWidth, m.TermHeight = size[0], size[1]
+						before := fingerprint(m)
+						label := fmt.Sprintf("%v/%s/%s/%s/%v", profile, theme, lang, scenario, size)
+						m.Symbols = SymbolUnicode
+						unicodeFrame := m.View()
+						m.Symbols = SymbolASCII
+						raw := m.renderFrame()
+						frame := m.View()
+						if strings.TrimSpace(stripANSI(frame)) == "" || !utf8.ValidString(frame) || !utf8.ValidString(unicodeFrame) {
+							t.Errorf("%s: empty or invalid UTF-8 frame", label)
+						}
+						if lipgloss.Width(raw) != lipgloss.Width(frame) || lipgloss.Height(raw) != lipgloss.Height(frame) {
+							t.Errorf("%s: symbol substitution resized frame", label)
+						}
+						rawLines, lines := strings.Split(raw, "\n"), strings.Split(frame, "\n")
+						if len(rawLines) == len(lines) {
+							for i, line := range lines {
+								if terminalCellWidth(line) != terminalCellWidth(rawLines[i]) {
+									t.Errorf("%s: substitution changed row %d width", label, i)
+								}
+							}
+						}
+						if strings.Join(sgr.FindAllString(raw, -1), "") != strings.Join(sgr.FindAllString(frame, -1), "") {
+							t.Errorf("%s: substitution changed SGR", label)
+						}
+						assertASCIIGraphics(t, label, frame)
+						assertThemeSGR(t, label, frame, profile)
+						assertThemeSGR(t, label, unicodeFrame, profile)
+						if fingerprint(m) != before {
+							t.Fatal("view changed expedition")
+						}
 					}
 				}
 			}

@@ -12,6 +12,7 @@ import struct
 import sys
 import termios
 import time
+import unicodedata
 
 binary = str(Path(sys.argv[1]).resolve())
 out = Path(sys.argv[2])
@@ -24,7 +25,8 @@ def plain(raw):
     return csi.sub(b"", osc.sub(b"", raw)).decode("utf-8", "replace")
 
 
-def run(theme):
+def run(theme, symbols):
+    label = f"{theme}-{symbols}"
     env = dict(os.environ, TERM="xterm-256color", COLORTERM="truecolor",
                LANG="C.UTF-8", COLUMNS="120", LINES="40")
     # termenv v0.16.0's isTTY explicitly returns false when CI is set,
@@ -36,7 +38,7 @@ def run(theme):
     if pid == 0:
         fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
         os.execve(binary, [binary, "-no-save", "-seed", "42", "-manual",
-                           "-theme", theme], env)
+                           "-theme", theme, "-symbols", symbols], env)
     transcript = bytearray()
     collected = bytearray()
     waited = False
@@ -72,16 +74,20 @@ def run(theme):
                 while time.monotonic() < until:
                     read_one(0.05)
                 raw = bytes(collected)
-                (out / f"{theme}-{name}.ansi").write_bytes(raw)
+                (out / f"{label}-{name}.ansi").write_bytes(raw)
                 visible = plain(raw)
-                (out / f"{theme}-{name}.txt").write_text(visible, encoding="utf-8")
-                print(f"{theme}/{name}: {len(raw)} bytes, marker={marker!r}", flush=True)
+                if symbols == "ascii" and name in ("creator", "dungeon", "character", "armory", "codex", "library", "tactics", "stats"):
+                    invalid = sorted({c for c in visible if ord(c) > 127 and (unicodedata.category(c)[0] in "SP" or c in "\ufe0f\ufe0e")})
+                    if invalid:
+                        raise RuntimeError(f"{label}/{name}: unexpected graphics {invalid!r}")
+                (out / f"{label}-{name}.txt").write_text(visible, encoding="utf-8")
+                print(f"{label}/{name}: {len(raw)} bytes, marker={marker!r}", flush=True)
                 # Print a bounded excerpt of actual output to Actions logs.
                 lines = [s.strip() for s in visible.replace("\r", "\n").splitlines()
                          if marker in s]
                 print(lines[0][:200], flush=True)
                 return raw
-        raise RuntimeError(f"{theme}/{name}: expected {marker!r}; got {plain(collected)[-1000:]!r}")
+        raise RuntimeError(f"{label}/{name}: expected {marker!r}; got {plain(collected)[-1000:]!r}")
 
     try:
         initial = "Классика" if theme == "classic" else "Тёмное фэнтези"
@@ -89,6 +95,10 @@ def run(theme):
         screen("menu", "[V] Тема: " + initial)
         screen("toggle", "[V] Тема: " + other, b"v")
         screen("restore", "[V] Тема: " + initial, b"v")
+        symbol_name = "Unicode" if symbols == "unicode" else "ASCII"
+        other_symbol = "ASCII" if symbols == "unicode" else "Unicode"
+        screen("symbol-toggle", "[U] Символы: " + other_symbol, b"u")
+        screen("symbol-restore", "[U] Символы: " + symbol_name, b"u")
         screen("creator", "СОЗДАНИЕ ОТРЯДА", b"c")
         screen("menu-return", "[V] Тема: " + initial, b"\x1b")
         screen("dungeon", "РАЗВЕДКА ТЕРРИТОРИИ", b"\r")
@@ -119,7 +129,7 @@ def run(theme):
         if theme == "dark-fantasy" and not re.search(rb"\x1b\[[0-9;]*38;2;", transcript):
             raise RuntimeError("dark-fantasy: no RGB foreground sequences captured")
     finally:
-        (out / f"{theme}-session.ansi").write_bytes(transcript)
+        (out / f"{label}-session.ansi").write_bytes(transcript)
         os.close(fd)
         if not waited:
             try:
@@ -130,5 +140,6 @@ def run(theme):
 
 
 for selected in ("classic", "dark-fantasy"):
-    run(selected)
-print("Both executable sessions passed.")
+    for symbols in ("unicode", "ascii"):
+        run(selected, symbols)
+print("All four executable sessions passed.")
