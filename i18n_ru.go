@@ -3,6 +3,10 @@ package main
 var dictRU = map[string]string{
 	// --- Главный интерфейс и кнопки ---
 	"ui.quit":            "Выход",
+	"map.legend.title": "Условные обозначения карты",
+	"map.legend.terrain": "%s отряд · %s стена · %s пол · %s выход · %s спуск",
+	"map.legend.objects": "%s сундук · %s реликвия · %s сундук с ловушкой · %s бочка · %s фонтан · %s алтарь · %s свиток · %s событие",
+	"map.legend.enemies": "Враги обозначены буквами. Инверсия цвета означает преследование. Пустые клетки скрыты туманом.",
 	"viewport.small.title": "Окно слишком маленькое",
 	"viewport.small.resize": "Увеличьте окно до %dx%d",
 	"viewport.small.auto": "Автопилот может продолжаться",

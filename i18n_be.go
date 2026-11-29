@@ -3,6 +3,10 @@ package main
 var dictBE = map[string]string{
 	// --- Галоўны інтэрфейс і кнопкі ---
 	"ui.quit":            "Выхад",
+	"map.legend.title": "Умоўныя абазначэнні карты",
+	"map.legend.terrain": "%s атрад · %s сцяна · %s падлога · %s выхад · %s спуск",
+	"map.legend.objects": "%s куфар · %s рэліквія · %s куфар з пасткай · %s бочка · %s фантан · %s алтар · %s скрутак · %s падзея",
+	"map.legend.enemies": "Літары пазначаюць ворагаў. Інверсія колеру азначае пераслед. Пустыя клеткі схаваныя туманам.",
 	"viewport.small.title": "Акно занадта малое",
 	"viewport.small.resize": "Павялічце акно да %dx%d",
 	"viewport.small.auto": "Аўтапілот можа працягвацца",

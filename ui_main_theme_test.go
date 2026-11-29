@@ -28,7 +28,7 @@ func TestDungeonThemePreservesBiomeAndFog(t *testing.T) {
 	for floor := 1; floor <= biomeCount; floor++ {
 		m.Floor = floor
 		biome := getBiome(floor)
-		want := "@#$*_~To§?><  g" + strings.Repeat(string(biome.FloorRune), 2)
+		want := `@#$*_"[]&?><  g` + strings.Repeat(string(biome.FloorRune), 2)
 		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
 			m.Theme = theme
 			frame := m.renderMap(len(grid), 1)
@@ -37,13 +37,13 @@ func TestDungeonThemePreservesBiomeAndFog(t *testing.T) {
 			}
 			// Expected terrain/monster styles are independent of the theme.
 			wall := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.WallColor)).Render("#")
-			ground := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(string(biome.FloorRune))
+			ground := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(strings.Repeat(string(biome.FloorRune), 2))
 			pack := lipgloss.NewStyle().Foreground(lipgloss.Color("118")).Bold(true).Reverse(true).Render("g")
 			s := m.themeStyles()
 			expected := s.Party.Render("@") + wall + s.Gold.Render("$") + s.RelicTile.Render("*") +
-				s.Altar.Render("_") + s.Fount.Render("~") + s.TrappedChest.Render("T") +
-				s.Barrel.Render("o") + s.Lore.Render("§") + s.EventTile.Render("?") +
-				s.Passage.Render(">") + s.Passage.Render("<") + "  " + pack + ground + ground
+				s.Altar.Render("_") + s.Fount.Render(string(dungeonFountainGlyph)) + s.TrappedChest.Render(string(dungeonTrapGlyph)) +
+				s.Barrel.Render(string(dungeonBarrelGlyph)) + s.Lore.Render(string(dungeonLoreGlyph)) + s.EventTile.Render("?") +
+				s.Passage.Render(">") + s.Passage.Render("<") + "  " + pack + ground
 			if frame != expected {
 				t.Fatalf("floor %d theme %s: glyph styling changed", floor, theme)
 			}
@@ -57,7 +57,7 @@ func TestDungeonThemePreservesBiomeAndFog(t *testing.T) {
 func TestMainScreenThemeRoles(t *testing.T) {
 	for _, tc := range []struct {
 		id ThemeID
-		p ThemePalette
+		p  ThemePalette
 	}{{ThemeClassic, classicPalette()}, {ThemeDarkFantasy, darkFantasyPalette()}} {
 		m := Model{TerminalState: TerminalState{Theme: tc.id}}
 		s := m.themeStyles()

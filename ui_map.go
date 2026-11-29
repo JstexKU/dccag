@@ -6,48 +6,47 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// updateCamera вычисляет начало видимой области с учётом мёртвой зоны (deadzone),
-// исключая скачки экрана вверх-вниз при локальных шагах отряда.
+const (
+	dungeonFountainGlyph = '"'
+	dungeonTrapGlyph     = '['
+	dungeonBarrelGlyph   = ']'
+	dungeonLoreGlyph     = '&'
+)
+
+// Move the camera anchor only when the party leaves its dead zone.
+func cameraAxis(anchor, party, view, size int) (int, int) {
+	deadZone := min(max(2, view/6), (view-1)/2)
+	anchor = clampInt(anchor, party-deadZone, party+deadZone)
+	origin := clampInt(anchor-view/2, 0, max(0, size-view))
+	return anchor, origin
+}
+
 func (m *Model) updateCamera(viewW, viewH int) (int, int) {
-	if m.CameraPos.X == 0 && m.CameraPos.Y == 0 {
-		m.CameraPos = m.PartyPos
-	}
+	var x, y int
+	m.CameraPos.X, x = cameraAxis(m.CameraPos.X, m.PartyPos.X, viewW, m.MapWidth)
+	m.CameraPos.Y, y = cameraAxis(m.CameraPos.Y, m.PartyPos.Y, viewH, m.MapHeight)
+	return x, y
+}
 
-	deadzoneX := max(2, viewW/6)
-	deadzoneY := max(2, viewH/6)
+type dungeonTerrain struct {
+	glyph, prefix, suffix string
+}
 
-	dx := m.PartyPos.X - m.CameraPos.X
-	dy := m.PartyPos.Y - m.CameraPos.Y
+func newDungeonTerrain(glyph, color string) dungeonTerrain {
+	rendered := lipgloss.NewStyle().Foreground(lipgloss.Color(color)).Render(glyph)
+	// The final glyph occurs after any SGR parameters (which may contain
+	// an ASCII floor glyph such as ';').
+	start := strings.LastIndex(rendered, glyph)
+	return dungeonTerrain{glyph: glyph, prefix: rendered[:start], suffix: rendered[start+len(glyph):]}
+}
 
-	if dx > deadzoneX {
-		m.CameraPos.X = m.PartyPos.X - deadzoneX
-	} else if dx < -deadzoneX {
-		m.CameraPos.X = m.PartyPos.X + deadzoneX
-	}
-
-	if dy > deadzoneY {
-		m.CameraPos.Y = m.PartyPos.Y - deadzoneY
-	} else if dy < -deadzoneY {
-		m.CameraPos.Y = m.PartyPos.Y + deadzoneY
-	}
-
-	startX := m.CameraPos.X - viewW/2
-	startY := m.CameraPos.Y - viewH/2
-
-	if startX+viewW > m.MapWidth {
-		startX = m.MapWidth - viewW
-	}
-	if startY+viewH > m.MapHeight {
-		startY = m.MapHeight - viewH
-	}
-	if startX < 0 {
-		startX = 0
-	}
-	if startY < 0 {
-		startY = 0
-	}
-
-	return startX, startY
+// Lift dark enemy colors for the map while retaining their hue and the
+// original battle and bestiary palettes.
+var dungeonEnemyColors = map[string]string{
+	"29": "79", "31": "81", "35": "85", "65": "114", "69": "117",
+	"89": "176", "93": "141", "94": "179", "102": "145", "106": "148",
+	"125": "205", "130": "215", "135": "177", "137": "180", "161": "204",
+	"238": "247", "243": "249",
 }
 
 func (m Model) renderMap(viewW, viewH int) string {
@@ -62,8 +61,8 @@ func (m Model) renderMap(viewW, viewH int) string {
 	}
 
 	biome := getBiome(m.Floor)
-	customWall := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.WallColor)).Render("#")
-	customFloor := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(string(m.dungeonFloorSymbol(biome)))
+	wall := newDungeonTerrain("#", biome.WallColor)
+	floor := newDungeonTerrain(string(m.dungeonFloorSymbol(biome)), biome.FloorColor)
 	styles := m.themeStyles()
 	// Terrain and monsters retain biome-specific colors; only shared object
 	// roles use the selected theme. Render fixed glyphs once per frame.
@@ -72,10 +71,10 @@ func (m Model) renderMap(viewW, viewH int) string {
 		TileChest:        styles.Gold.Render("$"),
 		TileRelic:        styles.RelicTile.Render("*"),
 		TileAltar:        styles.Altar.Render("_"),
-		TileFountain:     styles.Fount.Render("~"),
-		TileTrappedChest: styles.TrappedChest.Render("T"),
-		TileBarrel:       styles.Barrel.Render("o"),
-		TileLore:         styles.Lore.Render(string(m.symbolRune('§', 'L'))),
+		TileFountain:     styles.Fount.Render(string(dungeonFountainGlyph)),
+		TileTrappedChest: styles.TrappedChest.Render(string(dungeonTrapGlyph)),
+		TileBarrel:       styles.Barrel.Render(string(dungeonBarrelGlyph)),
+		TileLore:         styles.Lore.Render(string(dungeonLoreGlyph)),
 		TileEvent:        styles.EventTile.Render("?"),
 		TileStairs:       styles.Passage.Render(">"),
 		TileExit:         styles.Passage.Render("<"),
@@ -87,40 +86,65 @@ func (m Model) renderMap(viewW, viewH int) string {
 	for y := 0; y < viewH; y++ {
 		mapY := startY + y
 		var sb strings.Builder
+		sb.Grow(viewW)
+		var terrain *dungeonTerrain
+		writeTerrain := func(next *dungeonTerrain) {
+			if terrain != next {
+				if terrain != nil {
+					sb.WriteString(terrain.suffix)
+				}
+				terrain = next
+				if terrain != nil {
+					sb.WriteString(terrain.prefix)
+				}
+			}
+			if terrain != nil {
+				sb.WriteString(terrain.glyph)
+			}
+		}
 		for x := 0; x < viewW; x++ {
 			mapX := startX + x
 			if mapX >= m.MapWidth || mapY >= m.MapHeight {
-				sb.WriteString(" ")
+				writeTerrain(nil)
+				sb.WriteByte(' ')
 				continue
 			}
 			if mapX == m.PartyPos.X && mapY == m.PartyPos.Y {
+				writeTerrain(nil)
 				sb.WriteString(partyGlyph)
 				continue
 			}
 			if !m.Explored[mapY][mapX] {
-				sb.WriteString(" ")
+				writeTerrain(nil)
+				sb.WriteByte(' ')
 				continue
 			}
 			pos := Point{mapX, mapY}
 			if pack, exists := m.Packs[pos]; exists {
 				first := pack.GetFirstLiving()
 				if first != nil {
-					packStyle := lipgloss.NewStyle().Foreground(lipgloss.Color(first.Color)).Bold(true)
+					writeTerrain(nil)
+					color := first.Color
+					if brighter, ok := dungeonEnemyColors[color]; ok {
+						color = brighter
+					}
+					packStyle := lipgloss.NewStyle().Foreground(lipgloss.Color(color)).Bold(true)
 					if pack.Chasing {
 						packStyle = packStyle.Reverse(true) // стая заметила отряд и преследует его
 					}
 					sb.WriteString(packStyle.Render(string(m.dungeonMonsterSymbol(first.Glyph))))
 				} else {
-					sb.WriteString(customFloor)
+					writeTerrain(&floor)
 				}
 				continue
 			}
 			switch m.Grid[mapY][mapX] {
 			case TileWall:
-				sb.WriteString(customWall)
+				writeTerrain(&wall)
 			case TileFloor:
-				sb.WriteString(customFloor)
+				writeTerrain(&floor)
 			default:
+				writeTerrain(nil)
 				tile := m.Grid[mapY][mapX]
 				if glyph, ok := objects[tile]; ok {
 					sb.WriteString(glyph)
@@ -129,6 +153,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 				}
 			}
 		}
+		writeTerrain(nil)
 		out[y] = sb.String()
 	}
 	return strings.Join(out, "\n")
