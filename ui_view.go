@@ -10,32 +10,11 @@ import (
 func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
 	var lines []string
 	if m.Combat != nil {
-		lines = append(lines, m.themeStyles().Danger.Render(shortenItemName(T(m.Lang, "combat.enemy_pack")+":", innerRightW)))
-		availRows := max(1, maxLines-1)
-		displayed := 0
-		for _, mob := range m.Combat.Pack.Members {
-			if displayed >= availRows {
-				break
-			}
-			hpText := fmt.Sprintf("%d/%d", mob.HP, mob.MaxHP)
-			if mob.IsDead {
-				hpText = T(m.Lang, "ui.dead")
-			}
-			barWidth := 4
-			mobBar := renderBar(mob.HP, mob.MaxHP, barWidth, m.themeStyles().DangerColor, m.themeStyles().BarEmpty)
-			hpBadge := m.themeStyles().StatText.Render(fmt.Sprintf("[%s]", hpText))
-			rightBlock := fmt.Sprintf("%s %s", mobBar, hpBadge)
-			rightBlockWidth := (barWidth + 2) + 1 + (terminalCellWidth(hpText) + 2)
-			availName := max(4, innerRightW-rightBlockWidth-3)
-			mobName := shortenItemName(m.monsterName(mob), availName)
-			mobNamePadded := padRight(mobName, availName)
-			marker := "•"
-			if m.ManualMode && mob == m.pickTarget() {
-				marker = "▶"
-			}
-			lines = append(lines, fmt.Sprintf("%s %s %s", marker, mobNamePadded, rightBlock))
-			displayed++
-		}
+		count := len(m.livingMobs())
+		shown := min(count, max(0, maxLines-1))
+		header := fmt.Sprintf("%s [%d/%d]", T(m.Lang, "combat.enemy_pack"), shown, count)
+		lines = append(lines, m.themeStyles().Danger.Render(truncatePlain(header, innerRightW)))
+		lines = append(lines, m.combatEnemyRows(innerRightW, shown)...)
 	} else if m.InTown {
 		lines = append(lines, m.themeStyles().TownArt.Render(shortenItemName(T(m.Lang, "town.management")+":", innerRightW)))
 		lines = append(lines, shortenItemName(fmt.Sprintf("⚒ %s: %s.%d", T(m.Lang, m.TownEst.SmithyKey), T(m.Lang, "ui.level_short"), m.Legacy.SmithyLevel), innerRightW))
@@ -66,25 +45,27 @@ func (m Model) renderEnemyStrip(width int) string {
 		))
 	}
 
-	var parts []string
-	if width >= 55 {
-		parts = append(parts, m.themeStyles().Danger.Render(T(m.Lang, "combat.enemy_pack")+":"))
-	} else {
-		parts = append(parts, m.themeStyles().Danger.Render("⚔"))
+	target := m.pickTarget()
+	focus := "[O]"
+	if target != nil {
+		focus += fmt.Sprintf(" ▶E%d:%d/%d", m.combatEnemyNumber(target), target.HP, target.MaxHP)
 	}
-
-	for _, mob := range m.Combat.Pack.Members {
-		if mob.IsDead {
-			continue
+	var labels []string
+	for _, mob := range m.livingMobs() {
+		if mob != target {
+			labels = append(labels, fmt.Sprintf("E%d:%d/%d", m.combatEnemyNumber(mob), mob.HP, mob.MaxHP))
 		}
-		hpStr := fmt.Sprintf("%s %d/%d", m.monsterName(mob), mob.HP, mob.MaxHP)
-		if m.ManualMode && mob == m.pickTarget() {
-			hpStr = "▶" + hpStr
-		}
-		parts = append(parts, hpStr)
 	}
-	joined := strings.Join(parts, "  ")
-	return truncateStyledLine(joined, width)
+	for n := len(labels); n >= 0; n-- {
+		parts := append([]string{focus}, labels[:n]...)
+		if n < len(labels) {
+			parts = append(parts, fmt.Sprintf("+%d", len(labels)-n))
+		}
+		if row := strings.Join(parts, "  "); terminalCellWidth(row) <= width {
+			return m.themeStyles().Danger.Render(row)
+		}
+	}
+	return m.themeStyles().Danger.Render(truncatePlain(focus, width))
 }
 
 func (m Model) View() string {
@@ -92,8 +73,12 @@ func (m Model) View() string {
 }
 
 func (m Model) renderFrame() string {
-	if b := planFrameBudget(m.TermWidth, m.TermHeight, m.Combat != nil, 0); b.TooSmall {
+	b := planFrameBudget(m.TermWidth, m.TermHeight, m.Combat != nil, 0)
+	if b.TooSmall {
 		return m.renderSmallViewport(b)
+	}
+	if m.State == StatePlaying && m.Combat != nil && m.CombatOverview {
+		return m.renderCombatOverview(b)
 	}
 	if m.State == StateMenu {
 		return m.renderMenuScreen()

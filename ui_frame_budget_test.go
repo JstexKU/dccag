@@ -5,8 +5,8 @@ import "testing"
 func TestFrameBudgetMinimum(t *testing.T) {
 	b := planFrameBudget(40, 24, true, 24)
 	if b.TooSmall || b.Width != 40 || b.Height != 24 ||
-		b.HeaderRows != 1 || b.ControlRows != 2 || b.TargetRows != 1 ||
-		b.MapRows != 6 || b.LogRows != 4 || b.PartyRows != 10 ||
+		b.HeaderRows != 1 || b.ControlRows != 2 || b.TargetRows != 2 ||
+		b.MapRows != 6 || b.LogRows != 4 || b.PartyRows != 9 ||
 		b.MapColumns != 40 || b.ContextColumns != 0 {
 		t.Fatalf("unexpected minimum combat budget: %+v", b)
 	}
@@ -31,7 +31,7 @@ func TestFrameBudgetConservation(t *testing.T) {
 						b.MapColumns+b.ContextColumns != w || b.MapColumns < 40 ||
 						b.MapRows < minMapRows || b.LogRows < minLogRows ||
 						b.PartyRows < 0 || b.PartyRows > max(0, desired) ||
-						b.ControlRows != 2 || (b.TargetRows == 1) != combat {
+						b.ControlRows != 2 || (b.TargetRows == 2) != combat {
 						t.Fatalf("invalid budget %dx%d combat=%v desired=%d: %+v", w, h, combat, desired, b)
 					}
 				}

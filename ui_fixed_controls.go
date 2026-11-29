@@ -20,7 +20,7 @@ func (m Model) withFixedControls(body string, b FrameBudget) string {
 		lines = append(lines, "")
 	}
 	if b.TargetRows > 0 {
-		lines = append(lines, m.renderFocusedEnemy(b.Width))
+		lines = append(lines, m.combatTurnStatus(b.Width), m.renderFocusedEnemy(b.Width))
 	}
 	lines = append(lines, m.fixedControlRows(b.Width)...)
 	return strings.Join(lines, "\n")
@@ -71,6 +71,9 @@ func fitControlRows(text string, width int) ([]string, bool) {
 }
 
 func (m Model) fixedControlRows(width int) []string {
+	if m.Combat != nil && !m.InTown {
+		return m.combatControlRows(width)
+	}
 	text, urgent := m.manualControlsText()
 	if text == "" {
 		text = T(m.Lang, "ui.controls_main")
@@ -88,12 +91,6 @@ func (m Model) fixedControlRows(width int) []string {
 			rows = []string{T(m.Lang, "ctl.fixed.shop"), "[Q] " + T(m.Lang, "ui.quit")}
 		case m.InTown && m.ManualMode && m.TownWalking:
 			rows = []string{T(m.Lang, "ctl.fixed.town.1"), T(m.Lang, "ctl.fixed.town.2")}
-		case m.manualDungeon() && m.Combat != nil && m.awaitingCommand() && m.Combat.PotionMenu:
-			rows = m.compactPotionRows(width)
-		case m.manualDungeon() && m.Combat != nil && m.awaitingCommand():
-			rows = []string{T(m.Lang, "ctl.fixed.combat.1"), T(m.Lang, "ctl.fixed.combat.2")}
-		case m.manualDungeon() && m.Combat != nil:
-			rows = []string{T(m.Lang, "ctl.fixed.wait.1"), T(m.Lang, "ctl.fixed.wait.2")}
 		case m.manualDungeon():
 			rows = []string{T(m.Lang, "ctl.fixed.explore.1"), T(m.Lang, "ctl.fixed.explore.2")}
 		default:
@@ -110,11 +107,49 @@ func (m Model) fixedControlRows(width int) []string {
 	return rows
 }
 
-// The full potion descriptions are kept when they fit. Narrow windows
-// retain every available numbered slot and recipient, using resource tags.
-func (m Model) compactPotionRows(width int) []string {
+func (m Model) combatControlRows(width int) []string {
+	style := m.themeStyles().Subtle
+	flee := T(m.Lang, "combat.ui.flee")
+	if m.Combat.FleeCooldown > 0 {
+		flee = fmt.Sprintf("F:%d", m.Combat.FleeCooldown)
+	}
+	var rows []string
+	pauseKey := "combat.ui.pause"
+	if !m.AutoMode {
+		pauseKey = "combat.ui.resume"
+	}
+	overview := "[O]"
+	if width >= 60 {
+		overview += " " + T(m.Lang, "combat.ui.overview_key")
+	}
+	switch {
+	case m.awaitingCommand() && m.Combat.PotionMenu:
+		style = m.themeStyles().Accent
+		rows = m.combatPotionRows(width)
+	case m.awaitingCommand():
+		style = m.themeStyles().Accent
+		tail := " " + flee + " [←/→] [H] " + overview + " [M][Q]"
+		potion := T(m.Lang, "combat.ui.potion_key")
+		if terminalCellWidth(potion+tail) > width {
+			potion = "[P]"
+		}
+		rows = []string{T(m.Lang, "ctl.fixed.combat.1"), potion + tail}
+	case m.ManualMode:
+		rows = []string{T(m.Lang, pauseKey) + " | " + flee, "[←/→] [H] " + overview + " [M][Q]"}
+	default:
+		rows = []string{T(m.Lang, pauseKey) + " | " + flee, T(m.Lang, "combat.ui.auto_keys") + " " + overview + " [Q]"}
+	}
+	for i, row := range rows {
+		rows[i] = style.Render(truncatePlain(row, width))
+	}
+	return rows
+}
+
+// Every usable slot and the selected recipient stay visible at the minimum
+// width. Use short resource tags when translated item names cannot fit.
+func (m Model) combatPotionRows(width int) []string {
 	hero := m.pendingHero()
-	var items []string
+	var full, short []string
 	for i, potion := range hero.Potions {
 		if i >= 9 || potion == nil {
 			continue
@@ -128,13 +163,21 @@ func (m Model) compactPotionRows(width int) []string {
 		case PotionStress:
 			tag = "ST"
 		}
-		items = append(items, fmt.Sprintf("%d%s", i+1, tag))
+		full = append(full, fmt.Sprintf("[%d] %s", i+1, getPotionName(*potion, m.Lang)))
+		short = append(short, fmt.Sprintf("[%d]%s", i+1, tag))
+	}
+	items := strings.Join(full, " | ")
+	if items == "" {
+		items = T(m.Lang, "combat.ui.empty_belt")
+	}
+	if terminalCellWidth(items) > width {
+		items = strings.Join(short, " ")
 	}
 	to := hero
 	if m.Combat.PotionTo != nil {
 		to = m.Combat.PotionTo
 	}
-	prefix, suffix := "[←/→] ", " [Esc] [Q]"
+	prefix, suffix := "[←/→] ", " [Esc][O][M][Q]"
 	name := truncatePlain(to.DisplayName(m.Lang), max(0, width-terminalCellWidth(prefix+suffix)))
-	return []string{strings.Join(items, " "), prefix + name + suffix}
+	return []string{items, prefix + name + suffix}
 }

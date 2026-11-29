@@ -10,6 +10,7 @@ type TerminalState struct {
 	TermWidth         int
 	TermHeight        int
 	CameraPos         Point
+	CombatOverview    bool
 	StatsScroll       int
 	CharIndex         int
 	LogScroll         int

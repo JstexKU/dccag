@@ -119,6 +119,31 @@ def run(theme, symbols):
         ):
             screen(name, marker, key)
             screen(name + "-return", "РАЗВЕДКА ТЕРРИТОРИИ", b"\x1b")
+        # Seed 42 reaches the first pack seven cells east of the entrance.
+        for _ in range(6):
+            os.write(fd, b"\x1b[C")
+            read_one(0.05)
+        screen("combat", "Ваш ход", b"\x1b[C")
+        overview = screen("combat-overview", "Очередь:", b"o")
+        target = re.search(r"(?:▶|>)E(\d+)", plain(overview))
+        if target is None:
+            raise RuntimeError(f"{label}: overview has no selected enemy")
+        resized = screen("combat-minimum", "Очередь:", size=(40, 24))
+        if not re.search(r"(?:▶|>)E" + target.group(1) + r"\b", plain(resized)):
+            raise RuntimeError(f"{label}: selected enemy changed during resize")
+        numbers = re.findall(r"(?m)^ *(?:(?:▶|>))?E(\d+) ", plain(resized))
+        if target.group(1) not in numbers or len(numbers) < 2:
+            raise RuntimeError(f"{label}: incomplete overview at minimum size")
+        next_number = numbers[(numbers.index(target.group(1)) + 1) % len(numbers)]
+        target_mark = ">" if symbols == "ascii" else "▶"
+        switched = screen("combat-switch-target", target_mark + "E" + next_number, b"\x1b[C")
+        new_target = re.search(r"(?:▶|>)E(\d+)", plain(switched))
+        if new_target is None or new_target.group(1) == target.group(1):
+            raise RuntimeError(f"{label}: target did not change")
+        guard = screen("combat-guard", "Последнее действие", b"d")
+        if "защитную" not in plain(guard):
+            raise RuntimeError(f"{label}: guard action missing from the overview")
+        screen("combat-auto", "Автобой", b"m")
         os.write(fd, b"q")
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline:

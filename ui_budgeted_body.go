@@ -108,17 +108,21 @@ func (m Model) renderBudgetedBody(width, height int) (string, FrameBudget) {
 func (m Model) renderBudgetedContext(width, height int) string {
 	innerW, innerH := width-2, height-2
 	s := m.themeStyles()
-	quest := T(m.Lang, m.CurrentQuest.TitleKey)
-	badge := s.Subtle.Render(fmt.Sprintf("[%d/%d]", m.CurrentQuest.Current, m.CurrentQuest.TargetCount))
-	if m.CurrentQuest.Completed {
-		badge = s.Heal.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.turn_in")))
-	}
 	var lines []string
-	lines = append(lines, "📜 "+truncatePlain(quest, max(1, innerW-terminalCellWidth(badge)-3))+" "+badge)
-	if innerH >= 4 {
-		lines = append(lines, s.Subtle.Render(strings.Repeat("─", innerW)))
+	if m.Combat != nil {
+		lines = m.renderRightContentLines(innerW, innerH)
+	} else {
+		quest := T(m.Lang, m.CurrentQuest.TitleKey)
+		badge := s.Subtle.Render(fmt.Sprintf("[%d/%d]", m.CurrentQuest.Current, m.CurrentQuest.TargetCount))
+		if m.CurrentQuest.Completed {
+			badge = s.Heal.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.turn_in")))
+		}
+		lines = append(lines, "📜 "+truncatePlain(quest, max(1, innerW-terminalCellWidth(badge)-3))+" "+badge)
+		if innerH >= 4 {
+			lines = append(lines, s.Subtle.Render(strings.Repeat("─", innerW)))
+		}
+		lines = append(lines, m.renderRightContentLines(innerW, max(0, innerH-len(lines)))...)
 	}
-	lines = append(lines, m.renderRightContentLines(innerW, max(0, innerH-len(lines)))...)
 	return lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).
 		BorderForeground(s.PaneBorder).Width(innerW).Height(innerH).
 		Render(normalizeLines(strings.Join(lines, "\n"), innerW, innerH))

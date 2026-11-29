@@ -67,6 +67,7 @@ func TestVIS001EnemyStripAcrossThemesAndProfiles(t *testing.T) {
 	}
 	hp := fmt.Sprintf("%d/%d", target.HP, target.MaxHP)
 	wantTarget := "▶" + m.monsterName(target) + " " + hp
+	wantStripTarget := fmt.Sprintf("▶E%d:%s", m.combatEnemyNumber(target), hp)
 
 	resized, _ := m.Update(tea.WindowSizeMsg{Width: 60, Height: 80})
 	m = resized.(Model)
@@ -89,8 +90,8 @@ func TestVIS001EnemyStripAcrossThemesAndProfiles(t *testing.T) {
 			if baseline == "" {
 				baseline = visible
 			}
-			if visible != baseline || !strings.Contains(visible, wantTarget) || ansi.StringWidth(strip) > width {
-				t.Errorf("%v/%s: strip=%q want full target %q and baseline %q", profile, theme, visible, wantTarget, baseline)
+			if visible != baseline || !strings.Contains(visible, wantStripTarget) || ansi.StringWidth(strip) > width {
+				t.Errorf("%v/%s: strip=%q want full target %q and baseline %q", profile, theme, visible, wantStripTarget, baseline)
 			}
 			assertThemeSGR(t, "enemy strip", strip, profile)
 			frame := m.View()
