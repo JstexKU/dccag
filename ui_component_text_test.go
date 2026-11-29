@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -67,35 +68,37 @@ func TestVIS003LibraryNarrowRetainsActiveTabColor(t *testing.T) {
 	t.Cleanup(func() { r.SetColorProfile(old) })
 	for _, lang := range SupportedLanguages {
 		m.Lang = lang
-		m.LibraryState = LibraryState{ActiveCategory: LoreCatMastery}
-		var baseline string
-		for _, profile := range []termenv.Profile{termenv.Ascii, termenv.ANSI, termenv.ANSI256, termenv.TrueColor} {
-			r.SetColorProfile(profile)
-			for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
-				m.Theme = theme
-				before := m.LibraryState
-				frame := m.View()
-				lines := strings.Split(frame, "\n")
-				if len(lines) != 24 {
-					t.Fatalf("unexpected library height: %d", len(lines))
-				}
-				tab := lines[3]
-				// The first active tab fits, but the full six-tab row
-				// exceeds 40 cells. Its Accent SGR must survive clipping.
-				active := "[1] " + T(lang, "library.cat.mastery")
-				if !strings.Contains(tab, m.themeStyles().Accent.Render(active)) {
-					t.Errorf("%s/%v/%s: active tab style lost: %q", lang, profile, theme, tab)
-				}
-				assertThemeSGR(t, "narrow library tabs", tab, profile)
-				if terminalCellWidth(tab) != 40 || !strings.Contains(stripANSI(tab), "…") {
-					t.Errorf("expected clipped fixed-width row: %q", tab)
-				}
-				visible := stripANSI(frame)
-				if baseline == "" {
-					baseline = visible
-				}
-				if visible != baseline || m.LibraryState != before {
-					t.Errorf("%s/%v/%s: theme/profile changed text or navigation", lang, profile, theme)
+		// Every category must remain visible, not just the first tab of
+		// the former clipped strip. The compact strip is a fixed row.
+		for _, cat := range []LoreCategory{LoreCatMastery, LoreCatGenesis, LoreCatEthnography, LoreCatBellesLettres, LoreCatDiaries, LoreCatBestiary} {
+			m.LibraryState = LibraryState{ActiveCategory: cat}
+			var baseline string
+			for _, profile := range []termenv.Profile{termenv.Ascii, termenv.ANSI, termenv.ANSI256, termenv.TrueColor} {
+				r.SetColorProfile(profile)
+				for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+					m.Theme = theme
+					before := m.LibraryState
+					frame := m.View()
+					lines := strings.Split(frame, "\n")
+					if len(lines) != 24 {
+						t.Fatalf("unexpected library height: %d", len(lines))
+					}
+					tab := lines[2]
+					active := fmt.Sprintf("[%d/6] %s", int(cat)+1, libraryCategoryNames(lang)[int(cat)])
+					if !strings.Contains(tab, m.themeStyles().Accent.Render(active)) {
+						t.Errorf("%s/%d/%v/%s: active tab style lost: %q", lang, cat, profile, theme, tab)
+					}
+					assertThemeSGR(t, "narrow library tabs", tab, profile)
+					if terminalCellWidth(tab) != 40 || strings.TrimSpace(stripANSI(tab)) != active {
+						t.Errorf("expected complete active category on fixed-width row: %q", tab)
+					}
+					visible := stripANSI(frame)
+					if baseline == "" {
+						baseline = visible
+					}
+					if visible != baseline || m.LibraryState != before {
+						t.Errorf("%s/%d/%v/%s: theme/profile changed text or navigation", lang, cat, profile, theme)
+					}
 				}
 			}
 		}
