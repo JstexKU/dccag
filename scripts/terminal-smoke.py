@@ -61,8 +61,11 @@ def run(theme, symbols):
                 os.write(fd, b"\x1b]" + str(code).encode() + b";rgb:" + rgb + b"\x1b\\")
         return data
 
-    def screen(name, marker, key=None):
+    def screen(name, marker, key=None, size=None):
         collected.clear()
+        if size is not None:
+            width, height = size
+            fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", height, width, 0, 0))
         if key is not None:
             os.write(fd, key)
         deadline = time.monotonic() + 8
@@ -102,6 +105,10 @@ def run(theme, symbols):
         screen("creator", "СОЗДАНИЕ ОТРЯДА", b"c")
         screen("menu-return", "[V] Тема: " + initial, b"\x1b")
         screen("dungeon", "РАЗВЕДКА ТЕРРИТОРИИ", b"\r")
+        screen("resize-minimum", "[Q]", size=(40, 24))
+        screen("resize-too-small", "Окно слишком маленькое", size=(39, 23))
+        screen("resize-portrait", "ХРОНИКИ ЭКСПЕДИЦИИ", size=(60, 80))
+        screen("resize-restored", "[Q]", size=(120, 40))
         for name, key, marker in (
             ("character", b"h", "ПЕРСОНАЖИ [P]"),
             ("armory", b"e", "АРСЕНАЛ ОТРЯДА"),
