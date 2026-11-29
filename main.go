@@ -29,6 +29,7 @@ var (
 	manualFlag      = flag.Bool("manual", false, "Start in manual control mode (toggle with M)")
 	debugReportFlag = flag.Bool("report", false, "Collect telemetry and write dccag_report.json")
 	themeFlag = flag.String("theme", "", "Terminal theme: classic or dark-fantasy (overrides preference for this session)")
+	symbolsFlag = flag.String("symbols", "unicode", "Graphic symbol profile: unicode or ascii (map fallback)")
 )
 
 // initialModelFromSave chooses the profile before consuming any randomness.
@@ -83,7 +84,13 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
+	symbols, err := parseSymbolProfile(*symbolsFlag)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(2)
+	}
 	m := initialModelFromSaveWithRNG(newSessionRNG(*seedFlag))
+	m.Symbols = symbols
 	m.Theme = theme
 	m.ManualMode = *manualFlag
 

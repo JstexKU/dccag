@@ -63,7 +63,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 
 	biome := getBiome(m.Floor)
 	customWall := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.WallColor)).Render("#")
-	customFloor := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(string(biome.FloorRune))
+	customFloor := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(string(m.dungeonFloorSymbol(biome)))
 	styles := m.themeStyles()
 	// Terrain and monsters retain biome-specific colors; only shared object
 	// roles use the selected theme. Render fixed glyphs once per frame.
@@ -75,7 +75,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 		TileFountain:     styles.Fount.Render("~"),
 		TileTrappedChest: styles.TrappedChest.Render("T"),
 		TileBarrel:       styles.Barrel.Render("o"),
-		TileLore:         styles.Lore.Render("§"),
+		TileLore:         styles.Lore.Render(string(m.symbolRune('§', 'L'))),
 		TileEvent:        styles.EventTile.Render("?"),
 		TileStairs:       styles.Passage.Render(">"),
 		TileExit:         styles.Passage.Render("<"),
@@ -109,7 +109,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 					if pack.Chasing {
 						packStyle = packStyle.Reverse(true) // стая заметила отряд и преследует его
 					}
-					sb.WriteString(packStyle.Render(string(first.Glyph)))
+					sb.WriteString(packStyle.Render(string(m.dungeonMonsterSymbol(first.Glyph))))
 				} else {
 					sb.WriteString(customFloor)
 				}

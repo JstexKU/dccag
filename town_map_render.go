@@ -154,7 +154,7 @@ func (m Model) renderTownMap(viewW, viewH int) string {
 			j := i
 			var run strings.Builder
 			for j < len(row) && row[j].fg == row[i].fg && row[j].bg == row[i].bg && row[j].bold == row[i].bold {
-				run.WriteRune(row[j].r)
+				run.WriteRune(m.townDisplaySymbol(row[j].r))
 				j++
 			}
 			if row[i].fg == 0 && row[i].bg == 0 && !row[i].bold {
