@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // ============================================================
@@ -376,27 +375,33 @@ func (m Model) renderCreatorScreen() string {
 	c := m.Creator
 	d := c.Draft
 	prev := d.Preview(m.Legacy.SmithyLevel)
-	boxW := max(40, m.TermWidth-4)
-	innerW := max(30, boxW-6)
-	tight := m.TermHeight < 30
-	gap := "\n"
-	if tight {
-		gap = ""
+	styles := m.themeStyles()
+	width, _ := m.scrollFrameSize(0)
+	header := []string{styles.Gold.Render(T(m.Lang, "creator.title"))}
+	if m.TermHeight >= 30 {
+		header = append(header, wrapScrollableRows([]string{styles.Subtle.Render(T(m.Lang, "creator.subtitle"))}, width)...)
 	}
 
-	var sb strings.Builder
-	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "creator.title")) + "\n")
-	if !tight {
-		sb.WriteString(m.themeStyles().Subtle.Render(T(m.Lang, "creator.subtitle")) + "\n")
-	}
-	sb.WriteString(gap)
-
+	var rows []string
+	var selectedStart, selectedEnd int
 	row := func(idx int, label, value string) {
 		marker := "  "
 		if c.Row == idx {
-			marker = m.themeStyles().Accent.Render("▶ ")
+			marker = styles.Accent.Render("▶ ")
+			selectedStart = len(rows)
 		}
-		sb.WriteString(marker + padRight(label, 12) + " " + value + "\n")
+		prefix := marker + padRight(label, 12) + " "
+		if label == "" {
+			prefix = marker
+		}
+		if idx == rowName && terminalCellWidth(prefix+value) > width {
+			rows = append(rows, marker+label, "  "+value)
+		} else {
+			rows = append(rows, wrapScrollableRows([]string{prefix + value}, width)...)
+		}
+		if c.Row == idx {
+			selectedEnd = len(rows)
+		}
 	}
 	arrows := func(text string) string { return "◀ " + text + " ▶" }
 
@@ -449,7 +454,7 @@ func (m Model) renderCreatorScreen() string {
 	} else {
 		pointsLine = m.themeStyles().Subtle.Render(pointsLine)
 	}
-	sb.WriteString("  " + pointsLine + "\n")
+	rows = append(rows, wrapScrollableRows([]string{"  " + pointsLine}, width)...)
 
 	statValues := [statCount]int{prev.HP, prev.MP, prev.Atk, prev.Def, prev.Spd}
 	for i := 0; i < statCount; i++ {
@@ -468,11 +473,7 @@ func (m Model) renderCreatorScreen() string {
 	} else {
 		confirm = m.themeStyles().Subtle.Render(confirm)
 	}
-	marker := "  "
-	if c.Row == rowConfirm {
-		marker = m.themeStyles().Accent.Render("▶ ")
-	}
-	sb.WriteString(gap + marker + confirm + "\n")
+	row(rowConfirm, "", confirm)
 
 	role := T(m.Lang, "creator.role", prev.Role.AggroWeight)
 	if prev.Role.CanGuard {
@@ -481,19 +482,32 @@ func (m Model) renderCreatorScreen() string {
 	if prev.Role.CanHeal {
 		role += ", " + T(m.Lang, "creator.flag.heal")
 	}
-	sb.WriteString(gap + T(m.Lang, "creator.party_count", filledCount, partySize) + "\n")
-	sb.WriteString(T(m.Lang, "creator.skill", T(m.Lang, prev.SkillKey), prev.SkillCost) + "\n")
-	sb.WriteString(role + "\n")
-
-	if !tight {
-		rules := lipgloss.NewStyle().Width(innerW).Render(T(m.Lang, "creator.rules"))
-		sb.WriteString("\n" + m.themeStyles().Subtle.Render(rules) + "\n")
-	}
+	footer := wrapScrollableRows([]string{
+		T(m.Lang, "creator.party_count", filledCount, partySize),
+		T(m.Lang, "creator.skill", T(m.Lang, prev.SkillKey), prev.SkillCost),
+		role,
+	}, width)
 	if c.Err != "" {
-		sb.WriteString("\n" + m.themeStyles().Danger.Render(T(m.Lang, c.Err)) + "\n")
+		footer = append(footer, wrapScrollableRows([]string{styles.Danger.Render(T(m.Lang, c.Err))}, width)...)
 	}
-	sb.WriteString(gap + m.themeStyles().Subtle.Render(T(m.Lang, "creator.controls")))
-
-	box := m.themeStyles().StatsBox.Width(boxW).Render(sb.String())
-	return lipgloss.Place(max(38, m.TermWidth), max(20, m.TermHeight), lipgloss.Center, lipgloss.Center, box)
+	controls := T(m.Lang, "creator.controls")
+	controlRows, fits := fitControlRows(controls, width)
+	if !fits {
+		controlRows = []string{"[↑/↓] [←/→] [PgUp/PgDn]", "[Ctrl+R] [Ctrl+T] [Del] [Esc]"}
+	}
+	for _, control := range controlRows {
+		footer = append(footer, styles.Subtle.Render(control))
+	}
+	_, visible := m.scrollFrameSize(len(header) + len(footer))
+	if m.TermHeight >= 30 {
+		rules := wrapScrollableRows([]string{styles.Subtle.Render(T(m.Lang, "creator.rules"))}, width)
+		if len(rows)+len(rules)+1 <= visible {
+			rows = append(rows, "")
+			rows = append(rows, rules...)
+		}
+	}
+	start := min(selectedStart, max(0, selectedEnd-visible))
+	body := normalizeLines(strings.Join(rows[start:min(len(rows), start+visible)], "\n"), width, visible)
+	content := strings.Join(header, "\n") + "\n" + body + "\n" + strings.Join(footer, "\n")
+	return styles.StatsBox.Render(normalizeLines(content, width, len(header)+visible+len(footer)))
 }
