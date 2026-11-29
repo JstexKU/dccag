@@ -26,6 +26,10 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+      - name: Validate benchmark and PTY script syntax
+        run: |
+          bash -n scripts/benchmark-ui.sh
+          python3 -m py_compile scripts/terminal-smoke.py
       - name: Benchmark on the same runner
         run: bash scripts/benchmark-ui.sh "$RUNNER_TEMP/dccag-ui-benchmark"
       - name: Build and exercise the Linux binary in a PTY

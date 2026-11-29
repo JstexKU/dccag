@@ -14,3 +14,14 @@ func TestBenchmarkViewFixtures(t *testing.T) {
 		}
 	}
 }
+
+func BenchmarkViewASCII(b *testing.B) {
+	benchmarkViewFrames(b, func(m *Model) { m.Symbols = SymbolASCII })
+}
+
+func BenchmarkViewDarkFantasyASCII(b *testing.B) {
+	benchmarkViewFrames(b, func(m *Model) {
+		m.Theme = ThemeDarkFantasy
+		m.Symbols = SymbolASCII
+	})
+}
