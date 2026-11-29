@@ -80,6 +80,19 @@ func (m Model) renderCodexTabBar(innerW int) string {
 func (m Model) renderCodexTabWorld() string {
 	var sb strings.Builder
 
+	styles := m.themeStyles()
+	biome := getBiome(m.Floor)
+	wall := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.WallColor)).Render("#")
+	floor := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(string(m.dungeonFloorSymbol(biome)))
+	sb.WriteString(styles.Quest.Render(T(m.Lang, "map.legend.title")) + "\n")
+	sb.WriteString(T(m.Lang, "map.legend.terrain", styles.Party.Render("@"), wall, floor,
+		styles.Passage.Render("<"), styles.Passage.Render(">")) + "\n")
+	sb.WriteString(T(m.Lang, "map.legend.objects", styles.Gold.Render("$"), styles.RelicTile.Render("*"),
+		styles.TrappedChest.Render(string(dungeonTrapGlyph)), styles.Barrel.Render(string(dungeonBarrelGlyph)),
+		styles.Fount.Render(string(dungeonFountainGlyph)), styles.Altar.Render("_"),
+		styles.Lore.Render(string(dungeonLoreGlyph)), styles.EventTile.Render("?")) + "\n")
+	sb.WriteString(T(m.Lang, "map.legend.enemies") + "\n\n")
+
 	// Биомы
 	sb.WriteString(m.themeStyles().Quest.Render(T(m.Lang, "codex.sec.1")) + "\n")
 	for i := 1; i <= 11; i++ {

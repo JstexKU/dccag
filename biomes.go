@@ -69,7 +69,7 @@ var (
 // biomeTable — биомы по порядку цикла этажей. Длина таблицы и есть длина цикла.
 var biomeTable = [...]BiomeDef{
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeCatacombs, WallColor: "240", FloorColor: "236", FloorRune: '·', EnvHazardKey: "hazard.catacombs"},
+		BiomeConfig: BiomeConfig{Name: BiomeCatacombs, WallColor: "250", FloorColor: "245", FloorRune: '·', EnvHazardKey: "hazard.catacombs"},
 		Mobs: []MobTemplate{
 			{MobRat, 'r', "137", 6, 0, 15},
 			{MobGoblin, 'g', "118", 8, 1, 19},
@@ -78,7 +78,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniExecutioner,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeGrotto, WallColor: "31", FloorColor: "24", FloorRune: '~', EnvHazardKey: "hazard.grotto"},
+		BiomeConfig: BiomeConfig{Name: BiomeGrotto, WallColor: "81", FloorColor: "38", FloorRune: '~', EnvHazardKey: "hazard.grotto"},
 		Mobs: []MobTemplate{
 			{MobSlime, 'c', "43", 11, 1, 30},
 			{MobDrowned, 'u', "31", 13, 2, 38},
@@ -87,7 +87,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniExecutioner,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeInferno, WallColor: "124", FloorColor: "52", FloorRune: '≈', EnvHazardKey: "hazard.inferno"},
+		BiomeConfig: BiomeConfig{Name: BiomeInferno, WallColor: "215", FloorColor: "167", FloorRune: '≈', EnvHazardKey: "hazard.inferno"},
 		Mobs: []MobTemplate{
 			{MobImp, 'i', "208", 15, 2, 40},
 			{MobOrc, 'o', "130", 17, 4, 52},
@@ -96,7 +96,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniReaver,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeCrystal, WallColor: "141", FloorColor: "54", FloorRune: '◊', EnvHazardKey: "hazard.crystal"},
+		BiomeConfig: BiomeConfig{Name: BiomeCrystal, WallColor: "183", FloorColor: "141", FloorRune: '◊', EnvHazardKey: "hazard.crystal"},
 		Mobs: []MobTemplate{
 			{MobGargoyle, 'G', "102", 19, 6, 58},
 			{MobGolem, 'C', "141", 20, 7, 68},
@@ -105,7 +105,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniColossus,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeDeadwood, WallColor: "28", FloorColor: "235", FloorRune: '♣', EnvHazardKey: "hazard.deadwood"},
+		BiomeConfig: BiomeConfig{Name: BiomeDeadwood, WallColor: "114", FloorColor: "71", FloorRune: '♣', EnvHazardKey: "hazard.deadwood"},
 		Mobs: []MobTemplate{
 			{MobSproutSkeleton, 's', "106", 12, 3, 28},
 			{MobDryad, 'd', "83", 16, 1, 38},
@@ -114,7 +114,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniBoneblight,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeFungal, WallColor: "100", FloorColor: "58", FloorRune: '§', EnvHazardKey: "hazard.fungal"},
+		BiomeConfig: BiomeConfig{Name: BiomeFungal, WallColor: "185", FloorColor: "143", FloorRune: '§', EnvHazardKey: "hazard.fungal"},
 		Mobs: []MobTemplate{
 			{MobSporling, 'x', "142", 13, 2, 32},
 			{MobTentacle, 't', "65", 15, 3, 42},
@@ -123,7 +123,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniBoneblight,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeArchives, WallColor: "178", FloorColor: "94", FloorRune: '≡', EnvHazardKey: "hazard.archives"},
+		BiomeConfig: BiomeConfig{Name: BiomeArchives, WallColor: "221", FloorColor: "179", FloorRune: '≡', EnvHazardKey: "hazard.archives"},
 		Mobs: []MobTemplate{
 			{MobTomeBook, 'b', "221", 16, 1, 35},
 			{MobScrollMimic, 'm', "178", 18, 4, 44},
@@ -132,7 +132,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniColossus,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeMines, WallColor: "238", FloorColor: "233", FloorRune: '•', EnvHazardKey: "hazard.mines"},
+		BiomeConfig: BiomeConfig{Name: BiomeMines, WallColor: "248", FloorColor: "244", FloorRune: '•', EnvHazardKey: "hazard.mines"},
 		Mobs: []MobTemplate{
 			{MobObsidianBeetle, 'o', "238", 17, 8, 45},
 			{MobMinerGhoul, 'z', "243", 20, 3, 48},
@@ -141,7 +141,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniReaver,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeSanctuary, WallColor: "161", FloorColor: "53", FloorRune: '†', EnvHazardKey: "hazard.sanctuary"},
+		BiomeConfig: BiomeConfig{Name: BiomeSanctuary, WallColor: "212", FloorColor: "169", FloorRune: '†', EnvHazardKey: "hazard.sanctuary"},
 		Mobs: []MobTemplate{
 			{MobBloodCultist, 'c', "161", 19, 2, 42},
 			{MobShadowInquisitor, 'i', "125", 22, 5, 52},
@@ -150,7 +150,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniStalker,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeAstral, WallColor: "69", FloorColor: "17", FloorRune: '¤', EnvHazardKey: "hazard.astral"},
+		BiomeConfig: BiomeConfig{Name: BiomeAstral, WallColor: "117", FloorColor: "68", FloorRune: '¤', EnvHazardKey: "hazard.astral"},
 		Mobs: []MobTemplate{
 			{MobAstralWeaver, 'w', "69", 20, 3, 46},
 			{MobChronoPhantom, 'p', "183", 22, 2, 50},
@@ -159,7 +159,7 @@ var biomeTable = [...]BiomeDef{
 		MiniBoss: miniStalker,
 	},
 	{
-		BiomeConfig: BiomeConfig{Name: BiomeAbyss, WallColor: "89", FloorColor: "232", FloorRune: '×', EnvHazardKey: "hazard.abyss"},
+		BiomeConfig: BiomeConfig{Name: BiomeAbyss, WallColor: "176", FloorColor: "139", FloorRune: '×', EnvHazardKey: "hazard.abyss"},
 		Mobs: []MobTemplate{
 			{MobVoidDemon, 'V', "161", 25, 5, 78},
 			{MobDeathKnight, 'K', "89", 27, 8, 88},

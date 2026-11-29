@@ -57,13 +57,13 @@ func TestASCIIDungeonSymbolsAndFog(t *testing.T) {
 			biome := getBiome(floor)
 			for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
 				m.Theme = theme
-				want := "@#$*_~ToL?><  g" + strings.Repeat(string(floors[floor-1]), 2)
+				want := `@#$*_"[]&?><  g` + strings.Repeat(string(floors[floor-1]), 2)
 				frame := m.renderMap(len(grid), 1)
 				if stripANSI(frame) != want || terminalCellWidth(frame) != len(grid) {
 					t.Errorf("%v/%s floor %d: %q want %q", profile, theme, floor, frame, want)
 				}
-				ground := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(string(floors[floor-1]))
-				if !strings.HasSuffix(frame, ground+ground) {
+				ground := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(strings.Repeat(string(floors[floor-1]), 2))
+				if !strings.HasSuffix(frame, ground) {
 					t.Error("floor color or dead-pack rendering changed")
 				}
 				assertThemeSGR(t, "ascii map", frame, profile)

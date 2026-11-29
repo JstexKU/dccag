@@ -61,6 +61,25 @@ func menuTickCmd(gen int) tea.Cmd {
 }
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	next, cmd := m.updateTerminal(msg)
+	if next.State == StatePlaying && !next.InTown {
+		floorChanged := next.Floor != m.Floor || m.InTown
+		if floorChanged {
+			next.CameraPos = next.PartyPos
+		}
+		if floorChanged || next.PartyPos != m.PartyPos ||
+			next.TermWidth != m.TermWidth || next.TermHeight != m.TermHeight ||
+			(next.Combat == nil) != (m.Combat == nil) || m.State != StatePlaying {
+			budget := next.planPlayingFrame(next.TermWidth, next.TermHeight).Budget
+			if !budget.TooSmall {
+				next.updateCamera(budget.MapColumns-2, budget.MapRows-2)
+			}
+		}
+	}
+	return next, cmd
+}
+
+func (m Model) updateTerminal(msg tea.Msg) (Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		m.TermWidth = msg.Width
@@ -343,7 +362,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 // applyTickResult translates engine decisions into Bubble Tea commands.
-func (m Model) applyTickResult(result tickResult) (tea.Model, tea.Cmd) {
+func (m Model) applyTickResult(result tickResult) (Model, tea.Cmd) {
 	switch result.action {
 	case tickContinue:
 		return m, tickCmd(result.delayMS, m.TickGen)
