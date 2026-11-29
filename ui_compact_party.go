@@ -3,57 +3,47 @@ package main
 import (
 	"fmt"
 	"strings"
+
+	"github.com/charmbracelet/lipgloss"
 )
 
-// One header, one row per hero, one shared resource/status row. Never
+// One header, one row per hero, and two shared rows for status and resources. Never
 // discard a hero to fit a partial full-sized card into the viewport.
 func compactRosterHeight(heroes int) int {
-	return heroes + 2
-}
-
-type compactRosterColumns struct {
-	Name, HP, MP, ST int
-}
-
-func (m Model) compactRosterColumns(width int) compactRosterColumns {
-	c := compactRosterColumns{HP: 2, MP: 2, ST: 2}
-	for _, h := range m.Party {
-		c.HP = max(c.HP, terminalCellWidth(fmt.Sprintf("%d/%d", h.HP, h.MaxHP)))
-		c.MP = max(c.MP, terminalCellWidth(fmt.Sprintf("%d/%d", h.MP, h.MaxMP)))
-		c.ST = max(c.ST, terminalCellWidth(fmt.Sprintf("%d/200", h.Stress)))
-	}
-	// Width includes four marker/index cells and the following space.
-	// Preserve HP, and omit a secondary column only for extreme numeric
-	// values where a readable name would otherwise be impossible.
-	c.Name = width - 5 - c.HP - c.MP - c.ST - 3
-	if c.Name < 6 {
-		c.Name += c.MP + 1
-		c.MP = 0
-	}
-	if c.Name < 6 {
-		c.Name += c.ST + 1
-		c.ST = 0
-	}
-	c.Name = max(1, c.Name)
-	return c
+	return heroes + 3
 }
 
 func (m Model) renderCompactRoster(width, height int) string {
 	s := m.themeStyles()
-	c := m.compactRosterColumns(width)
-	header := s.Gold.Render(padRightTruncate(T(m.Lang, "viewport.roster"), c.Name+5))
-	header += " " + s.Heal.Render(padRight("HP", c.HP))
-	if c.MP > 0 {
-		header += " " + s.Fount.Render(padRight("MP", c.MP))
+	resources := make([][4]heroResource, len(m.Party))
+	columns := [4]int{2, 2, 2, 2}
+	for i, hero := range m.Party {
+		resources[i] = heroResources(hero, s)
+		for j, resource := range resources[i] {
+			columns[j] = max(columns[j], terminalCellWidth(resource.number()))
+		}
 	}
-	if c.ST > 0 {
-		header += " " + s.Stress.Render(padRight("ST", c.ST))
+	nameWidth := width - 5
+	for _, cells := range columns {
+		nameWidth -= cells + 1
+	}
+	// Keep enough room for the roster names and effects before extra columns.
+	for _, slot := range []int{3, 1, 2} {
+		if (slot == 3 && width < 60) || nameWidth < 9 {
+			nameWidth += columns[slot] + 1
+			columns[slot] = 0
+		}
+	}
+	nameWidth = max(1, nameWidth)
+	header := s.Gold.Render(padRightTruncate(T(m.Lang, "viewport.roster"), nameWidth+5))
+	labels := []string{"HP", "MP", "ST", "XP"}
+	for i, cells := range columns {
+		if cells > 0 {
+			header += " " + padRight(labels[i], cells)
+		}
 	}
 	lines := []string{header}
-	var active *Hero
-	if m.Combat != nil {
-		active = m.pendingHero()
-	}
+	active := m.partyTurnHero()
 	dead, downed := false, false
 	for i, h := range m.Party {
 		turn, leader, condition := " ", " ", " "
@@ -63,37 +53,31 @@ func (m Model) renderCompactRoster(width, height int) string {
 		if h.IsLeader {
 			leader = "★"
 		}
-		nameStyle, hpStyle := s.StatText, s.Heal
-		if h.IsDead {
+		nameStyle := s.StatText
+		if h.IsDead || h.LostInAbyss {
 			condition, dead = "X", true
-			nameStyle, hpStyle = s.Danger, s.Danger
+			nameStyle = s.Danger
 		} else if h.IsDowned {
 			condition, downed = "!", true
-			nameStyle, hpStyle = s.Danger, s.Danger
+			nameStyle = s.Danger
 		} else if h == active {
 			nameStyle = s.Accent
 		}
 		marker := s.Accent.Render(turn) + s.Gold.Render(leader) + s.Danger.Render(condition)
-		prefix := marker + fmt.Sprintf("%d ", i+1)
-		row := prefix + nameStyle.Render(padRightTruncate(h.FullName(m.Lang), c.Name))
-		row += " " + hpStyle.Render(padRight(fmt.Sprintf("%d/%d", h.HP, h.MaxHP), c.HP))
-		if c.MP > 0 {
-			row += " " + s.Fount.Render(padRight(fmt.Sprintf("%d/%d", h.MP, h.MaxMP), c.MP))
+		name := h.FullName(m.Lang)
+		if count := heroEffectCount(h); count > 0 && nameWidth > 3 {
+			badge := fmt.Sprintf(" +%d", count)
+			name = truncatePlain(name, nameWidth-terminalCellWidth(badge)) + badge
 		}
-		if c.ST > 0 {
-			// Preserve the existing compact-card stress scale and colors;
-			// unify thresholds/status detail separately in UX-006.
-			stressStyle := s.Stress
-			if h.Stress >= 140 {
-				stressStyle = s.Danger
+		row := marker + fmt.Sprintf("%d ", i+1) + nameStyle.Render(padRightTruncate(name, nameWidth))
+		for j, cells := range columns {
+			if cells > 0 {
+				r := resources[i][j]
+				row += " " + lipgloss.NewStyle().Foreground(r.color).Render(padRight(r.number(), cells))
 			}
-			row += " " + stressStyle.Render(padRight(fmt.Sprintf("%d/200", h.Stress), c.ST))
 		}
 		lines = append(lines, row)
 	}
-	// Textual legend makes fallen/downed states distinguishable without
-	// color. Preserve bag usage; include relic name when there is room.
-	bag := fmt.Sprintf("🎒 %d/%d", len(m.Bag), m.currentBagCapacity())
 	var states []string
 	if dead {
 		states = append(states, "X "+T(m.Lang, "ui.dead"))
@@ -101,19 +85,10 @@ func (m Model) renderCompactRoster(width, height int) string {
 	if downed {
 		states = append(states, "! "+T(m.Lang, "ui.downed"))
 	}
-	summary := strings.Join(states, " | ")
-	if summary != "" {
-		summary += " | "
-	}
-	summary += bag
-	relic := T(m.Lang, "ui.none")
-	if m.Relic != nil {
-		relic = T(m.Lang, m.Relic.NameKey)
-	}
-	relic = " | " + T(m.Lang, "ui.relic_short") + ": " + relic
-	if terminalCellWidth(summary+relic) <= width {
-		summary += relic
-	}
-	lines = append(lines, s.Subtle.Render(truncatePlain(summary, width)))
+	states = append(states, "ST !100 !!200")
+	lines = append(lines, s.StatText.Render(truncatePlain(strings.Join(states, " | "), width)))
+	prefix := fmt.Sprintf("🎒 %d/%d  🏛 %dG +%dG", len(m.Bag), m.currentBagCapacity(), m.Legacy.TreasuryGold, m.partyTreasuryShare())
+	relic := "  " + T(m.Lang, "ui.relic_short") + ": " + m.partyRelicName()
+	lines = append(lines, s.StatText.Render(truncatePlain(prefix+relic, width)))
 	return normalizeLines(strings.Join(lines, "\n"), width, height)
 }
