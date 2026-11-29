@@ -154,6 +154,9 @@ func (m *Model) handleMenuKey(key string) (tea.Cmd, bool) {
 	case "v":
 		m.toggleTheme()
 		return nil, true
+	case "u":
+		m.toggleSymbols()
+		return nil, true
 	case "m":
 		m.ManualMode = !m.ManualMode
 		return nil, true

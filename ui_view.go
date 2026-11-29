@@ -88,6 +88,10 @@ func (m Model) renderEnemyStrip(width int) string {
 }
 
 func (m Model) View() string {
+	return m.applySymbolProfile(m.renderFrame())
+}
+
+func (m Model) renderFrame() string {
 	if m.State == StateMenu {
 		return m.renderMenuScreen()
 	}
