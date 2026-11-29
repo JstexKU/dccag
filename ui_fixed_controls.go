@@ -6,8 +6,8 @@ import (
 )
 
 // A separate footer prevents the final viewport crop from removing keyboard
-// controls or the focused enemy. Existing body layouts are migrated to exact
-// FrameBudget row allocations in the next substep.
+// controls or the focused enemy. The body now uses exact FrameBudget row
+// allocations; the final bounds check remains defensive.
 func (m Model) withFixedControls(body string, b FrameBudget) string {
 	body = strings.ReplaceAll(body, "\r\n", "\n")
 	bodyRows := b.Height - b.ControlRows - b.TargetRows
