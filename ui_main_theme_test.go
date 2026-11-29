@@ -1,7 +1,6 @@
 package main
 
 import (
-	"strings"
 	"testing"
 
 	"github.com/charmbracelet/lipgloss"
@@ -25,10 +24,19 @@ func TestDungeonThemePreservesBiomeAndFog(t *testing.T) {
 		Explored: [][]bool{explored}, PartyPos: Point{0, 0},
 		Packs: map[Point]*MonsterPack{{13, 0}: living, {14, 0}: living, {15, 0}: dead},
 	}
+	// Explicit visual expectations: wall/floor palettes are presentation-only.
+	// Keep this independent of terrainPalette so accidental palette changes
+	// remain detectable along with object positions and fog.
+	palettes := [biomeCount][2]string{
+		{"244", "250"}, {"66", "116"}, {"131", "180"},
+		{"103", "182"}, {"65", "150"}, {"101", "186"},
+		{"137", "223"}, {"242", "249"}, {"95", "217"},
+		{"67", "153"}, {"96", "181"},
+	}
 	for floor := 1; floor <= biomeCount; floor++ {
 		m.Floor = floor
-		biome := getBiome(floor)
-		want := `@#$*_"[]&?><  g` + strings.Repeat(string(biome.FloorRune), 2)
+		colors := palettes[floor-1]
+		want := `@▒$*_"[]&?><  g··`
 		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
 			m.Theme = theme
 			frame := m.renderMap(len(grid), 1)
@@ -36,8 +44,8 @@ func TestDungeonThemePreservesBiomeAndFog(t *testing.T) {
 				t.Fatalf("floor %d theme %s: got %q want %q", floor, theme, got, want)
 			}
 			// Expected terrain/monster styles are independent of the theme.
-			wall := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.WallColor)).Render("#")
-			ground := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(strings.Repeat(string(biome.FloorRune), 2))
+			wall := lipgloss.NewStyle().Foreground(lipgloss.Color(colors[0])).Render("▒")
+			ground := lipgloss.NewStyle().Foreground(lipgloss.Color(colors[1])).Render("··")
 			pack := lipgloss.NewStyle().Foreground(lipgloss.Color("118")).Bold(true).Reverse(true).Render("g")
 			s := m.themeStyles()
 			expected := s.Party.Render("@") + wall + s.Gold.Render("$") + s.RelicTile.Render("*") +
