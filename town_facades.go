@@ -3,7 +3,8 @@ package main
 // Render-only architectural facades. The original generated TownCells remain
 // authoritative for movement, RNG, signs and collision; no map is regenerated.
 // Each facade occupies the existing 13x9 footprint, including its single door
-// at (6,8) and the three reserved nine-cell sign slots.
+// at (6,8) and the three nine-cell render sign slots. The gate moves
+// its labels to the lintel above the opening; simulation slots stay intact.
 var townFacadeRows = map[TownPhase][townBldH]string{
 	TownPhaseSellLoot: {
 		`  /$\  /$\   `,
@@ -94,15 +95,15 @@ var townFacadeRows = map[TownPhase][townBldH]string{
 		` ╚═╧══▥══╧═╝ `,
 	},
 	TownPhaseDepart: {
-		`▄ ▄       ▄ ▄`,
-		`████ ▄▄▄ ████`,
-		`║██╔═════╗██║`,
-		`║██║▒▒▒▒▒║██║`,
-		` ║         ║ `,
-		` ║         ║ `,
-		` ║ ║▒▒▒▒▒║ ║ `,
-		` ║         ║ `,
-		` ╚═══╡▥╞═══╝ `,
+		`▄▄         ▄▄`,
+		`▓║         ║▓`,
+		`▓║         ║▓`,
+		`▓▓╔═══════╗▓▓`,
+		`▓▓║/┬┬┬┬┬\║▓▓`,
+		`▓▓║ │││││ ║▓▓`,
+		`▓▓║▒     ▒║▓▓`,
+		`▓▓║░     ░║▓▓`,
+		`▓▓╚═══▥═══╝▓▓`,
 	},
 }
 
@@ -136,13 +137,18 @@ func townFacadeGlyph(b TownBuilding, c TownCell, p Point) townGlyph {
 		g.fg=0
 	case g.r=='◘' || g.r=='□':
 		g.fg=220
-	case b.Phase==TownPhaseDepart && g.r=='▒':
-		g.fg=93
+	case b.Phase==TownPhaseDepart:
+		// Weathered masonry and iron, not the former purple window.
+		switch g.r {
+		case '▓','▄': g.fg=246
+		case '▒','░': g.fg=240
+		case '┬','│': g.fg=247
+		default: g.fg=250
+		}
 	case g.r=='$' || g.r=='▲' || g.r=='┼' || g.r=='%' || g.r=='X' || g.r=='*' || g.r=='o':
 		g.fg,g.bold=229,true
 	case y<=3 && (g.r=='█' || g.r=='▄' || g.r=='▓' || g.r=='/' || g.r=='\\' || g.r=='='):
 		g.fg=b.Roof
-		if b.Phase==TownPhaseDepart { g.fg=245 }
 	case b.Phase==TownPhaseSmithy && g.r=='~':
 		g.fg=245
 	case y>=4 && (g.r=='▓' || g.r=='▄'):
