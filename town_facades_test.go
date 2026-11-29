@@ -1,0 +1,99 @@
+package main
+
+import (
+	"fmt"
+	"reflect"
+	"strings"
+	"testing"
+
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
+)
+
+func TestTownArchitecturalFacades(t *testing.T) {
+	if len(townFacadeRows)!=len(townSpecs) { t.Fatal("missing architectural facade") }
+	for _,symbols:=range []SymbolProfile{SymbolUnicode,SymbolASCII} {
+		m:=Model{}
+		m.Symbols=symbols
+		seen:=map[string]TownPhase{}
+		for _,spec:=range townSpecs {
+			rows,ok:=townFacadeRows[spec.Phase]
+			if !ok { t.Fatalf("no facade for %v",spec.Phase) }
+			var silhouette []string
+			for y,row:=range rows {
+				if len([]rune(row))!=townBldW || terminalCellWidth(row)!=townBldW {
+					t.Fatalf("%v row %d: bad width %q",spec.Phase,y,row)
+				}
+				projected:=strings.Map(m.townDisplaySymbol,row)
+				if terminalCellWidth(projected)!=townBldW { t.Fatal("symbol conversion changed width") }
+				if symbols==SymbolASCII {
+					for _,ch:=range projected { if ch>127 { t.Fatalf("unmapped architectural glyph %q",ch) } }
+				}
+				if y==townSignRow1 || y==townSignRow2 || y==townPlaqRow {
+					for x:=townSignFrom;x<townSignFrom+townSignLen;x++ {
+						if []rune(row)[x]!=' ' { t.Fatal("facade overlaps reserved sign") }
+					}
+				}
+				silhouette=append(silhouette,projected)
+			}
+			key:=strings.Join(silhouette,"\n")
+			if other,ok:=seen[key];ok { t.Fatalf("%v and %v share facade in %s",spec.Phase,other,symbols) }
+			seen[key]=spec.Phase
+			door:=[]rune(rows[townBldH-1])[townDoorCol]
+			want:=m.symbolRune('▥','D')
+			if m.townDisplaySymbol(door)!=want { t.Fatal("door marker missing") }
+			for _,ch:=range []rune{'▄','█','▓','║','═','░','▒'} {
+				if m.townDisplaySymbol(ch)==want { t.Fatal("door indistinguishable from architecture or road") }
+			}
+		}
+	}
+	gate:=townFacadeRows[TownPhaseDepart]
+	if !strings.Contains(gate[2],"╔═════╗") || !strings.Contains(gate[3],"║▒▒▒▒▒║") || !strings.Contains(gate[6],"║▒▒▒▒▒║") {
+		t.Fatal("gate must have a stone arch and dark opening")
+	}
+}
+
+func TestTownArchitectureRenderPreservesMapAndEntries(t *testing.T) {
+	m:=townRenderModel(t)
+	m.State=StatePlaying
+	r:=lipgloss.DefaultRenderer()
+	old:=r.ColorProfile()
+	t.Cleanup(func(){r.SetColorProfile(old)})
+	town:=m.Town
+	original:=*town
+	original.Buildings=append([]TownBuilding(nil),town.Buildings...)
+	original.Cells=make([][]TownCell,len(town.Cells))
+	for y,row:=range town.Cells { original.Cells[y]=append([]TownCell(nil),row...) }
+	for _,profile:=range []termenv.Profile{termenv.Ascii,termenv.ANSI,termenv.ANSI256,termenv.TrueColor} {
+		r.SetColorProfile(profile)
+		for _,theme:=range []ThemeID{ThemeClassic,ThemeDarkFantasy} {
+			m.Theme=theme
+			for _,lang:=range SupportedLanguages {
+				m.Lang=lang
+				for _,symbols:=range []SymbolProfile{SymbolUnicode,SymbolASCII} {
+					m.Symbols=symbols
+					for i,b:=range town.Buildings {
+						m.TownPos,m.TownPhase=b.Front,b.Phase
+						before:=fingerprint(*m)
+						for _,size:=range [][2]int{{40,12},{64,24},{90,44},{120,50}} {
+							frame:=m.renderTownMap(size[0],size[1])
+							label:=fmt.Sprintf("%v/%s/%s/%s/%d/%v",profile,theme,lang,symbols,i,size)
+							if lipgloss.Width(frame)!=size[0] || lipgloss.Height(frame)!=size[1] { t.Fatalf("%s: wrong geometry",label) }
+							vw,vh:=min(size[0],town.W),min(size[1],town.H)
+							startX:=clampInt(m.TownPos.X-vw/2,0,town.W-vw)
+							startY:=clampInt(m.TownPos.Y-vh/2,0,town.H-vh)
+							rows:=strings.Split(stripANSI(frame),"\n")
+							door:=[]rune(rows[b.Door.Y-startY])[b.Door.X-startX]
+							if door!=m.symbolRune('▥','D') { t.Errorf("%s: door at %v is %q",label,b.Door,door) }
+							if []rune(rows[b.Front.Y-startY])[b.Front.X-startX]!='@' { t.Errorf("%s: party marker lost",label) }
+							assertThemeSGR(t,label,frame,profile)
+						}
+						if fingerprint(*m)!=before || !reflect.DeepEqual(*town,original) { t.Fatal("render changed expedition or map") }
+						if !town.walkable(b.Door) || town.doorAt(b.Door)!=i { t.Fatal("entry changed") }
+						if next,ok:=town.pathStep(b.Front,b.Door);!ok || next!=b.Door { t.Fatal("door route changed") }
+					}
+				}
+			}
+		}
+	}
+}
