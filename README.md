@@ -153,3 +153,7 @@ The committed replay baseline `testdata/replay_golden.txt` is read-only during t
 - **Source version:** 3.5.0
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 - **Visual development roadmap (DCCAG-UX, Russian):** [docs/UX_ROADMAP.md](docs/UX_ROADMAP.md)
+
+### CI for visual changes
+
+Go tests, vet, dependency verification and build smoke remain mandatory. The race job checks an explicit presentation-only allowlist; unknown paths, engine/input/dependency/workflow changes, missing diff bases, release tags and manual runs require the full race suite. Dispatch **Go CI** manually before closing major UX stages and whenever a visual change introduces concurrency. A successful visual-only race job indicates classification, not a completed race run.

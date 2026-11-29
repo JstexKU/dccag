@@ -53,10 +53,29 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Determine race test scope
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          bash scripts/race-scope.sh --self-test
+          scope="$(bash scripts/race-scope.sh "$EVENT" "$REF" "$BASE" "$HEAD")"
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "Race scope: $scope"
       - uses: actions/setup-go@v5
+        if: steps.scope.outputs.scope != 'visual'
         with:
           go-version-file: go.mod
       - name: Race tests
+        if: steps.scope.outputs.scope != 'visual'
         env:
           CGO_ENABLED: 1
         run: go test -race -count=1 -timeout=35m ./...
+      - name: Visual-only change
+        if: steps.scope.outputs.scope == 'visual'
+        run: echo "Full race suite deferred for allowlisted presentation-only changes; normal tests and vet still run. Dispatch Go CI manually at stage completion."
