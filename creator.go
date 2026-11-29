@@ -383,8 +383,10 @@ func (m Model) renderCreatorScreen() string {
 	}
 
 	var rows []string
+	var rowStarts []int
 	var selectedStart, selectedEnd int
 	row := func(idx int, label, value string) {
+		rowStarts = append(rowStarts, len(rows))
 		marker := "  "
 		if c.Row == idx {
 			marker = styles.Accent.Render("▶ ")
@@ -454,6 +456,7 @@ func (m Model) renderCreatorScreen() string {
 	} else {
 		pointsLine = m.themeStyles().Subtle.Render(pointsLine)
 	}
+	rowStarts = append(rowStarts, len(rows))
 	rows = append(rows, wrapScrollableRows([]string{"  " + pointsLine}, width)...)
 
 	statValues := [statCount]int{prev.HP, prev.MP, prev.Atk, prev.Def, prev.Spd}
@@ -506,7 +509,7 @@ func (m Model) renderCreatorScreen() string {
 			rows = append(rows, rules...)
 		}
 	}
-	start := min(selectedStart, max(0, selectedEnd-visible))
+	start := focusedViewportStart(rowStarts, selectedStart, selectedEnd, visible)
 	body := normalizeLines(strings.Join(rows[start:min(len(rows), start+visible)], "\n"), width, visible)
 	content := strings.Join(header, "\n") + "\n" + body + "\n" + strings.Join(footer, "\n")
 	return styles.StatsBox.Render(normalizeLines(content, width, len(header)+visible+len(footer)))

@@ -2,6 +2,7 @@ package main
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -120,4 +121,11 @@ func (m Model) renderSecondaryViewport(header, body, footer []string) string {
 	// Do not set Width or Height on StatsBox: Width includes padding and
 	// would wrap already normalized physical rows for a second time.
 	return m.themeStyles().StatsBox.Render(normalizeLines(content, width, visible+len(header)+len(footer)))
+}
+
+// Start on a complete field while keeping the selected field visible.
+func focusedViewportStart(rowStarts []int, selectedStart, selectedEnd, visible int) int {
+	first := min(selectedStart, max(0, selectedEnd-visible))
+	index, _ := slices.BinarySearch(rowStarts, first)
+	return rowStarts[index]
 }

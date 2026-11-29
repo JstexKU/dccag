@@ -77,11 +77,14 @@ func (m Model) renderTacticsScreen() string {
 	labelWidth := width - valueWidth - 3
 
 	var rows []string
-	var selectedEnd int
+	var rowStarts []int
+	var selectedStart, selectedEnd int
 	for i, setting := range tacticRanges {
+		rowStarts = append(rowStarts, len(rows))
 		marker := "  "
 		if i == selected {
 			marker = styles.Accent.Render("▶ ")
+			selectedStart = len(rows)
 		}
 		label := T(m.Lang, setting.labelKey)
 		value := values[i]
@@ -94,7 +97,7 @@ func (m Model) renderTacticsScreen() string {
 		}
 	}
 
-	start := max(0, selectedEnd-visible)
+	start := focusedViewportStart(rowStarts, selectedStart, selectedEnd, visible)
 	body := normalizeLines(strings.Join(rows[start:min(len(rows), start+visible)], "\n"), width, visible)
 	content := strings.Join(header, "\n") + "\n" + body + "\n" + strings.Join(footer, "\n")
 	return styles.StatsBox.Render(normalizeLines(content, width, len(header)+visible+len(footer)))
