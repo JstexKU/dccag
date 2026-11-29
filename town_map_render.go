@@ -173,7 +173,7 @@ func (m Model) townGlyphAt(t *TownMap, texts [][3][]rune, target int, p Point) t
 		return townGlyph{r: '@', fg: 226, bold: true}
 	}
 	c := t.Cells[p.Y][p.X]
-	g := townGlyph{r: c.R, fg: c.Color, bold: c.Bold}
+	g := townSceneryGlyph(t, c, p)
 	if c.Slot == 0 && int(c.Bld) >= 0 && int(c.Bld) < len(t.Buildings) {
 		g = townFacadeGlyph(t.Buildings[c.Bld], c, p)
 	}
