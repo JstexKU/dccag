@@ -59,7 +59,7 @@ func (m Model) renderTacticsScreen() string {
 	showDesc := m.TermHeight >= 26
 	for i := 0; i < tacticsCount; i++ {
 		label := T(m.Lang, tacticRanges[i].labelKey)
-		line := fmt.Sprintf("%-34s %s", label, m.Tactics.displayThemed(i, m.Lang, m.themeStyles()))
+		line := padRight(label, 34) + " " + m.Tactics.displayThemed(i, m.Lang, m.themeStyles())
 		if i == m.TacticsSel {
 			sb.WriteString(m.themeStyles().Accent.Render("▶ ") + line + "\n")
 		} else {

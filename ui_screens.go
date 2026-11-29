@@ -289,7 +289,7 @@ func (m Model) renderArmoryScreen() string {
 
 	renderSlotInfo := func(slotName string, it *EquipItem) string {
 		if it == nil {
-			return fmt.Sprintf("   • %-7s: %s\n", slotName, m.themeStyles().Subtle.Render("-"))
+			return fmt.Sprintf("   • %s: %s\n", padRight(slotName, 7), m.themeStyles().Subtle.Render("-"))
 		}
 		statLabel := T(m.Lang, "ui.def_short")
 		if it.Slot == SlotWeapon {
@@ -299,8 +299,8 @@ func (m Model) renderArmoryScreen() string {
 		if it.UpgradeLevel > 0 {
 			upg = fmt.Sprintf("+%d ", it.UpgradeLevel)
 		}
-		return fmt.Sprintf("   • %-7s: %s%s (%s %d)\n",
-			slotName, upg, m.themeStyles().Gold.Render(shortenItemName(T(m.Lang, it.BaseNameKey), 18)), statLabel, it.TotalStat())
+		return fmt.Sprintf("   • %s: %s%s (%s %d)\n",
+			padRight(slotName, 7), upg, m.themeStyles().Gold.Render(shortenItemName(T(m.Lang, it.BaseNameKey), 18)), statLabel, it.TotalStat())
 	}
 
 	for _, h := range m.Party {

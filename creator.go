@@ -357,6 +357,18 @@ func (m Model) menuHeroKeys() string {
 	return m.themeStyles().Accent.Render(T(m.Lang, "menu.keys_edit"))
 }
 
+// Keep the input box at its original cell width without changing the
+// accepted name length or contents. When editing a wide name, show the
+// suffix and cursor; the stored draft remains complete.
+func creatorNameField(name string, active bool) string {
+	if active {
+		name = truncatePlainLeft(name, creatorNameMax) + "_"
+	} else {
+		name = truncateStyledLine(name, creatorNameMax+1)
+	}
+	return "[ " + padRight(name, creatorNameMax+1) + " ]"
+}
+
 func (m Model) renderCreatorScreen() string {
 	c := m.Creator
 	d := c.Draft
@@ -381,14 +393,10 @@ func (m Model) renderCreatorScreen() string {
 		if c.Row == idx {
 			marker = m.themeStyles().Accent.Render("▶ ")
 		}
-		sb.WriteString(marker + fmt.Sprintf("%-12s", label) + " " + value + "\n")
+		sb.WriteString(marker + padRight(label, 12) + " " + value + "\n")
 	}
 	arrows := func(text string) string { return "◀ " + text + " ▶" }
 
-	cursor := ""
-	if c.Row == rowName {
-		cursor = "_"
-	}
 	filledCount := 0
 	var slotParts []string
 	for i := 0; i < partySize; i++ {
@@ -418,7 +426,7 @@ func (m Model) renderCreatorScreen() string {
 	}
 	row(rowSlot, T(m.Lang, "creator.field.slot"), "◀ "+strings.Join(slotParts, " ")+" ▶")
 
-	nameBox := fmt.Sprintf("[ %-*s ]", creatorNameMax+1, d.Name+cursor)
+	nameBox := creatorNameField(d.Name, c.Row == rowName)
 	row(rowName, T(m.Lang, "creator.field.name"), nameBox)
 	row(rowGender, T(m.Lang, "creator.field.gender"), arrows(m.genderLabel(d.Gender)))
 	row(rowRace, T(m.Lang, "creator.field.race"),

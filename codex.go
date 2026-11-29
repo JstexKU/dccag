@@ -315,8 +315,8 @@ func (m Model) renderCodexTabCrafts() string {
 
 	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.craft_header_weapons")) + "\n")
 	for _, w := range weapons {
-		sb.WriteString(fmt.Sprintf(" • %-12s: %s %s %s %s %s %s %s %s %s %s %s (%s)\n",
-			T(m.Lang, w.clsNameKey),
+		sb.WriteString(fmt.Sprintf(" • %s: %s %s %s %s %s %s %s %s %s %s %s (%s)\n",
+			padRight(T(m.Lang, w.clsNameKey), 12),
 			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 1)), T(m.Lang, w.itemPrefix+".1"), codexArrow,
 			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 2)), T(m.Lang, w.itemPrefix+".2"), codexArrow,
 			m.themeStyles().EventTile.Render(T(m.Lang, "codex.tier", 3)), T(m.Lang, w.itemPrefix+".3"), codexArrow,
@@ -344,7 +344,7 @@ func (m Model) renderCodexTabCrafts() string {
 
 	sb.WriteString(m.themeStyles().Gold.Render(T(m.Lang, "codex.craft_header_armor")) + "\n")
 	for _, a := range armorClasses {
-		sb.WriteString(fmt.Sprintf(" • %-12s:\n", T(m.Lang, a.clsNameKey)))
+		sb.WriteString(fmt.Sprintf(" • %s:\n", padRight(T(m.Lang, a.clsNameKey), 12)))
 
 		sb.WriteString(fmt.Sprintf("     %s %s %s %s %s %s %s %s %s %s %s %s (%s)\n",
 			m.themeStyles().Gold.Render(T(m.Lang, "slot.chest")),
