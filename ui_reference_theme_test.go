@@ -29,7 +29,10 @@ func TestCodexThemesPreserveContent(t *testing.T) {
 				}
 			}
 			for _, width := range []int{1, 10, 40, 80, 160} {
-				want := shortenItemName(strings.Join(labels, " "), width)
+				want := strings.Join(labels, " ")
+				if terminalCellWidth(want) > width {
+					want = truncatePlain(fmt.Sprintf("[%d/%d] %s", tab+1, codexTabCount, codexTabNames(lang)[tab]), width)
+				}
 				for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
 					m.Theme = theme
 					got := m.renderCodexTabBar(width)

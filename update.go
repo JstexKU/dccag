@@ -297,10 +297,6 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				}
 			} else if m.hasSecondaryViewport() {
 				m.scrollSecondary(-1)
-			} else if m.State == StateInfoBook {
-				if m.StatsScroll > 0 {
-					m.StatsScroll--
-				}
 			}
 		case "down", "j":
 			if m.State == StatePlaying {
@@ -309,26 +305,18 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				}
 			} else if m.hasSecondaryViewport() {
 				m.scrollSecondary(1)
-			} else if m.State == StateInfoBook {
-				if m.StatsScroll < 500 {
-					m.StatsScroll++
-				}
 			}
 		case "pgup":
 			if m.State == StatePlaying {
 				m.LogScroll = max(0, min(len(m.Logs)-3, m.LogScroll+5))
 			} else if m.hasSecondaryViewport() {
 				m.scrollSecondary(-6)
-			} else if m.State == StateInfoBook {
-				m.StatsScroll = max(0, m.StatsScroll-6)
 			}
 		case "pgdown":
 			if m.State == StatePlaying {
 				m.LogScroll = max(0, m.LogScroll-5)
 			} else if m.hasSecondaryViewport() {
 				m.scrollSecondary(6)
-			} else if m.State == StateInfoBook {
-				m.StatsScroll += 6
 			}
 		case "+", "=":
 			if m.SpeedMs > 60 {

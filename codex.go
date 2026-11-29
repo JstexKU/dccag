@@ -52,34 +52,25 @@ func codexTabNames(lang Language) []string {
 
 func (m Model) renderCodexTabBar(innerW int) string {
 	names := codexTabNames(m.Lang)
+	active := max(0, min(m.CodexTab, len(names)-1))
 	labels := make([]string, len(names))
 	for i, name := range names {
 		labels[i] = fmt.Sprintf(" %d.%s ", i+1, name)
 	}
-	// Truncate visible text before styling. Keep the existing label order,
-	// separators and ellipsis, including a partially visible final label.
-	remaining := shortenItemName(strings.Join(labels, " "), innerW)
-	var out strings.Builder
+	if terminalCellWidth(strings.Join(labels, " ")) > innerW {
+		// Keep the active tab identifiable even when the complete strip
+		// cannot fit. All seven tabs remain reachable by number or Tab.
+		label := fmt.Sprintf("[%d/%d] %s", active+1, len(names), names[active])
+		return m.themeStyles().Party.Reverse(true).Render(truncatePlain(label, innerW))
+	}
 	for i, label := range labels {
-		if remaining == "" {
-			break
-		}
 		style := m.themeStyles().MutedText
-		if i == m.CodexTab {
+		if i == active {
 			style = m.themeStyles().Party.Reverse(true)
 		}
-		if !strings.HasPrefix(remaining, label) {
-			out.WriteString(style.Render(remaining))
-			break
-		}
-		out.WriteString(style.Render(label))
-		remaining = strings.TrimPrefix(remaining, label)
-		if strings.HasPrefix(remaining, " ") {
-			out.WriteByte(' ')
-			remaining = remaining[1:]
-		}
+		labels[i] = style.Render(label)
 	}
-	return out.String()
+	return strings.Join(labels, " ")
 }
 
 // ============================================================
@@ -511,53 +502,55 @@ func (m Model) renderCodexTabTitles() string {
 // renderInfoBookScreen — координатор Кодекса
 // ============================================================
 
-func (m Model) renderInfoBookScreen() string {
-	boxW := max(36, m.TermWidth-4)
-	innerW := max(32, boxW-4)
-
-	var sb strings.Builder
-	sb.WriteString(m.themeStyles().Title.Render(T(m.Lang, "codex.header")) + "\n")
-	sb.WriteString(m.renderCodexTabBar(innerW) + "\n")
-	sb.WriteString(m.themeStyles().Subtle.Render(strings.Repeat("─", innerW)) + "\n\n")
-
+func (m Model) codexBody() string {
 	switch m.CodexTab {
 	case 0:
-		sb.WriteString(m.renderCodexTabWorld())
+		return m.renderCodexTabWorld()
 	case 1:
-		sb.WriteString(m.renderCodexTabClasses())
+		return m.renderCodexTabClasses()
 	case 2:
-		sb.WriteString(m.renderCodexTabBestiary())
+		return m.renderCodexTabBestiary()
 	case 3:
-		sb.WriteString(m.renderCodexTabAffixes())
+		return m.renderCodexTabAffixes()
 	case 4:
-		sb.WriteString(m.renderCodexTabCrafts())
+		return m.renderCodexTabCrafts()
 	case 5:
-		sb.WriteString(m.renderCodexTabAlchemy())
+		return m.renderCodexTabAlchemy()
 	case 6:
-		sb.WriteString(m.renderCodexTabTitles())
+		return m.renderCodexTabTitles()
 	}
+	return ""
+}
 
-	sb.WriteString("\n" + m.themeStyles().Subtle.Render(fmt.Sprintf("[Tab/Shift+Tab] %s | [1-7] %s | [↑/↓/PgUp/PgDn] %s | [I/Esc] %s",
-		T(m.Lang, "codex.tab.switch"),
-		T(m.Lang, "codex.tab.jump"),
-		T(m.Lang, "ui.scroll"),
-		T(m.Lang, "ui.btn_back"))))
-
-	wrappedText := lipgloss.NewStyle().Width(innerW).Render(sb.String())
-	lines := strings.Split(wrappedText, "\n")
-
-	maxVisibleLines := max(8, m.TermHeight-4)
-	maxScroll := max(0, len(lines)-maxVisibleLines)
-	if m.StatsScroll > maxScroll {
-		m.StatsScroll = maxScroll
+func (m Model) renderInfoBookScreen() string {
+	width, _ := m.scrollFrameSize(4)
+	header := []string{
+		m.themeStyles().Title.Render(truncatePlain(T(m.Lang, "codex.header"), width)),
+		m.renderCodexTabBar(width),
 	}
-	if m.StatsScroll < 0 {
-		m.StatsScroll = 0
+	return m.renderSecondaryViewport(header, m.codexBodyRows(), m.codexControls(width))
+}
+
+func (m Model) codexBodyRows() []string {
+	width, _ := m.scrollFrameSize(4)
+	return wrapScrollableRows(strings.Split(strings.TrimRight(m.codexBody(), "\n"), "\n"), width)
+}
+
+func (m Model) codexControls(width int) []string {
+	hints := []string{
+		"[Tab/Shift+Tab] " + T(m.Lang, "codex.tab.switch"),
+		"[1-7] " + T(m.Lang, "codex.tab.jump"),
+		"[↑/↓/PgUp/PgDn] " + T(m.Lang, "ui.scroll"),
+		"[I/Esc] " + T(m.Lang, "ui.btn_back"),
+		"[L] " + T(m.Lang, "ui.lang_short"),
+		"[Q] " + T(m.Lang, "ui.quit"),
 	}
-
-	endIdx := min(len(lines), m.StatsScroll+maxVisibleLines)
-	visibleLines := lines[m.StatsScroll:endIdx]
-
-	box := m.themeStyles().StatsBox.Width(boxW).Render(strings.Join(visibleLines, "\n"))
-	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
+	rows, ok := fitControlRows(strings.Join(hints, " | "), width)
+	if !ok {
+		rows = []string{"[Tab/Shift+Tab] [1-7]", "[↑/↓/PgUp/PgDn] [I/Esc] [L] [Q]"}
+	}
+	for i, row := range rows {
+		rows[i] = m.themeStyles().Subtle.Render(row)
+	}
+	return rows
 }
