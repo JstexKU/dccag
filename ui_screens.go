@@ -131,11 +131,8 @@ func (m Model) renderMenuScreen() string {
 	}
 }
 
-func (m Model) renderStatsScreen(title string, titleColor lipgloss.Color) string {
+func (m Model) statsBody() string {
 	var sb strings.Builder
-
-	header := lipgloss.NewStyle().Foreground(titleColor).Bold(true).Render(title)
-	sb.WriteString(fmt.Sprintf("═══ %s ═══\n\n", header))
 
 	sb.WriteString(m.renderStatsLegacy())
 	sb.WriteString(m.renderStatsAchievements())
@@ -148,32 +145,21 @@ func (m Model) renderStatsScreen(title string, titleColor lipgloss.Color) string
 	sb.WriteString(m.renderFallenSection("✨", "stats.saved_heroes", "stats.no_saved", savedList, m.themeStyles().Heal,
 		func(FallenHeroRecord) string { return T(m.Lang, "ui.stabilized") }))
 
+	return sb.String()
+}
+
+func (m Model) renderStatsScreen(title string, titleColor lipgloss.Color) string {
+	width, _ := m.secondaryViewportSize()
+	s := m.themeStyles()
+	header := []string{lipgloss.NewStyle().Foreground(titleColor).Bold(true).Render(truncatePlain("═══ "+title+" ═══", width))}
 	if m.State == StateDefeat {
-		countdownStr := m.themeStyles().Danger.Render(fmt.Sprintf(T(m.Lang, "defeat.restart_timer"), m.RestartCountdown))
-		sb.WriteString("\n" + countdownStr + "\n")
+		timer := T(m.Lang, "defeat.restart_timer", m.RestartCountdown)
+		if terminalCellWidth(timer) > width {
+			timer = T(m.Lang, "viewport.defeat.timer", m.RestartCountdown)
+		}
+		header = append(header, s.Danger.Render(timer))
 	}
-
-	sb.WriteString(m.themeStyles().Subtle.Render("\n[↑/↓/PgUp/PgDn] " + T(m.Lang, "ui.scroll") + " | [R] " + T(m.Lang, "ui.btn_restart") + " | [S] " + T(m.Lang, "ui.btn_back") + " | [L] " + T(m.Lang, "ui.lang_short") + " | [Q] " + T(m.Lang, "ui.quit")))
-
-	lines := strings.Split(sb.String(), "\n")
-	maxVisibleLines := max(8, m.TermHeight-4)
-	maxScroll := max(0, len(lines)-maxVisibleLines)
-	if m.StatsScroll > maxScroll {
-		m.StatsScroll = maxScroll
-	}
-	if m.StatsScroll < 0 {
-		m.StatsScroll = 0
-	}
-
-	endIdx := min(len(lines), m.StatsScroll+maxVisibleLines)
-	visibleLines := lines[m.StatsScroll:endIdx]
-
-	box := m.themeStyles().StatsBox.
-		Width(max(40, m.TermWidth-4)).
-		Height(maxVisibleLines).
-		Render(strings.Join(visibleLines, "\n"))
-
-	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
+	return m.renderSecondaryViewport(header, m.secondaryBodyRows(), m.secondaryControls(width))
 }
 
 // statsNameColWidth — ширина колонки имён на экране статистики.
@@ -281,11 +267,8 @@ func (m Model) renderFallenSection(icon, headerKey, emptyKey string, list []Fall
 	return sb.String()
 }
 
-func (m Model) renderArmoryScreen() string {
+func (m Model) armoryBody() string {
 	var sb strings.Builder
-
-	header := m.themeStyles().Gold.Render(T(m.Lang, "armory.title") + " [E]")
-	sb.WriteString(header + "\n\n")
 
 	renderSlotInfo := func(slotName string, it *EquipItem) string {
 		if it == nil {
@@ -322,21 +305,11 @@ func (m Model) renderArmoryScreen() string {
 		sb.WriteString("\n")
 	}
 
-	sb.WriteString(m.themeStyles().Subtle.Render("[↑/↓/PgUp/PgDn] " + T(m.Lang, "ui.scroll") + " | [E/Esc] " + T(m.Lang, "ui.btn_back") + " | [L] " + T(m.Lang, "ui.lang_short") + " | [Q] " + T(m.Lang, "ui.quit")))
+	return sb.String()
+}
 
-	lines := strings.Split(sb.String(), "\n")
-	maxVisibleLines := max(8, m.TermHeight-4)
-	maxScroll := max(0, len(lines)-maxVisibleLines)
-	if m.StatsScroll > maxScroll {
-		m.StatsScroll = maxScroll
-	}
-	if m.StatsScroll < 0 {
-		m.StatsScroll = 0
-	}
-
-	endIdx := min(len(lines), m.StatsScroll+maxVisibleLines)
-	visibleLines := lines[m.StatsScroll:endIdx]
-
-	box := m.themeStyles().StatsBox.Width(max(40, m.TermWidth-4)).Render(strings.Join(visibleLines, "\n"))
-	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
+func (m Model) renderArmoryScreen() string {
+	width, _ := m.secondaryViewportSize()
+	header := []string{m.themeStyles().Gold.Render(truncatePlain(T(m.Lang, "armory.title")+" [E]", width))}
+	return m.renderSecondaryViewport(header, m.secondaryBodyRows(), m.secondaryControls(width))
 }

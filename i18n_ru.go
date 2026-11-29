@@ -10,6 +10,7 @@ var dictRU = map[string]string{
 	"viewport.roster": "[H] Отряд",
 	"viewport.char.keys1": "[Tab/←→] Герой [1-9] Выбор",
 	"viewport.char.keys2": "[↑↓/PgUp/PgDn] [Esc] [L] [Q]",
+	"viewport.defeat.timer": "Перезапуск: %d сек.",
 	"ui.floor":           "Этаж",
 	"ui.bag":             "Рюкзак",
 	"ui.dead":            "ПАЛ",

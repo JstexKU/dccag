@@ -10,6 +10,7 @@ var dictBE = map[string]string{
 	"viewport.roster": "[H] Атрад",
 	"viewport.char.keys1": "[Tab/←→] Герой [1-9] Выбар",
 	"viewport.char.keys2": "[↑↓/PgUp/PgDn] [Esc] [L] [Q]",
+	"viewport.defeat.timer": "Перазапуск: %d сек.",
 	"ui.floor":           "Паверх",
 	"ui.bag":             "Заплечнік",
 	"ui.dead":            "ПАЎ",
