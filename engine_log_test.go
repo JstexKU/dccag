@@ -3,14 +3,14 @@ package main
 import "testing"
 
 func TestStructuredLogCapturesEventLanguageAndArguments(t *testing.T) {
-	m := Model{Lang: LangEN, TerminalState: TerminalState{LogScroll: 4}}
+	m := Model{Lang: LangEN}
 	args := []any{37}
 	m.addEvent(logGold, "town.log.market_sold", args...)
 	args[0] = 99
 	m.Lang = LangRU
 	m.addEvent(logGold, "town.log.market_sold", 12)
 	if len(m.Logs) != 2 || m.LogScroll != 0 {
-		t.Fatal("events must append and reset scrolling")
+		t.Fatal("events must append in live mode")
 	}
 	first, second := m.Logs[0], m.Logs[1]
 	if first.Key != "town.log.market_sold" || first.Tone != logGold || first.Language != LangEN ||

@@ -34,6 +34,14 @@ var dictRU = map[string]string{
 	"ui.scouting":        "РАЗВЕДКА ТЕРРИТОРИИ",
 	"ui.treasury":        "Казна",
 	"ui.turn_in":         "СДАТЬ",
+	"journal.cat.combat": "Бой",
+	"journal.cat.town": "Город",
+	"journal.cat.quest": "Задание",
+	"journal.cat.recovery": "Лечение",
+	"journal.cat.danger": "Опасность",
+	"journal.cat.expedition": "Поход",
+	"journal.empty": "Событий пока нет",
+	"journal.controls": "[↑/↓] [PgUp/PgDn] [Home/End] [G/Esc][Q]",
 	"ui.chronicles":      "ХРОНИКИ ЭКСПЕДИЦИИ",
 
 	// Меню и поражение

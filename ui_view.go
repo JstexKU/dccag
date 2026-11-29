@@ -3,8 +3,6 @@ package main
 import (
 	"fmt"
 	"strings"
-
-	"github.com/charmbracelet/lipgloss"
 )
 
 func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
@@ -77,6 +75,9 @@ func (m Model) renderFrame() string {
 	if b.TooSmall {
 		return m.renderSmallViewport(b)
 	}
+	if m.State == StatePlaying && m.LogOverview {
+		return m.renderLogOverview(b.Width, b.Height)
+	}
 	if m.State == StatePlaying && m.Combat != nil && m.CombatOverview {
 		return m.renderCombatOverview(b)
 	}
@@ -127,52 +128,6 @@ func (m Model) renderPortraitWide(termW, termH int) string {
 func (m Model) renderPortrait(termW, termH int) string {
 	body, _ := m.renderBudgetedBody(termW, termH)
 	return body
-}
-
-func (m Model) renderLogBox(innerW, boxH int) string {
-	if boxH < minLogRows {
-		boxH = minLogRows
-	}
-	contentH := max(1, boxH-3)
-
-	var logContent strings.Builder
-	totalLogs := len(m.Logs)
-	endIdx := totalLogs - m.LogScroll
-	if endIdx > totalLogs {
-		endIdx = totalLogs
-	}
-	if endIdx < contentH {
-		endIdx = min(totalLogs, contentH)
-	}
-	startIdx := max(0, endIdx-contentH)
-
-	for i := 0; i < contentH; i++ {
-		curIdx := startIdx + i
-		if curIdx < endIdx && curIdx < totalLogs {
-			logContent.WriteString(fmt.Sprintf("> %s\n", renderShortLogEntry(m.Logs[curIdx], max(0, innerW-terminalCellWidth("> ")), m.themeStyles())))
-		} else {
-			logContent.WriteString("\n")
-		}
-	}
-
-	scrollBadge := ""
-	if m.LogScroll > 0 {
-		scrollBadge = fmt.Sprintf(" (-%d)", m.LogScroll)
-	}
-	logBoxTitle := fmt.Sprintf("📜 %s%s", T(m.Lang, "ui.chronicles"), scrollBadge)
-
-	body := fmt.Sprintf(
-		"%s\n%s",
-		m.themeStyles().Subtle.Render(shortenItemName(logBoxTitle, innerW)),
-		strings.TrimRight(logContent.String(), "\n"),
-	)
-
-	return lipgloss.NewStyle().
-		BorderStyle(lipgloss.RoundedBorder()).
-		BorderForeground(m.themeStyles().LogBorder).
-		Width(innerW).
-		Height(boxH - 2).
-		Render(normalizeLines(body, innerW, boxH-2))
 }
 
 func (m Model) renderControls(width int) string {

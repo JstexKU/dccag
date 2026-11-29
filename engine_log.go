@@ -59,11 +59,14 @@ func (m *Model) addLog(text string) {
 }
 
 func (m *Model) appendLog(entry logEntry) {
+	reading := m.LogReading || m.LogScroll > 0 || m.LogLine > 0
 	m.Logs = append(m.Logs, entry)
 	if len(m.Logs) > 100 {
 		m.Logs = m.Logs[len(m.Logs)-100:]
 	}
-	m.LogScroll = 0
+	if reading {
+		m.LogScroll = min(m.LogScroll+1, len(m.Logs)-1)
+	}
 }
 
 func logTexts(entries []logEntry) []string {

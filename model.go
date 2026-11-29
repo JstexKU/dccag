@@ -174,6 +174,7 @@ func initialModelWithRNG(session *rand.Rand, legacy TownLegacy, bp *HeroBlueprin
 func (m *Model) relocalizeStart() {
 	m.TownDialog = T(m.Lang, "town.log.enter_gate")
 	m.Logs = []logEntry{{Tone: logPlain, Language: m.Lang, Key: "dungeon.log.start"}}
+	m.LogScroll, m.LogLine, m.LogOverview, m.LogReading = 0, 0, false, false
 }
 
 func initialModel() Model {

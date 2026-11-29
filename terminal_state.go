@@ -13,7 +13,10 @@ type TerminalState struct {
 	CombatOverview    bool
 	StatsScroll       int
 	CharIndex         int
-	LogScroll         int
+	LogScroll         int // retained raw events after the reading anchor
+	LogLine           int // wrapped lines after the anchor within its group
+	LogOverview       bool
+	LogReading        bool
 	CodexTab          int
 	TacticsSel        int
 	LibraryState      LibraryState
