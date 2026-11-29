@@ -42,26 +42,35 @@ func wrapScrollableRows(logical []string, width int) []string {
 // Secondary screens share the same physical-row contract as the character
 // sheet. A defeat countdown occupies a fixed additional header row.
 func (m Model) secondaryViewportSize() (width, visible int) {
-	frame := m.themeStyles().StatsBox
 	fixed := 3 // title and two control rows
-	if m.State == StateDefeat {
+	if m.State == StateDefeat || m.State == StateInfoBook {
 		fixed++
 	}
+	return m.scrollFrameSize(fixed)
+}
+
+func (m Model) scrollFrameSize(fixed int) (width, visible int) {
+	frame := m.themeStyles().StatsBox
 	return max(2, m.TermWidth-frame.GetHorizontalFrameSize()),
 		max(1, m.TermHeight-frame.GetVerticalFrameSize()-fixed)
 }
 
 func (m Model) secondaryBodyRows() []string {
 	width, _ := m.secondaryViewportSize()
-	content := m.statsBody()
-	if m.State == StateArmory {
+	var content string
+	switch m.State {
+	case StateInfoBook:
+		return m.codexBodyRows()
+	case StateArmory:
 		content = m.armoryBody()
+	default:
+		content = m.statsBody()
 	}
 	return wrapScrollableRows(strings.Split(strings.TrimRight(content, "\n"), "\n"), width)
 }
 
 func (m Model) hasSecondaryViewport() bool {
-	return m.State == StateArmory || m.State == StateStatsManual || m.State == StateDefeat
+	return m.State == StateArmory || m.State == StateStatsManual || m.State == StateDefeat || m.State == StateInfoBook
 }
 
 func (m Model) secondaryMaxScroll() int {
@@ -102,7 +111,7 @@ func (m Model) secondaryControls(width int) []string {
 }
 
 func (m Model) renderSecondaryViewport(header, body, footer []string) string {
-	width, visible := m.secondaryViewportSize()
+	width, visible := m.scrollFrameSize(len(header)+len(footer))
 	start := max(0, min(m.StatsScroll, max(0, len(body)-visible)))
 	end := min(len(body), start+visible)
 	content := strings.Join(header, "\n")+"\n"+
