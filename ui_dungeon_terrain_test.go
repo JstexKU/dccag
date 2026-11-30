@@ -48,3 +48,84 @@ func TestDungeonTerrainReadabilityAllBiomes(t *testing.T) {
 	}
 	if m.Explored[0][7] || m.Explored[0][8] || m.Grid[0][4]!=TileChest || m.Grid[0][0]!=TileWall || m.Grid[0][1]!=TileFloor {t.Fatal("presentation modified terrain or fog")}
 }
+
+
+func TestDungeonMaterialMotifsKeepTerrainAndObjectsDistinct(t *testing.T) {
+	r:=lipgloss.DefaultRenderer()
+	old:=r.ColorProfile()
+	r.SetColorProfile(termenv.Ascii)
+	t.Cleanup(func(){r.SetColorProfile(old)})
+	const w,h=64,40
+	m:=Model{MapWidth:w,MapHeight:h,PartyPos:Point{40,20},CameraPos:Point{40,20}}
+	for y:=0;y<h;y++ {
+		row:=make([]Tile,w)
+		seen:=make([]bool,w)
+		for x:=0;x<w;x++ {
+			row[x]=TileWall
+			if x>=w/2 {row[x]=TileFloor}
+			seen[x]=true
+		}
+		m.Grid=append(m.Grid,row)
+		m.Explored=append(m.Explored,seen)
+	}
+	m.Grid[12][45]=TileChest
+	m.Explored[12][46]=false
+	m.Packs=map[Point]*MonsterPack{{48,12}: {Members:[]*Monster{{Glyph:'g',Color:"118",HP:10}}}}
+	for _,symbols:=range []SymbolProfile{SymbolUnicode,SymbolASCII} {
+		m.Symbols=symbols
+		patterns:=map[string]bool{}
+		for n:=1;n<=biomeCount;n++ {
+			m.Floor=n
+			biome:=getBiome(n)
+			mat:=biomeMaterial(biome.Name)
+			wall,wa:=m.dungeonWallSymbol(),m.symbolRune(mat.wall,'%')
+			floor,fa:=m.dungeonFloorSymbol(biome),m.symbolRune(mat.floor,mat.asciiFloor)
+			if wall==wa || floor==fa || wall==floor || wall==fa || wa==floor || wa==fa {t.Fatal("ambiguous material glyphs")}
+			for _,g:=range []rune{wall,wa,floor,fa} {
+				if terminalCellWidth(string(g))!=1 || strings.ContainsRune("@$*_\"[]&?><abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ",g) {t.Fatalf("material collides with object: %q",g)}
+			}
+			frame:=stripANSI(m.renderDungeonMap(w,h,1))
+			scaled:=stripANSI(m.renderDungeonMap(w,h,2))
+			if patterns[frame] {t.Fatalf("biome %d has duplicate texture",n)}
+			patterns[frame]=true
+			rows,rows2:=strings.Split(frame,"\n"),strings.Split(scaled,"\n")
+			wallCount,floorCount,wallAccents,floorAccents:=0,0,0,0
+			for y,line:=range rows {
+				rr,rr2:=[]rune(line),[]rune(rows2[y])
+				if len(rr)!=w || len(rr2)!=2*w {t.Fatal("material changed map dimensions")}
+				for x,g:=range rr {
+					p:=Point{x,y}
+					second:=g
+					switch {
+					case p==m.PartyPos: if g!='@' {t.Fatal("party overwritten")};second=' '
+					case !m.Explored[y][x]: if g!=' ' {t.Fatal("fog leak")}
+					case m.Grid[y][x]==TileChest: if g!='$' {t.Fatal("chest overwritten")};second=' '
+					case m.Packs[p]!=nil: if g!='g' {t.Fatal("enemy overwritten")};second=' '
+					case m.Grid[y][x]==TileWall:
+						wallCount++
+						if g!=wall && g!=wa {t.Fatal("wall became floor")}
+						if g==wa {wallAccents++;if !m.dungeonMaterialInterior(p,TileWall) {t.Fatal("wall boundary lost")}}
+					default:
+						floorCount++
+						if g!=floor && g!=fa {t.Fatal("floor became wall")}
+						if g==fa {floorAccents++;if !m.dungeonMaterialInterior(p,TileFloor) {t.Fatal("passage boundary lost")}}
+					}
+					if rr2[2*x]!=g || rr2[2*x+1]!=second {t.Fatalf("scale changed material or duplicated object at %v",p)}
+				}
+			}
+			if wallAccents==0 || wallAccents*2>=wallCount || floorAccents==0 || floorAccents*4>=floorCount {t.Fatalf("biome %d accent density %d/%d walls %d/%d floors",n,wallAccents,wallCount,floorAccents,floorCount)}
+			// Moving the camera must only crop, never shift the material.
+			copyModel:=m
+			sx,sy:=copyModel.updateCamera(24,16)
+			crop:=strings.Split(stripANSI(m.renderDungeonMap(24,16,1)),"\n")
+			for y,line:=range crop {
+				if line!=string([]rune(rows[sy+y])[sx:sx+24]) {t.Fatalf("biome %d unstable world pattern",n)}
+			}
+			// Hidden terrain must not affect any visible cell even if the
+			// hidden neighbor changes from floor to wall.
+			m.Grid[12][46]=TileWall
+			if stripANSI(m.renderDungeonMap(w,h,1))!=frame {t.Fatal("hidden terrain influenced visible texture")}
+			m.Grid[12][46]=TileFloor
+		}
+	}
+}
