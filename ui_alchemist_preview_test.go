@@ -145,3 +145,46 @@ func TestAlchemistStalePotionCapacity(t *testing.T) {
 		}
 	}
 }
+
+func TestAlchemistOfferLiveLocalization(t *testing.T) {
+	m := alchemistForecastFixture(t)
+	m.Lang = LangRU
+	m.AlchemistState.Offers = m.GenerateAlchemistOffers()
+	st := &m.AlchemistState
+	if len(st.Offers) == 0 { t.Fatal("missing offers") }
+	original := append([]AlchemistOffer(nil), st.Offers...)
+	for _, lang := range SupportedLanguages {
+		m.Lang = lang
+		for i, o := range original {
+			st.Cursor = i
+			var want string
+			switch o.Type {
+			case AlchemistActionMutation:
+				want = T(lang, "mut."+string(o.MutType)+".name")
+			case AlchemistActionPotion:
+				p := createPotion(o.PotType, SizeSmall, m.Floor)
+				want = fmt.Sprintf("%s %s", p.Symbol, getPotionName(p, lang))
+			case AlchemistActionElixir:
+				want = T(lang, "elixir.exp.title", o.ExpPct)
+			}
+			choice := m.townTransactionChoice()
+			if choice.action != want || choice.cost != o.Cost {
+				t.Fatal("choice did not localize existing offer")
+			}
+			_ = m.renderTownTransactionPanel(160, 30)
+			if st.Cursor != i || len(st.Offers) != len(original) || st.Offers[i] != o {
+				t.Fatal("localization changed offer or selection")
+			}
+		}
+	}
+	seedRNG(20261130)
+	wantNext := rng.Int63()
+	seedRNG(20261130)
+	for _, lang := range SupportedLanguages {
+		m.Lang = lang
+		_ = m.renderTownTransactionPanel(160, 30)
+		_ = m.renderAlchemistScreen(*st, 160, 30)
+	}
+	if rng.Int63() != wantNext { t.Fatal("localization consumed RNG") }
+	if m.Gold != 10000 { t.Fatal("localization changed gold") }
+}
