@@ -49,7 +49,6 @@ func TestASCIIDungeonSymbolsAndFog(t *testing.T) {
 	r := lipgloss.DefaultRenderer()
 	old := r.ColorProfile()
 	t.Cleanup(func() { r.SetColorProfile(old) })
-	floors := []rune{'.', '-', '^', ':', ';', '%', '=', ',', '+', 96, '!'}
 	for _, profile := range []termenv.Profile{termenv.Ascii, termenv.ANSI, termenv.ANSI256, termenv.TrueColor} {
 		r.SetColorProfile(profile)
 		for floor := 1; floor <= biomeCount; floor++ {
@@ -57,12 +56,12 @@ func TestASCIIDungeonSymbolsAndFog(t *testing.T) {
 			biome := getBiome(floor)
 			for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
 				m.Theme = theme
-				want := `@#$*_"[]&?><  g` + strings.Repeat(string(floors[floor-1]), 2)
+				want := `@#$*_"[]&?><  g..`
 				frame := m.renderMap(len(grid), 1)
 				if stripANSI(frame) != want || terminalCellWidth(frame) != len(grid) {
 					t.Errorf("%v/%s floor %d: %q want %q", profile, theme, floor, frame, want)
 				}
-				ground := lipgloss.NewStyle().Foreground(lipgloss.Color(biome.FloorColor)).Render(strings.Repeat(string(floors[floor-1]), 2))
+				ground := lipgloss.NewStyle().Foreground(lipgloss.Color(terrainPalette(biome).floor)).Render("..")
 				if !strings.HasSuffix(frame, ground) {
 					t.Error("floor color or dead-pack rendering changed")
 				}

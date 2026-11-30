@@ -37,39 +37,15 @@ func (m Model) symbolRune(unicode, ascii rune) rune {
 	return unicode
 }
 
-// Terrain uses distinct single-cell ASCII punctuation, independent of the
-// object's glyphs and the existing ASCII monster letters. Do not edit the
-// biome table: it is shared with the simulation.
-func (m Model) dungeonFloorSymbol(b BiomeConfig) rune {
-	if m.Symbols.normalized() != SymbolASCII {
-		return b.FloorRune
-	}
-	switch b.FloorRune {
-	case '·':
-		return '.'
-	case '~':
-		return '-'
-	case '≈':
-		return '^'
-	case '◊':
-		return ':'
-	case '♣':
-		return ';'
-	case '§':
-		return '%'
-	case '≡':
-		return '='
-	case '•':
-		return ','
-	case '†':
-		return '+'
-	case '¤':
-		return '`'
-	case '×':
-		return '!'
-	default:
-		return '.'
-	}
+// Reserve the dense silhouette for non-walkable cells and the sparse
+// dot for walkable terrain. Biome-specific motifs will be decorative
+// overlays rather than a different meaning of the passage glyph.
+func (m Model) dungeonWallSymbol() rune {
+	return m.symbolRune('▒', '#')
+}
+
+func (m Model) dungeonFloorSymbol(_ BiomeConfig) rune {
+	return m.symbolRune('·', '.')
 }
 
 func (m Model) dungeonMonsterSymbol(g rune) rune {

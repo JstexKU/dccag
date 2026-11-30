@@ -40,6 +40,42 @@ func newDungeonTerrain(glyph, color string) dungeonTerrain {
 	return dungeonTerrain{glyph: glyph, prefix: rendered[:start], suffix: rendered[start+len(glyph):]}
 }
 
+// Rendering-only palette. The biome table is also used by the engine;
+// do not edit its values for a presentation change. Muted dense walls and
+// light sparse floor marks have different silhouettes even without color.
+type dungeonTerrainPalette struct {
+	wall, floor string
+}
+
+func terrainPalette(b BiomeConfig) dungeonTerrainPalette {
+	switch b.Name {
+	case BiomeCatacombs:
+		return dungeonTerrainPalette{"244", "250"}
+	case BiomeGrotto:
+		return dungeonTerrainPalette{"66", "116"}
+	case BiomeInferno:
+		return dungeonTerrainPalette{"131", "180"}
+	case BiomeCrystal:
+		return dungeonTerrainPalette{"103", "182"}
+	case BiomeDeadwood:
+		return dungeonTerrainPalette{"65", "150"}
+	case BiomeFungal:
+		return dungeonTerrainPalette{"101", "186"}
+	case BiomeArchives:
+		return dungeonTerrainPalette{"137", "223"}
+	case BiomeMines:
+		return dungeonTerrainPalette{"242", "249"}
+	case BiomeSanctuary:
+		return dungeonTerrainPalette{"95", "217"}
+	case BiomeAstral:
+		return dungeonTerrainPalette{"67", "153"}
+	case BiomeAbyss:
+		return dungeonTerrainPalette{"96", "181"}
+	default:
+		return dungeonTerrainPalette{b.WallColor,b.FloorColor}
+	}
+}
+
 // Lift dark enemy colors for the map while retaining their hue and the
 // original battle and bestiary palettes.
 var dungeonEnemyColors = map[string]string{
@@ -65,8 +101,9 @@ func (m Model) renderMap(viewW, viewH int) string {
 
 func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 	biome := getBiome(m.Floor)
-	wall := newDungeonTerrain("#", biome.WallColor)
-	floor := newDungeonTerrain(string(m.dungeonFloorSymbol(biome)), biome.FloorColor)
+	palette := terrainPalette(biome)
+	wall := newDungeonTerrain(string(m.dungeonWallSymbol()), palette.wall)
+	floor := newDungeonTerrain(string(m.dungeonFloorSymbol(biome)), palette.floor)
 	styles := m.themeStyles()
 	// Terrain and monsters retain biome-specific colors; only shared object
 	// roles use the selected theme. Render fixed glyphs once per frame.

@@ -96,7 +96,7 @@ func TestDungeonLegendUsesCurrentBiomeAndSymbolProfile(t *testing.T) {
 			floor := string(m.dungeonFloorSymbol(getBiome(m.Floor)))
 			for _, text := range []string{
 				T(lang, "map.legend.title"),
-				m.applySymbolProfile(T(lang, "map.legend.terrain", "@", "#", floor, "<", ">")),
+				m.applySymbolProfile(T(lang, "map.legend.terrain", "@", string(m.dungeonWallSymbol()), floor, "<", ">")),
 				string(dungeonLoreGlyph),
 			} {
 				if !strings.Contains(frame, text) {
