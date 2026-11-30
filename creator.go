@@ -487,6 +487,7 @@ func (m Model) renderCreatorScreen() string {
 	}
 	footer := wrapScrollableRows([]string{
 		T(m.Lang, "creator.party_count", filledCount, partySize),
+		fmt.Sprintf("HP %d MP %d  A %d D %d S %d", prev.HP, prev.MP, prev.Atk, prev.Def, prev.Spd),
 		T(m.Lang, "creator.skill", T(m.Lang, prev.SkillKey), prev.SkillCost),
 		role,
 	}, width)
