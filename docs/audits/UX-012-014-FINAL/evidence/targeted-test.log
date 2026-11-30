@@ -1,0 +1,69 @@
+=== RUN   TestStatsScreenMatchesGolden
+--- PASS: TestStatsScreenMatchesGolden (0.11s)
+=== RUN   TestCreatorTypingIsTextNotHotkeys
+--- PASS: TestCreatorTypingIsTextNotHotkeys (0.00s)
+=== RUN   TestCreatorNameEditing
+--- PASS: TestCreatorNameEditing (0.00s)
+=== RUN   TestCreatorFullFlow
+--- PASS: TestCreatorFullFlow (0.00s)
+=== RUN   TestCreatorRejectsShortName
+--- PASS: TestCreatorRejectsShortName (0.00s)
+=== RUN   TestCreatorEscapeKeepsEverything
+--- PASS: TestCreatorEscapeKeepsEverything (0.00s)
+=== RUN   TestCreatorEditsExistingHero
+--- PASS: TestCreatorEditsExistingHero (0.00s)
+=== RUN   TestCreatorRandomAndLanguage
+--- PASS: TestCreatorRandomAndLanguage (0.00s)
+=== RUN   TestCreatorAndMenuScreensRender
+--- PASS: TestCreatorAndMenuScreensRender (0.04s)
+=== RUN   TestCreatorFullPartyFlow
+--- PASS: TestCreatorFullPartyFlow (0.00s)
+=== RUN   TestCreatorNeedsLeaderBeforeCompanions
+--- PASS: TestCreatorNeedsLeaderBeforeCompanions (0.00s)
+=== RUN   TestCreatorRandomPartyAndClear
+--- PASS: TestCreatorRandomPartyAndClear (0.00s)
+=== RUN   TestCreatorCallingOnlyForLeader
+--- PASS: TestCreatorCallingOnlyForLeader (0.00s)
+=== RUN   TestCreatorSlotRowSwitchesWithArrows
+--- PASS: TestCreatorSlotRowSwitchesWithArrows (0.00s)
+=== RUN   TestCreatorOpensWithExistingParty
+--- PASS: TestCreatorOpensWithExistingParty (0.00s)
+=== RUN   TestCreatorScreenRendersEverySlotAndLanguage
+--- PASS: TestCreatorScreenRendersEverySlotAndLanguage (0.09s)
+=== RUN   TestFinalReferenceFrameMatrix
+    ui_acceptance_test.go:72: 6720 View frames
+--- PASS: TestFinalReferenceFrameMatrix (8.65s)
+=== RUN   TestFinalGatePickerConfirmationMatchesVisibleChoice
+=== RUN   TestFinalGatePickerConfirmationMatchesVisibleChoice/"enter"
+=== RUN   TestFinalGatePickerConfirmationMatchesVisibleChoice/"_"
+--- PASS: TestFinalGatePickerConfirmationMatchesVisibleChoice (0.01s)
+    --- PASS: TestFinalGatePickerConfirmationMatchesVisibleChoice/"enter" (0.00s)
+    --- PASS: TestFinalGatePickerConfirmationMatchesVisibleChoice/"_" (0.00s)
+=== RUN   TestFinalBestiaryKeepsHeadingAcrossResize
+--- PASS: TestFinalBestiaryKeepsHeadingAcrossResize (0.01s)
+=== RUN   TestFinalMaterialLegendAndCompactResources
+--- PASS: TestFinalMaterialLegendAndCompactResources (0.01s)
+=== RUN   TestCreatorThemesPreserveDraft
+--- PASS: TestCreatorThemesPreserveDraft (0.07s)
+=== RUN   TestCodexViewportGeometry
+--- PASS: TestCodexViewportGeometry (16.48s)
+=== RUN   TestCodexViewportInput
+--- PASS: TestCodexViewportInput (0.00s)
+=== RUN   TestCreatorNameFieldCellWidth
+--- PASS: TestCreatorNameFieldCellWidth (0.00s)
+=== RUN   TestCreatorWideNameDraftUnchanged
+--- PASS: TestCreatorWideNameDraftUnchanged (0.01s)
+=== RUN   TestCreatorViewportKeepsFocusedFieldAndControlsVisible
+--- PASS: TestCreatorViewportKeepsFocusedFieldAndControlsVisible (0.05s)
+=== RUN   TestDungeonTerrainReadabilityAllBiomes
+--- PASS: TestDungeonTerrainReadabilityAllBiomes (0.04s)
+=== RUN   TestLibraryViewportGeometry
+--- PASS: TestLibraryViewportGeometry (7.35s)
+=== RUN   TestLibraryViewportInput
+--- PASS: TestLibraryViewportInput (0.00s)
+=== RUN   TestExpeditionSummaryDistinguishesCurrentRunAndDefeat
+--- PASS: TestExpeditionSummaryDistinguishesCurrentRunAndDefeat (0.00s)
+=== RUN   TestTownTransactionChoicePinnedAcrossResize
+--- PASS: TestTownTransactionChoicePinnedAcrossResize (4.63s)
+PASS
+ok  	dungeon-auto	37.554s
