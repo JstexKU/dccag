@@ -98,7 +98,10 @@ func (m Model) townTransactionChoice() townTransactionChoice {
 			o:=st.Offers[st.Cursor]
 			key:="shop.guild.militia"
 			if o.IsVeteran {key="shop.guild.veteran"}
-			set(T(m.Lang,key)+" "+TranslateEnum(m.Lang,"class",string(o.Class)+".short"),m.transactionHero(o.SlotIdx),o.Cost,o.SlotIdx>=0 && o.SlotIdx<len(m.Party) && m.Gold>=o.Cost)
+			p:=m.guildRecruitPreview()
+			if p.valid {
+				set(T(m.Lang,key)+" "+TranslateEnum(m.Lang,"class",string(o.Class)+".short"),m.transactionHero(o.SlotIdx)+" / "+p.reason,p.cost,p.eligible && m.Gold>=p.cost)
+			}
 		}
 	case TownPhaseSmithy, TownPhaseTannery:
 		st:=m.SmithyState
@@ -187,6 +190,8 @@ func (m Model) planTownTransactionChoice(width,height int) townTransactionPlan {
 	if !c.valid {
 		if m.TownPhase==TownPhaseChurch && len(m.ChurchState.Offers)==0 {
 			add(T(m.Lang,"shop.church.no_offers"))
+		} else if m.TownPhase==TownPhaseGuild && len(m.GuildState.Offers)==0 {
+			add(T(m.Lang,"shop.guild.no_offers"))
 		} else {
 			add(T(m.Lang,"ui.none"))
 		}
