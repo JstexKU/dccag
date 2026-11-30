@@ -1,0 +1,8 @@
+30 ноября 2026, Europe/Moscow.
+Linux amd64 Debian 13, AMD EPYC 9V74, Go 1.24.13.
+Xvfb 21.1.16, xterm 398, 160×50; DejaVu Sans Mono, дополнительно JetBrains Mono, Fira Code, Cascadia Mono.
+Фон тёмный #111416, светлый #f5f3ea. TERM=xterm-256color с COLORTERM=truecolor или без него.
+ANSI16 TERM=xterm. No Color использует NO_COLOR=1; PTY TERM=dumb.
+PTY Linux, Python 3.12, pyte 0.8.2; визуальные сравнения компонуются из нативного PNG xterm.
+Seed 42, XDG_CONFIG_HOME изолирован. Матрица benchmark GOMAXPROCS=1, CPU 1; целевой повтор CPU 2. Race на CPU 0.
+Go build с VCS stamping завершился 128 в каталоге архива. Рабочая сборка с -buildvcs=false -trimpath.

@@ -1,0 +1,321 @@
+{
+  "profile": "rgb",
+  "manual": false,
+  "command": "-no-save -seed 42 -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      8007,
+      "key",
+      "0d"
+    ],
+    [
+      19723,
+      "key",
+      "20"
+    ],
+    [
+      19723,
+      "key",
+      "6e"
+    ],
+    [
+      23360,
+      "key",
+      "6e"
+    ],
+    [
+      27055,
+      "key",
+      "6e"
+    ],
+    [
+      30798,
+      "key",
+      "6e"
+    ],
+    [
+      34576,
+      "key",
+      "6e"
+    ],
+    [
+      38387,
+      "key",
+      "6e"
+    ],
+    [
+      42499,
+      "key",
+      "6e"
+    ],
+    [
+      51764,
+      "key",
+      "6e"
+    ],
+    [
+      57427,
+      "key",
+      "6d"
+    ],
+    [
+      58925,
+      "key",
+      "1b5b43"
+    ],
+    [
+      59581,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      62958,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      77497,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      89772,
+      "key",
+      "61"
+    ],
+    [
+      95470,
+      "key",
+      "61"
+    ],
+    [
+      105255,
+      "key",
+      "61"
+    ],
+    [
+      110567,
+      "key",
+      "61"
+    ],
+    [
+      118260,
+      "key",
+      "61"
+    ],
+    [
+      122569,
+      "key",
+      "61"
+    ],
+    [
+      128156,
+      "key",
+      "61"
+    ],
+    [
+      144598,
+      "key",
+      "6d"
+    ],
+    [
+      146029,
+      "key",
+      "32"
+    ],
+    [
+      148066,
+      "key",
+      "2b"
+    ],
+    [
+      173985,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "live-battle-initial",
+      "screen": "initial",
+      "text": "screenshots/live/live-battle-initial.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "автопилот на паузе",
+      "session": "live-battle",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 19723,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": "A:1x"
+    },
+    {
+      "frame": "live-battle-combat-auto",
+      "screen": "combat-auto",
+      "text": "screenshots/live/live-battle-combat-auto.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "автобой пошагово",
+      "session": "live-battle",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 57427,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": ""
+    },
+    {
+      "frame": "live-battle-combat-manual",
+      "screen": "combat-manual",
+      "text": "screenshots/live/live-battle-combat-manual.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "фокус сменён справа",
+      "session": "live-battle",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 59581,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": ""
+    },
+    {
+      "frame": "live-battle-combat-40x24",
+      "screen": "combat-40x24",
+      "text": "screenshots/live/live-battle-combat-40x24.txt",
+      "png": "screenshots/live/live-battle-combat-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной бой, смена размера",
+      "session": "live-battle",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 62958,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": ""
+    },
+    {
+      "frame": "live-battle-combat-60x80",
+      "screen": "combat-60x80",
+      "text": "screenshots/live/live-battle-combat-60x80.txt",
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной бой, смена размера",
+      "session": "live-battle",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 77497,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": ""
+    },
+    {
+      "frame": "live-battle-combat-120x40",
+      "screen": "combat-120x40",
+      "text": "screenshots/live/live-battle-combat-120x40.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной бой, смена размера",
+      "session": "live-battle",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 89772,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": ""
+    },
+    {
+      "frame": "live-battle-after",
+      "screen": "after",
+      "text": "screenshots/live/live-battle-after.txt",
+      "png": "screenshots/live/live-battle-after.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "после живого боя",
+      "session": "live-battle",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 144598,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": "A:1x"
+    },
+    {
+      "frame": "live-battle-fast",
+      "screen": "fast",
+      "text": "screenshots/live/live-battle-fast.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "режим авто и быстрый пресет",
+      "session": "live-battle",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 173985,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": ""
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 3278,
+  "sgr_256": 528,
+  "sgr_16": 72,
+  "replacement_characters": 0
+}

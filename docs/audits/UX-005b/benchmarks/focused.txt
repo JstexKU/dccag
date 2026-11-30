@@ -1,0 +1,180 @@
+4ce4457 iteration=1
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     415	    419524 ns/op	      1768 csi/frame	     46563 frame-B	  166502 B/op	    1066 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      25	   7266111 ns/op	      2336 csi/frame	     56395 frame-B	 1575766 B/op	   14796 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     126	   1446251 ns/op	      1768 csi/frame	     41084 frame-B	  206749 B/op	    7299 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	      10	  18298539 ns/op	      2336 csi/frame	     45855 frame-B	 1862184 B/op	   74009 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     562	    352814 ns/op	         0 csi/frame	     32910 frame-B	  109985 B/op	     561 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      33	   5584167 ns/op	         0 csi/frame	     35157 frame-B	  928241 B/op	    4746 allocs/op
+PASS
+2b0c9f7 iteration=1
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     416	    456721 ns/op	      1768 csi/frame	     69384 frame-B	  279173 B/op	    1131 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  16279535 ns/op	      2336 csi/frame	     71291 frame-B	 1957270 B/op	   14824 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     132	   1447842 ns/op	      1768 csi/frame	     63874 frame-B	  297394 B/op	    7359 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  24642532 ns/op	      2336 csi/frame	     60713 frame-B	 2390876 B/op	   74037 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     549	    356584 ns/op	         0 csi/frame	     55700 frame-B	  183202 B/op	     619 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      13	  13700062 ns/op	         0 csi/frame	     50015 frame-B	 1406557 B/op	    4794 allocs/op
+PASS
+8186da8 iteration=1
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     304	    615578 ns/op	      1768 csi/frame	     69188 frame-B	  276437 B/op	    1151 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  14752705 ns/op	      2336 csi/frame	     71109 frame-B	 1957220 B/op	   14846 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     100	   1680646 ns/op	      1768 csi/frame	     63678 frame-B	  297106 B/op	    7649 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  24726236 ns/op	      2336 csi/frame	     60531 frame-B	 2393530 B/op	   74329 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     356	    521091 ns/op	         0 csi/frame	     55504 frame-B	  183362 B/op	     631 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      13	  13596267 ns/op	         0 csi/frame	     49833 frame-B	 1406393 B/op	    4806 allocs/op
+PASS
+8186da8 iteration=2
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     308	    613112 ns/op	      1768 csi/frame	     69188 frame-B	  276437 B/op	    1151 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  15343605 ns/op	      2336 csi/frame	     71109 frame-B	 1957184 B/op	   14846 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     100	   1720997 ns/op	      1768 csi/frame	     63678 frame-B	  297106 B/op	    7649 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  28944918 ns/op	      2336 csi/frame	     60531 frame-B	 2393530 B/op	   74329 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     368	    523515 ns/op	         0 csi/frame	     55504 frame-B	  183363 B/op	     631 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      13	  13610972 ns/op	         0 csi/frame	     49833 frame-B	 1406395 B/op	    4806 allocs/op
+PASS
+2b0c9f7 iteration=2
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     410	    436126 ns/op	      1768 csi/frame	     69384 frame-B	  279173 B/op	    1131 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  15582649 ns/op	      2336 csi/frame	     71291 frame-B	 1957279 B/op	   14824 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     129	   1448986 ns/op	      1768 csi/frame	     63874 frame-B	  297393 B/op	    7359 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  25920442 ns/op	      2336 csi/frame	     60713 frame-B	 2390874 B/op	   74037 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     562	    345109 ns/op	         0 csi/frame	     55700 frame-B	  183202 B/op	     619 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      13	  14231719 ns/op	         0 csi/frame	     50015 frame-B	 1406557 B/op	    4794 allocs/op
+PASS
+4ce4457 iteration=2
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     468	    410835 ns/op	      1768 csi/frame	     46563 frame-B	  166502 B/op	    1066 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      26	   6732967 ns/op	      2336 csi/frame	     56395 frame-B	 1575784 B/op	   14796 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     135	   1592322 ns/op	      1768 csi/frame	     41084 frame-B	  206749 B/op	    7299 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	      12	  16534477 ns/op	      2336 csi/frame	     45855 frame-B	 1862144 B/op	   74009 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     555	    332413 ns/op	         0 csi/frame	     32910 frame-B	  109985 B/op	     561 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      34	   5354124 ns/op	         0 csi/frame	     35157 frame-B	  928238 B/op	    4746 allocs/op
+PASS
+4ce4457 iteration=3
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     476	    406691 ns/op	      1768 csi/frame	     46563 frame-B	  166502 B/op	    1066 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      28	   6729132 ns/op	      2336 csi/frame	     56395 frame-B	 1575769 B/op	   14796 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     133	   1537605 ns/op	      1768 csi/frame	     41084 frame-B	  206750 B/op	    7299 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	      10	  16239024 ns/op	      2336 csi/frame	     45855 frame-B	 1862122 B/op	   74008 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     556	    338245 ns/op	         0 csi/frame	     32910 frame-B	  109985 B/op	     561 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      36	   5227825 ns/op	         0 csi/frame	     35157 frame-B	  928235 B/op	    4746 allocs/op
+PASS
+2b0c9f7 iteration=3
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     422	    432746 ns/op	      1768 csi/frame	     69384 frame-B	  279173 B/op	    1131 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  15674064 ns/op	      2336 csi/frame	     71291 frame-B	 1957221 B/op	   14824 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     130	   1463284 ns/op	      1768 csi/frame	     63874 frame-B	  297394 B/op	    7359 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  25376159 ns/op	      2336 csi/frame	     60713 frame-B	 2390876 B/op	   74037 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     553	    358611 ns/op	         0 csi/frame	     55700 frame-B	  183202 B/op	     619 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      12	  14905259 ns/op	         0 csi/frame	     50015 frame-B	 1406563 B/op	    4795 allocs/op
+PASS
+8186da8 iteration=3
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     289	    704583 ns/op	      1768 csi/frame	     69188 frame-B	  276438 B/op	    1151 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      10	  16022287 ns/op	      2336 csi/frame	     71109 frame-B	 1957152 B/op	   14845 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     100	   1746010 ns/op	      1768 csi/frame	     63678 frame-B	  297105 B/op	    7649 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  29102930 ns/op	      2336 csi/frame	     60531 frame-B	 2393532 B/op	   74329 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     327	    554040 ns/op	         0 csi/frame	     55504 frame-B	  183362 B/op	     631 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      12	  14788894 ns/op	         0 csi/frame	     49833 frame-B	 1406403 B/op	    4807 allocs/op
+PASS
+8186da8 iteration=4
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     282	    630864 ns/op	      1768 csi/frame	     69188 frame-B	  276437 B/op	    1151 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  15733104 ns/op	      2336 csi/frame	     71109 frame-B	 1957224 B/op	   14846 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     100	   1823048 ns/op	      1768 csi/frame	     63678 frame-B	  297106 B/op	    7649 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  26726598 ns/op	      2336 csi/frame	     60531 frame-B	 2393530 B/op	   74329 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     350	    570840 ns/op	         0 csi/frame	     55504 frame-B	  183363 B/op	     631 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      13	  14427670 ns/op	         0 csi/frame	     49833 frame-B	 1406431 B/op	    4807 allocs/op
+PASS
+2b0c9f7 iteration=4
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     414	    505159 ns/op	      1768 csi/frame	     69384 frame-B	  279166 B/op	    1131 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  15001528 ns/op	      2336 csi/frame	     71291 frame-B	 1957268 B/op	   14824 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     134	   1424678 ns/op	      1768 csi/frame	     63874 frame-B	  297395 B/op	    7359 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  24821574 ns/op	      2336 csi/frame	     60713 frame-B	 2390876 B/op	   74037 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     564	    342987 ns/op	         0 csi/frame	     55700 frame-B	  183202 B/op	     619 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      14	  13586906 ns/op	         0 csi/frame	     50015 frame-B	 1406549 B/op	    4794 allocs/op
+PASS
+4ce4457 iteration=4
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     466	    398598 ns/op	      1768 csi/frame	     46563 frame-B	  166502 B/op	    1066 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      28	   6686199 ns/op	      2336 csi/frame	     56395 frame-B	 1575748 B/op	   14796 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     132	   1422675 ns/op	      1768 csi/frame	     41084 frame-B	  206750 B/op	    7299 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	      10	  16755899 ns/op	      2336 csi/frame	     45855 frame-B	 1862187 B/op	   74009 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     579	    339524 ns/op	         0 csi/frame	     32910 frame-B	  109985 B/op	     561 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      38	   5145083 ns/op	         0 csi/frame	     35157 frame-B	  928241 B/op	    4746 allocs/op
+PASS
+4ce4457 iteration=5
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     476	    398192 ns/op	      1768 csi/frame	     46563 frame-B	  166502 B/op	    1066 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      28	   6506492 ns/op	      2336 csi/frame	     56395 frame-B	 1575771 B/op	   14796 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     134	   1424509 ns/op	      1768 csi/frame	     41084 frame-B	  206749 B/op	    7299 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	      10	  16652244 ns/op	      2336 csi/frame	     45855 frame-B	 1862180 B/op	   74009 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     548	    329136 ns/op	         0 csi/frame	     32910 frame-B	  109986 B/op	     561 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      38	   5225655 ns/op	         0 csi/frame	     35157 frame-B	  928231 B/op	    4746 allocs/op
+PASS
+2b0c9f7 iteration=5
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     430	    423553 ns/op	      1768 csi/frame	     69384 frame-B	  279172 B/op	    1131 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  15314106 ns/op	      2336 csi/frame	     71291 frame-B	 1957229 B/op	   14824 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     124	   1775458 ns/op	      1768 csi/frame	     63874 frame-B	  297394 B/op	    7359 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  33849105 ns/op	      2336 csi/frame	     60713 frame-B	 2390885 B/op	   74038 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     262	    702055 ns/op	         0 csi/frame	     55700 frame-B	  183202 B/op	     619 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      13	  21997817 ns/op	         0 csi/frame	     50015 frame-B	 1406588 B/op	    4795 allocs/op
+PASS
+8186da8 iteration=5
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAudit/rgb/320x75/2/map-2x         	     235	   1039618 ns/op	      1768 csi/frame	     69188 frame-B	  276437 B/op	    1151 allocs/op
+BenchmarkAudit/rgb/320x75/2/view-2x        	      12	  22874297 ns/op	      2336 csi/frame	     71109 frame-B	 1957173 B/op	   14846 allocs/op
+BenchmarkAudit/16/320x75/2/map-2x          	     100	   2327013 ns/op	      1768 csi/frame	     63678 frame-B	  297106 B/op	    7649 allocs/op
+BenchmarkAudit/16/320x75/2/view-2x         	       7	  34473087 ns/op	      2336 csi/frame	     60531 frame-B	 2393534 B/op	   74329 allocs/op
+BenchmarkAudit/mono/320x75/2/map-2x        	     217	    831541 ns/op	         0 csi/frame	     55504 frame-B	  183363 B/op	     631 allocs/op
+BenchmarkAudit/mono/320x75/2/view-2x       	      13	  18768543 ns/op	         0 csi/frame	     49833 frame-B	 1406395 B/op	    4806 allocs/op
+PASS

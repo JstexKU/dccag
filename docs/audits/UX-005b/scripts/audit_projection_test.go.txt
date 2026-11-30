@@ -1,0 +1,72 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+	"testing"
+
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
+)
+
+func TestAuditProjection(t *testing.T) {
+	r := lipgloss.DefaultRenderer()
+	prev := r.ColorProfile()
+	r.SetColorProfile(termenv.Ascii)
+	t.Cleanup(func() { r.SetColorProfile(prev) })
+	t.Setenv("AUDIT_OBJECTS", "1")
+	for _, symbol := range []SymbolProfile{SymbolUnicode, SymbolASCII} {
+		for n := 1; n <= 11; n++ {
+			m := auditModel(n, 2)
+			m.Symbols = symbol
+			const w, h = 110, 26
+			anchor := m
+			sx, sy := anchor.updateCamera(w, h)
+			one := strings.Split(stripANSI(m.renderDungeonMap(w, h, 1)), "\n")
+			two := strings.Split(stripANSI(m.renderDungeonMap(w, h, 2)), "\n")
+			y := m.PartyPos.Y + 2 - sy
+			x := m.PartyPos.X - 13 - sx
+			a, b := []rune(one[y]), []rune(two[y])
+			const markers = "$[*_\" ]?&><ggg"
+			wants := []rune(strings.ReplaceAll(markers, " ", ""))
+			for i, g := range wants {
+				p := x + i*2
+				if a[p] != g || b[2*p] != g || b[2*p+1] != ' ' {
+					t.Fatalf("%s floor %d marker %d: %q vs %q want %q", symbol, n, i, a[p], b[2*p:2*p+2], g)
+				}
+			}
+			terrain := auditModel(n, 2)
+			terrain.Symbols = symbol
+			material := biomeMaterial(getBiome(n).Name)
+			bw, bf := terrain.dungeonWallSymbol(), terrain.dungeonFloorSymbol(getBiome(n))
+			wa, fa := terrain.symbolRune(material.wall, '%'), terrain.symbolRune(material.floor, material.asciiFloor)
+			world := strings.Split(stripANSI(terrain.renderDungeonMap(terrain.MapWidth, terrain.MapHeight, 1)), "\n")
+			walls, floors, wallAccent, floorAccent := 0, 0, 0, 0
+			for y, row := range world {
+				for x, g := range []rune(row) {
+					if g == bw {
+						walls++
+					}
+					if g == bf {
+						floors++
+					}
+					if g == wa {
+						walls++
+						wallAccent++
+						if !terrain.dungeonMaterialInterior(Point{x, y}, TileWall) {
+							t.Fatal("accent on wall boundary")
+						}
+					}
+					if g == fa {
+						floors++
+						floorAccent++
+						if !terrain.dungeonMaterialInterior(Point{x, y}, TileFloor) {
+							t.Fatal("accent on corridor edge")
+						}
+					}
+				}
+			}
+			fmt.Printf("%s,%d,%d,%d,%d,%d,%s\n", symbol, n, walls, wallAccent, floors, floorAccent, string(wants))
+		}
+	}
+}
