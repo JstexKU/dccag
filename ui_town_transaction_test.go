@@ -140,3 +140,29 @@ func TestTownUnavailableAndEmptyChoicesAreInert(t *testing.T) {
 	press(m,"esc")
 	if m.TownVisit || !m.TownWalking {t.Fatal("Esc must still leave service")}
 }
+
+func TestTownManualServiceGlobalKeysVisible(t *testing.T) {
+	for _, phase := range []TownPhase{TownPhaseSellLoot,TownPhaseMagistrate,TownPhaseChurch,TownPhaseTavern,TownPhaseGuild,TownPhaseSmithy,TownPhaseTannery,TownPhaseAlchemist,TownPhaseDepart} {
+		m := transactionFixture(t,phase)
+		for _, lang := range SupportedLanguages {
+			m.Lang = lang
+			for _, theme := range []ThemeID{ThemeClassic,ThemeDarkFantasy} {
+				m.Theme = theme
+				for _, symbols := range []SymbolProfile{SymbolUnicode,SymbolASCII} {
+					m.Symbols = symbols
+					for _, size := range [][2]int{{40,24},{60,30},{80,24},{100,35},{120,40},{160,50},{240,65},{60,80}} {
+						resizeTransaction(m,size[0],size[1])
+						before := fingerprint(*m)
+						frame := strings.Split(stripANSI(m.View()),"\n")
+						if len(frame)<2 {t.Fatal("missing controls")}
+						footer := strings.Join(frame[len(frame)-2:],"\n")
+						for _, key := range []string{"[Esc]","[Q]","[L]","[M]"} {
+							if !strings.Contains(footer,key) {t.Fatalf("phase=%v lang=%v size=%v missing %s in %q",phase,lang,size,key,footer)}
+						}
+						if fingerprint(*m)!=before {t.Fatal("render mutated state")}
+					}
+				}
+			}
+		}
+	}
+}
