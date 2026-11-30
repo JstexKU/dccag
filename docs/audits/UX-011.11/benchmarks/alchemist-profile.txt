@@ -1,0 +1,160 @@
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAuditServices/alchemist/160/view    	     310	   1780481 ns/op	     18433 frame-B	  487224 B/op	   10349 allocs/op
+PASS
+File: bench-fixture-bin
+Build ID: aac404a76d75dbb6a694835389d369de76135be6
+Type: alloc_space
+Time: 2026-11-30 10:09:17 MSK
+Showing nodes accounting for 179.67MB, 99.16% of 181.20MB total
+Dropped 11 nodes (cum <= 0.91MB)
+      flat  flat%   sum%        cum   cum%
+   71.29MB 39.35% 39.35%    71.29MB 39.35%  strings.(*Builder).WriteString (inline)
+   27.31MB 15.07% 54.41%    27.31MB 15.07%  strings.(*Builder).grow
+      10MB  5.52% 59.93%       10MB  5.52%  fmt.newScanState
+    9.03MB  4.99% 64.92%     9.03MB  4.99%  bytes.growSlice
+    8.02MB  4.43% 69.35%    10.52MB  5.81%  unicode/utf8.AppendRune (inline)
+       7MB  3.86% 73.21%       13MB  7.17%  github.com/muesli/termenv.Style.Styled
+    6.50MB  3.59% 76.80%     6.50MB  3.59%  fmt.Sprintf
+       6MB  3.31% 80.11%        6MB  3.31%  strings.genSplit
+       5MB  2.76% 82.87%       16MB  8.83%  github.com/lucasb-eyer/go-colorful.Hex
+       4MB  2.21% 85.08%        4MB  2.21%  github.com/charmbracelet/x/ansi.(*Parser).SetDataSize (inline)
+    3.51MB  1.94% 87.01%     3.51MB  1.94%  bytes.(*Buffer).String (inline)
+    3.50MB  1.93% 88.95%     3.50MB  1.93%  dungeon-auto.Model.townActions
+    2.50MB  1.38% 90.32%     2.50MB  1.38%  unicode/utf8.appendRuneNonASCII
+       2MB  1.10% 91.43%    13.01MB  7.18%  dungeon-auto.Model.renderTownServiceList
+       2MB  1.10% 92.53%    21.53MB 11.88%  dungeon-auto.Model.renderTownTransactionPanel
+    1.50MB  0.83% 93.36%     1.50MB  0.83%  dungeon-auto.padRight
+    1.50MB  0.83% 94.19%     5.50MB  3.04%  dungeon-auto.renderBar
+    1.50MB  0.83% 95.02%        4MB  2.21%  github.com/charmbracelet/lipgloss.renderHorizontalEdge
+       1MB  0.55% 95.57%       11MB  6.07%  dungeon-auto.heroResource.render
+       1MB  0.55% 96.12%    10.03MB  5.54%  bytes.(*Buffer).grow
+       1MB  0.55% 96.67%        1MB  0.55%  fmt.(*ss).scanNumber
+       1MB  0.55% 97.22%        9MB  4.97%  github.com/muesli/termenv.Profile.Convert
+       1MB  0.55% 97.78%    11.50MB  6.35%  github.com/muesli/termenv.Style.Foreground (inline)
+    0.50MB  0.28% 98.05%     8.65MB  4.77%  dungeon-auto.Model.withFixedControls
+    0.50MB  0.28% 98.33%     7.52MB  4.15%  dungeon-auto.normalizeLines
+    0.50MB  0.28% 98.61%    13.50MB  7.45%  dungeon-auto.Model.renderHeroCardVitals
+    0.50MB  0.28% 98.88%     9.50MB  5.24%  github.com/muesli/termenv.Profile.Color
+    0.50MB  0.28% 99.16%    10.50MB  5.79%  github.com/muesli/termenv.RGBColor.Sequence
+         0     0% 99.16%     8.53MB  4.71%  bytes.(*Buffer).Write
+         0     0% 99.16%     1.50MB  0.83%  bytes.(*Buffer).WriteString
+         0     0% 99.16%   179.67MB 99.16%  dungeon-auto.BenchmarkAuditServices.func1.2
+         0     0% 99.16%   179.67MB 99.16%  dungeon-auto.Model.View
+         0     0% 99.16%        1MB  0.55%  dungeon-auto.Model.planTownTransaction
+         0     0% 99.16%   171.03MB 94.38%  dungeon-auto.Model.renderBudgetedBody
+         0     0% 99.16%    19.01MB 10.49%  dungeon-auto.Model.renderBudgetedContext
+         0     0% 99.16%   179.67MB 99.16%  dungeon-auto.Model.renderFrame
+         0     0% 99.16%    51.54MB 28.44%  dungeon-auto.Model.renderFullPartyRows
+         0     0% 99.16%    41.51MB 22.91%  dungeon-auto.Model.renderHeroCard
+         0     0% 99.16%        4MB  2.21%  dungeon-auto.Model.renderLogBox
+         0     0% 99.16%        3MB  1.66%  dungeon-auto.Model.renderPartyBanner
+         0     0% 99.16%        1MB  0.55%  dungeon-auto.Model.renderRightContentLines
+         0     0% 99.16%        3MB  1.66%  dungeon-auto.Model.townServiceChoiceAt
+         0     0% 99.16%     3.50MB  1.93%  dungeon-auto.Model.townTransactionChoice
+         0     0% 99.16%     1.53MB  0.84%  dungeon-auto.init
+         0     0% 99.16%     1.50MB  0.83%  dungeon-auto.padRightTruncate
+         0     0% 99.16%        1MB  0.55%  fmt.(*ss).doScanf
+         0     0% 99.16%        1MB  0.55%  fmt.(*ss).scanOne
+         0     0% 99.16%        1MB  0.55%  fmt.(*ss).scanUint
+         0     0% 99.16%       11MB  6.07%  fmt.Fscanf
+         0     0% 99.16%       11MB  6.07%  fmt.Sscanf (inline)
+         0     0% 99.16%     9.50MB  5.24%  github.com/charmbracelet/lipgloss.Color.color
+         0     0% 99.16%    27.17MB 15.00%  github.com/charmbracelet/lipgloss.JoinHorizontal
+         0     0% 99.16%   110.69MB 61.09%  github.com/charmbracelet/lipgloss.Style.Render
+         0     0% 99.16%    42.58MB 23.50%  github.com/charmbracelet/lipgloss.Style.applyBorder
+         0     0% 99.16%        1MB  0.55%  github.com/charmbracelet/lipgloss.Style.applyMargins
+         0     0% 99.16%    17.50MB  9.66%  github.com/charmbracelet/lipgloss.Style.styleBorder
+         0     0% 99.16%    12.53MB  6.91%  github.com/charmbracelet/lipgloss.alignTextHorizontal
+         0     0% 99.16%        3MB  1.66%  github.com/charmbracelet/lipgloss.getLines
+         0     0% 99.16%        4MB  2.21%  github.com/charmbracelet/lipgloss.pad
+         0     0% 99.16%        1MB  0.55%  github.com/charmbracelet/lipgloss.padLeft (inline)
+         0     0% 99.16%        3MB  1.66%  github.com/charmbracelet/lipgloss.padRight (inline)
+         0     0% 99.16%        4MB  2.21%  github.com/charmbracelet/x/ansi.GetParser (inline)
+         0     0% 99.16%        4MB  2.21%  github.com/charmbracelet/x/ansi.init.func1
+         0     0% 99.16%    17.04MB  9.41%  github.com/charmbracelet/x/cellbuf.Wrap
+         0     0% 99.16%     2.52MB  1.39%  github.com/charmbracelet/x/cellbuf.Wrap.func1 (inline)
+         0     0% 99.16%     8.03MB  4.43%  github.com/charmbracelet/x/cellbuf.Wrap.func2 (inline)
+         0     0% 99.16%     1.53MB  0.84%  runtime.doInit (inline)
+         0     0% 99.16%     1.53MB  0.84%  runtime.doInit1
+         0     0% 99.16%     1.53MB  0.84%  runtime.main
+         0     0% 99.16%    27.31MB 15.07%  strings.(*Builder).Grow
+         0     0% 99.16%    10.52MB  5.81%  strings.(*Builder).WriteRune
+         0     0% 99.16%    27.31MB 15.07%  strings.Join
+         0     0% 99.16%        6MB  3.31%  strings.Split (inline)
+         0     0% 99.16%        4MB  2.21%  sync.(*Pool).Get
+         0     0% 99.16%   175.67MB 96.95%  testing.(*B).launch
+         0     0% 99.16%        4MB  2.21%  testing.(*B).run1.func1
+         0     0% 99.16%   179.67MB 99.16%  testing.(*B).runN
+File: bench-fixture-bin
+Build ID: aac404a76d75dbb6a694835389d369de76135be6
+Type: alloc_objects
+Time: 2026-11-30 10:09:17 MSK
+Showing nodes accounting for 1990484, 99.03% of 2009915 total
+Dropped 25 nodes (cum <= 10049)
+      flat  flat%   sum%        cum   cum%
+    458755 22.82% 22.82%     634543 31.57%  github.com/muesli/termenv.Style.Styled
+    327682 16.30% 39.13%     611678 30.43%  github.com/lucasb-eyer/go-colorful.Hex
+    241326 12.01% 51.13%     241326 12.01%  fmt.Sprintf
+    218460 10.87% 62.00%     218460 10.87%  fmt.newScanState
+     98304  4.89% 66.89%     117760  5.86%  github.com/charmbracelet/lipgloss.renderHorizontalEdge
+     82616  4.11% 71.01%      82616  4.11%  strings.(*Builder).WriteString (inline)
+     74361  3.70% 74.70%      74361  3.70%  strings.(*Builder).grow
+     65536  3.26% 77.97%      65536  3.26%  fmt.(*ss).scanNumber
+     65536  3.26% 81.23%     349530 17.39%  github.com/muesli/termenv.Profile.Convert
+     65536  3.26% 84.49%     557061 27.72%  github.com/muesli/termenv.Style.Foreground (inline)
+     62726  3.12% 87.61%      62726  3.12%  strings.genSplit
+     49153  2.45% 90.05%     289453 14.40%  dungeon-auto.renderBar
+     32768  1.63% 91.68%     382298 19.02%  github.com/muesli/termenv.Profile.Color
+     32768  1.63% 93.31%     491525 24.46%  github.com/muesli/termenv.RGBColor.Sequence
+     19998  0.99% 94.31%      19998  0.99%  dungeon-auto.padRight
+     19456  0.97% 95.28%      19456  0.97%  unicode/utf8.appendRuneNonASCII
+     16384  0.82% 96.09%      23347  1.16%  bytes.(*Buffer).grow
+     13441  0.67% 96.76%      13441  0.67%  bytes.(*Buffer).String (inline)
+     11334  0.56% 97.32%     291863 14.52%  dungeon-auto.Model.renderTownTransactionPanel
+     10923  0.54% 97.87%     518832 25.81%  dungeon-auto.heroResource.render
+      8192  0.41% 98.28%     582808 29.00%  dungeon-auto.Model.renderHeroCardVitals
+      7055  0.35% 98.63%     225892 11.24%  dungeon-auto.Model.renderTownServiceList
+      7004  0.35% 98.98%      26460  1.32%  unicode/utf8.AppendRune (inline)
+      1170 0.058% 99.03%      26029  1.30%  dungeon-auto.normalizeLines
+         0     0% 99.03%      18432  0.92%  bytes.(*Buffer).WriteString
+         0     0% 99.03%    2007349 99.87%  dungeon-auto.BenchmarkAuditServices.func1.2
+         0     0% 99.03%    2007349 99.87%  dungeon-auto.Model.View
+         0     0% 99.03%      12288  0.61%  dungeon-auto.Model.planTownTransaction
+         0     0% 99.03%    2006561 99.83%  dungeon-auto.Model.renderBudgetedBody
+         0     0% 99.03%     348525 17.34%  dungeon-auto.Model.renderBudgetedContext
+         0     0% 99.03%    2007349 99.87%  dungeon-auto.Model.renderFrame
+         0     0% 99.03%    1079033 53.69%  dungeon-auto.Model.renderFullPartyRows
+         0     0% 99.03%     975259 48.52%  dungeon-auto.Model.renderHeroCard
+         0     0% 99.03%      12164  0.61%  dungeon-auto.Model.renderLogBox
+         0     0% 99.03%      93588  4.66%  dungeon-auto.Model.renderPartyBanner
+         0     0% 99.03%      21846  1.09%  dungeon-auto.Model.renderRightContentLines
+         0     0% 99.03%      10923  0.54%  dungeon-auto.Model.withAlchemistPreview
+         0     0% 99.03%      10923  0.54%  dungeon-auto.Model.withAlchemistPreview.func1
+         0     0% 99.03%      10923  0.54%  dungeon-auto.Model.withServicePreview
+         0     0% 99.03%      19998  0.99%  dungeon-auto.padRightTruncate
+         0     0% 99.03%      10923  0.54%  dungeon-auto.stripANSI (inline)
+         0     0% 99.03%      65536  3.26%  fmt.(*ss).doScanf
+         0     0% 99.03%      65536  3.26%  fmt.(*ss).scanOne
+         0     0% 99.03%      65536  3.26%  fmt.(*ss).scanUint
+         0     0% 99.03%     283996 14.13%  fmt.Fscanf
+         0     0% 99.03%     283996 14.13%  fmt.Sscanf (inline)
+         0     0% 99.03%     382298 19.02%  github.com/charmbracelet/lipgloss.Color.color
+         0     0% 99.03%      16500  0.82%  github.com/charmbracelet/lipgloss.JoinHorizontal
+         0     0% 99.03%    1846437 91.87%  github.com/charmbracelet/lipgloss.Style.Render
+         0     0% 99.03%     942472 46.89%  github.com/charmbracelet/lipgloss.Style.applyBorder
+         0     0% 99.03%      33860  1.68%  github.com/charmbracelet/lipgloss.Style.applyMargins
+         0     0% 99.03%     798387 39.72%  github.com/charmbracelet/lipgloss.Style.styleBorder
+         0     0% 99.03%      18316  0.91%  github.com/charmbracelet/lipgloss.alignTextHorizontal
+         0     0% 99.03%      47123  2.34%  github.com/charmbracelet/lipgloss.getLines
+         0     0% 99.03%      14027   0.7%  github.com/charmbracelet/lipgloss.pad
+         0     0% 99.03%      10923  0.54%  github.com/charmbracelet/x/ansi.Strip
+         0     0% 99.03%      25866  1.29%  github.com/charmbracelet/x/cellbuf.Wrap
+         0     0% 99.03%      74361  3.70%  strings.(*Builder).Grow
+         0     0% 99.03%      26460  1.32%  strings.(*Builder).WriteRune
+         0     0% 99.03%      74361  3.70%  strings.Join
+         0     0% 99.03%      62726  3.12%  strings.Split (inline)
+         0     0% 99.03%    2007348 99.87%  testing.(*B).launch
+         0     0% 99.03%    2007349 99.87%  testing.(*B).runN

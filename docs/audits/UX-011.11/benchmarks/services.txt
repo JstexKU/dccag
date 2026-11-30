@@ -1,0 +1,113 @@
+goos: linux
+goarch: amd64
+pkg: dungeon-auto
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkAuditServices/market/40/plan    	   13148	      9901 ns/op	    3888 B/op	      95 allocs/op
+BenchmarkAuditServices/market/40/plan    	   13284	     10216 ns/op	    3888 B/op	      95 allocs/op
+BenchmarkAuditServices/market/40/plan    	   13196	      9915 ns/op	    3888 B/op	      95 allocs/op
+BenchmarkAuditServices/market/40/view    	     372	    346681 ns/op	      3662 frame-B	   83865 B/op	    2485 allocs/op
+BenchmarkAuditServices/market/40/view    	     376	    341139 ns/op	      3662 frame-B	   83864 B/op	    2485 allocs/op
+BenchmarkAuditServices/market/40/view    	     380	    338816 ns/op	      3662 frame-B	   83864 B/op	    2485 allocs/op
+BenchmarkAuditServices/market/160/plan   	    5760	     23996 ns/op	    9721 B/op	     219 allocs/op
+BenchmarkAuditServices/market/160/plan   	    6360	     23919 ns/op	    9721 B/op	     219 allocs/op
+BenchmarkAuditServices/market/160/plan   	    5715	     24270 ns/op	    9721 B/op	     219 allocs/op
+BenchmarkAuditServices/market/160/view   	      76	   1686123 ns/op	     18473 frame-B	  507032 B/op	   10381 allocs/op
+BenchmarkAuditServices/market/160/view   	      81	   1897641 ns/op	     18473 frame-B	  507036 B/op	   10381 allocs/op
+BenchmarkAuditServices/market/160/view   	      80	   1802726 ns/op	     18473 frame-B	  507029 B/op	   10381 allocs/op
+BenchmarkAuditServices/magistrate/40/plan         	    7988	     18952 ns/op	    7465 B/op	     163 allocs/op
+BenchmarkAuditServices/magistrate/40/plan         	    7389	     18878 ns/op	    7465 B/op	     163 allocs/op
+BenchmarkAuditServices/magistrate/40/plan         	    7636	     18749 ns/op	    7465 B/op	     163 allocs/op
+BenchmarkAuditServices/magistrate/40/view         	     474	    286944 ns/op	      2687 frame-B	   57261 B/op	    2181 allocs/op
+BenchmarkAuditServices/magistrate/40/view         	     442	    354892 ns/op	      2687 frame-B	   57262 B/op	    2181 allocs/op
+BenchmarkAuditServices/magistrate/40/view         	     453	    343346 ns/op	      2687 frame-B	   57261 B/op	    2181 allocs/op
+BenchmarkAuditServices/magistrate/160/plan        	    7383	     20354 ns/op	    7753 B/op	     165 allocs/op
+BenchmarkAuditServices/magistrate/160/plan        	    6855	     20430 ns/op	    7753 B/op	     165 allocs/op
+BenchmarkAuditServices/magistrate/160/plan        	    7419	     20427 ns/op	    7753 B/op	     165 allocs/op
+BenchmarkAuditServices/magistrate/160/view        	      76	   1683663 ns/op	     18341 frame-B	  486664 B/op	   10107 allocs/op
+BenchmarkAuditServices/magistrate/160/view        	      79	   1731197 ns/op	     18341 frame-B	  486669 B/op	   10107 allocs/op
+BenchmarkAuditServices/magistrate/160/view        	      80	   1718987 ns/op	     18341 frame-B	  486668 B/op	   10107 allocs/op
+BenchmarkAuditServices/church/40/plan             	   10000	     12491 ns/op	    4392 B/op	     118 allocs/op
+BenchmarkAuditServices/church/40/plan             	   10000	     17020 ns/op	    4392 B/op	     118 allocs/op
+BenchmarkAuditServices/church/40/plan             	   10000	     14116 ns/op	    4392 B/op	     118 allocs/op
+BenchmarkAuditServices/church/40/view             	     483	    278121 ns/op	      2687 frame-B	   54188 B/op	    2136 allocs/op
+BenchmarkAuditServices/church/40/view             	     453	    282280 ns/op	      2687 frame-B	   54189 B/op	    2136 allocs/op
+BenchmarkAuditServices/church/40/view             	     483	    279647 ns/op	      2687 frame-B	   54188 B/op	    2136 allocs/op
+BenchmarkAuditServices/church/160/plan            	   10000	     15291 ns/op	    4520 B/op	     119 allocs/op
+BenchmarkAuditServices/church/160/plan            	   10000	     12948 ns/op	    4520 B/op	     119 allocs/op
+BenchmarkAuditServices/church/160/plan            	   10000	     12879 ns/op	    4520 B/op	     119 allocs/op
+BenchmarkAuditServices/church/160/view            	      79	   1605858 ns/op	     18144 frame-B	  476541 B/op	    9860 allocs/op
+BenchmarkAuditServices/church/160/view            	      85	   1628138 ns/op	     18144 frame-B	  476538 B/op	    9860 allocs/op
+BenchmarkAuditServices/church/160/view            	      84	   1645142 ns/op	     18144 frame-B	  476538 B/op	    9860 allocs/op
+BenchmarkAuditServices/tavern/40/plan             	   10000	     14077 ns/op	    7816 B/op	     132 allocs/op
+BenchmarkAuditServices/tavern/40/plan             	   10000	     14405 ns/op	    7816 B/op	     132 allocs/op
+BenchmarkAuditServices/tavern/40/plan             	   10000	     14106 ns/op	    7816 B/op	     132 allocs/op
+BenchmarkAuditServices/tavern/40/view             	     487	    277155 ns/op	      2685 frame-B	   57518 B/op	    2149 allocs/op
+BenchmarkAuditServices/tavern/40/view             	     465	    277949 ns/op	      2685 frame-B	   57517 B/op	    2149 allocs/op
+BenchmarkAuditServices/tavern/40/view             	     490	    276931 ns/op	      2685 frame-B	   57518 B/op	    2149 allocs/op
+BenchmarkAuditServices/tavern/160/plan            	    7496	     20513 ns/op	   10057 B/op	     180 allocs/op
+BenchmarkAuditServices/tavern/160/plan            	    7528	     23836 ns/op	   10057 B/op	     180 allocs/op
+BenchmarkAuditServices/tavern/160/plan            	    7629	     20583 ns/op	   10057 B/op	     180 allocs/op
+BenchmarkAuditServices/tavern/160/view            	      81	   1600480 ns/op	     18104 frame-B	  478139 B/op	    9914 allocs/op
+BenchmarkAuditServices/tavern/160/view            	      85	   1648273 ns/op	     18104 frame-B	  478130 B/op	    9914 allocs/op
+BenchmarkAuditServices/tavern/160/view            	      85	   1631880 ns/op	     18104 frame-B	  478137 B/op	    9914 allocs/op
+BenchmarkAuditServices/guild/40/plan              	    8894	     12537 ns/op	    4896 B/op	     120 allocs/op
+BenchmarkAuditServices/guild/40/plan              	   10000	     12520 ns/op	    4896 B/op	     120 allocs/op
+BenchmarkAuditServices/guild/40/plan              	   10000	     12634 ns/op	    4896 B/op	     120 allocs/op
+BenchmarkAuditServices/guild/40/view              	     469	    279252 ns/op	      2685 frame-B	   54677 B/op	    2138 allocs/op
+BenchmarkAuditServices/guild/40/view              	     457	    279250 ns/op	      2685 frame-B	   54678 B/op	    2138 allocs/op
+BenchmarkAuditServices/guild/40/view              	     478	    275273 ns/op	      2685 frame-B	   54677 B/op	    2138 allocs/op
+BenchmarkAuditServices/guild/160/plan             	   10000	     13468 ns/op	    4992 B/op	     121 allocs/op
+BenchmarkAuditServices/guild/160/plan             	   10000	     12903 ns/op	    4992 B/op	     121 allocs/op
+BenchmarkAuditServices/guild/160/plan             	   10000	     12956 ns/op	    4992 B/op	     121 allocs/op
+BenchmarkAuditServices/guild/160/view             	      80	   2052640 ns/op	     18200 frame-B	  476717 B/op	   10018 allocs/op
+BenchmarkAuditServices/guild/160/view             	      82	   1625246 ns/op	     18200 frame-B	  476723 B/op	   10018 allocs/op
+BenchmarkAuditServices/guild/160/view             	      84	   1648240 ns/op	     18200 frame-B	  476715 B/op	   10018 allocs/op
+BenchmarkAuditServices/smithy/40/plan             	    7407	     20052 ns/op	    8041 B/op	     192 allocs/op
+BenchmarkAuditServices/smithy/40/plan             	    7252	     20051 ns/op	    8041 B/op	     192 allocs/op
+BenchmarkAuditServices/smithy/40/plan             	    7588	     19896 ns/op	    8041 B/op	     192 allocs/op
+BenchmarkAuditServices/smithy/40/view             	     492	    293616 ns/op	      2699 frame-B	   58317 B/op	    2211 allocs/op
+BenchmarkAuditServices/smithy/40/view             	     435	    291951 ns/op	      2699 frame-B	   58317 B/op	    2211 allocs/op
+BenchmarkAuditServices/smithy/40/view             	     404	    293692 ns/op	      2699 frame-B	   58318 B/op	    2211 allocs/op
+BenchmarkAuditServices/smithy/160/plan            	    6624	     21457 ns/op	    8409 B/op	     194 allocs/op
+BenchmarkAuditServices/smithy/160/plan            	    7167	     21571 ns/op	    8409 B/op	     194 allocs/op
+BenchmarkAuditServices/smithy/160/plan            	    7062	     21367 ns/op	    8409 B/op	     194 allocs/op
+BenchmarkAuditServices/smithy/160/view            	      75	   1718404 ns/op	     18204 frame-B	  480513 B/op	   10017 allocs/op
+BenchmarkAuditServices/smithy/160/view            	      81	   2415178 ns/op	     18204 frame-B	  480516 B/op	   10017 allocs/op
+BenchmarkAuditServices/smithy/160/view            	      84	   1698008 ns/op	     18204 frame-B	  480514 B/op	   10017 allocs/op
+BenchmarkAuditServices/tannery/40/plan            	   10000	     11129 ns/op	    3944 B/op	     100 allocs/op
+BenchmarkAuditServices/tannery/40/plan            	   10000	     11026 ns/op	    3944 B/op	     100 allocs/op
+BenchmarkAuditServices/tannery/40/plan            	   10000	     11022 ns/op	    3944 B/op	     100 allocs/op
+BenchmarkAuditServices/tannery/40/view            	     458	    285705 ns/op	      2685 frame-B	   53653 B/op	    2117 allocs/op
+BenchmarkAuditServices/tannery/40/view            	     441	    296754 ns/op	      2685 frame-B	   53653 B/op	    2117 allocs/op
+BenchmarkAuditServices/tannery/40/view            	     457	    287608 ns/op	      2685 frame-B	   53653 B/op	    2117 allocs/op
+BenchmarkAuditServices/tannery/160/plan           	   10000	     11616 ns/op	    4072 B/op	     101 allocs/op
+BenchmarkAuditServices/tannery/160/plan           	   11373	     11690 ns/op	    4072 B/op	     101 allocs/op
+BenchmarkAuditServices/tannery/160/plan           	   10000	     11786 ns/op	    4072 B/op	     101 allocs/op
+BenchmarkAuditServices/tannery/160/view           	      74	   2101621 ns/op	     18587 frame-B	  510290 B/op	   10620 allocs/op
+BenchmarkAuditServices/tannery/160/view           	      68	   1741294 ns/op	     18587 frame-B	  510294 B/op	   10620 allocs/op
+BenchmarkAuditServices/tannery/160/view           	      79	   2116323 ns/op	     18587 frame-B	  510294 B/op	   10620 allocs/op
+BenchmarkAuditServices/alchemist/40/plan          	    9300	     14041 ns/op	    5000 B/op	     127 allocs/op
+BenchmarkAuditServices/alchemist/40/plan          	   10000	     13774 ns/op	    5000 B/op	     127 allocs/op
+BenchmarkAuditServices/alchemist/40/plan          	   10000	     14336 ns/op	    5000 B/op	     127 allocs/op
+BenchmarkAuditServices/alchemist/40/view          	     454	    313602 ns/op	      2685 frame-B	   54781 B/op	    2145 allocs/op
+BenchmarkAuditServices/alchemist/40/view          	     386	    306033 ns/op	      2685 frame-B	   54781 B/op	    2145 allocs/op
+BenchmarkAuditServices/alchemist/40/view          	     421	    299165 ns/op	      2685 frame-B	   54780 B/op	    2145 allocs/op
+BenchmarkAuditServices/alchemist/160/plan         	    9819	     15256 ns/op	    5384 B/op	     129 allocs/op
+BenchmarkAuditServices/alchemist/160/plan         	   10000	     14968 ns/op	    5384 B/op	     129 allocs/op
+BenchmarkAuditServices/alchemist/160/plan         	   10000	     14861 ns/op	    5384 B/op	     129 allocs/op
+BenchmarkAuditServices/alchemist/160/view         	      76	   1822723 ns/op	     18433 frame-B	  487224 B/op	   10349 allocs/op
+BenchmarkAuditServices/alchemist/160/view         	      81	   1711098 ns/op	     18433 frame-B	  487228 B/op	   10349 allocs/op
+BenchmarkAuditServices/alchemist/160/view         	      80	   1917884 ns/op	     18433 frame-B	  487229 B/op	   10349 allocs/op
+BenchmarkAuditServices/gate/40/plan               	   18625	      7036 ns/op	    2224 B/op	      57 allocs/op
+BenchmarkAuditServices/gate/40/plan               	   18931	      6956 ns/op	    2224 B/op	      57 allocs/op
+BenchmarkAuditServices/gate/40/plan               	   18243	      7005 ns/op	    2224 B/op	      57 allocs/op
+BenchmarkAuditServices/gate/40/view               	     482	    283056 ns/op	      2687 frame-B	   52013 B/op	    2075 allocs/op
+BenchmarkAuditServices/gate/40/view               	     459	    279046 ns/op	      2687 frame-B	   52013 B/op	    2075 allocs/op
+BenchmarkAuditServices/gate/40/view               	     459	    281451 ns/op	      2687 frame-B	   52013 B/op	    2075 allocs/op
+BenchmarkAuditServices/gate/160/plan              	   18711	      7012 ns/op	    2160 B/op	      57 allocs/op
+BenchmarkAuditServices/gate/160/plan              	   18864	      6922 ns/op	    2160 B/op	      57 allocs/op
+BenchmarkAuditServices/gate/160/plan              	   18309	      7354 ns/op	    2160 B/op	      57 allocs/op
+BenchmarkAuditServices/gate/160/view              	      78	   1926215 ns/op	     18343 frame-B	  465022 B/op	    9810 allocs/op
+BenchmarkAuditServices/gate/160/view              	      85	   1631948 ns/op	     18343 frame-B	  465025 B/op	    9810 allocs/op
+BenchmarkAuditServices/gate/160/view              	      84	   1640101 ns/op	     18343 frame-B	  465026 B/op	    9810 allocs/op
+PASS

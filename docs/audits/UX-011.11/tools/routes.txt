@@ -1,0 +1,5 @@
+=== RUN   TestAuditTownPaths
+AUDIT_ROUTE=[["market","lllllllllllllluuuuuuuuuuuuuulllllllllllllllllu"],["magistrate","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrru"],["church","rrrrrrrrrrrrrrrrrrrrrrrrru"],["tavern","drrrrrrrrrrrrdddddddddddddlllllllllllu"],["guild","drrrrrrrrrrrdddddddddddddlllllllllllu"],["smithy","llllllllllllllllllllllllllu"],["tannery","llllllllllllllllllllllllllllllu"],["alchemist","lllllllllllluuuuuuuuuuuuuurrrrrrrrrrru"],["gate","drrrrrrrrrrrrrrrurrrrrrrrrrrrrru"]]
+--- PASS: TestAuditTownPaths (0.00s)
+PASS
+ok  	dungeon-auto	0.005s

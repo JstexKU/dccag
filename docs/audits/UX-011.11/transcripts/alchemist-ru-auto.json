@@ -1,0 +1,98 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      19178,
+      "key",
+      "6d"
+    ],
+    [
+      32442,
+      "key",
+      "6d"
+    ],
+    [
+      42672,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "alchemist-ru-auto-initial",
+      "screen": "initial",
+      "text": "screenshots/fixtures/alchemist-ru-auto-initial.txt",
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "prepared",
+      "session": "alchemist-ru-auto",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": {
+        "phase": "alchemist",
+        "state": "normal",
+        "lang": "ru",
+        "offer": ""
+      },
+      "symbols": "unicode",
+      "offset": 19178
+    },
+    {
+      "frame": "alchemist-ru-auto-auto",
+      "screen": "auto",
+      "text": "screenshots/fixtures/alchemist-ru-auto-auto.txt",
+      "png": "screenshots/fixtures/alchemist-ru-auto-auto.png",
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "first autoplay checks",
+      "session": "alchemist-ru-auto",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": {
+        "phase": "alchemist",
+        "state": "normal",
+        "lang": "ru",
+        "offer": ""
+      },
+      "symbols": "unicode",
+      "offset": 32442
+    },
+    {
+      "frame": "alchemist-ru-auto-manual",
+      "screen": "manual",
+      "text": "screenshots/fixtures/alchemist-ru-auto-manual.txt",
+      "png": "screenshots/fixtures/alchemist-ru-auto-manual.png",
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "returned to manual",
+      "session": "alchemist-ru-auto",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": {
+        "phase": "alchemist",
+        "state": "normal",
+        "lang": "ru",
+        "offer": ""
+      },
+      "symbols": "unicode",
+      "offset": 42672
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 809,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

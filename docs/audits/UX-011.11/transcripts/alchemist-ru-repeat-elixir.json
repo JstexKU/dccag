@@ -1,0 +1,70 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      18718,
+      "key",
+      "0d0d"
+    ],
+    [
+      25410,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "alchemist-ru-repeat-elixir-initial",
+      "screen": "initial",
+      "text": "screenshots/fixtures/alchemist-ru-repeat-elixir-initial.txt",
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "prepared",
+      "session": "alchemist-ru-repeat-elixir",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": {
+        "phase": "alchemist",
+        "state": "normal",
+        "lang": "ru",
+        "offer": "elixir"
+      },
+      "symbols": "unicode",
+      "offset": 18718
+    },
+    {
+      "frame": "alchemist-ru-repeat-elixir-after",
+      "screen": "after",
+      "text": "screenshots/fixtures/alchemist-ru-repeat-elixir-after.txt",
+      "png": "screenshots/fixtures/alchemist-ru-repeat-elixir-after.png",
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "two consecutive Enter",
+      "session": "alchemist-ru-repeat-elixir",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": {
+        "phase": "alchemist",
+        "state": "normal",
+        "lang": "ru",
+        "offer": "elixir"
+      },
+      "symbols": "unicode",
+      "offset": 25410
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 508,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

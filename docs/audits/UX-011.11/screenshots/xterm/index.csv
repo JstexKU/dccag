@@ -1,0 +1,22 @@
+file,sha,width,height,seed,lang,theme,symbols,colors,scenario,screen,method,fixture
+screenshots/xterm/ordinary-town.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,town,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-market.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,market,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-market-offer.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,market-offer,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-market-40x24.png,ff7253d3ebe66b416380471b3558db19263adf4b,40,24,42,ru,dark-fantasy,unicode,TrueColor,ordinary,market-40x24,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-market-80x24.png,ff7253d3ebe66b416380471b3558db19263adf4b,80,24,42,ru,dark-fantasy,unicode,TrueColor,ordinary,market-80x24,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-market-60x80.png,ff7253d3ebe66b416380471b3558db19263adf4b,60,80,42,ru,dark-fantasy,unicode,TrueColor,ordinary,market-60x80,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-market-160x50.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,market-160x50,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-magistrate.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,magistrate,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-church.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,church,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-tavern.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,tavern,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-guild.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,guild,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-smithy.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,smithy,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-tannery.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,tannery,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-alchemist.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,alchemist,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-alchemist-en.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,en,dark-fantasy,unicode,TrueColor,ordinary,alchemist-en,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-alchemist-be.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,be,dark-fantasy,unicode,TrueColor,ordinary,alchemist-be,xterm 398/Xvfb,False
+screenshots/xterm/ordinary-gate.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,ordinary,gate,xterm 398/Xvfb,False
+screenshots/xterm/stale-before.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,stale,before,xterm 398/Xvfb,True
+screenshots/xterm/stale-after.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,stale,after,xterm 398/Xvfb,True
+screenshots/xterm/repeat-before.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,repeat,before,xterm 398/Xvfb,True
+screenshots/xterm/repeat-after.png,ff7253d3ebe66b416380471b3558db19263adf4b,160,50,42,ru,dark-fantasy,unicode,TrueColor,repeat,after,xterm 398/Xvfb,True

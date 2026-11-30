@@ -1,0 +1,2 @@
+navigation 16/16 key to parsed frame; ms min/median/max: 10.43 13.22 18.61
+resize 12/12 ioctl to PTY bytes; ms min/median/max: 5.58 10.34 14.41
