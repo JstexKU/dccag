@@ -7,7 +7,17 @@ set -euo pipefail
 # A file rename is considered as deletion + addition by the caller.
 is_visual_path() {
   case "$1" in
-    docs/*|README.md|ui_budgeted_body.go|ui_fixed_controls.go|ui_frame_budget.go|ui_layout.go|ui_view.go|ui_text.go|ui_map.go|ui_map_presentation.go|ui_symbols.go|ui_town_theme.go|ui_theme.go|ui_cards.go|ui_compact_party.go|ui_hero_resources.go|ui_journal.go|ui_log.go|ui_menu.go|ui_town.go|ui_town_shops.go|ui_shop_common.go|ui_town_service_preview.go|ui_church_preview.go|ui_tavern_preview.go|ui_guild_preview.go|ui_gate.go|ui_character.go|ui_library.go|ui_screens.go|ui_scroll_viewport.go|ui_secondary_viewport.go|ui_small_viewport.go|ui_combat_overview.go|ui_tactics.go|town_map_render.go|town_facades.go|town_scenery.go|town_navigation.go|ui_*_test.go|town_facades_test.go|town_scenery_test.go|town_navigation_test.go|town_render_optimization_test.go|town_render_benchmark_test.go|i18n_ru.go|i18n_en.go|i18n_be.go)
+    docs/*|README.md|ui_budgeted_body.go|ui_fixed_controls.go|ui_frame_budget.go|ui_layout.go|ui_view.go|ui_text.go|ui_map.go|ui_map_presentation.go|ui_symbols.go|ui_town_theme.go|ui_theme.go|ui_cards.go|ui_compact_party.go|ui_hero_resources.go|ui_journal.go|ui_log.go|ui_menu.go|ui_town.go|ui_town_shops.go|ui_shop_common.go|ui_town_service_preview.go|ui_church_preview.go|ui_tavern_preview.go|ui_guild_preview.go|ui_character.go|ui_library.go|ui_screens.go|ui_scroll_viewport.go|ui_secondary_viewport.go|ui_small_viewport.go|ui_combat_overview.go|ui_tactics.go|town_map_render.go|town_facades.go|town_scenery.go|town_navigation.go|town_facades_test.go|town_scenery_test.go|town_navigation_test.go|town_render_optimization_test.go|town_render_benchmark_test.go|i18n_ru.go|i18n_en.go|i18n_be.go)
+      return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# Reviewed synchronous town transaction modules receive targeted race coverage.
+# Mixed gate input and unknown files still require full coverage.
+is_scoped_path() {
+  case "$1" in
+    town_alchemist.go|ui_town_transaction.go|ui_town_input.go|ui_alchemist_preview_test.go|ui_town_transaction_test.go|ui_town_service_layout_test.go|ui_town_auto_service_test.go)
       return 0 ;;
     *) return 1 ;;
   esac
@@ -17,8 +27,14 @@ if [[ "${1:-}" == "--self-test" ]]; then
   for p in ui_map.go ui_budgeted_body.go town_facades.go docs/UX_ROADMAP.md i18n_ru.go ui_town_service_preview.go ui_church_preview.go ui_tavern_preview.go ui_guild_preview.go; do
     is_visual_path "$p" || exit 1
   done
-  for p in model.go update.go town_map.go terminal_state.go go.mod .github/workflows/ci.yml scripts/race-scope.sh ui_town_input.go ui_town_transaction.go town_guild.go ui_unknown_preview.go new_engine.go combat.go; do
+  for p in model.go update.go town_map.go terminal_state.go go.mod .github/workflows/ci.yml scripts/race-scope.sh ui_gate.go town_guild.go ui_unknown_preview.go new_engine.go combat.go; do
     if is_visual_path "$p"; then exit 1; fi
+  done
+  for p in town_alchemist.go ui_town_transaction.go ui_town_input.go ui_alchemist_preview_test.go; do
+    is_scoped_path "$p" && ! is_visual_path "$p" || exit 1
+  done
+  for p in ui_gate.go model.go update.go party.go manual.go scripts/race-scope.sh ui_unknown_test.go; do
+    if is_scoped_path "$p" || is_visual_path "$p"; then exit 1; fi
   done
   exit 0
 fi
@@ -40,12 +56,17 @@ if ! git diff --no-renames --name-only -z "$base" "$head" > "$tmp"; then
   exit 0
 fi
 count=0
+scope=visual
 while IFS= read -r -d '' path; do
   count=$((count+1))
-  if ! is_visual_path "$path"; then
+  if is_visual_path "$path"; then
+    continue
+  elif is_scoped_path "$path"; then
+    scope=scoped
+  else
     printf 'Full race: non-allowlisted path %s\n' "$path" >&2
     echo "full"
     exit 0
   fi
 done < "$tmp"
-if [[ "$count" -eq 0 ]]; then echo "full"; else echo "visual"; fi
+if [[ "$count" -eq 0 ]]; then echo "full"; else echo "$scope"; fi
