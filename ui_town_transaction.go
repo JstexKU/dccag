@@ -211,6 +211,10 @@ func (m Model) planTownTransactionChoice(width,height int) townTransactionPlan {
 		}
 		status:=T(m.Lang,"shop.tx.unavailable")
 		if c.available {status="[Enter] "+T(m.Lang,"shop.tx.confirm")}
+		if m.TownPhase==TownPhaseAlchemist && m.AlchemistState.RequiresSelection {
+			status="[↑/↓] "+T(m.Lang,"shop.tx.select")
+			c.available=false
+		}
 		if !c.credit && !c.noCost && c.cost>m.Gold {status=T(m.Lang,"shop.tx.funds")}
 		if !c.noCost {
 			amount:=fmt.Sprintf("-%dG",c.cost)

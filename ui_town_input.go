@@ -324,18 +324,24 @@ func (m *Model) handleAlchemistKey(key string) (tea.Cmd, bool) {
 	switch key {
 	case "up", "k":
 		if len(st.Offers) > 0 {
+			st.RequiresSelection = false
 			st.Cursor = (st.Cursor + len(st.Offers) - 1) % len(st.Offers)
 		}
 		return nil, true
 	case "down", "j":
 		if len(st.Offers) > 0 {
+			st.RequiresSelection = false
 			st.Cursor = (st.Cursor + 1) % len(st.Offers)
 		}
 		return nil, true
 	case "enter":
-		if len(st.Offers) > 0 && st.Cursor < len(st.Offers) {
+		if st.RequiresSelection {
+			return nil, true
+		}
+		if st.Cursor >= 0 && st.Cursor < len(st.Offers) {
 			if m.ExecuteAlchemistOffer(st.Offers[st.Cursor]) {
 				st.Offers = m.GenerateAlchemistOffers()
+				st.RequiresSelection = true
 				if st.Cursor >= len(st.Offers) && len(st.Offers) > 0 {
 					st.Cursor = len(st.Offers) - 1
 				}

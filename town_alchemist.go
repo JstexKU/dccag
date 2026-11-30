@@ -30,6 +30,7 @@ type AlchemistOffer struct {
 }
 
 type AlchemistServiceState struct {
+	RequiresSelection bool // A refreshed assortment requires explicit selection before another purchase.
 	Cursor        int
 	Offers        []AlchemistOffer
 	ActionSummary string

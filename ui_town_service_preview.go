@@ -22,6 +22,8 @@ func (m Model) withServicePreview(p townTransactionPlan,width,height int) townTr
 		return m.withSmithyPreview(p,width,height)
 	case TownPhaseTannery:
 		return m.withTanneryPreview(p,width,height)
+	case TownPhaseAlchemist:
+		return m.withAlchemistPreview(p,width,height)
 	default:
 		return p
 	}
@@ -265,5 +267,101 @@ func (m Model) withTanneryPreview(plan townTransactionPlan,width,height int) tow
 	} else if len(st.Offers)==0 && !bag.valid {add(T(m.Lang,"shop.forge.no_items"))}
 	add(fmt.Sprintf("%s: %d/%d",T(m.Lang,"ui.bag"),len(m.Bag),m.currentBagCapacity()))
 	if !bag.valid && m.BagLevel==len(bagUpgrades)-1 {add(T(m.Lang,"shop.tannery.max_bag"))}
+	return plan
+}
+
+
+// The alchemist preview is purely descriptive. Purchasing a potion adds
+// it to the belt, whereas mutations and elixirs take effect immediately.
+type alchemistForecast struct {
+	valid, eligible bool
+	before, after marketHeroStats
+	hp,mp,nextHP,nextMP int
+	mutations,mutationCap,slots,slotCap int
+	potion Potion
+	expBefore,expAfter,goldAfter int
+}
+
+func (m Model) alchemistOfferForecast(o AlchemistOffer) alchemistForecast {
+	if o.HeroIdx<0 || o.HeroIdx>=len(m.Party) || m.Party[o.HeroIdx]==nil {return alchemistForecast{}}
+	h:=m.Party[o.HeroIdx]
+	p:=alchemistForecast{valid:true,eligible:!h.IsDead&&!h.IsDowned,before:marketStats(h),hp:h.HP,mp:h.MP,mutations:h.Mutations.Total(),mutationCap:maxHeroMutations(h.Level),slots:len(h.Potions),slotCap:m.MaxPotionSlots(),expBefore:h.ExpElixirPct,expAfter:h.ExpElixirPct,goldAfter:m.Gold-o.Cost}
+	copyHero:=*h
+	switch o.Type {
+	case AlchemistActionMutation:
+		p.eligible=p.eligible && p.mutations<p.mutationCap
+		switch o.MutType {
+		case MutChimera:
+			copyHero.MaxHP+=8;copyHero.HP+=8;copyHero.MaxMP+=5;copyHero.MP+=5;copyHero.BaseAtk++;copyHero.BaseDef++
+		case MutFury:
+			copyHero.BaseAtk+=3;copyHero.MaxHP+=2;copyHero.HP+=2
+		case MutTitan:
+			copyHero.MaxHP+=20;copyHero.HP+=20
+		case MutAether:
+			copyHero.MaxMP+=14;copyHero.MP+=14;copyHero.BaseAtk++
+		case MutBastion:
+			copyHero.BaseDef+=2;copyHero.MaxHP+=6;copyHero.HP+=6
+		default:
+			return alchemistForecast{}
+		}
+	case AlchemistActionPotion:
+		p.eligible=p.eligible && h.HasFreePotionSlot(p.slotCap)
+		p.potion=createPotion(o.PotType,SizeSmall,m.Floor)
+	case AlchemistActionElixir:
+		p.eligible=p.eligible && h.ExpElixirPct==0
+		p.expAfter=o.ExpPct
+	default:
+		return alchemistForecast{}
+	}
+	p.after=marketStats(&copyHero)
+	p.nextHP,p.nextMP=copyHero.HP,copyHero.MP
+	return p
+}
+
+func (m Model) withAlchemistPreview(plan townTransactionPlan,width,height int) townTransactionPlan {
+	if !plan.fits || width<2 {return plan}
+	add:=func(text string) bool {
+		text=strings.Join(strings.Fields(stripANSI(text))," ")
+		rows:=strings.Split(wrapStyledBlock(text,width),"\n")
+		if len(plan.lines)+len(rows)>height {return false}
+		for _,row:=range rows {if terminalCellWidth(row)>width {return false}}
+		plan.lines=append(plan.lines,rows...)
+		return true
+	}
+	st:=m.AlchemistState
+	if st.Cursor<0 || st.Cursor>=len(st.Offers) {
+		if len(st.Offers)==0 {add(T(m.Lang,"shop.alchemist.no_offers"))}
+		// Report real per-hero limits, not the claim that every belt is full.
+		for i,h:=range m.Party {
+			if h==nil || h.IsDead || h.IsDowned {continue}
+			if !add(fmt.Sprintf("%s | %s | %s | XP +%d%%",m.transactionHero(i),T(m.Lang,"shop.alchemist.mutation_count",h.Mutations.Total(),maxHeroMutations(h.Level)),T(m.Lang,"shop.alchemist.belt_count",len(h.Potions),m.MaxPotionSlots()),h.ExpElixirPct)) {break}
+		}
+		return plan
+	}
+	o:=st.Offers[st.Cursor]
+	p:=m.alchemistOfferForecast(o)
+	if !p.valid {return plan}
+	switch o.Type {
+	case AlchemistActionMutation:
+		add(T(m.Lang,"shop.alchemist.mutation_now"))
+		add(T(m.Lang,"shop.alchemist.mutation_count",p.mutations,p.mutationCap)+fmt.Sprintf(" → %d/%d",p.mutations+1,p.mutationCap))
+		if !p.eligible {add(T(m.Lang,"shop.alchemist.limit"))}
+		add(fmt.Sprintf("HP %d/%d → %d/%d | MP %d/%d → %d/%d",p.hp,p.before.hp,p.nextHP,p.after.hp,p.mp,p.before.mp,p.nextMP,p.after.mp))
+		add(fmt.Sprintf("%s %d→%d (%+d) | %s %d→%d (%+d)",T(m.Lang,"ui.atk_short"),p.before.atk,p.after.atk,p.after.atk-p.before.atk,T(m.Lang,"ui.def_short"),p.before.def,p.after.def,p.after.def-p.before.def))
+	case AlchemistActionPotion:
+		add(T(m.Lang,"shop.alchemist.potion_later"))
+		add(T(m.Lang,"shop.alchemist.belt_count",p.slots,p.slotCap)+fmt.Sprintf(" → %d/%d",p.slots+1,p.slotCap))
+		if !p.eligible {add(T(m.Lang,"shop.alchemist.limit"))}
+		switch p.potion.Type {
+		case PotionHP: add(T(m.Lang,"shop.alchemist.potion_hp",p.potion.Power))
+		case PotionMP: add(T(m.Lang,"shop.alchemist.potion_mp",p.potion.Power))
+		case PotionStress: add(T(m.Lang,"shop.alchemist.potion_stress",p.potion.Power))
+		}
+	case AlchemistActionElixir:
+		add(T(m.Lang,"shop.alchemist.elixir_duration",p.expBefore,p.expAfter))
+		add(T(m.Lang,"shop.alchemist.elixir_gap",m.Party[o.HeroIdx].Level,m.targetLevel()))
+		if !p.eligible {add(T(m.Lang,"shop.alchemist.limit"))}
+	}
+	if plan.ready && p.eligible {add(fmt.Sprintf("%s: %dG → %dG",T(m.Lang,"ui.treasury"),m.Gold,p.goldAfter))}
 	return plan
 }
