@@ -104,3 +104,44 @@ func TestAlchemistRequiresSelectionAfterPurchase(t *testing.T) {
 		})
 	}
 }
+
+func TestAlchemistStalePotionCapacity(t *testing.T) {
+	for _, kind := range []PotionType{PotionHP, PotionMP, PotionStress} {
+		m := alchemistForecastFixture(t)
+		h := m.Party[0]
+		capacity := m.MaxPotionSlots()
+		if capacity < 1 { t.Fatal("fixture must have a potion slot") }
+		o := AlchemistOffer{Type: AlchemistActionPotion, PotType: kind, Cost: 35, ItemTitle: "Potion"}
+		m.AlchemistState.Offers = []AlchemistOffer{o}
+		m.AlchemistState.Cursor = 0
+		for len(h.Potions) < capacity-1 {
+			p := createPotion(PotionHP, SizeSmall, m.Floor)
+			h.Potions = append(h.Potions, &p)
+		}
+		if !m.planTownTransaction(160,30).ready || !m.ExecuteAlchemistOffer(o) {
+			t.Fatal("last free slot must be purchasable")
+		}
+		if len(h.Potions) != capacity || m.Gold != 9965 { t.Fatal("last purchase mismatch") }
+		for _, extra := range []bool{false,true} {
+			if extra {
+				p := createPotion(PotionHP, SizeSmall, m.Floor)
+				h.Potions = append(h.Potions, &p)
+			}
+			before := fingerprint(*m)
+			count := len(h.Potions)
+			for _, lang := range SupportedLanguages {
+				m.Lang = lang
+				if m.planTownTransaction(160,30).ready || m.alchemistOfferForecast(o).eligible {
+					t.Fatal("stale offer must be unavailable")
+				}
+				m.handleAlchemistKey("enter")
+				if m.ExecuteAlchemistOffer(o) {
+					t.Fatal("execution accepted full or overfull belt")
+				}
+				if m.Gold != 9965 || len(h.Potions) != count || fingerprint(*m) != before {
+					t.Fatal("rejected purchase mutated state")
+				}
+			}
+		}
+	}
+}

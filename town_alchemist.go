@@ -106,11 +106,26 @@ func (m *Model) GenerateAlchemistOffers() []AlchemistOffer {
 	return offers
 }
 
+// alchemistPotionHasRoom checks current capacity, not the generated offer's snapshot.
+func (m Model) alchemistPotionHasRoom(offer AlchemistOffer) bool {
+	if offer.HeroIdx < 0 || offer.HeroIdx >= len(m.Party) {
+		return false
+	}
+	h := m.Party[offer.HeroIdx]
+	return h != nil && !h.IsDead && !h.IsDowned && h.HasFreePotionSlot(m.MaxPotionSlots())
+}
+
 func (m *Model) ExecuteAlchemistOffer(offer AlchemistOffer) bool {
 	if m.Gold < offer.Cost || offer.HeroIdx < 0 || offer.HeroIdx >= len(m.Party) {
 		return false
 	}
 	h := m.Party[offer.HeroIdx]
+	if h == nil || h.IsDead || h.IsDowned {
+		return false
+	}
+	if offer.Type == AlchemistActionPotion && !m.alchemistPotionHasRoom(offer) {
+		return false
+	}
 	if offer.Type == AlchemistActionElixir && h.ExpElixirPct > 0 {
 		return false // эликсир уже действует
 	}
