@@ -71,10 +71,18 @@ func (m Model) townTransactionChoice() townTransactionChoice {
 		st:=m.ChurchState
 		if st.Cursor>=0 && st.Cursor<len(st.Offers) {
 			o:=st.Offers[st.Cursor]
-			key:="shop.church.cleanse"
-			if o.Type==ChurchActionStabilize {key="shop.church.stabilize"}
-			hero:=m.transactionHero(o.HeroIdx)
-			set(T(m.Lang,key)+" ("+o.Desc+")",hero,o.Cost,hero!="" && m.Gold>=o.Cost)
+			p:=m.churchTreatmentPreview()
+			if p.valid {
+				key:="shop.church.cleanse"
+				reason:=fmt.Sprintf("ST %d→%d",p.before.stress,p.after.stress)
+				if o.Type==ChurchActionStabilize {
+					key="shop.church.stabilize"
+					reason=T(m.Lang,"ui.downed")
+				} else if p.before.affliction!=AfflictionNone {
+					reason+=" / "+T(m.Lang,"affliction."+string(p.before.affliction))+" → "+T(m.Lang,"affliction.none")
+				}
+				set(T(m.Lang,key)+" ("+reason+")",m.transactionHero(o.HeroIdx),p.cost,m.Gold>=p.cost)
+			}
 		}
 	case TownPhaseTavern:
 		st:=m.TavernState
@@ -177,7 +185,11 @@ func (m Model) planTownTransactionChoice(width,height int) townTransactionPlan {
 		p.lines=append(p.lines,strings.Split(wrapStyledBlock(text,width),"\n")...)
 	}
 	if !c.valid {
-		add(T(m.Lang,"ui.none"))
+		if m.TownPhase==TownPhaseChurch && len(m.ChurchState.Offers)==0 {
+			add(T(m.Lang,"shop.church.no_offers"))
+		} else {
+			add(T(m.Lang,"ui.none"))
+		}
 	} else {
 		add("> "+c.action)
 		if c.recipient!="" {add(c.recipient)}

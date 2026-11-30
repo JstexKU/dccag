@@ -143,7 +143,13 @@ func (m *Model) handleChurchKey(key string) (tea.Cmd, bool) {
 		return nil, true
 	case "enter":
 		if len(st.Offers) > 0 && st.Cursor < len(st.Offers) {
-			if m.ExecuteChurchAction(st.Offers[st.Cursor]) {
+			offer:=st.Offers[st.Cursor]
+			goldBefore:=m.Gold
+			if m.ExecuteChurchAction(offer) {
+				h:=m.Party[offer.HeroIdx]
+				key:="shop.church.cleanse"
+				if offer.Type==ChurchActionStabilize {key="shop.church.stabilize"}
+				st.ActionSummary=T(m.Lang,"shop.church.result",T(m.Lang,key),h.DisplayName(m.Lang),goldBefore-m.Gold,h.Stress)
 				st.Offers = m.GenerateChurchOffers()
 				if st.Cursor >= len(st.Offers) && len(st.Offers) > 0 {
 					st.Cursor = len(st.Offers) - 1

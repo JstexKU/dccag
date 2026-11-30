@@ -12,6 +12,8 @@ func (m Model) withServicePreview(p townTransactionPlan,width,height int) townTr
 		return m.withMarketPreview(p,width,height)
 	case TownPhaseMagistrate:
 		return m.withMagistratePreview(p,width,height)
+	case TownPhaseChurch:
+		return m.withChurchPreview(p,width,height)
 	default:
 		return p
 	}
