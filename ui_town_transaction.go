@@ -294,5 +294,7 @@ func (m Model) townTransactionControls(width int) []string {
 		nav="[Tab] "+T(m.Lang,"shop.market.switch")+" | [↑/↓] | [Space]"
 		if terminalCellWidth(nav)>width {nav="[Tab] | [↑/↓] | [Space]"}
 	}
-	return []string{style.Render(truncatePlain(nav,width)),style.Render(truncatePlain(T(m.Lang,"ctl.fixed.shop"),width))}
+	global := T(m.Lang,"ctl.fixed.shop")+" | [L] [M]"
+	if terminalCellWidth(global)>width {global="[Esc] [Q] [L] [M]"}
+	return []string{style.Render(truncatePlain(nav,width)),style.Render(truncatePlain(global,width))}
 }
