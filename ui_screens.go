@@ -42,6 +42,9 @@ func (m Model) statsHeader(width int) []string {
 		header = append(header, s.Danger.Render(timer))
 		header = append(header, wrapScrollableRows([]string{s.Danger.Render(T(m.Lang, "stats.defeat_reason"))}, width)...)
 	}
+	if m.State == StateStatsManual {
+		header = append(header, wrapScrollableRows([]string{s.StatText.Render(T(m.Lang, "stats.current_floor", max(1, m.Floor)))}, width)...)
+	}
 	depth := s.StatText.Render(T(m.Lang, "stats.max_depth", max(1, m.MaxFloor, m.Floor)))
 	key := "stats.treasury_preview"
 	if m.State == StateDefeat {
