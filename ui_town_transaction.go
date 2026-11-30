@@ -59,8 +59,12 @@ func (m Model) townTransactionChoice() townTransactionChoice {
 		st:=m.MagistrateState
 		if st.Cursor>=0 && st.Cursor<len(st.Offers) {
 			o:=st.Offers[st.Cursor]
-			name:=T(m.Lang,o.DescKey)+" "+T(m.Lang,o.NameKey)
-			if o.Target!=MagistrateTreasuryGrant {name+=fmt.Sprintf(" %d → %d",o.Level,o.Level+1)}
+			name:=T(m.Lang,o.NameKey)
+			if o.Target==MagistrateTreasuryGrant {
+				name=T(m.Lang,"shop.magistrate.grant",m.Legacy.TreasuryGold,m.Legacy.TreasuryGold+o.Cost)
+			} else {
+				name=T(m.Lang,o.DescKey)+" / "+name+fmt.Sprintf(" %d → %d",o.Level,o.Level+1)
+			}
 			set(name,"",o.Cost,m.Gold>=o.Cost)
 		}
 	case TownPhaseChurch:
@@ -147,12 +151,12 @@ func (m Model) planTownTransaction(width, height int) townTransactionPlan {
 		p := m.planTownTransactionChoice(width-listWidth-1, height)
 		if p.fits {
 			p.listWidth = listWidth
-			return m.withMarketPreview(p,width-listWidth-1,height)
+			return m.withServicePreview(p,width-listWidth-1,height)
 		}
 	}
 	p:=m.planTownTransactionChoice(width,height)
 	// Preserve at least a list header and the selected row if possible.
-	return m.withMarketPreview(p,width,max(len(p.lines),height-2))
+	return m.withServicePreview(p,width,max(len(p.lines),height-2))
 }
 
 // Full labels are wrapped, never abbreviated for the authoritative choice.
