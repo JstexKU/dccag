@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 )
 
 // version подставляется при релизной сборке: -ldflags "-X main.version=v1.2.3".
@@ -30,6 +31,7 @@ var (
 	debugReportFlag = flag.Bool("report", false, "Collect telemetry and write dccag_report.json")
 	themeFlag = flag.String("theme", "", "Terminal theme: classic or dark-fantasy (overrides preference for this session)")
 	symbolsFlag = flag.String("symbols", "unicode", "Graphic symbol profile: unicode or ascii")
+	backgroundFlag = flag.String("background", "auto", "Terminal background: auto, dark or light (foreground colors only)")
 )
 
 // initialModelFromSave chooses the profile before consuming any randomness.
@@ -89,7 +91,13 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
+	lightBackground, err := resolveLightBackground(*backgroundFlag, lipgloss.HasDarkBackground)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(2)
+	}
 	m := initialModelFromSaveWithRNG(newSessionRNG(*seedFlag))
+	m.LightBackground = lightBackground
 	m.Symbols = symbols
 	m.Theme = theme
 	m.ManualMode = *manualFlag
