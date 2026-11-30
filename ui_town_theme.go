@@ -51,12 +51,35 @@ func newTownThemeStyles(dark bool) townThemeStyles {
 	}
 }
 
+// Keep foreground/background pairs intact: these are existing local
+// highlights with their own contrast, independent of the terminal background.
+func newLightTownThemeStyles(dark bool) townThemeStyles {
+	s := newTownThemeStyles(dark)
+	p := lightClassicPalette()
+	if dark {
+		p = lightDarkFantasyPalette()
+	}
+	s.RowText = s.RowText.Foreground(p.StatText)
+	s.Muted = s.Muted.Foreground(p.Subtle)
+	s.Success = s.Success.Foreground(p.Heal)
+	s.AutoSummary = s.AutoSummary.Foreground(p.Gold)
+	return s
+}
+
 var (
+	lightClassicTownStyles = newLightTownThemeStyles(false)
+	lightDarkTownStyles = newLightTownThemeStyles(true)
 	classicTownStyles = newTownThemeStyles(false)
 	darkTownStyles = newTownThemeStyles(true)
 )
 
 func (m Model) townThemeStyles() *townThemeStyles {
+	if m.LightBackground {
+		if m.Theme.normalized() == ThemeDarkFantasy {
+			return &lightDarkTownStyles
+		}
+		return &lightClassicTownStyles
+	}
 	if m.Theme.normalized() == ThemeDarkFantasy {
 		return &darkTownStyles
 	}
@@ -66,6 +89,9 @@ func (m Model) townThemeStyles() *townThemeStyles {
 // The map's existing geometry, roof colors and terrain remain untouched.
 // Only party and sign styles are presentation overrides.
 func (m Model) townMapStyle(g townGlyph) lipgloss.Style {
+	if m.LightBackground && g.r == '@' {
+		return m.themeStyles().Party
+	}
 	if m.Theme.normalized() == ThemeDarkFantasy {
 		s := m.townThemeStyles()
 		switch {
