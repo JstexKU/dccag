@@ -1,0 +1,303 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"strings"
+	"testing"
+
+	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
+)
+
+type auditService struct {
+	name  string
+	phase TownPhase
+}
+
+var auditServices = []auditService{
+	{"market", TownPhaseSellLoot}, {"magistrate", TownPhaseMagistrate}, {"church", TownPhaseChurch},
+	{"tavern", TownPhaseTavern}, {"guild", TownPhaseGuild}, {"smithy", TownPhaseSmithy},
+	{"tannery", TownPhaseTannery}, {"alchemist", TownPhaseAlchemist}, {"gate", TownPhaseDepart},
+}
+
+func auditServiceModel(t testing.TB, svc auditService, lang Language, scenario, offer string) *Model {
+	t.Helper()
+	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+	m.State = StatePlaying
+	m.ManualMode = true
+	m.AutoMode = false
+	m.Lang = lang
+	m.Theme = ThemeDarkFantasy
+	m.Gold = 3000
+	m.Party[0].HP /= 2
+	m.Party[0].MP /= 2
+	m.Party[0].Stress = 80
+	m.Party[1].IsDead = true
+	m.Party[2].IsDowned = true
+	if scenario == "max" {
+		m.Legacy.SmithyLevel = 30
+		m.Legacy.TanneryLevel = 30
+		m.BagLevel = len(bagUpgrades) - 1
+		for _, h := range m.Party {
+			h.Mutations.ChimeraCount = maxHeroMutations(h.Level)
+			h.ExpElixirPct = 25
+			for len(h.Potions) < m.MaxPotionSlots() {
+				p := createPotion(PotionHP, SizeSmall, m.Floor)
+				h.Potions = append(h.Potions, &p)
+			}
+			for _, slot := range []*EquipItem{h.Head, h.Chest, h.Legs, h.Weapon} {
+				if slot != nil {
+					slot.UpgradeLevel = maxUpgradeLevel
+				}
+			}
+		}
+	}
+	m.enterTown(RetreatNone)
+	m.enterBuilding(m.Town.buildingFor(svc.phase))
+	if svc.phase == TownPhaseSellLoot {
+		m.MarketState.Section = MarketSectionShop
+	}
+	if scenario == "empty" {
+		switch svc.phase {
+		case TownPhaseSellLoot:
+			m.MarketState.Offers = nil
+		case TownPhaseMagistrate:
+			m.MagistrateState.Offers = nil
+		case TownPhaseChurch:
+			m.ChurchState.Offers = nil
+		case TownPhaseTavern:
+			m.TavernState.Offers = nil
+		case TownPhaseGuild:
+			m.GuildState.Offers = nil
+		case TownPhaseSmithy:
+			m.SmithyState.Offers = nil
+		case TownPhaseTannery:
+			m.TanneryState.Offers = nil
+			m.BagLevel = len(bagUpgrades) - 1
+		case TownPhaseAlchemist:
+			m.AlchemistState.Offers = nil
+		case TownPhaseDepart:
+			m.GateState.Cursor = 1
+			m.GateState.Floors = nil
+		}
+	}
+	if scenario == "poor" {
+		m.Gold = 0
+	}
+	if offer != "" {
+		h := m.Party[0]
+		var o AlchemistOffer
+		switch offer {
+		case "chimera", "fury", "titan", "aether", "bastion":
+			o = AlchemistOffer{Type: AlchemistActionMutation, MutType: MutationType(offer), ItemTitle: T(lang, "mut."+offer+".name"), Cost: 200, CanAfford: true}
+		case "hp", "mp", "stress":
+			types := map[string]PotionType{"hp": PotionHP, "mp": PotionMP, "stress": PotionStress}
+			p := createPotion(types[offer], SizeSmall, m.Floor)
+			o = AlchemistOffer{Type: AlchemistActionPotion, PotType: p.Type, ItemTitle: getPotionName(p, lang), Cost: p.Cost, CanAfford: true}
+		case "elixir":
+			o = m.elixirOffer(0, h)
+		}
+		m.AlchemistState.Offers = []AlchemistOffer{o}
+		m.AlchemistState.Cursor = 0
+		if scenario == "stale" {
+			for len(h.Potions) < m.MaxPotionSlots() {
+				p := createPotion(PotionHP, SizeSmall, m.Floor)
+				h.Potions = append(h.Potions, &p)
+			}
+		}
+	}
+	m.TermWidth, m.TermHeight = 160, 50
+	return &m
+}
+func TestAuditTerminal(t *testing.T) {
+	saveEnabled = false
+	for _, s := range auditServices {
+		if s.name == os.Getenv("AUDIT_PHASE") {
+			m := auditServiceModel(t, s, Language(os.Getenv("AUDIT_LANG")), os.Getenv("AUDIT_STATE"), os.Getenv("AUDIT_OFFER"))
+			if _, err := tea.NewProgram(*m, tea.WithAltScreen()).Run(); err != nil {
+				t.Fatal(err)
+			}
+			return
+		}
+	}
+	t.Fatal("unknown service")
+}
+func auditEconomy(m *Model) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "%d %v %d %v", m.Gold, m.Legacy, m.BagLevel, m.Bag)
+	for _, h := range m.Party {
+		fmt.Fprintf(&b, "/%v:%v/%d/%d/%d/%d/%v/%v", h.Mutations, h.Affliction, h.HP, h.MP, h.Stress, h.ExpElixirPct, h.IsDead, h.IsDowned)
+		for _, p := range h.Potions {
+			if p != nil {
+				fmt.Fprintf(&b, "%v", *p)
+			}
+		}
+		for _, p := range []*EquipItem{h.Head, h.Chest, h.Legs, h.Weapon} {
+			if p != nil {
+				fmt.Fprintf(&b, "%v", *p)
+			}
+		}
+	}
+	return b.String()
+}
+func TestAuditChoices(t *testing.T) {
+	for _, s := range auditServices {
+		for _, lang := range SupportedLanguages {
+			m := auditServiceModel(t, s, lang, "normal", "")
+			twin := auditServiceModel(t, s, lang, "normal", "")
+			before := auditEconomy(m)
+			for _, size := range [][2]int{{160, 50}, {120, 40}, {100, 35}, {80, 24}, {60, 30}, {40, 24}, {60, 80}, {240, 65}} {
+				resizeTransaction(m, size[0], size[1])
+				view := m.View()
+				if lipgloss.Width(view) > size[0] || lipgloss.Height(view) > size[1] || strings.Contains(view, "%!") {
+					t.Errorf("%s %s %v invalid dimensions/format", s.name, lang, size)
+				}
+			}
+			if auditEconomy(m) != before || m.randomSource().Uint64() != twin.randomSource().Uint64() {
+				t.Fatalf("render side effect in %s/%s", s.name, lang)
+			}
+			press(m, "esc")
+			if auditEconomy(m) != before || m.TownVisit || !m.TownWalking {
+				t.Errorf("cancel %s/%s changed state", s.name, lang)
+			}
+			for _, scenario := range []string{"poor", "empty"} {
+				m = auditServiceModel(t, s, lang, scenario, "")
+				before = auditEconomy(m)
+				press(m, "enter")
+				if auditEconomy(m) != before {
+					t.Errorf("%s/%s/%s unexpected economy change", s.name, lang, scenario)
+				}
+			}
+		}
+	}
+}
+func TestAuditAutopilotAndMana(t *testing.T) {
+	m := auditServiceModel(t, auditServices[7], LangEN, "normal", "")
+	m.TownDwell = 0
+	m.AutoMode = true
+	n := m.Gold
+	gen := m.TickGen
+	m.advanceAutomaticTick(gen)
+	if m.Gold != n {
+		t.Fatal("manual tick spent gold")
+	}
+	press(m, "m")
+	m.advanceAutomaticTick(gen)
+	if m.Gold != n {
+		t.Fatal("retired tick spent gold")
+	}
+	m.advanceAutomaticTick(m.TickGen)
+	if m.Gold >= n {
+		t.Fatal("autopilot did not perform an action")
+	}
+	fmt.Printf("town switch: manual/stale gold=%d; first active tick gold=%d\n", n, m.Gold)
+	press(m, "m")
+	n = m.Gold
+	m.advanceAutomaticTick(m.TickGen)
+	if m.Gold != n {
+		t.Fatal("manual tick after transition spent gold")
+	}
+	h := m.Party[0]
+	m.InTown = false
+	m.ManualMode = false
+	h.MP, h.MaxMP, h.MaxHP, h.SkillCost = 10, 21, 101, 20
+	h.Potions = []*Potion{{Type: PotionMP, Power: 30}}
+	m.checkAndDrinkPotions(h)
+	auto := h.MP
+	h.MP = 10
+	h.Potions = []*Potion{{Type: PotionMP, Power: 30}}
+	m.drinkPotion(h, h, 0)
+	fmt.Printf("MP auto=%d manual=%d MaxMP=%d MaxHP=%d\n", auto, h.MP, h.MaxMP, h.MaxHP)
+	if auto != 21 || h.MP != 21 {
+		t.Fatal("MP capped incorrectly")
+	}
+}
+func TestAuditPrimaryReceipts(t *testing.T) {
+	for _, s := range auditServices {
+		m := auditServiceModel(t, s, LangEN, "normal", "")
+		if s.phase == TownPhaseDepart {
+			m.GateState.Cursor = 0
+		}
+		if s.phase == TownPhaseTannery {
+			m.Legacy.TanneryLevel = 2
+			m.initTanneryScreen()
+		}
+		c := m.townTransactionChoice()
+		if !c.valid || !c.available {
+			t.Errorf("%s no primary offer", s.name)
+			continue
+		}
+		b := m.planPlayingFrame(160, 50).Budget
+		plan := m.planTownTransaction(b.MapColumns-2, b.MapRows-2)
+		if !plan.ready {
+			t.Errorf("%s invisible at 160x50", s.name)
+			continue
+		}
+		gold := m.Gold
+		press(m, "enter")
+		want := gold - c.cost
+		if c.credit {
+			want = gold + c.cost
+		}
+		if m.Gold != want {
+			t.Errorf("%s observed %d, expected %d", s.name, m.Gold, want)
+		}
+		if s.phase == TownPhaseDepart && m.InTown {
+			t.Error("gate did not depart")
+		}
+		fmt.Printf("%s: %s, %d→%d, visit=%v\n", s.name, c.action, gold, m.Gold, m.TownVisit)
+	}
+}
+
+func TestAuditHayloft(t *testing.T) {
+	m := auditServiceModel(t, auditServices[3], LangEN, "normal", "")
+	h := m.Party[0]
+	h.MaxHP, h.MaxMP, h.HP, h.MP = 101, 21, 3, 1
+	m.TavernState.Cursor = 1
+	p := m.tavernRestForecast(1)
+	press(m, "enter")
+	if h.MP != p.heroes[0].nextMP || h.MP != 8 || h.MaxMP != 21 {
+		t.Fatal("hayloft preview/execution mismatch")
+	}
+	fmt.Printf("hayloft preview=%d actual=%d maximum MP=%d\n", p.heroes[0].nextMP, h.MP, h.MaxMP)
+}
+
+func TestAuditMatrix(t *testing.T) {
+	sizes := [][2]int{{40, 24}, {60, 30}, {80, 24}, {100, 35}, {120, 40}, {160, 50}, {240, 65}, {60, 80}}
+	renderer := lipgloss.DefaultRenderer()
+	prev := renderer.ColorProfile()
+	t.Cleanup(func() { renderer.SetColorProfile(prev) })
+	count := 0
+	for _, svc := range auditServices {
+		for _, lang := range SupportedLanguages {
+			for _, manual := range []bool{true, false} {
+				m := auditServiceModel(t, svc, lang, "normal", "")
+				m.ManualMode, m.AutoMode = manual, !manual
+				for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+					m.Theme = theme
+					for _, mode := range []SymbolProfile{SymbolUnicode, SymbolASCII} {
+						m.Symbols = mode
+						for _, profile := range []termenv.Profile{termenv.TrueColor, termenv.ANSI256, termenv.ANSI, termenv.Ascii} {
+							renderer.SetColorProfile(profile)
+							for _, size := range sizes {
+								resizeTransaction(m, size[0], size[1])
+								before := auditEconomy(m)
+								frame := m.View()
+								if lipgloss.Width(frame) > size[0] || lipgloss.Height(frame) > size[1] || strings.Contains(frame, "%!") || strings.ContainsRune(frame, '�') {
+									t.Errorf("%s %s %v %s %v %v manual=%t: frame has invalid formatting or bounds %dx%d", svc.name, lang, theme, mode, profile, size, manual, lipgloss.Width(frame), lipgloss.Height(frame))
+								}
+								if auditEconomy(m) != before {
+									t.Fatalf("render changed game economy: %s", svc.name)
+								}
+								count++
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	fmt.Printf("matrix frames: %d\n", count)
+}

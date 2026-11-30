@@ -1,0 +1,11 @@
+PASS classic-ru-unicode-16
+PASS classic-ru-ascii-16
+PASS classic-en-ascii-rgb
+PASS classic-be-ascii-256
+PASS dark-fantasy-ru-unicode-mono
+PASS dark-fantasy-ru-unicode-16
+PASS dark-fantasy-ru-ascii-256
+PASS dark-fantasy-ru-ascii-16
+PASS dark-fantasy-en-ascii-16
+PASS dark-fantasy-en-unicode-16
+PASS dark-fantasy-be-unicode-16

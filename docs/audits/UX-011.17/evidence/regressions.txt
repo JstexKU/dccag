@@ -1,0 +1,73 @@
+=== RUN   TestAlchemistPotionOffers
+--- PASS: TestAlchemistPotionOffers (0.00s)
+=== RUN   TestAuditChoices
+--- PASS: TestAuditChoices (0.39s)
+=== RUN   TestAuditAutopilotAndMana
+town switch: manual/stale gold=3000; first active tick gold=2752
+MP auto=21 manual=21 MaxMP=21 MaxHP=101
+--- PASS: TestAuditAutopilotAndMana (0.00s)
+=== RUN   TestAuditPrimaryReceipts
+market: Buy Rawhide Hunting Knives of the Titan, 3000→2952, visit=true
+magistrate: Blacksmith Workshop / Dragon's Breath 0 → 1, 3000→2850, visit=true
+church: Cleansing (ST 80→20), 3000→2950, visit=true
+tavern: Inn rooms, 3000→2960, visit=false
+guild: Veteran Monk, 3000→2915, visit=true
+smithy: Rawhide Dual Stilettos / 🔥 Flame 1, 3000→2650, visit=true
+tannery: Leather Satchel (8), 3000→2850, visit=true
+alchemist: Titan Blood, 3000→2752, visit=true
+gate: Continue the descent → floor 1 (recommended level 1), 3000→3000, visit=false
+--- PASS: TestAuditPrimaryReceipts (0.01s)
+=== RUN   TestAuditHayloft
+hayloft preview=8 actual=8 maximum MP=21
+--- PASS: TestAuditHayloft (0.00s)
+=== RUN   TestAlchemistStopsOfferingMutationsAtTheLimit
+--- PASS: TestAlchemistStopsOfferingMutationsAtTheLimit (0.00s)
+=== RUN   TestTownGateRenderSlotsDoNotCoverPassage
+--- PASS: TestTownGateRenderSlotsDoNotCoverPassage (0.01s)
+=== RUN   TestTownGateGrilleScale
+=== RUN   TestTownGateGrilleScale/unicode/1x
+=== RUN   TestTownGateGrilleScale/unicode/2x
+=== RUN   TestTownGateGrilleScale/ascii/1x
+=== RUN   TestTownGateGrilleScale/ascii/2x
+--- PASS: TestTownGateGrilleScale (0.01s)
+    --- PASS: TestTownGateGrilleScale/unicode/1x (0.00s)
+    --- PASS: TestTownGateGrilleScale/unicode/2x (0.00s)
+    --- PASS: TestTownGateGrilleScale/ascii/1x (0.00s)
+    --- PASS: TestTownGateGrilleScale/ascii/2x (0.00s)
+=== RUN   TestAutopilotVisitsNeededBuildingsInOrderAndLeavesThroughGate
+--- PASS: TestAutopilotVisitsNeededBuildingsInOrderAndLeavesThroughGate (0.01s)
+=== RUN   TestAlchemistForecastMatchesActualOffer
+--- PASS: TestAlchemistForecastMatchesActualOffer (0.01s)
+=== RUN   TestAlchemistForecastLimitsAndEmpty
+--- PASS: TestAlchemistForecastLimitsAndEmpty (0.00s)
+=== RUN   TestAlchemistRequiresSelectionAfterPurchase
+=== RUN   TestAlchemistRequiresSelectionAfterPurchase/up
+=== RUN   TestAlchemistRequiresSelectionAfterPurchase/down
+=== RUN   TestAlchemistRequiresSelectionAfterPurchase/k
+=== RUN   TestAlchemistRequiresSelectionAfterPurchase/j
+--- PASS: TestAlchemistRequiresSelectionAfterPurchase (0.01s)
+    --- PASS: TestAlchemistRequiresSelectionAfterPurchase/up (0.00s)
+    --- PASS: TestAlchemistRequiresSelectionAfterPurchase/down (0.00s)
+    --- PASS: TestAlchemistRequiresSelectionAfterPurchase/k (0.01s)
+    --- PASS: TestAlchemistRequiresSelectionAfterPurchase/j (0.00s)
+=== RUN   TestAlchemistStalePotionCapacity
+--- PASS: TestAlchemistStalePotionCapacity (0.01s)
+=== RUN   TestAlchemistOfferLiveLocalization
+--- PASS: TestAlchemistOfferLiveLocalization (0.02s)
+=== RUN   TestManaRecoveryUsesManaMaximum
+--- PASS: TestManaRecoveryUsesManaMaximum (0.01s)
+=== RUN   TestHayloftManaBounds
+--- PASS: TestHayloftManaBounds (0.00s)
+=== RUN   TestAutoServicePanelUsesRecordedSummary
+--- PASS: TestAutoServicePanelUsesRecordedSummary (6.71s)
+=== RUN   TestAutoServiceStatusAndGatePlan
+--- PASS: TestAutoServiceStatusAndGatePlan (0.00s)
+=== RUN   TestTownServiceWindowKeepsCursorVisible
+--- PASS: TestTownServiceWindowKeepsCursorVisible (0.00s)
+=== RUN   TestTownServiceListUsesExistingOffers
+--- PASS: TestTownServiceListUsesExistingOffers (0.03s)
+=== RUN   TestTownServiceWideListAndCompactFallback
+--- PASS: TestTownServiceWideListAndCompactFallback (0.00s)
+=== RUN   TestTownTransactionChoicePinnedAcrossResize
+--- PASS: TestTownTransactionChoicePinnedAcrossResize (6.70s)
+PASS

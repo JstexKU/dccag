@@ -1,0 +1,40 @@
+🏰 Floor 1: [Camp] | 💰 50G
+╭───────────────────────────────────────────────────────────────────────────────────────╮╭────────────────────────────╮
+│Offers                        1/15│Drop of Light                                       ││📜 Conquering the Deeps [0/…│
+│▶ Titan Blood              -248G !│> Titan Blood                                       ││────────────────────────────│
+│  🟢 Small HP Potion          -37G│#1 Freya                                            ││CAPITAL MANAGEMENT:         │
+│  📚 Elixir of Diligence … -270G !│-248G | Not enough gold                             ││⚒ Dragon's Breath: Lvl.0    │
+│  Bastion Elixir           -280G !│Mutation takes effect immediately.                  ││🎒 Northern Stag: Lvl.0     │
+│  🟢 Small HP Potion          -37G│Mutations: 0/5 → 1/5                                ││🏛│
+│  📚 Elixir of Diligence … -270G !│HP 35/35 → 55/55 | MP 35/35 → 35/35                 ││🍻 Golden Goblet: Lvl.0     │
+│  Essence of Fury          -259G !│Atk 12→12 (+0) | Def 14→14 (+0)                     ││Backpack: 0/5               │
+│  🟢 Small HP Potion          -37G│                                                    ││                            │
+│  📚 Elixir of Diligence … -270G !│                                                    ││                            │
+│  Aether Fluid             -237G !│                                                    ││                            │
+│  🔵 Small MP Potion          -37G│                                                    ││                            │
+│  📚 Elixir of Diligence … -270G !│                                                    ││                            │
+│  Essence of Fury          -259G !│                                                    ││                            │
+│  🟢 Small HP Potion          -37G│                                                    ││                            │
+│  📚 Elixir of Diligence … -270G !│                                                    ││                            │
+│                                  │                                                    ││                            │
+╰───────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+╭───────────────╮╭───────────────╮╭───────────────╮╭───────────────╮╭───────────────╮╭───────────────╮
+│ Freya         ││ Agnes         ││ Gottfried     ││ Valakar       ││ Tirianna      ││ [H] Details   │
+│ [Rogue 1]     ││ [Pala 1]      ││ [Monk 1]      ││ [Lock 1]      ││ [Rang 1]      ││ 🎒 Backpack:… │
+│ HP 35/35      ││ HP 81/81      ││ HP 44/44      ││ HP 44/44      ││ HP 38/38      ││ 🏛 0G +7G      │
+│ MP 35/35      ││ MP 44/44      ││ MP 30/30      ││ MP 58/58      ││ MP 30/30      ││ Relic:        │
+│ ST 0/200      ││ ST 0/200      ││ ST 0/200      ││ ST 0/200      ││ ST 0/200      ││ Tarnished     │
+│ XP 0/125      ││ XP 0/125      ││ XP 0/125      ││ XP 0/125      ││ XP 0/125      ││ Pioneer's Eye │
+╰───────────────╯╰───────────────╯╰───────────────╯╰───────────────╯╰───────────────╯╰───────────────╯
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│[G] EXPEDITION CHRONICLES                                                                                            │
+│> [Поход] Экспедиция выступает в неизведанные катакомбы...                                                           │
+│                                                                                                                     │
+│                                                                                                                     │
+│                                                                                                                     │
+│                                                                                                                     │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+[↑/↓] Select
+[Esc] Back | [Q] Quit

@@ -1,0 +1,48 @@
+FAIL ('classic', 'ru', 'unicode', '16') classic-ru-unicode-16: market / Рыночная площадь: '🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] A:1x\n╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮╭──────────────────────────────────────╮\n│@ — отряд | ▥ — вход                                                                                                 ││📜 '
+FAIL ('classic', 'ru', 'ascii', '16') classic-ru-ascii-16: church 240x65: frame/status differs
+PASS classic-ru-unicode-mono
+PASS classic-ru-unicode-rgb
+PASS classic-ru-ascii-rgb
+PASS classic-ru-unicode-256
+PASS classic-ru-ascii-256
+PASS classic-ru-ascii-mono
+FAIL ('classic', 'en', 'ascii', 'rgb') classic-en-ascii-rgb: smithy 240x65: frame/status differs
+PASS classic-en-unicode-rgb
+PASS classic-en-unicode-mono
+PASS classic-en-unicode-256
+PASS classic-en-unicode-16
+PASS classic-en-ascii-256
+PASS classic-en-ascii-16
+PASS classic-en-ascii-mono
+PASS classic-be-unicode-rgb
+PASS classic-be-unicode-256
+PASS classic-be-unicode-16
+PASS classic-be-unicode-mono
+PASS classic-be-ascii-rgb
+FAIL ('classic', 'be', 'ascii', '256') classic-be-ascii-256: alchemist 240x65: frame/status differs
+FAIL ('dark-fantasy', 'ru', 'unicode', '16') dark-fantasy-ru-unicode-16: church / Храм: '🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] A:1x\n╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮╭──────────────────────────────────────╮\n│@ — отряд | ▥ — вход                                                                                                 ││📜 '
+PASS dark-fantasy-ru-unicode-rgb
+PASS classic-be-ascii-mono
+PASS classic-be-ascii-16
+FAIL ('dark-fantasy', 'ru', 'unicode', 'mono') dark-fantasy-ru-unicode-mono: magistrate 240x65: frame/status differs
+FAIL ('dark-fantasy', 'ru', 'ascii', '16') dark-fantasy-ru-ascii-16: market / Рыночная площадь: 'C  Этаж 1: [Лагерь] | $  50G | [Z] A:1x\n+---------------------------------------------------------------------------------------------------------------------++--------------------------------------+\n|@ - отряд | D - вход                                                                                                 ||'
+PASS dark-fantasy-ru-unicode-256
+FAIL ('dark-fantasy', 'en', 'unicode', '16') dark-fantasy-en-unicode-16: tavern 240x65: frame/status differs
+FAIL ('dark-fantasy', 'ru', 'ascii', '256') dark-fantasy-ru-ascii-256: alchemist 240x65: frame/status differs
+PASS dark-fantasy-ru-ascii-rgb
+PASS dark-fantasy-ru-ascii-mono
+PASS dark-fantasy-en-unicode-rgb
+PASS dark-fantasy-en-unicode-256
+FAIL ('dark-fantasy', 'en', 'ascii', '16') dark-fantasy-en-ascii-16: market 240x65: frame/status differs
+PASS dark-fantasy-en-unicode-mono
+PASS dark-fantasy-en-ascii-rgb
+PASS dark-fantasy-en-ascii-256
+FAIL ('dark-fantasy', 'be', 'unicode', '16') dark-fantasy-be-unicode-16: market / Рыначная плошча: '🏰 Паверх 1: [Лагер] | 💰 50G | [Z] A:1x\n╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮╭──────────────────────────────────────╮\n│@ — атрад | ▥ — уваход                                                                                               ││📜'
+PASS dark-fantasy-en-ascii-mono
+PASS dark-fantasy-be-unicode-rgb
+PASS dark-fantasy-be-unicode-256
+PASS dark-fantasy-be-unicode-mono
+PASS dark-fantasy-be-ascii-rgb
+PASS dark-fantasy-be-ascii-256
+PASS dark-fantasy-be-ascii-16
+PASS dark-fantasy-be-ascii-mono

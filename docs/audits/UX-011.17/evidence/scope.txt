@@ -1,0 +1,14 @@
+self-test: PASS
+Visual file: visual (expected visual)
+Visual + scoped files: scoped (expected scoped)
+Full race: non-allowlisted path new_engine.go
+Visual + scoped + unknown: full (expected full)
+Full race: non-allowlisted path ui_gate.go
+Gate confirmation change: full (expected full)
+Full race: non-allowlisted path update.go
+Concurrent change in update.go: full (expected full)
+Concurrent change in scoped path (current behavior): scoped (expected scoped)
+Concurrent change in visual path (current behavior): visual (expected visual)
+Manual dispatch: full (expected full)
+Tag: full (expected full)
+Missing base: full
