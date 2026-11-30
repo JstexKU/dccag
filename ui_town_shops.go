@@ -442,6 +442,14 @@ func (m Model) alchemistOfferTitle(o AlchemistOffer) string {
 	return o.ItemTitle
 }
 
+// Keep the legacy card's name format while resolving the current language.
+func (m Model) alchemistOfferHeroName(o AlchemistOffer) string {
+	if o.HeroIdx >= 0 && o.HeroIdx < len(m.Party) && m.Party[o.HeroIdx] != nil {
+		return m.Party[o.HeroIdx].DisplayName(m.Lang)
+	}
+	return o.HeroName
+}
+
 // 7. ЛАВКА АЛХИМИКА
 func (m Model) renderAlchemistScreen(state AlchemistServiceState, viewW, viewH int) string {
 	innerW := max(34, viewW)
@@ -472,7 +480,7 @@ func (m Model) renderAlchemistScreen(state AlchemistServiceState, viewW, viewH i
 			}
 			badge := m.badgeIf(isChosen, "shop.badge.accepted")
 			cleanTitle := shortenItemName(m.alchemistOfferTitle(off), max(10, innerW-38))
-			sb.WriteString(fmt.Sprintf("%s[%s] %s (%s) — %s%s\n", marker, cat, nameStyle.Render(cleanTitle), m.transactionHero(off.HeroIdx), costStr, badge))
+			sb.WriteString(fmt.Sprintf("%s[%s] %s (%s) — %s%s\n", marker, cat, nameStyle.Render(cleanTitle), m.alchemistOfferHeroName(off), costStr, badge))
 			displayed++
 		}
 	}
