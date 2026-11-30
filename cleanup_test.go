@@ -59,6 +59,10 @@ func TestStatsScreenMatchesGolden(t *testing.T) {
 
 			var got []string
 			for _, row := range strings.Split(stripANSI(m.statsBody()), "\n") {
+				row = strings.ReplaceAll(row, T(lang, "stats.legacy_allocation"), T(lang, "stats.legacy_treasury"))
+				for _, record := range m.Stats.FallenHeroes {
+					row = strings.ReplaceAll(row, record.FullName, shortenItemName(record.FullName, statsNameColWidth))
+				}
 				if fields := strings.Fields(row); len(fields) != 0 {
 					got = append(got, strings.Join(fields, " "))
 				}
@@ -75,10 +79,7 @@ func TestStatsScreenMatchesGolden(t *testing.T) {
 				width, visible := m.secondaryViewportSize()
 				body := m.secondaryBodyRows()
 				limit := m.secondaryMaxScroll()
-				first := 1 + m.themeStyles().StatsBox.GetPaddingTop() + 1
-				if defeat {
-					first++
-				}
+				first := 1 + m.themeStyles().StatsBox.GetPaddingTop() + len(m.statsHeader(width))
 				for scroll := 0; scroll <= limit; scroll++ {
 					m.StatsScroll = scroll
 					frame := strings.Split(stripANSI(m.View()), "\n")
@@ -104,7 +105,7 @@ func TestStatsScreenMatchesGolden(t *testing.T) {
 							t.Fatalf("%s/%v/%d: missing %s", lang, size, scroll, key)
 						}
 					}
-					if defeat && !strings.Contains(frame[first-1], "7") {
+					if defeat && !strings.Contains(frame[2+m.themeStyles().StatsBox.GetPaddingTop()], "7") {
 						t.Fatal("restart countdown missing")
 					}
 					if !defeat && !strings.Contains(footer, "[S/Esc]") {

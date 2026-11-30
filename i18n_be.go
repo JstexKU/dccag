@@ -827,6 +827,15 @@ var dictBE = map[string]string{
 	"combat.log.cleric_revive_cause": "Падняты малітвай Клерыка",
 
 	// --- Статыстыка і арсенал ---
+	"stats.current_title": "БЯГУЧАЯ ЭКСПЕДЫЦЫЯ",
+	"stats.defeat_title": "ПАРАЗА",
+	"stats.defeat_reason": "Прычына: няма байцоў у страі",
+	"stats.max_depth": "Макс. паверх: %d",
+	"stats.treasury_preview": "Прагноз скарбніцы: +%dG",
+	"stats.treasury_final": "У спадчыну: +%dG",
+	"stats.legacy_allocation": "Унёсак са здабычы",
+	"stats.no_survivors": "У страі нікога няма",
+	"stats.downed_header": "БАЙЦЫ БЕЗ ПРЫТОМНАСЦІ",
 	"stats.manual_title":        "ЭКІПІРОЎКА, СПАДЧЫНА І КНІГА ПАМЯЦІ",
 	"stats.legacy_header":       "СПАДЧЫНА КАРАЛЕЎСТВА",
 	"stats.legacy_treasury":     "У Скарбніцу наступнага пакалення перададзена",

@@ -125,7 +125,7 @@ def run(theme, symbols):
             ("codex", b"i", "КОДЕКС ЗНАНИЙ"),
             ("library", b"b", "БИБЛИОТЕКА СТОЛИЦЫ"),
             ("tactics", b"t", "ТАКТИКА АВТОПИЛОТА"),
-            ("stats", b"s", "ЭКИПИРОВКА, НАСЛЕДИЕ"),
+            ("stats", b"s", "ТЕКУЩАЯ ЭКСПЕДИЦИЯ"),
         ):
             screen(name, marker, key)
             screen(name + "-return", "РАЗВЕДКА ТЕРРИТОРИИ", b"\x1b")
