@@ -279,6 +279,10 @@ func (m *Model) blockHiddenTownTransaction(key string) bool {
 	confirm:=key=="enter" || (key==" " && (m.TownPhase==TownPhaseSellLoot || m.TownPhase==TownPhaseDepart)) ||
 		(m.TownPhase==TownPhaseDepart && m.GateState.Mode==gateModeMain && (key=="1" || key=="2"))
 	if !confirm {return false}
+	if m.usesGateFloorPicker() {
+		return planFrameBudget(m.TermWidth,m.TermHeight,false,0).TooSmall ||
+			!m.gateFloorPickerChoice(m.TermWidth,m.TermHeight).ready
+	}
 	b:=m.planPlayingFrame(m.TermWidth,m.TermHeight).Budget
 	return b.TooSmall || !m.planTownTransaction(b.MapColumns-2,b.MapRows-2).ready
 }

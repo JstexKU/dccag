@@ -35,7 +35,11 @@ func (m Model) renderCompactRoster(width, height int) string {
 		}
 	}
 	nameWidth = max(1, nameWidth)
-	header := s.Gold.Render(padRightTruncate(T(m.Lang, "viewport.roster"), nameWidth+5))
+	heading := T(m.Lang, "viewport.roster_details")
+	if terminalCellWidth(heading) > nameWidth+5 {
+		heading = T(m.Lang, "viewport.roster")
+	}
+	header := s.Gold.Render(padRightTruncate(heading, nameWidth+5))
 	labels := []string{"HP", "MP", "ST", "XP"}
 	for i, cells := range columns {
 		if cells > 0 {
@@ -87,7 +91,7 @@ func (m Model) renderCompactRoster(width, height int) string {
 	}
 	states = append(states, "ST !100 !!200")
 	lines = append(lines, s.StatText.Render(truncatePlain(strings.Join(states, " | "), width)))
-	prefix := fmt.Sprintf("🎒 %d/%d  🏛 %dG +%dG", len(m.Bag), m.currentBagCapacity(), m.Legacy.TreasuryGold, m.partyTreasuryShare())
+	prefix := fmt.Sprintf("%s %d/%d  🏛 %dG +%dG", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity(), m.Legacy.TreasuryGold, m.partyTreasuryShare())
 	relic := "  " + T(m.Lang, "ui.relic_short") + ": " + m.partyRelicName()
 	lines = append(lines, s.StatText.Render(truncatePlain(prefix+relic, width)))
 	return normalizeLines(strings.Join(lines, "\n"), width, height)

@@ -74,7 +74,7 @@ func (m Model) renderTacticsScreen() string {
 		values[i] = m.Tactics.displayThemed(i, m.Lang, styles)
 		valueWidth = max(valueWidth, terminalCellWidth(values[i]))
 	}
-	labelWidth := width - valueWidth - 3
+	labelWidth := min(70, width-valueWidth-3)
 
 	var rows []string
 	var rowStarts []int

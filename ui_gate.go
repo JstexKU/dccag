@@ -134,15 +134,25 @@ func (m Model) gateOption(idx int, selected, enabled bool, text string) string {
 	}
 	return fmt.Sprintf("%s[%d] %s", marker, idx+1, style.Render(text))
 }
+func (m Model) usesGateFloorPicker() bool {
+	return m.manualTownService() && m.TownPhase == TownPhaseDepart &&
+		m.GateState.Mode == gateModeFloors && len(m.GateState.Floors) > 0
+}
+
+func (m Model) gateFloorPickerChoice(width, height int) townTransactionPlan {
+	return m.planTownTransactionChoice(width, max(0, height-1))
+}
+
 func (m Model) renderGateFloorPicker(viewW, viewH int) string {
 	st, s := m.GateState, m.themeStyles()
 	selected := st.Floors[clampInt(st.FloorCursor, 0, len(st.Floors)-1)]
 	rec := selected.RecLevel
-	header := wrapScrollableRows([]string{
-		s.Gold.Render(T(m.Lang, "town.gate")) + " | " + T(m.Lang, "gate.deepest", max(1, m.MaxFloor)),
+	choice := m.gateFloorPickerChoice(viewW, viewH)
+	header := append(choice.lines, wrapScrollableRows([]string{
+		T(m.Lang, "gate.deepest", max(1, m.MaxFloor)),
 		s.Accent.Render(T(m.Lang, "gate.pick_floor")),
 		T(m.Lang, "gate.floor_row", selected.Floor, T(m.Lang, "biome."+string(selected.Biome)), rec, selected.Packs, selected.Explored),
-	}, viewW)
+	}, viewW)...)
 
 	readiness := []string{""}
 	readiness = append(readiness, wrapScrollableRows([]string{s.Gold.Render(T(m.Lang, "gate.party_ready", rec))}, viewW)...)
@@ -174,6 +184,6 @@ func (m Model) renderGateFloorPicker(viewW, viewH int) string {
 		body = append(body, mark+truncatePlain(label, max(1, viewW-2)))
 	}
 	body = append(body, readiness...)
-	controls := s.StatText.Render("[↑/↓] [Enter] [Esc] [L][M][Q]")
+	controls := s.StatText.Render("[↑/↓] [Esc] [L][M][Q]")
 	return normalizeLines(strings.Join(body, "\n"), viewW, viewH-1) + "\n" + padRightTruncate(controls, viewW)
 }

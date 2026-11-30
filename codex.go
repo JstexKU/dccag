@@ -15,20 +15,20 @@ import (
 // Classic aliases remain available for existing package callers.
 var (
 	codexHeaderStyle = classicStyles.Title
-	codexSecStyle = classicStyles.Quest
-	codexSubStyle = classicStyles.Gold
-	codexMobStyle = classicStyles.MobName
-	codexBossStyle = classicStyles.Danger
-	codexHpStyle = classicStyles.Heal.Bold(false)
-	codexAtkStyle = classicStyles.TrappedChest.Bold(false)
-	codexDefStyle = classicStyles.Fount.Bold(false)
-	codexSpdStyle = classicStyles.Party.Bold(false)
-	codexTierStyle = classicStyles.EventTile
-	codexItemStyle = classicStyles.ReferenceItem
-	codexNoteStyle = classicStyles.MutedText
-	codexValStyle = classicStyles.StatText
-	codexTabActive = classicStyles.Party.Reverse(true)
-	codexTabIdle = classicStyles.MutedText
+	codexSecStyle    = classicStyles.Quest
+	codexSubStyle    = classicStyles.Gold
+	codexMobStyle    = classicStyles.MobName
+	codexBossStyle   = classicStyles.Danger
+	codexHpStyle     = classicStyles.Heal.Bold(false)
+	codexAtkStyle    = classicStyles.TrappedChest.Bold(false)
+	codexDefStyle    = classicStyles.Fount.Bold(false)
+	codexSpdStyle    = classicStyles.Party.Bold(false)
+	codexTierStyle   = classicStyles.EventTile
+	codexItemStyle   = classicStyles.ReferenceItem
+	codexNoteStyle   = classicStyles.MutedText
+	codexValStyle    = classicStyles.StatText
+	codexTabActive   = classicStyles.Party.Reverse(true)
+	codexTabIdle     = classicStyles.MutedText
 )
 
 const (
@@ -89,6 +89,10 @@ func (m Model) renderCodexTabWorld() string {
 	sb.WriteString(styles.Quest.Render(T(m.Lang, "map.legend.title")) + "\n")
 	sb.WriteString(T(m.Lang, "map.legend.terrain", styles.Party.Render("@"), wall, floor,
 		styles.Passage.Render("<"), styles.Passage.Render(">")) + "\n")
+	material := biomeMaterial(biome.Name)
+	sb.WriteString(T(m.Lang, "map.legend.materials", T(m.Lang, "biome."+string(biome.Name)),
+		string(m.symbolRune(material.wall, '%')), string(m.symbolRune(material.floor, material.asciiFloor))) + "\n")
+
 	sb.WriteString(T(m.Lang, "map.legend.objects", styles.Gold.Render("$"), styles.RelicTile.Render("*"),
 		styles.TrappedChest.Render(string(dungeonTrapGlyph)), styles.Barrel.Render(string(dungeonBarrelGlyph)),
 		styles.Fount.Render(string(dungeonFountainGlyph)), styles.Altar.Render("_"),
@@ -385,7 +389,6 @@ func (m Model) renderCodexTabCrafts() string {
 			a.statLabel))
 	}
 
-
 	// Зачарование оружия и аффиксы снаряжения
 	sb.WriteString("\n" + lipgloss.NewStyle().Bold(true).Render(T(m.Lang, "codex.ench.title")) + "\n")
 	sb.WriteString(T(m.Lang, "codex.ench.intro") + "\n")
@@ -559,28 +562,61 @@ func (m Model) codexBodyRows() []string {
 	return wrapScrollableRows(strings.Split(strings.TrimRight(m.codexBody(), "\n"), "\n"), width)
 }
 
-func (m *Model) jumpBestiary(delta int) {
+func (m Model) bestiaryHeadings() []int {
 	keys := []string{"catacombs", "grotto", "inferno", "crystal", "deadwood", "fungal", "archives", "mines", "sanctuary", "astral", "abyss", "bosses"}
+	positions := []int{0}
 	rows := m.codexBodyRows()
-	current := m.StatsScroll
-	if delta < 0 && current > 0 {
-		current--
-	}
-	best := 0
 	for _, key := range keys {
 		heading := T(m.Lang, "codex."+key+"_header")
 		for i, row := range rows {
-			if stripANSI(row) != heading { continue }
-			if delta > 0 && i > current {
-				m.StatsScroll = min(i, m.secondaryMaxScroll())
-				return
+			if stripANSI(row) == heading {
+				positions = append(positions, i)
+				break
 			}
-			if i <= current { best = i }
-			break
 		}
 	}
-	if delta > 0 { best = 0 }
-	m.StatsScroll = best
+	return positions
+}
+
+func (m *Model) jumpBestiary(delta int) {
+	positions := m.bestiaryHeadings()
+	limit := m.secondaryMaxScroll()
+	if delta > 0 {
+		for _, row := range positions {
+			row = min(row, limit)
+			if row > m.StatsScroll {
+				m.StatsScroll = row
+				return
+			}
+		}
+		m.StatsScroll = 0
+		return
+	}
+	for i := len(positions) - 1; i >= 0; i-- {
+		row := min(positions[i], limit)
+		if row < m.StatsScroll {
+			m.StatsScroll = row
+			return
+		}
+	}
+	m.StatsScroll = limit
+}
+
+func (m *Model) resizeBestiary(previous Model) {
+	if m.StatsScroll <= 0 || m.TermWidth == previous.TermWidth {
+		return
+	}
+	before, after := previous.bestiaryHeadings(), m.bestiaryHeadings()
+	for i := min(len(before), len(after)) - 1; i >= 0; i-- {
+		if before[i] <= m.StatsScroll {
+			within := m.StatsScroll - before[i]
+			if i+1 < len(after) {
+				within = min(within, after[i+1]-after[i]-1)
+			}
+			m.StatsScroll = min(after[i]+within, m.secondaryMaxScroll())
+			return
+		}
+	}
 }
 
 func (m Model) codexControls(width int) []string {
@@ -598,7 +634,9 @@ func (m Model) codexControls(width int) []string {
 	rows, ok := fitControlRows(strings.Join(hints, " | "), width)
 	if !ok {
 		rows = []string{"[Tab/Shift+Tab] [1-7]", "[↑/↓/PgUp/PgDn] [I/Esc] [L] [Q]"}
-		if m.CodexTab == 2 { rows[0] += " " + T(m.Lang, "codex.biome_jump") }
+		if m.CodexTab == 2 {
+			rows[0] += " " + T(m.Lang, "codex.biome_jump")
+		}
 	}
 	for i, row := range rows {
 		rows[i] = m.themeStyles().Subtle.Render(row)

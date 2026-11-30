@@ -89,8 +89,18 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 func (m Model) updateTerminal(msg tea.Msg) (Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
+		previous := m
 		m.TermWidth = msg.Width
 		m.TermHeight = msg.Height
+		if m.TermWidth >= minFrameWidth && m.TermHeight >= minFrameHeight &&
+			previous.TermWidth >= minFrameWidth && previous.TermHeight >= minFrameHeight {
+			switch {
+			case m.State == StateLibrary:
+				m.resizeLibraryReading(previous)
+			case m.State == StateInfoBook && m.CodexTab == 2:
+				m.resizeBestiary(previous)
+			}
+		}
 		if len(m.Grid) == 0 {
 			m.initDungeonForFloor(m.Floor)
 		}

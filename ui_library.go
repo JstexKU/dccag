@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"strings"
+	"unicode"
 )
 
 // Wide terminals retain the two-pane preview. Narrow terminals show the
@@ -126,6 +127,46 @@ func (m Model) libraryReadingRows(width int, volumes []LoreVolume) []string {
 
 func (m Model) libraryTextLimit(p libraryViewport, volumes []LoreVolume) int {
 	return max(0, len(m.libraryReadingRows(p.readW, volumes))-p.pageSize())
+}
+
+// Count source characters rather than physical rows so a paragraph
+// retains its position when the reading pane reflows.
+func (m *Model) resizeLibraryReading(previous Model) {
+	if !m.LibraryState.ViewingDetails || m.LibraryState.TextScrollY == 0 {
+		return
+	}
+	oldPane := planLibraryViewport(previous.TermWidth, previous.TermHeight)
+	newPane := planLibraryViewport(m.TermWidth, m.TermHeight)
+	if oldPane.readW == newPane.readW {
+		return
+	}
+	volumes := m.libraryVolumes()
+	oldRows := m.libraryReadingRows(oldPane.readW, volumes)
+	rows := m.libraryReadingRows(newPane.readW, volumes)
+	cells := func(line string) int {
+		n := 0
+		for _, r := range stripANSI(line) {
+			if !unicode.IsSpace(r) {
+				n++
+			}
+		}
+		return n
+	}
+	offset := 0
+	oldStart := min(m.LibraryState.TextScrollY, max(0, len(oldRows)-oldPane.pageSize()))
+	for _, line := range oldRows[:oldStart] {
+		offset += cells(line)
+	}
+	start := 0
+	for start < len(rows) && offset > 0 {
+		n := cells(rows[start])
+		if offset < n {
+			break
+		}
+		offset -= n
+		start++
+	}
+	m.LibraryState.TextScrollY = min(start, max(0, len(rows)-newPane.pageSize()))
 }
 
 func (m Model) libraryReading(p libraryViewport, volumes []LoreVolume) []string {
