@@ -190,6 +190,85 @@ var dungeonEnemyColors = map[string]string{
 	"238": "247", "243": "249",
 }
 
+// Preserve the original enemy identity and dark map palette. Light inks
+// are selected from the original monster color, not the lifted dark ink.
+func (m Model) dungeonEnemyInk(color string) string {
+	if m.LightBackground {
+		switch color {
+		case "29":
+			return "#176447"
+		case "31":
+			return "#12579A"
+		case "35":
+			return "#176447"
+		case "43":
+			return "#126B50"
+		case "51":
+			return "#00626D"
+		case "65":
+			return "#386344"
+		case "69":
+			return "#365B83"
+		case "75":
+			return "#245E91"
+		case "83":
+			return "#28642F"
+		case "89":
+			return "#722B69"
+		case "93":
+			return "#71348C"
+		case "94":
+			return "#765000"
+		case "102":
+			return "#565D65"
+		case "106":
+			return "#626A24"
+		case "118":
+			return "#386500"
+		case "125":
+			return "#85265E"
+		case "130":
+			return "#86471C"
+		case "135":
+			return "#774090"
+		case "137":
+			return "#805534"
+		case "141":
+			return "#69448E"
+		case "142":
+			return "#706020"
+		case "159":
+			return "#286776"
+		case "161":
+			return "#98254E"
+		case "178":
+			return "#795A08"
+		case "183":
+			return "#74508A"
+		case "196":
+			return "#A21B1B"
+		case "208":
+			return "#9A4300"
+		case "221":
+			return "#805100"
+		case "238":
+			return "#343A40"
+		case "243":
+			return "#555B60"
+		case "245":
+			return "#62666B"
+		case "252":
+			return "#52565A"
+		default:
+			return "#50555A"
+		}
+	}
+	if brighter, ok := dungeonEnemyColors[color]; ok {
+		return brighter
+	}
+	return color
+}
+
 func (m Model) renderMap(viewW, viewH int) string {
 	if viewW <= 0 || viewH <= 0 {
 		return ""
@@ -286,10 +365,7 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 				first := pack.GetFirstLiving()
 				if first != nil {
 					writeTerrain(nil)
-					color := first.Color
-					if brighter, ok := dungeonEnemyColors[color]; ok {
-						color = brighter
-					}
+					color := m.dungeonEnemyInk(first.Color)
 					packStyle := lipgloss.NewStyle().Foreground(lipgloss.Color(color)).Bold(true)
 					if pack.Chasing {
 						packStyle = packStyle.Reverse(true) // стая заметила отряд и преследует его
