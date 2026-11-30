@@ -23,6 +23,31 @@ is_scoped_path() {
   esac
 }
 
+# Deliberately conservative textual guard: inspect added AND removed Go lines.
+# Comments/strings may trigger full coverage too. This is not a semantic proof:
+# indirect concurrency (e.g. a new call to an existing async helper) still
+# requires reviewer escalation via a full manual workflow_dispatch.
+has_concurrency_marker() {
+  local pattern='(^|[^[:alnum:]_])(go|chan|select|sync|atomic|unsafe|time|context|WaitGroup|Mutex|RWMutex|Once|Cond|Pool|AfterFunc|NewTimer|NewTicker|GOMAXPROCS|Batch|Sequence|Tick|Every|Cmd)([^[:alnum:]_]|$)|<-'
+  [[ "$1" =~ $pattern ]]
+}
+
+# Return 0 for risky or unreadable diff, 1 for no matching changed line.
+requires_full_diff() {
+  local base="$1" head="$2" path="$3" patch line
+  if ! patch="$(git diff --no-ext-diff --no-textconv --no-renames --unified=0 "$base" "$head" -- "$path")"; then
+    return 0
+  fi
+  while IFS= read -r line; do
+    case "$line" in
+      'Binary files '*|'GIT binary patch'*) return 0 ;;
+      '+++ '*|'--- '*) continue ;;
+      +*|-*) if has_concurrency_marker "${line:1}"; then return 0; fi ;;
+    esac
+  done <<< "$patch"
+  return 1
+}
+
 if [[ "${1:-}" == "--self-test" ]]; then
   for p in ui_map.go ui_budgeted_body.go town_facades.go docs/UX_ROADMAP.md i18n_ru.go ui_town_service_preview.go ui_church_preview.go ui_tavern_preview.go ui_guild_preview.go; do
     is_visual_path "$p" || exit 1
@@ -35,6 +60,12 @@ if [[ "${1:-}" == "--self-test" ]]; then
   done
   for p in ui_gate.go model.go update.go party.go manual.go scripts/race-scope.sh ui_unknown_test.go; do
     if is_scoped_path "$p" || is_visual_path "$p"; then exit 1; fi
+  done
+  for line in 'go func() {}()' 'go worker()' 'ch := make(chan int)' '<-done' 'sync.Mutex{}' 'atomic.AddInt64(&n, 1)' 'time.AfterFunc(d, f)' 'tea.Batch(a,b)' 'select {'; do
+    has_concurrency_marker "$line" || exit 1
+  done
+  for line in 'return renderMap(m)' 'gold := 10' 'channelName := "HP"' 'selection := 1'; do
+    if has_concurrency_marker "$line"; then exit 1; fi
   done
   exit 0
 fi
@@ -59,6 +90,11 @@ count=0
 scope=visual
 while IFS= read -r -d '' path; do
   count=$((count+1))
+  if [[ "$path" == *.go ]] && requires_full_diff "$base" "$head" "$path"; then
+    printf 'Full race: concurrency marker or unreadable diff in %s\n' "$path" >&2
+    echo "full"
+    exit 0
+  fi
   if is_visual_path "$path"; then
     continue
   elif is_scoped_path "$path"; then
