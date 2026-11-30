@@ -76,6 +76,77 @@ func terrainPalette(b BiomeConfig) dungeonTerrainPalette {
 	}
 }
 
+// Every material uses the same dense-wall/sparse-floor grammar. Accent
+// glyphs are deliberately disjoint from the object and monster alphabet.
+// They are render-only and do not introduce new tile types.
+type dungeonMaterial struct {
+	wall, floor, asciiFloor rune
+	floorPeriod int
+}
+
+func biomeMaterial(b BiomeType) dungeonMaterial {
+	switch b {
+	case BiomeCatacombs:
+		return dungeonMaterial{'▓', ':', ':', 13} // staggered stone joints
+	case BiomeGrotto:
+		return dungeonMaterial{'▓', '~', '~', 9} // ripples
+	case BiomeInferno:
+		return dungeonMaterial{'█', '≈', '~', 11} // fractured lava crust
+	case BiomeCrystal:
+		return dungeonMaterial{'▓', '◊', ':', 13} // crystal facets
+	case BiomeDeadwood:
+		return dungeonMaterial{'▓', ',', ';', 9} // roots and leaf litter
+	case BiomeFungal:
+		return dungeonMaterial{'▓', '§', ';', 12} // spores
+	case BiomeArchives:
+		return dungeonMaterial{'█', '≡', '=', 11} // shelves and inlaid slabs
+	case BiomeMines:
+		return dungeonMaterial{'▓', '∙', ',', 10} // ore flecks and gravel
+	case BiomeSanctuary:
+		return dungeonMaterial{'█', '†', '+', 15} // carved masonry
+	case BiomeAstral:
+		return dungeonMaterial{'▓', '¤', ':', 13} // astral motes
+	case BiomeAbyss:
+		return dungeonMaterial{'█', '×', '!', 12} // cracks
+	default:
+		return dungeonMaterial{'▓', ',', ',', 13}
+	}
+}
+
+// Patterns are anchored to world coordinates, not the viewport or RNG.
+// Distinct periodic rhythms suggest masonry, strata, roots or facets.
+func dungeonWallMotif(b BiomeType, x,y int) bool {
+	switch b {
+	case BiomeCatacombs: return (x+3*(y%2))%6==0 || (y%4==0 && x%3!=0)
+	case BiomeGrotto: return (y+(x/4)%2)%5==0
+	case BiomeInferno: return (x+2*y)%9==0 || (x+3*y)%17==0
+	case BiomeCrystal: return (x-y+100000)%7==0 || (x+y)%13==0
+	case BiomeDeadwood: return (x+(y/3)%2)%5==0
+	case BiomeFungal: return (x*13+y*7+x*y)%11<2
+	case BiomeArchives: return y%4==1 && x%6<5
+	case BiomeMines: return (y+x/5)%6==0 || (x*7+y*11)%19==0
+	case BiomeSanctuary: return x%8==2 || (y%6==3 && x%4==0)
+	case BiomeAstral: return (x*17+y*11+x*y)%17<2
+	case BiomeAbyss: return (x+3*y)%11==0 || (2*x+y)%17==0
+	default: return false
+	}
+}
+
+// Never use an unexplored neighbor's terrain to draw a visible motif.
+// Keep boundary cells and narrow corridors in the base glyph; accents
+// only occur in the interior of a known, continuous material.
+func (m Model) dungeonMaterialInterior(p Point, tile Tile) bool {
+	if p.X<=0 || p.Y<=0 || p.X>=m.MapWidth-1 || p.Y>=m.MapHeight-1 {return false}
+	for _,q:=range [4]Point{{p.X-1,p.Y},{p.X+1,p.Y},{p.X,p.Y-1},{p.X,p.Y+1}} {
+		if !m.Explored[q.Y][q.X] || m.Grid[q.Y][q.X]!=tile {return false}
+	}
+	return true
+}
+
+func dungeonFloorMotif(mat dungeonMaterial,x,y int) bool {
+	return (x*11+y*7+x*y*3)%mat.floorPeriod==0
+}
+
 // Lift dark enemy colors for the map while retaining their hue and the
 // original battle and bestiary palettes.
 var dungeonEnemyColors = map[string]string{
@@ -104,6 +175,17 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 	palette := terrainPalette(biome)
 	wall := newDungeonTerrain(string(m.dungeonWallSymbol()), palette.wall)
 	floor := newDungeonTerrain(string(m.dungeonFloorSymbol(biome)), palette.floor)
+	mat := biomeMaterial(biome.Name)
+	wallAccent := newDungeonTerrain(string(m.symbolRune(mat.wall,'%')),palette.wall)
+	floorAccent := newDungeonTerrain(string(m.symbolRune(mat.floor,mat.asciiFloor)),palette.floor)
+	terrainAt:=func(p Point,tile Tile) *dungeonTerrain {
+		if tile==TileWall {
+			if dungeonWallMotif(biome.Name,p.X,p.Y) && m.dungeonMaterialInterior(p,tile) {return &wallAccent}
+			return &wall
+		}
+		if dungeonFloorMotif(mat,p.X,p.Y) && m.dungeonMaterialInterior(p,TileFloor) {return &floorAccent}
+		return &floor
+	}
 	styles := m.themeStyles()
 	// Terrain and monsters retain biome-specific colors; only shared object
 	// roles use the selected theme. Render fixed glyphs once per frame.
@@ -136,13 +218,13 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 		var terrain *dungeonTerrain
 		writeTerrain := func(next *dungeonTerrain) {
 			if terrain != next {
-				if terrain != nil {
-					sb.WriteString(terrain.suffix)
+				// Different glyphs of the same material share one SGR
+				// run; avoid a style reset at every decorative accent.
+				if terrain==nil || next==nil || terrain.prefix!=next.prefix || terrain.suffix!=next.suffix {
+					if terrain != nil {sb.WriteString(terrain.suffix)}
+					if next != nil {sb.WriteString(next.prefix)}
 				}
 				terrain = next
-				if terrain != nil {
-					sb.WriteString(terrain.prefix)
-				}
 			}
 			if terrain != nil {
 				for i:=0;i<scale;i++ {sb.WriteString(terrain.glyph)}
@@ -180,15 +262,15 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 					}
 					writeObject(&sb,packStyle.Render(string(m.dungeonMonsterSymbol(first.Glyph))))
 				} else {
-					writeTerrain(&floor)
+					writeTerrain(terrainAt(pos,TileFloor))
 				}
 				continue
 			}
 			switch m.Grid[mapY][mapX] {
 			case TileWall:
-				writeTerrain(&wall)
+				writeTerrain(terrainAt(pos,TileWall))
 			case TileFloor:
-				writeTerrain(&floor)
+				writeTerrain(terrainAt(pos,TileFloor))
 			default:
 				writeTerrain(nil)
 				tile := m.Grid[mapY][mapX]
