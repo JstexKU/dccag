@@ -66,21 +66,41 @@ func TestAlchemistForecastLimitsAndEmpty(t *testing.T) {
 }
 
 func TestAlchemistRequiresSelectionAfterPurchase(t *testing.T) {
- m:=alchemistForecastFixture(t)
- st:=&m.AlchemistState
- st.Offers=[]AlchemistOffer{{Type:AlchemistActionElixir,ExpPct:25,Cost:120,ItemTitle:"Elixir"}}
- st.Cursor=0
- m.handleAlchemistKey("enter")
- if m.Gold!=9880 || !st.RequiresSelection {t.Fatal("first purchase did not lock refreshed offers")}
- before:=fingerprint(*m)
- for i:=0;i<10;i++ {m.handleAlchemistKey("enter")}
- if fingerprint(*m)!=before || m.Gold!=9880 {t.Fatal("repeat Enter changed economy")}
- if len(st.Offers)==0 {t.Fatal("expected refreshed offers")}
- if m.planTownTransaction(160,30).ready {t.Fatal("locked choice advertised confirmation")}
- m.handleAlchemistKey("down")
- if st.RequiresSelection {t.Fatal("explicit selection did not unlock")}
- if !m.planTownTransaction(160,30).ready {t.Fatal("selected offer not ready")}
- cost:=st.Offers[st.Cursor].Cost
- m.handleAlchemistKey("enter")
- if m.Gold!=9880-cost || !st.RequiresSelection {t.Fatal("explicitly selected purchase failed")}
+	for _, key := range []string{"up", "down", "k", "j"} {
+		t.Run(key, func(t *testing.T) {
+			m := alchemistForecastFixture(t)
+			st := &m.AlchemistState
+			st.Offers = []AlchemistOffer{{Type: AlchemistActionElixir, ExpPct: 25, Cost: 120, ItemTitle: "Elixir"}}
+			st.Cursor = 0
+			m.handleAlchemistKey("enter")
+			if m.Gold != 9880 || !st.RequiresSelection {
+				t.Fatal("first purchase did not lock refreshed offers")
+			}
+			before := fingerprint(*m)
+			for i := 0; i < 10; i++ {
+				m.handleAlchemistKey("enter")
+			}
+			if fingerprint(*m) != before || m.Gold != 9880 {
+				t.Fatal("repeat Enter changed economy")
+			}
+			if len(st.Offers) == 0 {
+				t.Fatal("expected refreshed offers")
+			}
+			for _, lang := range SupportedLanguages {
+				m.Lang = lang
+				if m.planTownTransaction(160, 30).ready {
+					t.Fatal("locked choice advertised confirmation")
+				}
+			}
+			m.handleAlchemistKey(key)
+			if st.RequiresSelection || !m.planTownTransaction(160, 30).ready {
+				t.Fatal("explicit selection did not unlock")
+			}
+			cost := st.Offers[st.Cursor].Cost
+			m.handleAlchemistKey("enter")
+			if m.Gold != 9880-cost || !st.RequiresSelection {
+				t.Fatal("explicitly selected purchase failed")
+			}
+		})
+	}
 }
