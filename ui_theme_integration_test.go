@@ -66,3 +66,45 @@ func TestThemeViewSmokeAcrossProfiles(t *testing.T) {
 		}
 	}
 }
+
+func TestLightBackgroundViewPreservesTextAndGameState(t *testing.T) {
+	r := lipgloss.DefaultRenderer()
+	old := r.ColorProfile()
+	t.Cleanup(func() { r.SetColorProfile(old) })
+	for _, profile := range []termenv.Profile{termenv.TrueColor, termenv.ANSI256, termenv.ANSI, termenv.Ascii} {
+		r.SetColorProfile(profile)
+		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+			for _, scenario := range []string{"dungeon", "combat", "town", "menu", "character"} {
+				for _, size := range [][2]int{{40, 24}, {120, 40}} {
+					fixture := scenario
+					if scenario == "menu" || scenario == "character" {
+						fixture = "dungeon"
+					}
+					m := benchmarkViewModel(t, fixture, size[0], size[1])
+					m.Theme = theme
+					if scenario == "menu" {
+						m.State = StateMenu
+					} else if scenario == "character" {
+						m.State = StateCharacter
+					}
+					dark := m.View()
+					m.LightBackground = true
+					before := fingerprint(m)
+					light := m.View()
+					label := fmt.Sprintf("%v/%s/%s/%v", profile, theme, scenario, size)
+					if stripANSI(dark) != stripANSI(light) ||
+						lipgloss.Width(dark) != lipgloss.Width(light) ||
+						lipgloss.Height(dark) != lipgloss.Height(light) {
+						t.Fatalf("%s: background selection changed visible content or geometry", label)
+					}
+					if profile == termenv.Ascii && strings.Contains(light, "\x1b") {
+						t.Errorf("%s: no-color frame emitted escape", label)
+					}
+					if fingerprint(m) != before {
+						t.Fatalf("%s: light view changed expedition", label)
+					}
+				}
+			}
+		}
+	}
+}
