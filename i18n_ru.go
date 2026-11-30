@@ -2,6 +2,13 @@ package main
 
 var dictRU = map[string]string{
 	// --- Главный интерфейс и кнопки ---
+	"library.filter_all": "[F] Все",
+	"library.filter_found": "[F] Найденные",
+	"codex.biome_jump": "[←/→] Биомы",
+	"tactics.group.survival": "Выживание",
+	"tactics.group.healing": "Лечение",
+	"tactics.group.exploration": "Исследование",
+	"tactics.group.growth": "Развитие",
 	"ui.quit":            "Выход",
 	"map.legend.title": "Условные обозначения карты",
 	"map.legend.terrain": "%s отряд · %s стена · %s пол · %s выход · %s спуск",

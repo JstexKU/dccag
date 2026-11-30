@@ -109,6 +109,10 @@ func (m Model) renderFrame() string {
 		return m.renderCreatorScreen()
 	}
 
+	if m.State == StatePlaying && m.InTown && m.TownVisit && !m.TownWalking && m.TownPhase == TownPhaseDepart {
+		return m.renderGateScreen(m.TermWidth, m.TermHeight)
+	}
+
 	body, budget := m.renderBudgetedBody(m.TermWidth, m.TermHeight)
 	return m.withFixedControls(body, budget)
 }

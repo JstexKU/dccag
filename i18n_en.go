@@ -2,6 +2,13 @@ package main
 
 var dictEN = map[string]string{
 	// --- Main UI & Buttons ---
+	"library.filter_all": "[F] All",
+	"library.filter_found": "[F] Found",
+	"codex.biome_jump": "[←/→] Biomes",
+	"tactics.group.survival": "Survival",
+	"tactics.group.healing": "Healing",
+	"tactics.group.exploration": "Exploration",
+	"tactics.group.growth": "Development",
 	"ui.quit":            "Quit",
 	"map.legend.title": "Map legend",
 	"map.legend.terrain": "%s party · %s wall · %s floor · %s exit · %s downstairs",

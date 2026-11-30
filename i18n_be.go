@@ -2,6 +2,13 @@ package main
 
 var dictBE = map[string]string{
 	// --- Галоўны інтэрфейс і кнопкі ---
+	"library.filter_all": "[F] Усе",
+	"library.filter_found": "[F] Знойдзеныя",
+	"codex.biome_jump": "[←/→] Біёмы",
+	"tactics.group.survival": "Выжыванне",
+	"tactics.group.healing": "Лячэнне",
+	"tactics.group.exploration": "Даследаванне",
+	"tactics.group.growth": "Развіццё",
 	"ui.quit":            "Выхад",
 	"map.legend.title": "Умоўныя абазначэнні карты",
 	"map.legend.terrain": "%s атрад · %s сцяна · %s падлога · %s выхад · %s спуск",

@@ -3,8 +3,6 @@ package main
 import (
 	"fmt"
 	"strings"
-
-	"github.com/charmbracelet/lipgloss"
 )
 
 // handleGateKey обрабатывает клавиши карточки Врат. Второе значение — «клавиша обработана».
@@ -64,62 +62,77 @@ func (m Model) weakMark(h *Hero) string {
 }
 
 func (m Model) renderGateScreen(viewW, viewH int) string {
-	st := m.GateState
-	innerW := max(34, viewW)
-	var sb strings.Builder
-
-	title := m.themeStyles().Gold.Render("🕳 " + T(m.Lang, "town.gate"))
-	sb.WriteString(fmt.Sprintf("%s  |  %s\n", title, m.themeStyles().Subtle.Render(T(m.Lang, "gate.deepest", max(1, m.MaxFloor)))))
-
-	if m.ManualMode {
-		key := "gate.controls"
-		if st.Mode == gateModeFloors {
-			key = "gate.controls_floors"
-		}
-		sb.WriteString(m.themeStyles().Subtle.Render(shortenItemName(T(m.Lang, key), innerW)) + "\n")
-	} else {
-		sb.WriteString(m.renderAutoBanner(st.ActionSummary, innerW) + "\n")
+	st, s := m.GateState, m.themeStyles()
+	if viewW <= 0 || viewH <= 0 {
+		return ""
 	}
-	sb.WriteString(m.themeStyles().Subtle.Render(strings.Repeat("─", innerW)) + "\n")
-
-	if st.Mode == gateModeMain {
-		sb.WriteString(m.gateOption(0, st.Cursor == 0, true,
-			T(m.Lang, "gate.opt.continue", max(1, m.MaxFloor), recommendedLevel(max(1, m.MaxFloor)))) + "\n")
-		sb.WriteString(m.gateOption(1, st.Cursor == 1, len(st.Floors) > 0, T(m.Lang, "gate.opt.training")) + "\n")
-		if len(st.Floors) == 0 {
-			sb.WriteString(m.themeStyles().Subtle.Render("    "+T(m.Lang, "gate.no_floors")) + "\n")
-		}
-	} else {
-		sb.WriteString(lipgloss.NewStyle().Bold(true).Render(T(m.Lang, "gate.pick_floor")) + "\n")
-		visible := max(3, viewH-12)
-		from := clampInt(st.FloorCursor-visible/2, 0, max(0, len(st.Floors)-visible))
-		for i := from; i < len(st.Floors) && i < from+visible; i++ {
-			fi := st.Floors[i]
-			marker := "  "
-			style := m.themeStyles().Subtle
-			if i == st.FloorCursor {
-				marker = m.themeStyles().Accent.Render("▶ ")
-				style = m.townThemeStyles().RowText.Bold(true)
-			}
-			line := T(m.Lang, "gate.floor_row", fi.Floor, T(m.Lang, "biome."+string(fi.Biome)), fi.RecLevel, fi.Packs, fi.Explored)
-			sb.WriteString(marker + style.Render(shortenItemName(line, innerW-4)) + "\n")
-		}
+	title := s.Gold.Render(T(m.Lang, "town.gate")) + " | " + T(m.Lang, "gate.deepest", max(1, m.MaxFloor))
+	header := []string{title}
+	floor := max(1, m.MaxFloor)
+	rec := recommendedLevel(floor)
+	var selected GateFloorInfo
+	if st.Mode == gateModeFloors && len(st.Floors) > 0 {
+		selected = st.Floors[clampInt(st.FloorCursor, 0, len(st.Floors)-1)]
+		rec = selected.RecLevel
+	} else if !m.ManualMode && st.Plan.Floor > 0 {
+		rec = recommendedLevel(st.Plan.Floor)
 	}
 
-	// Готовность отряда: уровень каждого бойца против рекомендуемого для самого глубокого этажа.
-	rec := recommendedLevel(max(1, m.MaxFloor))
-	sb.WriteString("\n" + lipgloss.NewStyle().Bold(true).Render(T(m.Lang, "gate.party_ready", rec)) + "\n")
+	var readiness []string
+	readiness = append(readiness, "", s.Gold.Render(T(m.Lang, "gate.party_ready", rec)))
 	for _, h := range m.Party {
 		if h.IsDead {
 			continue
 		}
-		sb.WriteString(fmt.Sprintf("  %s %s%s\n", padRight(shortenItemName(h.FullName(m.Lang), 22), 22),
-			m.themeStyles().Subtle.Render(fmt.Sprintf("%s.%d", T(m.Lang, "ui.level_short"), h.Level)), m.weakMark(h)))
+		mark := ""
+		if h.ExpElixirPct > 0 {
+			mark += " 📚"
+		}
+		if h.Level <= max(1, rec-max(1, m.Tactics.TrainingGap)) && h.Level < rec {
+			mark += " ⚠"
+		}
+		value := fmt.Sprintf(" %s.%d%s", T(m.Lang, "ui.level_short"), h.Level, mark)
+		readiness = append(readiness, truncatePlain("  "+h.FullName(m.Lang), max(1, viewW-terminalCellWidth(value)))+s.StatText.Render(value))
 	}
-	if st.Plan.Training && m.ManualMode {
-		sb.WriteString("\n" + m.themeStyles().Heal.Render("✓ "+T(m.Lang, st.Plan.Reason, st.Plan.Args...)) + "\n")
+	var controls []string
+	if m.ManualMode {
+		if st.Mode == gateModeFloors {
+			controls = []string{"[↑/↓] [Enter] [Esc] [Q]"}
+		} else {
+			controls = []string{"[↑/↓] [1/2/Enter] [Esc] [Q]"}
+		}
+	} else {
+		controls = []string{m.renderAutoBanner(st.ActionSummary, viewW), "[M] [Q]"}
 	}
-	return padTownLines(sb.String(), viewW, viewH)
+	var options []string
+	if st.Mode == gateModeFloors && len(st.Floors) > 0 {
+		header = append(header, s.Accent.Render(T(m.Lang, "gate.pick_floor")))
+		header = append(header, wrapScrollableRows([]string{T(m.Lang, "gate.floor_row", selected.Floor,
+			T(m.Lang, "biome."+string(selected.Biome)), selected.RecLevel, selected.Packs, selected.Explored)}, viewW)...)
+		visible := max(1, viewH-len(header)-len(readiness)-len(controls))
+		from := clampInt(st.FloorCursor-visible/2, 0, max(0, len(st.Floors)-visible))
+		for i := from; i < min(len(st.Floors), from+visible); i++ {
+			fi := st.Floors[i]
+			label := fmt.Sprintf("%d · %s", fi.Floor, T(m.Lang, "biome."+string(fi.Biome)))
+			mark := "  "
+			if i == st.FloorCursor {
+				mark = s.Accent.Render("▶ ")
+			}
+			options = append(options, mark+truncatePlain(label, max(1, viewW-2)))
+		}
+	} else {
+		options = wrapScrollableRows([]string{
+			m.gateOption(0, st.Cursor == 0, true, T(m.Lang, "gate.opt.continue", floor, recommendedLevel(floor))),
+			m.gateOption(1, st.Cursor == 1, len(st.Floors) > 0, T(m.Lang, "gate.opt.training")),
+		}, viewW)
+		if len(st.Floors) == 0 {
+			options = append(options, wrapScrollableRows([]string{T(m.Lang, "gate.no_floors")}, viewW)...)
+		}
+	}
+	body := append(append(header, options...), readiness...)
+	visible := max(0, viewH-len(controls))
+	return normalizeLines(strings.Join(body, "\n"), viewW, visible) + "\n" +
+		normalizeLines(strings.Join(controls, "\n"), viewW, len(controls))
 }
 
 func (m Model) gateOption(idx int, selected, enabled bool, text string) string {

@@ -81,6 +81,11 @@ func (m Model) renderTacticsScreen() string {
 	var selectedStart, selectedEnd int
 	for i, setting := range tacticRanges {
 		rowStarts = append(rowStarts, len(rows))
+		switch i {
+		case 0, 3, 4, 7:
+			key := map[int]string{0: "survival", 3: "healing", 4: "exploration", 7: "growth"}[i]
+			rows = append(rows, styles.Gold.Render(T(m.Lang, "tactics.group."+key)))
+		}
 		marker := "  "
 		if i == selected {
 			marker = styles.Accent.Render("▶ ")

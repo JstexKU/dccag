@@ -11,7 +11,7 @@ const librarySplitWidth = 90
 
 type libraryViewport struct {
 	width, rows, listW, readW int
-	split bool
+	split                     bool
 }
 
 func planLibraryViewport(w, h int) libraryViewport {
@@ -20,16 +20,16 @@ func planLibraryViewport(w, h int) libraryViewport {
 	p.listW, p.readW = p.width, p.width
 	if p.split {
 		p.listW = max(26, w/3)
-		p.readW = w-p.listW-3
+		p.readW = w - p.listW - 3
 	}
 	return p
 }
 
-func (p libraryViewport) pageSize() int { return p.rows-1 }
+func (p libraryViewport) pageSize() int { return p.rows - 1 }
 
 func libraryCategoryNames(lang Language) []string {
 	var names []string
-	for _, key := range []string{"mastery","genesis","ethnography","belles","diaries","bestiary"} {
+	for _, key := range []string{"mastery", "genesis", "ethnography", "belles", "diaries", "bestiary"} {
 		names = append(names, T(lang, "library.cat."+key))
 	}
 	return names
@@ -38,43 +38,63 @@ func libraryCategoryNames(lang Language) []string {
 func (m Model) libraryTabs(width int) string {
 	names := libraryCategoryNames(m.Lang)
 	active := max(0, min(int(m.LibraryState.ActiveCategory), len(names)-1))
-	labels := make([]string,len(names))
-	for i,name := range names {
-		labels[i] = fmt.Sprintf("[%d] %s", i+1,name)
+	labels := make([]string, len(names))
+	for i, name := range names {
+		labels[i] = fmt.Sprintf("[%d] %s", i+1, name)
 	}
 	s := m.themeStyles()
-	if terminalCellWidth(strings.Join(labels,"  ")) > width {
-		return s.Accent.Render(truncatePlain(fmt.Sprintf("[%d/6] %s",active+1,names[active]),width))
+	if terminalCellWidth(strings.Join(labels, "  ")) > width {
+		return s.Accent.Render(truncatePlain(fmt.Sprintf("[%d/6] %s", active+1, names[active]), width))
 	}
-	for i,label := range labels {
+	for i, label := range labels {
 		style := s.Subtle
-		if i==active { style = s.Accent }
+		if i == active {
+			style = s.Accent
+		}
 		labels[i] = style.Render(label)
 	}
-	return strings.Join(labels,"  ")
+	return strings.Join(labels, "  ")
+}
+
+func (m Model) libraryVolumes() []LoreVolume {
+	volumes := GetVolumesByCategory(m.LibraryState.ActiveCategory)
+	if !m.LibraryState.FoundOnly {
+		return volumes
+	}
+	var found []LoreVolume
+	for _, vol := range volumes {
+		if m.Legacy.UnlockedLore.IsUnlocked(vol.ID) {
+			found = append(found, vol)
+		}
+	}
+	return found
 }
 
 func (m Model) libraryList(p libraryViewport, volumes []LoreVolume) []string {
 	s := m.themeStyles()
 	st := m.LibraryState
-	st.Cursor = max(0,min(st.Cursor,len(volumes)-1))
-	st.AdjustScroll(len(volumes),p.pageSize())
-	header := "📜 "+T(m.Lang,"library.volumes_title")
-	if !st.ViewingDetails { header = "▶ "+header }
-	rows := []string{s.Accent.Render(header)}
-	if len(volumes)==0 {
-		return append(rows,s.Subtle.Render(T(m.Lang,"ui.none")))
+	st.Cursor = max(0, min(st.Cursor, len(volumes)-1))
+	st.AdjustScroll(len(volumes), p.pageSize())
+	header := "📜 " + T(m.Lang, "library.volumes_title")
+	if !st.ViewingDetails {
+		header = "▶ " + header
 	}
-	for i:=st.ScrollOffset;i<min(len(volumes),st.ScrollOffset+p.pageSize());i++ {
+	rows := []string{s.Accent.Render(header)}
+	if len(volumes) == 0 {
+		return append(rows, s.Subtle.Render(T(m.Lang, "ui.none")))
+	}
+	for i := st.ScrollOffset; i < min(len(volumes), st.ScrollOffset+p.pageSize()); i++ {
 		vol := volumes[i]
-		marker, itemStyle := "  ",s.Subtle
-		if i==st.Cursor { marker,itemStyle = "▶ ",s.SelectedText.Bold(true) }
-		title, tag := T(m.Lang,"library.locked_tome"),s.Subtle.Render("[?]")
-		if m.Legacy.UnlockedLore.IsUnlocked(vol.ID) {
-			title,tag = T(m.Lang,vol.TitleKey),s.Heal.Render("[✓]")
+		marker, itemStyle := "  ", s.Subtle
+		if i == st.Cursor {
+			marker, itemStyle = "▶ ", s.SelectedText.Bold(true)
 		}
-		prefix := marker+tag+" "
-		rows = append(rows,s.Accent.Render(marker)+tag+" "+itemStyle.Render(truncatePlain(title,max(0,p.listW-terminalCellWidth(prefix)))))
+		title, tag := T(m.Lang, "library.locked_tome"), s.Subtle.Render("[?]")
+		if m.Legacy.UnlockedLore.IsUnlocked(vol.ID) {
+			title, tag = T(m.Lang, vol.TitleKey), s.Heal.Render("[✓]")
+		}
+		prefix := marker + tag + " "
+		rows = append(rows, s.Accent.Render(marker)+tag+" "+itemStyle.Render(truncatePlain(title, max(0, p.listW-terminalCellWidth(prefix)))))
 	}
 	return rows
 }
@@ -83,60 +103,79 @@ func (m Model) libraryList(p libraryViewport, volumes []LoreVolume) []string {
 // scrollable document. A locked volume never exposes its contents.
 func (m Model) libraryReadingRows(width int, volumes []LoreVolume) []string {
 	s := m.themeStyles()
-	if len(volumes)==0 { return nil }
-	vol := volumes[max(0,min(m.LibraryState.Cursor,len(volumes)-1))]
+	if len(volumes) == 0 {
+		return nil
+	}
+	vol := volumes[max(0, min(m.LibraryState.Cursor, len(volumes)-1))]
 	if !m.Legacy.UnlockedLore.IsUnlocked(vol.ID) {
-		return wrapScrollableRows([]string{"",s.Subtle.Render(T(m.Lang,"library.not_yet_found")),s.Subtle.Render(T(m.Lang,"library.explore_hint"))},width)
+		return wrapScrollableRows([]string{"", s.Subtle.Render(T(m.Lang, "library.not_yet_found")), s.Subtle.Render(T(m.Lang, "library.explore_hint"))}, width)
 	}
 	lines := []string{
-		s.TownArt.Render(T(m.Lang,vol.TitleKey)),
-		s.Subtle.Render(T(m.Lang,"library.author_prefix")+": "+T(m.Lang,vol.AuthorKey)),
-		s.LoreQuote.Render("\""+T(m.Lang,vol.ExcerptKey)+"\""),"",
+		s.TownArt.Render(T(m.Lang, vol.TitleKey)),
+		s.Subtle.Render(T(m.Lang, "library.author_prefix") + ": " + T(m.Lang, vol.AuthorKey)),
+		s.LoreQuote.Render("\"" + T(m.Lang, vol.ExcerptKey) + "\""), "",
 	}
-	for _,row := range wordWrap(T(m.Lang,vol.ContentKey),max(4,width-2)) {
-		lines = append(lines,"  "+row)
+	for _, row := range wordWrap(T(m.Lang, vol.ContentKey), max(4, width-2)) {
+		lines = append(lines, "  "+row)
 	}
-	if vol.Bonus.Type!=LoreBonusNone && vol.Bonus.DescKey!="" {
-		lines = append(lines,"",s.Heal.Render("★ "+T(m.Lang,vol.Bonus.DescKey)))
+	if vol.Bonus.Type != LoreBonusNone && vol.Bonus.DescKey != "" {
+		lines = append(lines, "", s.Heal.Render("★ "+T(m.Lang, vol.Bonus.DescKey)))
 	}
-	return wrapScrollableRows(lines,width)
+	return wrapScrollableRows(lines, width)
 }
 
 func (m Model) libraryTextLimit(p libraryViewport, volumes []LoreVolume) int {
-	return max(0,len(m.libraryReadingRows(p.readW,volumes))-p.pageSize())
+	return max(0, len(m.libraryReadingRows(p.readW, volumes))-p.pageSize())
 }
 
 func (m Model) libraryReading(p libraryViewport, volumes []LoreVolume) []string {
 	s := m.themeStyles()
-	header := "📖 "+T(m.Lang,"library.reading_room")
-	if m.LibraryState.ViewingDetails { header = "▶ "+header }
+	header := "📖 " + T(m.Lang, "library.reading_room")
+	if m.LibraryState.ViewingDetails {
+		header = "▶ " + header
+	}
 	rows := []string{s.Accent.Render(header)}
-	body := m.libraryReadingRows(p.readW,volumes)
-	start := max(0,min(m.LibraryState.TextScrollY,max(0,len(body)-p.pageSize())))
-	return append(rows,body[start:min(len(body),start+p.pageSize())]...)
+	body := m.libraryReadingRows(p.readW, volumes)
+	start := max(0, min(m.LibraryState.TextScrollY, max(0, len(body)-p.pageSize())))
+	return append(rows, body[start:min(len(body), start+p.pageSize())]...)
 }
 
 func (m Model) renderLibraryScreen(viewW, viewH int) string {
-	p := planLibraryViewport(viewW,viewH)
+	p := planLibraryViewport(viewW, viewH)
 	s := m.themeStyles()
-	volumes := GetVolumesByCategory(m.LibraryState.ActiveCategory)
-	progress := fmt.Sprintf("%s: %d / %d",T(m.Lang,"library.progress"),m.Legacy.UnlockedLore.TotalUnlocked(),len(AllLoreVolumes))
-	header := []string{s.Gold.Render("📖 "+T(m.Lang,"library.header")),s.Gold.Render(progress),m.libraryTabs(p.width)}
-	list := normalizeLines(strings.Join(m.libraryList(p,volumes),"\n"),p.listW,p.rows)
-	read := normalizeLines(strings.Join(m.libraryReading(p,volumes),"\n"),p.readW,p.rows)
+	volumes := m.libraryVolumes()
+	progress := fmt.Sprintf("%s: %d / %d", T(m.Lang, "library.progress"), m.Legacy.UnlockedLore.TotalUnlocked(), len(AllLoreVolumes))
+	filter := T(m.Lang, "library.filter_all")
+	if m.LibraryState.FoundOnly {
+		filter = T(m.Lang, "library.filter_found")
+	}
+	header := []string{s.Gold.Render("📖 " + T(m.Lang, "library.header")), s.Gold.Render(progress), m.libraryTabs(p.width)}
+	if terminalCellWidth(header[0]+"  "+filter) <= p.width {
+		header[0] += "  " + s.Accent.Render(filter)
+	} else {
+		header[0] = s.Gold.Render(truncatePlain("📖 "+T(m.Lang, "library.header"), p.width-terminalCellWidth(filter)-1)) + " " + s.Accent.Render(filter)
+	}
+	list := normalizeLines(strings.Join(m.libraryList(p, volumes), "\n"), p.listW, p.rows)
+	read := normalizeLines(strings.Join(m.libraryReading(p, volumes), "\n"), p.readW, p.rows)
 	body := list
 	if p.split {
-		left,right := strings.Split(list,"\n"),strings.Split(read,"\n")
-		for i := range left { left[i] += s.Subtle.Render(" │ ")+right[i] }
-		body = strings.Join(left,"\n")
-	} else if m.LibraryState.ViewingDetails { body = read }
-	hints := T(m.Lang,"library.controls")+" | [L] "+T(m.Lang,"ui.lang_short")+" | [Q] "+T(m.Lang,"ui.quit")
-	footer,ok := fitControlRows(hints,p.width)
-	if !ok {
-		footer = []string{"[1..6/Tab] [↑/↓/PgUp/PgDn]","[Enter/→] [←/Esc/B] [L] [Q]"}
+		left, right := strings.Split(list, "\n"), strings.Split(read, "\n")
+		for i := range left {
+			left[i] += s.Subtle.Render(" │ ") + right[i]
+		}
+		body = strings.Join(left, "\n")
+	} else if m.LibraryState.ViewingDetails {
+		body = read
 	}
-	for i,row := range footer { footer[i]=s.Subtle.Render(row) }
-	return normalizeLines(strings.Join(header,"\n")+"\n"+body+"\n"+strings.Join(footer,"\n"),p.width,viewH)
+	hints := T(m.Lang, "library.controls") + " | [L] " + T(m.Lang, "ui.lang_short") + " | [Q] " + T(m.Lang, "ui.quit")
+	footer, ok := fitControlRows(hints, p.width)
+	if !ok {
+		footer = []string{"[1..6/Tab] [↑/↓/PgUp/PgDn]", "[Enter/→] [←/Esc/B] [L] [Q]"}
+	}
+	for i, row := range footer {
+		footer[i] = s.Subtle.Render(row)
+	}
+	return normalizeLines(strings.Join(header, "\n")+"\n"+body+"\n"+strings.Join(footer, "\n"), p.width, viewH)
 }
 
 // wordWrap collapses whitespace in plain lore paragraphs as before. Long

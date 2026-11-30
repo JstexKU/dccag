@@ -50,6 +50,7 @@ type LoreVolume struct {
 
 // LibraryState управляет отображением и навигацией в экране Библиотеки [B]
 type LibraryState struct {
+	FoundOnly bool
 	ActiveCategory LoreCategory // Выбранный раздел (0..5)
 	Cursor         int          // Индекс выбранного тома в списке раздела
 	ScrollOffset   int          // Смещение списка томов (viewport)
