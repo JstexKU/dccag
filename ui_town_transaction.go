@@ -134,13 +134,29 @@ func (m Model) townTransactionChoice() townTransactionChoice {
 
 type townTransactionPlan struct {
 	lines []string
-	ready bool
+	ready, fits bool
+	listWidth int // nonzero only when the full choice fits beside the list
+}
+
+// Both input and rendering use this same adaptive plan. If the full
+// selection would be clipped in a narrow detail column, retry at full
+// width before considering it blocked.
+func (m Model) planTownTransaction(width, height int) townTransactionPlan {
+	if width >= 72 && height >= 4 {
+		listWidth := (width-1)*2/5
+		p := m.planTownTransactionChoice(width-listWidth-1, height)
+		if p.fits {
+			p.listWidth = listWidth
+			return p
+		}
+	}
+	return m.planTownTransactionChoice(width,height)
 }
 
 // Full labels are wrapped, never abbreviated for the authoritative choice.
 // If the entire choice (including recipient and price) cannot fit, replace
 // it with a clear disabled notice and fail closed at the input boundary.
-func (m Model) planTownTransaction(width,height int) townTransactionPlan {
+func (m Model) planTownTransactionChoice(width,height int) townTransactionPlan {
 	c:=m.townTransactionChoice()
 	if width<=0 || height<=0 {return townTransactionPlan{}}
 	header:=m.themeStyles().Gold.Render(truncatePlain(c.title,width))
@@ -174,17 +190,28 @@ func (m Model) planTownTransaction(width,height int) townTransactionPlan {
 		for i,line:=range p.lines {p.lines[i]=truncateStyledLine(line,width)}
 		return p
 	}
+	p.fits=true
 	p.ready=c.valid && c.available
 	return p
 }
 
 func (m Model) renderTownTransactionPanel(width,height int) string {
 	p:=m.planTownTransaction(width,height)
+	if p.listWidth>0 {
+		left:=m.renderTownServiceList(p.listWidth,height)
+		detailWidth:=width-p.listWidth-1
+		right:=strings.Split(normalizeLines(strings.Join(p.lines,"\n"),detailWidth,height),"\n")
+		separator:=m.themeStyles().Subtle.Render("│")
+		for i:=range right {
+			right[i]=left[i]+separator+right[i]
+		}
+		return strings.Join(right,"\n")
+	}
 	content:=strings.Join(p.lines,"\n")
-	// The legacy service detail panel remains available on larger screens.
-	// It is supplementary; the pinned choice above is authoritative.
-	if remaining:=height-len(p.lines); p.ready && remaining>=7 {
-		content+="\n"+m.renderTownHub(width,remaining)
+	// The authoritative choice always goes first in compact layouts.
+	// An optional list occupies only the space actually left over.
+	if remaining:=height-len(p.lines); remaining>=2 {
+		content+="\n"+strings.Join(m.renderTownServiceList(width,remaining),"\n")
 	}
 	return normalizeLines(content,width,height)
 }
