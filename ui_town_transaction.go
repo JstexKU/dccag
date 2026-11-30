@@ -127,7 +127,7 @@ func (m Model) townTransactionChoice() townTransactionChoice {
 		if st.Cursor>=0 && st.Cursor<len(st.Offers) {
 			o:=st.Offers[st.Cursor]
 			hero:=m.transactionHero(o.HeroIdx)
-			set(o.ItemTitle,hero,o.Cost,hero!="" && m.Gold>=o.Cost)
+			set(o.ItemTitle,hero,o.Cost,hero!="" && m.Gold>=o.Cost && (o.Type!=AlchemistActionPotion || m.alchemistPotionHasRoom(o)))
 		}
 	case TownPhaseDepart:
 		c.title=T(m.Lang,"town.gate")
