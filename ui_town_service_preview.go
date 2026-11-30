@@ -305,7 +305,7 @@ func (m Model) alchemistOfferForecast(o AlchemistOffer) alchemistForecast {
 			return alchemistForecast{}
 		}
 	case AlchemistActionPotion:
-		p.eligible=p.eligible && h.HasFreePotionSlot(p.slotCap)
+		p.eligible=p.eligible && m.alchemistPotionHasRoom(o)
 		p.potion=createPotion(o.PotType,SizeSmall,m.Floor)
 	case AlchemistActionElixir:
 		p.eligible=p.eligible && h.ExpElixirPct==0
@@ -350,7 +350,11 @@ func (m Model) withAlchemistPreview(plan townTransactionPlan,width,height int) t
 		add(fmt.Sprintf("%s %d→%d (%+d) | %s %d→%d (%+d)",T(m.Lang,"ui.atk_short"),p.before.atk,p.after.atk,p.after.atk-p.before.atk,T(m.Lang,"ui.def_short"),p.before.def,p.after.def,p.after.def-p.before.def))
 	case AlchemistActionPotion:
 		add(T(m.Lang,"shop.alchemist.potion_later"))
-		add(T(m.Lang,"shop.alchemist.belt_count",p.slots,p.slotCap)+fmt.Sprintf(" → %d/%d",p.slots+1,p.slotCap))
+		if p.eligible {
+			add(T(m.Lang,"shop.alchemist.belt_count",p.slots,p.slotCap)+fmt.Sprintf(" → %d/%d",p.slots+1,p.slotCap))
+		} else {
+			add(T(m.Lang,"shop.alchemist.belt_count",p.slots,p.slotCap))
+		}
 		if !p.eligible {add(T(m.Lang,"shop.alchemist.limit"))}
 		switch p.potion.Type {
 		case PotionHP: add(T(m.Lang,"shop.alchemist.potion_hp",p.potion.Power))
