@@ -76,6 +76,40 @@ func terrainPalette(b BiomeConfig) dungeonTerrainPalette {
 	}
 }
 
+// Light terminal backgrounds need darker material inks. Keep biome hues,
+// dense wall and sparse floor glyphs, and the historical dark palette.
+func (m Model) dungeonPalette(b BiomeConfig) dungeonTerrainPalette {
+	if !m.LightBackground {
+		return terrainPalette(b)
+	}
+	switch b.Name {
+	case BiomeCatacombs:
+		return dungeonTerrainPalette{"#55514D", "#756E64"}
+	case BiomeGrotto:
+		return dungeonTerrainPalette{"#285B61", "#48777C"}
+	case BiomeInferno:
+		return dungeonTerrainPalette{"#8B4135", "#9B6740"}
+	case BiomeCrystal:
+		return dungeonTerrainPalette{"#514878", "#77658C"}
+	case BiomeDeadwood:
+		return dungeonTerrainPalette{"#3D6044", "#657B40"}
+	case BiomeFungal:
+		return dungeonTerrainPalette{"#635831", "#827141"}
+	case BiomeArchives:
+		return dungeonTerrainPalette{"#785338", "#8D7045"}
+	case BiomeMines:
+		return dungeonTerrainPalette{"#494C51", "#6B7178"}
+	case BiomeSanctuary:
+		return dungeonTerrainPalette{"#784453", "#985E70"}
+	case BiomeAstral:
+		return dungeonTerrainPalette{"#365B83", "#55749A"}
+	case BiomeAbyss:
+		return dungeonTerrainPalette{"#573D70", "#795A85"}
+	default:
+		return dungeonTerrainPalette{"#55514D", "#756E64"}
+	}
+}
+
 // Every material uses the same dense-wall/sparse-floor grammar. Accent
 // glyphs are deliberately disjoint from the object and monster alphabet.
 // They are render-only and do not introduce new tile types.
@@ -172,7 +206,7 @@ func (m Model) renderMap(viewW, viewH int) string {
 
 func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 	biome := getBiome(m.Floor)
-	palette := terrainPalette(biome)
+	palette := m.dungeonPalette(biome)
 	wall := newDungeonTerrain(string(m.dungeonWallSymbol()), palette.wall)
 	floor := newDungeonTerrain(string(m.dungeonFloorSymbol(biome)), palette.floor)
 	mat := biomeMaterial(biome.Name)
