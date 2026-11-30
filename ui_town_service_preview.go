@@ -18,6 +18,8 @@ func (m Model) withServicePreview(p townTransactionPlan,width,height int) townTr
 		return m.withTavernPreview(p,width,height)
 	case TownPhaseGuild:
 		return m.withGuildPreview(p,width,height)
+	case TownPhaseSmithy:
+		return m.withSmithyPreview(p,width,height)
 	default:
 		return p
 	}
@@ -99,5 +101,103 @@ func (m Model) withMagistratePreview(plan townTransactionPlan,width,height int) 
 		} else {add(T(m.Lang,"shop.magistrate.max_tier"))}
 	}
 	if m.MagistrateState.ActionSummary!="" {add(T(m.Lang,"shop.magistrate.last",m.MagistrateState.ActionSummary))}
+	return plan
+}
+
+
+// The forecast copies both item and hero. In particular, an upgrade must
+// not increment the live item through a pointer shared by a copied Model.
+type forgeItemPreview struct {
+	valid bool
+	before, after EquipItem
+	heroBefore, heroAfter marketHeroStats
+	goldAfter int
+	replacing bool
+}
+
+func (m Model) forgeItemForecast(o UpgradeOffer) forgeItemPreview {
+	if o.HeroIdx<0 || o.HeroIdx>=len(m.Party) || m.Party[o.HeroIdx]==nil {return forgeItemPreview{}}
+	h:=m.Party[o.HeroIdx]
+	it:=h.GetItemInSlot(o.Slot)
+	if it==nil || h.IsDead || h.IsDowned {return forgeItemPreview{}}
+	p:=forgeItemPreview{valid:true,before:*it,after:*it,heroBefore:marketStats(h),goldAfter:m.Gold-o.Cost}
+	if o.Enchant {
+		if o.Slot!=SlotWeapon || !kindIn(m.enchantKindsAvailable(),o.EnchantKind) {return forgeItemPreview{}}
+		want:=1
+		if it.Enchant!=nil {
+			p.replacing=it.Enchant.Kind!=o.EnchantKind
+			if !p.replacing {want=it.Enchant.Level+1}
+		}
+		if want!=o.EnchantLevel || want>m.enchantLevelCap() || o.Cost!=m.enchantCost(it,want,p.replacing) {return forgeItemPreview{}}
+		p.after.Enchant=&Enchant{Kind:o.EnchantKind,Level:want}
+	} else {
+		if it.UpgradeLevel>=maxUpgradeLevel {return forgeItemPreview{}}
+		p.after.UpgradeLevel++
+	}
+	copyHero:=*h
+	copyHero.SetItemInSlot(o.Slot,&p.after)
+	p.heroAfter=marketStats(&copyHero)
+	return p
+}
+
+// Describe actual effective weapon properties, not guaranteed combat
+// damage. Piercing is a percentage of enemy defense, not weapon damage.
+func (m Model) forgeWeaponEffects(it *EquipItem) string {
+	h:=Hero{Weapon:it}
+	var parts []string
+	for _,ef:=range h.weaponEffects() {
+		name:=T(m.Lang,"enchant."+string(ef.Kind))
+		if ef.Innate {name+=" ("+T(m.Lang,"shop.forge.innate")+")"} else {name+=fmt.Sprintf(" %d",ef.Level)}
+		parts=append(parts,fmt.Sprintf("%s %d%%",name,ef.pct()))
+	}
+	if len(parts)==0 {return T(m.Lang,"ui.none")}
+	return strings.Join(parts,", ")
+}
+
+func (m Model) withSmithyPreview(plan townTransactionPlan,width,height int) townTransactionPlan {
+	if !plan.fits || width<2 {return plan}
+	add:=func(text string) bool {
+		text=strings.Join(strings.Fields(stripANSI(text))," ")
+		rows:=strings.Split(wrapStyledBlock(text,width),"\n")
+		if len(plan.lines)+len(rows)>height {return false}
+		for _,row:=range rows {if terminalCellWidth(row)>width {return false}}
+		plan.lines=append(plan.lines,rows...)
+		return true
+	}
+	st:=m.SmithyState
+	kinds:=m.enchantKindsAvailable()
+	kind:=st.EnchantKind
+	if !kindIn(kinds,kind) {kind=kinds[0]}
+	add(T(m.Lang,"shop.forge.kind_selected",T(m.Lang,"enchant."+string(kind)),m.enchantLevelCap()))
+	if st.Cursor>=0 && st.Cursor<len(st.Offers) {
+		o:=st.Offers[st.Cursor]
+		p:=m.forgeItemForecast(o)
+		if p.valid {
+			if o.Enchant {
+				before:=T(m.Lang,"ui.none")
+				if p.before.Enchant!=nil {before=fmt.Sprintf("%s %d",T(m.Lang,"enchant."+string(p.before.Enchant.Kind)),p.before.Enchant.Level)}
+				after:=fmt.Sprintf("%s %d",T(m.Lang,"enchant."+string(o.EnchantKind)),o.EnchantLevel)
+				add(T(m.Lang,"shop.forge.enchant_change",before,after))
+				if p.replacing {add(T(m.Lang,"shop.forge.replace_notice",replaceSurchargePct))}
+			} else {
+				add(T(m.Lang,"shop.forge.upgrade_change",p.before.UpgradeLevel,p.after.UpgradeLevel,maxUpgradeLevel))
+			}
+			stat:=T(m.Lang,"ui.def_short")
+			if o.Slot==SlotWeapon {stat=T(m.Lang,"ui.atk_short")}
+			add(fmt.Sprintf("%s %s: %d → %d (%+d)",T(m.Lang,"shop.market.preview_item"),stat,p.before.TotalStat(),p.after.TotalStat(),p.after.TotalStat()-p.before.TotalStat()))
+			add(fmt.Sprintf("%s %d→%d (%+d) | %s %d→%d (%+d)",T(m.Lang,"ui.atk_short"),p.heroBefore.atk,p.heroAfter.atk,p.heroAfter.atk-p.heroBefore.atk,T(m.Lang,"ui.def_short"),p.heroBefore.def,p.heroAfter.def,p.heroAfter.def-p.heroBefore.def))
+			if o.Slot==SlotWeapon {
+				add(T(m.Lang,"shop.forge.effects_change",m.forgeWeaponEffects(&p.before),m.forgeWeaponEffects(&p.after)))
+				if o.Enchant {
+					key:="shop.forge.effect_"+string(o.EnchantKind)
+					add(T(m.Lang,key))
+				}
+			}
+			if plan.ready {add(fmt.Sprintf("%s: %dG → %dG",T(m.Lang,"ui.treasury"),m.Gold,p.goldAfter))}
+		}
+	} else {add(T(m.Lang,"shop.forge.no_items"))}
+	var names []string
+	for _,k:=range kinds {names=append(names,T(m.Lang,"enchant."+string(k)))}
+	add(T(m.Lang,"shop.forge.available_kinds",strings.Join(names,", ")))
 	return plan
 }
