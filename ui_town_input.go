@@ -55,18 +55,25 @@ func (m *Model) handleMarketKey(key string) (tea.Cmd, bool) {
 	case "enter":
 		if st.Section == MarketSectionLoot {
 			if st.LootIdx == len(m.Bag) {
-				m.ExecuteMarketSellAll()
+				credit:=m.ExecuteMarketSellAll()
+				st.ActionSummary=T(m.Lang,"shop.market.result_bulk",credit)
 				st.LootIdx = 0
 				st.LootScrollOffset = 0
 			} else if len(m.Bag) > 0 && st.LootIdx < len(m.Bag) {
-				m.ExecuteMarketSellLoot(st.LootIdx)
+				item:=m.Bag[st.LootIdx]
+				if m.ExecuteMarketSellLoot(st.LootIdx) {
+					st.ActionSummary=T(m.Lang,"town.sum.market_sold",item.DisplayName(m.Lang),item.Value*2)
+				}
 				if st.LootIdx >= len(m.Bag) && st.LootIdx > 0 {
 					st.LootIdx = len(m.Bag) - 1
 				}
 				st.AdjustLootScroll(len(m.Bag))
 			}
 		} else if len(st.Offers) > 0 && st.ShopIdx < len(st.Offers) {
-			if m.ExecuteMarketBuy(st.Offers[st.ShopIdx]) {
+			offer:=st.Offers[st.ShopIdx]
+			goldBefore:=m.Gold
+			if m.ExecuteMarketBuy(offer) {
+				st.ActionSummary=T(m.Lang,"shop.market.result_buy",offer.Item.DisplayName(m.Lang),m.Gold-goldBefore)
 				st.Offers = m.GenerateMarketOffers()
 				if st.ShopIdx >= len(st.Offers) && len(st.Offers) > 0 {
 					st.ShopIdx = len(st.Offers) - 1
@@ -75,7 +82,8 @@ func (m *Model) handleMarketKey(key string) (tea.Cmd, bool) {
 		}
 		return nil, true
 	case " ":
-		m.ExecuteMarketSellAll()
+		credit:=m.ExecuteMarketSellAll()
+		st.ActionSummary=T(m.Lang,"shop.market.result_bulk",credit)
 		st.LootIdx = 0
 		st.LootScrollOffset = 0
 		return nil, true

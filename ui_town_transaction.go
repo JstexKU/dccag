@@ -161,7 +161,12 @@ func (m Model) planTownTransaction(width, height int) townTransactionPlan {
 func (m Model) planTownTransactionChoice(width,height int) townTransactionPlan {
 	c:=m.townTransactionChoice()
 	if width<=0 || height<=0 {return townTransactionPlan{}}
-	header:=m.themeStyles().Gold.Render(truncatePlain(c.title,width))
+	title:=c.title
+	if m.TownPhase==TownPhaseSellLoot {
+		_,_,section:=m.townServiceSelection()
+		title=section+" | "+title
+	}
+	header:=m.themeStyles().Gold.Render(truncatePlain(title,width))
 	p:=townTransactionPlan{lines:[]string{header}}
 	add:=func(text string) {
 		text=strings.Join(strings.Fields(stripANSI(text))," ")
@@ -174,6 +179,9 @@ func (m Model) planTownTransactionChoice(width,height int) townTransactionPlan {
 		if c.recipient!="" {add(c.recipient)}
 		if m.TownPhase==TownPhaseSellLoot {
 			preview:=m.marketTradePreview()
+			if preview.valid && preview.all {
+				add(T(m.Lang,"shop.market.bulk_stress"))
+			}
 			if preview.valid && preview.purchase && preview.overflow {
 				// Automatic disposal of equipped gear is an important
 				// consequence, not optional detail. Fail closed if hidden.
@@ -257,5 +265,9 @@ func (m Model) townTransactionControls(width int) []string {
 	case TownPhaseSmithy: nav+=" | [←/→]"
 	}
 	style:=m.themeStyles().Subtle
+	if m.TownPhase==TownPhaseSellLoot {
+		nav="[Tab] "+T(m.Lang,"shop.market.switch")+" | [↑/↓] | [Space]"
+		if terminalCellWidth(nav)>width {nav="[Tab] | [↑/↓] | [Space]"}
+	}
 	return []string{style.Render(truncatePlain(nav,width)),style.Render(truncatePlain(T(m.Lang,"ctl.fixed.shop"),width))}
 }

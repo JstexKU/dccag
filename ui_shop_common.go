@@ -244,7 +244,10 @@ func (m Model) withMarketPreview(plan townTransactionPlan,width,height int) town
 		add(fmt.Sprintf("%s: %dG → %dG",T(m.Lang,"ui.treasury"),m.Gold,p.goldAfter))
 	}
 	add(fmt.Sprintf("%s: %d → %d/%d",T(m.Lang,"ui.bag"),len(m.Bag),p.bagAfter,m.currentBagCapacity()))
-	if !p.purchase {return plan}
+	if !p.purchase {
+		if m.MarketState.ActionSummary!="" {add(T(m.Lang,"shop.market.last",m.MarketState.ActionSummary))}
+		return plan
+	}
 	old:=p.oldName
 	if !p.replace {old=T(m.Lang,"char.empty_slot")}
 	add(T(m.Lang,"shop.market.preview_current",old))
@@ -256,5 +259,57 @@ func (m Model) withMarketPreview(plan townTransactionPlan,width,height int) town
 	add(diff(T(m.Lang,"ui.atk_short"),p.before.atk,p.after.atk)+" | "+diff(T(m.Lang,"ui.def_short"),p.before.def,p.after.def))
 	add(diff(T(m.Lang,"ui.hp_short"),p.before.hp,p.after.hp)+" | "+diff(T(m.Lang,"ui.mp_short"),p.before.mp,p.after.mp))
 	add(diff(T(m.Lang,"char.spd"),p.before.speed,p.after.speed))
+	offer:=m.MarketState.Offers[m.MarketState.ShopIdx]
+	current:=m.Party[offer.HeroIdx].GetItemInSlot(offer.Slot)
+	removed,added:=m.marketEffectChanges(offer.Slot,current,&offer.Item)
+	// Keep both directions together: never show gains while hiding
+	// corresponding losses. If they do not fit, show a compact notice.
+	if len(removed)+len(added)>0 {
+		var groups []string
+		if len(removed)>0 {groups=append(groups,T(m.Lang,"shop.market.effects_lost",strings.Join(removed,"; ")))}
+		if len(added)>0 {groups=append(groups,T(m.Lang,"shop.market.effects_gained",strings.Join(added,"; ")))}
+		if !add(strings.Join(groups," | ")) {
+			add(T(m.Lang,"shop.market.effects_resize"))
+		}
+	}
+	if m.MarketState.ActionSummary!="" {add(T(m.Lang,"shop.market.last",m.MarketState.ActionSummary))}
 	return plan
+}
+
+
+// Special properties are item-level descriptions, not forecasts of
+// conditional combat damage. WeaponEffects provides the actual effective
+// enchantment set, including suppression of duplicate innate elements.
+func (m Model) marketItemEffects(slot EquipSlot,it *EquipItem) []string {
+	if it==nil {return nil}
+	var out []string
+	for _,v:=range []struct{key string; amount int}{
+		{"char.bonus.hp",it.BonusHP},{"char.bonus.mp",it.BonusMP},
+		{"char.bonus.crit",it.CritBonus},{"char.bonus.spd",it.SpeedBonus},
+		{"char.bonus.block",it.BlockBonus},{"char.bonus.stress",it.StressRes},
+	} {
+		if v.amount!=0 {out=append(out,T(m.Lang,v.key,v.amount))}
+	}
+	if it.Suffix!=nil {
+		out=append(out,fmt.Sprintf("%s (%d): %s",T(m.Lang,it.Suffix.Key),it.Suffix.Bonus,T(m.Lang,"char.suffix."+string(it.Suffix.Effect))))
+	}
+	if slot==SlotWeapon {
+		h:=Hero{Weapon:it}
+		for _,ef:=range h.weaponEffects() {
+			name:=T(m.Lang,"enchant."+string(ef.Kind))
+			if ef.Innate {name+=" ("+T(m.Lang,"char.weapon_innate")+")"} else {name+=fmt.Sprintf(" %d",ef.Level)}
+			out=append(out,fmt.Sprintf("%s %d%%",name,ef.pct()))
+		}
+	} else if it.Prefix!=nil && it.Prefix.Element!=ElemNone {
+		out=append(out,T(m.Lang,it.Prefix.Key)+": "+T(m.Lang,"char.armor."+string(it.Prefix.Element)))
+	}
+	return out
+}
+
+func (m Model) marketEffectChanges(slot EquipSlot,old,new *EquipItem) (removed,added []string) {
+	before,after:=m.marketItemEffects(slot,old),m.marketItemEffects(slot,new)
+	has:=func(list []string,s string) bool {for _,v:=range list {if v==s {return true}};return false}
+	for _,s:=range before {if !has(after,s) {removed=append(removed,s)}}
+	for _,s:=range after {if !has(before,s) {added=append(added,s)}}
+	return
 }
