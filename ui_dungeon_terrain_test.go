@@ -56,7 +56,7 @@ func TestDungeonMaterialMotifsKeepTerrainAndObjectsDistinct(t *testing.T) {
 	r.SetColorProfile(termenv.Ascii)
 	t.Cleanup(func(){r.SetColorProfile(old)})
 	const w,h=64,40
-	m:=Model{MapWidth:w,MapHeight:h,PartyPos:Point{40,20},CameraPos:Point{40,20}}
+	m:=Model{MapWidth:w,MapHeight:h,PartyPos:Point{40,20},TerminalState:TerminalState{CameraPos:Point{40,20}}}
 	for y:=0;y<h;y++ {
 		row:=make([]Tile,w)
 		seen:=make([]bool,w)
