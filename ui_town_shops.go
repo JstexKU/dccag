@@ -422,6 +422,34 @@ func (m Model) renderForgeScreen(title string, state ForgeServiceState, isTanner
 	return padTownLines(sb.String(), viewW, viewH)
 }
 
+// Resolve labels from the existing offer, without regenerating the assortment.
+func (m Model) alchemistOfferTitle(o AlchemistOffer) string {
+	switch o.Type {
+	case AlchemistActionMutation:
+		switch o.MutType {
+		case MutChimera, MutFury, MutTitan, MutAether, MutBastion:
+			return T(m.Lang, "mut."+string(o.MutType)+".name")
+		}
+	case AlchemistActionPotion:
+		switch o.PotType {
+		case PotionHP, PotionMP, PotionStress:
+			p := createPotion(o.PotType, SizeSmall, m.Floor)
+			return fmt.Sprintf("%s %s", p.Symbol, getPotionName(p, m.Lang))
+		}
+	case AlchemistActionElixir:
+		return T(m.Lang, "elixir.exp.title", o.ExpPct)
+	}
+	return o.ItemTitle
+}
+
+// Keep the legacy card's name format while resolving the current language.
+func (m Model) alchemistOfferHeroName(o AlchemistOffer) string {
+	if o.HeroIdx >= 0 && o.HeroIdx < len(m.Party) && m.Party[o.HeroIdx] != nil {
+		return m.Party[o.HeroIdx].DisplayName(m.Lang)
+	}
+	return o.HeroName
+}
+
 // 7. ЛАВКА АЛХИМИКА
 func (m Model) renderAlchemistScreen(state AlchemistServiceState, viewW, viewH int) string {
 	innerW := max(34, viewW)
@@ -451,8 +479,8 @@ func (m Model) renderAlchemistScreen(state AlchemistServiceState, viewW, viewH i
 				cat = T(m.Lang, "shop.alchemist.elixir")
 			}
 			badge := m.badgeIf(isChosen, "shop.badge.accepted")
-			cleanTitle := shortenItemName(off.ItemTitle, max(10, innerW-38))
-			sb.WriteString(fmt.Sprintf("%s[%s] %s (%s) — %s%s\n", marker, cat, nameStyle.Render(cleanTitle), off.HeroName, costStr, badge))
+			cleanTitle := shortenItemName(m.alchemistOfferTitle(off), max(10, innerW-38))
+			sb.WriteString(fmt.Sprintf("%s[%s] %s (%s) — %s%s\n", marker, cat, nameStyle.Render(cleanTitle), m.alchemistOfferHeroName(off), costStr, badge))
 			displayed++
 		}
 	}
