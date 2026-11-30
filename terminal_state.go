@@ -6,6 +6,7 @@ package main
 type TerminalState struct {
 	Theme             ThemeID
 	ThemeDirty        bool
+	LightBackground   bool // resolved terminal background for this session; not saved
 	Symbols           SymbolProfile
 	TermWidth         int
 	TermHeight        int
@@ -35,6 +36,7 @@ func (s TerminalState) terminalStateForRestart(camera Point) TerminalState {
 	return TerminalState{
 		Theme: s.Theme,
 		ThemeDirty: s.ThemeDirty,
+		LightBackground: s.LightBackground,
 		Symbols: s.Symbols,
 		TermWidth: s.TermWidth,
 		TermHeight: s.TermHeight,

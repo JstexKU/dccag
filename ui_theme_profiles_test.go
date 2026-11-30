@@ -22,6 +22,8 @@ func TestSemanticColorsAcrossProfiles(t *testing.T) {
 	}{
 		{"classic", classicPalette()},
 		{"dark-fantasy", darkFantasyPalette()},
+		{"classic-light", lightClassicPalette()},
+		{"dark-fantasy-light", lightDarkFantasyPalette()},
 	} {
 		for _, profile := range []struct {
 			name string
@@ -149,4 +151,82 @@ func referenceContrast(t *testing.T, a, b string) float64 {
 	}
 	x, y := luminance(a), luminance(b)
 	return (math.Max(x, y)+0.05)/(math.Min(x, y)+0.05)
+}
+
+func TestLightBackgroundReferenceContrast(t *testing.T) {
+	for _, palette := range []struct {
+		name string
+		value ThemePalette
+	}{
+		{"classic", lightClassicPalette()},
+		{"dark-fantasy", lightDarkFantasyPalette()},
+	} {
+		p := reflect.ValueOf(palette.value)
+		for _, background := range []string{"#F5F3EA", "#FFFFFF"} {
+			for i := 0; i < p.NumField(); i++ {
+				role := p.Type().Field(i).Name
+				color := string(p.Field(i).Interface().(lipgloss.Color))
+				minimum := 4.5
+				if strings.HasSuffix(role, "Border") || role == "BarEmpty" {
+					minimum = 3.0
+				}
+				if got := referenceContrast(t, color, background); got < minimum {
+					t.Errorf("%s %s against %s: %.2f < %.1f", palette.name, role, background, got, minimum)
+				}
+			}
+		}
+	}
+}
+
+func TestTerminalBackgroundSelection(t *testing.T) {
+	for _, tc := range []struct {
+		mode string
+		detectedDark, want, invalid bool
+		calls int
+	}{
+		{"auto", true, false, false, 1},
+		{"auto", false, true, false, 1},
+		{"dark", false, false, false, 0},
+		{"light", true, true, false, 0},
+		{"unknown", false, false, true, 0},
+	} {
+		calls := 0
+		got, err := resolveLightBackground(tc.mode, func() bool {
+			calls++
+			return tc.detectedDark
+		})
+		if got != tc.want || (err != nil) != tc.invalid || calls != tc.calls {
+			t.Fatalf("%+v: got %v, %v, %d calls", tc, got, err, calls)
+		}
+	}
+	for _, tc := range []struct {
+		theme ThemeID
+		palette ThemePalette
+	}{
+		{ThemeClassic, lightClassicPalette()},
+		{ThemeDarkFantasy, lightDarkFantasyPalette()},
+	} {
+		m := Model{TerminalState: TerminalState{Theme: tc.theme, LightBackground: true}}
+		if m.themeStyles().Subtle.GetForeground() != tc.palette.Subtle ||
+			m.themeStyles().HPColor != tc.palette.Heal ||
+			m.themeStyles().LogBorder != tc.palette.LogBorder ||
+			m.townThemeStyles().RowText.GetForeground() != tc.palette.StatText {
+			t.Fatalf("%s: wrong light palette selected", tc.theme)
+		}
+		restarted := m.TerminalState.terminalStateForRestart(Point{})
+		if !restarted.LightBackground || restarted.Theme != tc.theme {
+			t.Fatalf("%s: restart lost presentation preference", tc.theme)
+		}
+		light := m.townThemeStyles()
+		m.LightBackground = false
+		dark := m.townThemeStyles()
+		if light.ActionSelected.GetForeground() != dark.ActionSelected.GetForeground() ||
+			light.ActionSelected.GetBackground() != dark.ActionSelected.GetBackground() ||
+			light.SignNormal.GetForeground() != dark.SignNormal.GetForeground() ||
+			light.SignNormal.GetBackground() != dark.SignNormal.GetBackground() ||
+			light.AutoTag.GetForeground() != dark.AutoTag.GetForeground() ||
+			light.AutoTag.GetBackground() != dark.AutoTag.GetBackground() {
+			t.Fatalf("%s: existing local contrast pairs changed", tc.theme)
+		}
+	}
 }

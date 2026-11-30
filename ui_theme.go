@@ -1,6 +1,10 @@
 package main
 
-import "github.com/charmbracelet/lipgloss"
+import (
+	"fmt"
+
+	"github.com/charmbracelet/lipgloss"
+)
 
 // ThemePalette contains presentation-only semantic colors. Terminal backgrounds
 // are intentionally left to the user's terminal. Lip Gloss handles color-profile
@@ -129,6 +133,112 @@ func darkFantasyPalette() ThemePalette {
 		MutedText:      "#A0A59B",
 		SelectedText:   "#D4CABB",
 		LoreQuote:      "#D4A163",
+	}
+}
+
+// Light-background variants retain semantic hues but darken foregrounds.
+// They never set the terminal background. Keep the existing dark-background
+// palettes unchanged for both themes. Reference contrast is tested separately
+// from terminal color-profile conversion and native terminal screenshots.
+func lightClassicPalette() ThemePalette {
+	return ThemePalette{
+		Party: "#705400",
+		Danger: "#A21B1B",
+		Heal: "#1B6A2C",
+		Accent: "#8C2873",
+		Gold: "#805100",
+		Quest: "#00626D",
+		Subtle: "#50555A",
+		TownArt: "#805100",
+		Altar: "#77218C",
+		Fount: "#12579A",
+		TrappedChest: "#935000",
+		Barrel: "#764B1C",
+		Potion: "#126B50",
+		RelicTile: "#805100",
+		EventTile: "#69448E",
+		Stress: "#69448E",
+		Title: "#705400",
+		Fire: "#A13B08",
+		CardBorder: "#5F6384",
+		FocusBorder: "#705400",
+		DeadBorder: "#7A7A7A",
+		StatsBorder: "#805100",
+		MenuBorder: "#8C2873",
+		DownedBorder: "#935000",
+		BarEmpty: "#8A8A8A",
+		StatText: "#333B42",
+		LogBorder: "#73777A",
+		PaneBorder: "#595E86",
+		Passage: "#00626D",
+		Lore: "#805100",
+		SheetHP: "#1B6A2C",
+		SheetStress: "#805100",
+		Experience: "#69448E",
+		MobName: "#A21B1B",
+		ReferenceItem: "#805100",
+		MutedText: "#50555A",
+		SelectedText: "#263139",
+		LoreQuote: "#935000",
+	}
+}
+
+func lightDarkFantasyPalette() ThemePalette {
+	return ThemePalette{
+		Party: "#6D521C",
+		Danger: "#983A31",
+		Heal: "#3B6740",
+		Accent: "#744C7E",
+		Gold: "#765720",
+		Quest: "#285F70",
+		Subtle: "#50574D",
+		TownArt: "#745521",
+		Altar: "#735079",
+		Fount: "#2D5A76",
+		TrappedChest: "#85511F",
+		Barrel: "#695339",
+		Potion: "#35674E",
+		RelicTile: "#765720",
+		EventTile: "#6E4E80",
+		Stress: "#6E4E80",
+		Title: "#765720",
+		Fire: "#934D29",
+		CardBorder: "#777364",
+		FocusBorder: "#6D521C",
+		DeadBorder: "#696D6A",
+		StatsBorder: "#77603B",
+		MenuBorder: "#77603B",
+		DownedBorder: "#85511F",
+		BarEmpty: "#777364",
+		StatText: "#3D382F",
+		LogBorder: "#777364",
+		PaneBorder: "#777364",
+		Passage: "#285F70",
+		Lore: "#765720",
+		SheetHP: "#3B6740",
+		SheetStress: "#6E4E80",
+		Experience: "#765720",
+		MobName: "#983A31",
+		ReferenceItem: "#765720",
+		MutedText: "#50574D",
+		SelectedText: "#3D382F",
+		LoreQuote: "#85511F",
+	}
+}
+
+// Resolve once before Bubble Tea owns terminal input. An explicit override
+// is useful for transparency, multiplexers and terminals that cannot report
+// their actual background. The zero-value Model retains the historical palette.
+func resolveLightBackground(mode string, hasDarkBackground func() bool) (bool, error) {
+	switch mode {
+	case "auto":
+		return !hasDarkBackground(), nil
+	case "dark":
+		return false, nil
+	case "light":
+		return true, nil
+	default:
+		return false, fmt.Errorf("invalid background %q (want auto, dark or light)", mode)
 	}
 }
 
@@ -272,7 +382,18 @@ func parseThemeID(s string) (ThemeID, bool) {
 
 var darkFantasyStyles = newThemeStyles(darkFantasyPalette())
 
+var (
+	lightClassicStyles = newThemeStyles(lightClassicPalette())
+	lightDarkFantasyStyles = newThemeStyles(lightDarkFantasyPalette())
+)
+
 func (m Model) themeStyles() *ThemeStyles {
+	if m.LightBackground {
+		if m.Theme.normalized() == ThemeDarkFantasy {
+			return &lightDarkFantasyStyles
+		}
+		return &lightClassicStyles
+	}
 	if m.Theme.normalized() == ThemeDarkFantasy {
 		return &darkFantasyStyles
 	}
