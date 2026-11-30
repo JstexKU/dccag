@@ -33,7 +33,7 @@ func (m Model) tavernRestForecast(index int) tavernForecast {
 			} else {
 				floor:=int(float64(h.MaxHP)*0.40)
 				v.nextHP=max(h.HP,max(1,floor))
-				v.nextMP=max(h.MP,floor)
+				v.nextMP=hayloftMana(h.MP,h.MaxMP)
 			}
 		}
 		p.hpDelta+=v.nextHP-v.hp

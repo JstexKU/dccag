@@ -1,36 +1,36 @@
 seed 1
-1f227129b9c559b5
-state=1 floor=5 cleared=4 town=true gold=3735 steps=12814 chests=165 barrels=75 logs=100 pos=181,22
-hero lvl=4 exp=128 hp=88/88 mp=27 stress=0 dead=false
-hero lvl=7 exp=97 hp=112/112 mp=32 stress=0 dead=false
-hero lvl=7 exp=97 hp=88/88 mp=88 stress=0 dead=false
-hero lvl=7 exp=90 hp=171/171 mp=26 stress=0 dead=false
-hero lvl=4 exp=128 hp=62/62 mp=96 stress=0 dead=false
+aeed7b6c4ce06cee
+state=1 floor=6 cleared=5 town=false gold=374 steps=13681 chests=179 barrels=115 logs=100 pos=166,22
+hero lvl=8 exp=66 hp=148/148 mp=46 stress=2 dead=false
+hero lvl=8 exp=84 hp=99/99 mp=51 stress=0 dead=false
+hero lvl=8 exp=84 hp=94/94 mp=110 stress=3 dead=false
+hero lvl=7 exp=994 hp=52/52 mp=178 stress=13 dead=false
+hero lvl=8 exp=84 hp=82/82 mp=129 stress=15 dead=false
 
 seed 7
-0b1d2b9e82b59633
-state=1 floor=8 cleared=7 town=false gold=6096 steps=12804 chests=191 barrels=204 logs=100 pos=109,33
-hero lvl=9 exp=269 hp=76/76 mp=78 stress=20 dead=false
-hero lvl=8 exp=2373 hp=99/167 mp=0 stress=52 dead=false
-hero lvl=9 exp=269 hp=80/80 mp=108 stress=26 dead=false
-hero lvl=9 exp=176 hp=96/108 mp=26 stress=47 dead=false
-hero lvl=5 exp=752 hp=104/104 mp=6 stress=28 dead=false
+ada5d00805fbce28
+state=1 floor=6 cleared=5 town=false gold=4213 steps=12217 chests=193 barrels=159 logs=100 pos=153,19
+hero lvl=7 exp=1445 hp=59/66 mp=92 stress=36 dead=false
+hero lvl=7 exp=1445 hp=157/165 mp=44 stress=29 dead=false
+hero lvl=7 exp=1445 hp=60/72 mp=130 stress=35 dead=false
+hero lvl=7 exp=1445 hp=94/94 mp=0 stress=49 dead=false
+hero lvl=7 exp=1445 hp=176/179 mp=1 stress=12 dead=false
 
 seed 42
-ef14e9fefe4275ea
-state=1 floor=5 cleared=4 town=false gold=4413 steps=12792 chests=143 barrels=70 logs=100 pos=188,42
-hero lvl=6 exp=1103 hp=62/62 mp=7 stress=33 dead=false
-hero lvl=6 exp=1274 hp=131/131 mp=58 stress=34 dead=false
-hero lvl=6 exp=1088 hp=77/79 mp=7 stress=58 dead=false
-hero lvl=6 exp=919 hp=74/74 mp=5 stress=32 dead=false
-hero lvl=6 exp=1093 hp=68/68 mp=6 stress=100 dead=false
+3d1d693f05f2dcc0
+state=1 floor=4 cleared=3 town=true gold=766 steps=13445 chests=162 barrels=78 logs=100 pos=241,9
+hero lvl=6 exp=1288 hp=60/60 mp=55 stress=0 dead=false
+hero lvl=7 exp=298 hp=141/141 mp=68 stress=0 dead=false
+hero lvl=7 exp=298 hp=86/86 mp=48 stress=0 dead=false
+hero lvl=6 exp=662 hp=74/74 mp=101 stress=0 dead=false
+hero lvl=7 exp=64 hp=74/74 mp=54 stress=0 dead=false
 
 seed 99
-ad160b0e8e4c4986
-state=1 floor=6 cleared=5 town=true gold=4923 steps=11791 chests=202 barrels=121 logs=100 pos=89,17
-hero lvl=7 exp=1545 hp=113/113 mp=48 stress=0 dead=false
-hero lvl=7 exp=1508 hp=167/167 mp=47 stress=0 dead=false
-hero lvl=7 exp=1545 hp=72/72 mp=186 stress=0 dead=false
-hero lvl=7 exp=1545 hp=114/114 mp=43 stress=0 dead=false
-hero lvl=7 exp=1545 hp=76/76 mp=54 stress=0 dead=false
+ad050c88065276ef
+state=1 floor=8 cleared=7 town=true gold=6088 steps=12336 chests=215 barrels=164 logs=100 pos=199,49
+hero lvl=9 exp=388 hp=105/105 mp=54 stress=10 dead=false
+hero lvl=9 exp=388 hp=203/203 mp=46 stress=5 dead=false
+hero lvl=8 exp=1876 hp=56/56 mp=204 stress=0 dead=false
+hero lvl=9 exp=449 hp=136/136 mp=49 stress=10 dead=false
+hero lvl=4 exp=0 hp=50/50 mp=47 stress=0 dead=false
 
