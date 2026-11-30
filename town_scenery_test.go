@@ -138,3 +138,59 @@ func TestTownMaterialsAndSceneryForegroundOnly(t *testing.T) {
 	}
 	if grass==0 || visibleGrass==0 || visibleGrass*2>=grass || trees==0 || roads==0 {t.Fatalf("unexpected scenery density: %d/%d trees=%d roads=%d",visibleGrass,grass,trees,roads)}
 }
+
+
+func TestLightTownMaterialContrastAndProjection(t *testing.T) {
+	m := townRenderModel(t)
+	renderer := lipgloss.DefaultRenderer()
+	old := renderer.ColorProfile()
+	t.Cleanup(func() { renderer.SetColorProfile(old) })
+	town := m.Town
+	for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+		m.Theme = theme
+		m.LightBackground = true
+		for _, index := range []uint8{59,65,101,103,109,131,137,138,180,220,226,229,238,240,245,246,247,249,250,1} {
+			g := townGlyph{r: 'x', fg: index}
+			style := m.townMapStyle(g)
+			if style.GetForeground() != lightTownInk(index) || style.GetBackground() != townStyle(g).GetBackground() {
+				t.Fatalf("%s color %d: unexpected foreground or background", theme, index)
+			}
+			for _, bg := range []string{"#F5F3EA", "#FFFFFF"} {
+				if contrast := referenceContrast(t, string(lightTownInk(index)), bg); contrast < 4.0 {
+					t.Errorf("%s color %d against %s: %.2f", theme, index, bg, contrast)
+				}
+			}
+		}
+		for _, g := range []townGlyph{{r:'x', fg:16,bg:220,bold:true},{r:'x',fg:255,bg:238,bold:true},{r:'x',fg:244,bg:238}} {
+			m.LightBackground = false
+			dark := m.townMapStyle(g)
+			m.LightBackground = true
+			light := m.townMapStyle(g)
+			if dark.GetForeground() != light.GetForeground() || dark.GetBackground() != light.GetBackground() {
+				t.Fatal("local sign pair changed")
+			}
+		}
+		for _, profile := range []termenv.Profile{termenv.TrueColor, termenv.ANSI256, termenv.ANSI, termenv.Ascii} {
+			renderer.SetColorProfile(profile)
+			for _, symbols := range []SymbolProfile{SymbolUnicode, SymbolASCII} {
+				m.Symbols = symbols
+				for _, manual := range []bool{true,false} {
+					m.ManualMode = manual
+					m.TownPos = town.Buildings[town.Gate].Front
+					for _, scale := range []int{1,2} {
+						m.LightBackground = false
+						dark := m.renderTownMapScaled(town.W,town.H,scale)
+						m.LightBackground = true
+						before := fingerprint(*m)
+						light := m.renderTownMapScaled(town.W,town.H,scale)
+						if stripANSI(dark) != stripANSI(light) || lipgloss.Width(light) != town.W*scale || lipgloss.Height(light) != town.H {
+							t.Fatal("light city changed geometry or symbols")
+						}
+						if fingerprint(*m) != before { t.Fatal("light city changed game state") }
+						assertThemeSGR(t,"light city",light,profile)
+					}
+				}
+			}
+		}
+	}
+}
