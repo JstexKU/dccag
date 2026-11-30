@@ -28,7 +28,7 @@ func TestTavernForecastMatchesActualRest(t *testing.T) {
 		m.TavernState.Cursor=index
 		p:=m.tavernRestForecast(index)
 		if !p.valid || len(p.heroes)!=len(m.Party) {t.Fatal("forecast missing heroes")}
-		if index==1 && (p.heroes[0].nextHP!=40 || p.heroes[0].nextMP!=40) {t.Fatal("existing hayloft HP-based mana rule changed")}
+		if index==1 && (p.heroes[0].nextHP!=40 || p.heroes[0].nextMP!=8) {t.Fatal("hayloft must use MaxMP")}
 		if p.heroes[1].nextHP!=3 || p.heroes[2].nextMP!=1 {t.Fatal("rest revives ineligible hero")}
 		before:=fingerprint(*m)
 		for _,lang:=range SupportedLanguages {
@@ -61,4 +61,38 @@ func TestTavernForecastManualRestAndUnavailable(t *testing.T) {
 	if m.Gold!=p.goldAfter || m.TavernState.ActionSummary=="" || !m.TownWalking || m.TownVisit {t.Fatal("manual rest result or existing exit lost")}
 	m.TavernState.Offers=nil
 	if m.tavernRestForecast(0).valid {t.Fatal("empty offer forecast")}
+}
+
+func TestManaRecoveryUsesManaMaximum(t *testing.T) {
+	for _, tc := range []struct{ hp, mp, current, power, want int }{
+		{101, 21, 10, 30, 21},
+		{20, 100, 1, 30, 31},
+		{101, 21, 1, 5, 6},
+		{101, 21, 0, 30, 21},
+	} {
+		for _, manual := range []bool{false,true} {
+			m := tavernForecastFixture(t)
+			m.InTown, m.ManualMode, m.AutoMode = false, manual, !manual
+			m.Combat, m.Relic = nil, nil
+			h := m.Party[0]
+			h.MaxHP, h.MaxMP, h.MP, h.SkillCost = tc.hp, tc.mp, tc.current, tc.mp
+			p := createPotion(PotionMP, SizeSmall, m.Floor)
+			p.Power = tc.power
+			h.Potions = []*Potion{&p}
+			if manual { m.drinkPotion(h,h,0) } else { m.checkAndDrinkPotions(h) }
+			if h.MP != tc.want || len(h.Potions) != 0 {
+				t.Fatalf("manual=%v case=%+v got MP=%d, potions=%d",manual,tc,h.MP,len(h.Potions))
+			}
+		}
+	}
+}
+
+func TestHayloftManaBounds(t *testing.T) {
+	for _, tc := range []struct{ current, maximum, want int }{
+		{1,21,8},{15,21,15},{50,21,21},{1,100,40},{0,0,0},
+	} {
+		if got := hayloftMana(tc.current,tc.maximum); got != tc.want {
+			t.Fatalf("case=%+v got=%d",tc,got)
+		}
+	}
 }
