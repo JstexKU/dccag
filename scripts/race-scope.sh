@@ -15,12 +15,22 @@ is_visual_path() {
 
 # Reviewed synchronous town transaction modules receive targeted race coverage.
 # Mixed gate input and unknown files still require full coverage.
+# A conservative diff guard escalates visible concurrency changes; review
+# must still escalate indirect concurrency changes that have no such tokens.
 is_scoped_path() {
   case "$1" in
     town_alchemist.go|ui_town_transaction.go|ui_town_input.go|ui_alchemist_preview_test.go|ui_town_transaction_test.go|ui_town_service_layout_test.go|ui_town_auto_service_test.go)
       return 0 ;;
     *) return 1 ;;
   esac
+}
+
+# Inspect added AND removed lines, not diff context. Overmatching comments
+# or strings is intentional: it is safer than missing a concurrency edit.
+has_concurrency_change() {
+  local patch="$1"
+  grep -E '^[+-]([^+-]|$)' <<< "$patch" |
+    grep -E '(^|[^[:alnum:]_])(go|chan|select|sync|atomic|context|time|unsafe|WaitGroup|Mutex|RWMutex|Once|Cond|Pool|Timer|Ticker|AfterFunc|NewTimer|NewTicker|Lock|Unlock|RLock|RUnlock|GOMAXPROCS|Gosched|Close|Done|Add|Wait)([^[:alnum:]_]|$)|<-' >/dev/null
 }
 
 if [[ "${1:-}" == "--self-test" ]]; then
@@ -35,6 +45,12 @@ if [[ "${1:-}" == "--self-test" ]]; then
   done
   for p in ui_gate.go model.go update.go party.go manual.go scripts/race-scope.sh ui_unknown_test.go; do
     if is_scoped_path "$p" || is_visual_path "$p"; then exit 1; fi
+  done
+  for line in '+go worker()' '- go worker()' '+c := make(chan int)' '+x <- value' '+mu.Lock()' '+time.AfterFunc(d, f)' '+atomic.AddInt64(&x, 1)' '+select {'; do
+    has_concurrency_change "$line" || exit 1
+  done
+  for line in '+title := "New title"' '+style = style.Bold(true)' ' go worker()' '+++ b/go.go'; do
+    if has_concurrency_change "$line"; then exit 1; fi
   done
   exit 0
 fi
@@ -59,6 +75,17 @@ count=0
 scope=visual
 while IFS= read -r -d '' path; do
   count=$((count+1))
+  if [[ "$path" == *.go ]] && { is_visual_path "$path" || is_scoped_path "$path"; }; then
+    if ! patch="$(git diff --no-renames --no-ext-diff --no-textconv --unified=0 "$base" "$head" -- "$path")"; then
+      echo "full"
+      exit 0
+    fi
+    if has_concurrency_change "$patch"; then
+      printf 'Full race: concurrency-related diff in %s\\n' "$path" >&2
+      echo "full"
+      exit 0
+    fi
+  fi
   if is_visual_path "$path"; then
     continue
   elif is_scoped_path "$path"; then
