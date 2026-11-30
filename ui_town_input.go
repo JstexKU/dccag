@@ -180,7 +180,12 @@ func (m *Model) handleTavernKey(key string) (tea.Cmd, bool) {
 		return nil, true
 	case "enter":
 		if len(st.Offers) > 0 && st.Cursor < len(st.Offers) {
-			if m.ExecuteTavernRest(st.Offers[st.Cursor]) {
+			offer:=st.Offers[st.Cursor]
+			goldBefore:=m.Gold
+			if m.ExecuteTavernRest(offer) {
+				key:="shop.tavern.barn_short"
+				if offer.IsLuxury {key="shop.tavern.inn_short"}
+				st.ActionSummary=T(m.Lang,"shop.tavern.result",T(m.Lang,key),goldBefore-m.Gold)
 				m.TownPhase = TownPhaseGuild
 				m.initGuildScreen()
 				return nil, true

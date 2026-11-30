@@ -88,8 +88,8 @@ func (m Model) townTransactionChoice() townTransactionChoice {
 		st:=m.TavernState
 		if st.Cursor>=0 && st.Cursor<len(st.Offers) {
 			o:=st.Offers[st.Cursor]
-			key:="shop.tavern.barn_desc"
-			if o.IsLuxury {key="shop.tavern.inn_desc"}
+			key:="shop.tavern.barn_short"
+			if o.IsLuxury {key="shop.tavern.inn_short"}
 			set(T(m.Lang,key),"",o.Cost,m.Gold>=o.Cost)
 		}
 	case TownPhaseGuild:
