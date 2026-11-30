@@ -243,6 +243,13 @@ func (m Model) updateTerminal(msg tea.Msg) (Model, tea.Cmd) {
 					m.SpeedMs = 120
 				}
 			}
+		case "left", "right":
+			if m.State == StateInfoBook && m.CodexTab == 2 {
+				delta := 1
+				if key == "left" { delta = -1 }
+				m.jumpBestiary(delta)
+			}
+
 		case "tab":
 			if m.State == StateInfoBook {
 				m.CodexTab = (m.CodexTab + 1) % codexTabCount
@@ -404,7 +411,7 @@ func (m Model) applyTickResult(result tickResult) (Model, tea.Cmd) {
 
 func (m *Model) handleLibraryKey(key string) (tea.Cmd, bool) {
 	st := &m.LibraryState
-	volumes := GetVolumesByCategory(st.ActiveCategory)
+	volumes := m.libraryVolumes()
 	p := planLibraryViewport(m.TermWidth,m.TermHeight)
 	scrollText := func(delta int) {
 		limit := m.libraryTextLimit(p,volumes)
@@ -421,6 +428,12 @@ func (m *Model) handleLibraryKey(key string) (tea.Cmd, bool) {
 		m.State = StatePlaying
 		cmd := m.restartTicks(m.SpeedMs)
 		return cmd, true
+
+	case "f":
+		st.FoundOnly = !st.FoundOnly
+		st.Cursor, st.ScrollOffset, st.TextScrollY = 0, 0, 0
+		st.ViewingDetails = false
+		return nil, true
 
 	case "tab":
 		st.ActiveCategory = (st.ActiveCategory + 1) % 6

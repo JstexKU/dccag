@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"strings"
+	"unicode"
 
 	"github.com/charmbracelet/lipgloss"
 )
@@ -176,6 +177,10 @@ func (m Model) renderCodexTabBestiary() string {
 		if extra != "" {
 			statsStr += " " + extra
 		}
+		width, _ := m.scrollFrameSize(4)
+		if width < 60 {
+			return fmt.Sprintf(" • %s\n   %s\n", strings.TrimRightFunc(nameStr, unicode.IsSpace), statsStr)
+		}
 		return fmt.Sprintf(" • %s %s\n", nameStr, statsStr)
 	}
 
@@ -255,6 +260,10 @@ func (m Model) renderCodexTabBestiary() string {
 			m.themeStyles().Party.Bold(false).Render("S:"), m.themeStyles().StatText.Render(fmt.Sprintf("%-2d", spd)))
 		if extra != "" {
 			statsStr += " " + extra
+		}
+		width, _ := m.scrollFrameSize(4)
+		if width < 60 {
+			return fmt.Sprintf(" • %s\n   %s\n", strings.TrimRightFunc(nameStr, unicode.IsSpace), statsStr)
 		}
 		return fmt.Sprintf(" • %s %s\n", nameStr, statsStr)
 	}
@@ -550,6 +559,30 @@ func (m Model) codexBodyRows() []string {
 	return wrapScrollableRows(strings.Split(strings.TrimRight(m.codexBody(), "\n"), "\n"), width)
 }
 
+func (m *Model) jumpBestiary(delta int) {
+	keys := []string{"catacombs", "grotto", "inferno", "crystal", "deadwood", "fungal", "archives", "mines", "sanctuary", "astral", "abyss", "bosses"}
+	rows := m.codexBodyRows()
+	current := m.StatsScroll
+	if delta < 0 && current > 0 {
+		current--
+	}
+	best := 0
+	for _, key := range keys {
+		heading := T(m.Lang, "codex."+key+"_header")
+		for i, row := range rows {
+			if stripANSI(row) != heading { continue }
+			if delta > 0 && i > current {
+				m.StatsScroll = min(i, m.secondaryMaxScroll())
+				return
+			}
+			if i <= current { best = i }
+			break
+		}
+	}
+	if delta > 0 { best = 0 }
+	m.StatsScroll = best
+}
+
 func (m Model) codexControls(width int) []string {
 	hints := []string{
 		"[Tab/Shift+Tab] " + T(m.Lang, "codex.tab.switch"),
@@ -559,9 +592,13 @@ func (m Model) codexControls(width int) []string {
 		"[L] " + T(m.Lang, "ui.lang_short"),
 		"[Q] " + T(m.Lang, "ui.quit"),
 	}
+	if m.CodexTab == 2 {
+		hints = append(hints, T(m.Lang, "codex.biome_jump"))
+	}
 	rows, ok := fitControlRows(strings.Join(hints, " | "), width)
 	if !ok {
 		rows = []string{"[Tab/Shift+Tab] [1-7]", "[↑/↓/PgUp/PgDn] [I/Esc] [L] [Q]"}
+		if m.CodexTab == 2 { rows[0] += " " + T(m.Lang, "codex.biome_jump") }
 	}
 	for i, row := range rows {
 		rows[i] = m.themeStyles().Subtle.Render(row)

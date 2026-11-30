@@ -211,6 +211,10 @@ func (m Model) charItemLines(slot EquipSlot, it *EquipItem) []string {
 
 // charSheetLines — все строки карточки героя (без прокрутки и рамки).
 func (m Model) charSheetLines(h *Hero) []string {
+	return m.charSheetLinesAtWidth(h, max(2, m.TermWidth-m.themeStyles().StatsBox.GetHorizontalFrameSize()))
+}
+
+func (m Model) charSheetLinesAtWidth(h *Hero, innerW int) []string {
 	styles := m.themeStyles()
 	var out []string
 	line := func(s string) { out = append(out, s) }
@@ -218,7 +222,6 @@ func (m Model) charSheetLines(h *Hero) []string {
 		out = append(out, "", m.themeStyles().Gold.Render("── "+T(m.Lang, key)+" ──"))
 	}
 	// Leave room for the value and numeric suffix in a narrow sheet.
-	innerW := max(2, m.TermWidth-m.themeStyles().StatsBox.GetHorizontalFrameSize())
 	labelW := min(charLabelW, max(12, innerW/3))
 	label := func(key string) string { return padRight(T(m.Lang, key), labelW) }
 	indent := strings.Repeat(" ", labelW)
@@ -467,7 +470,32 @@ func (m Model) charVisibleLines() int {
 
 func (m Model) charBodyRows(h *Hero) []string {
 	width := max(2, m.TermWidth-m.themeStyles().StatsBox.GetHorizontalFrameSize())
-	return wrapScrollableRows(m.charSheetLines(h), width)
+	if width < 100 {
+		return wrapScrollableRows(m.charSheetLinesAtWidth(h, width), width)
+	}
+	leftWidth := (width - 3) / 2
+	rightWidth := width - 3 - leftWidth
+	lines := m.charSheetLinesAtWidth(h, leftWidth)
+	section := func(lines []string) int {
+		heading := "── " + T(m.Lang, "char.sec.bonuses") + " ──"
+		for i, line := range lines {
+			if stripANSI(line) == heading {
+				return i
+			}
+		}
+		return len(lines)
+	}
+	split := section(lines)
+	left := wrapScrollableRows(lines[:split], leftWidth)
+	right := wrapScrollableRows(lines[split:], rightWidth)
+	rows := make([]string, max(len(left), len(right)))
+	for i := range rows {
+		var a, b string
+		if i < len(left) { a = left[i] }
+		if i < len(right) { b = right[i] }
+		rows[i] = padRightTruncate(a, leftWidth) + " │ " + padRightTruncate(b, rightWidth)
+	}
+	return rows
 }
 
 func (m Model) charMaxScroll() int {

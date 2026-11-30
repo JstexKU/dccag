@@ -134,3 +134,46 @@ func (m Model) gateOption(idx int, selected, enabled bool, text string) string {
 	}
 	return fmt.Sprintf("%s[%d] %s", marker, idx+1, style.Render(text))
 }
+func (m Model) renderGateFloorPicker(viewW, viewH int) string {
+	st, s := m.GateState, m.themeStyles()
+	selected := st.Floors[clampInt(st.FloorCursor, 0, len(st.Floors)-1)]
+	rec := selected.RecLevel
+	header := wrapScrollableRows([]string{
+		s.Gold.Render(T(m.Lang, "town.gate")) + " | " + T(m.Lang, "gate.deepest", max(1, m.MaxFloor)),
+		s.Accent.Render(T(m.Lang, "gate.pick_floor")),
+		T(m.Lang, "gate.floor_row", selected.Floor, T(m.Lang, "biome."+string(selected.Biome)), rec, selected.Packs, selected.Explored),
+	}, viewW)
+
+	readiness := []string{""}
+	readiness = append(readiness, wrapScrollableRows([]string{s.Gold.Render(T(m.Lang, "gate.party_ready", rec))}, viewW)...)
+	for _, h := range m.Party {
+		if h.IsDead || h.LostInAbyss {
+			continue
+		}
+		mark := ""
+		if h.ExpElixirPct > 0 {
+			mark += " 📚"
+		}
+		if rec-h.Level >= max(1, m.Tactics.TrainingGap) {
+			mark += " ⚠"
+		}
+		value := fmt.Sprintf(" %s.%d%s", T(m.Lang, "ui.level_short"), h.Level, mark)
+		readiness = append(readiness, truncatePlain("  "+h.FullName(m.Lang), max(1, viewW-terminalCellWidth(value)))+s.StatText.Render(value))
+	}
+
+	visible := max(1, viewH-len(header)-len(readiness)-1)
+	from := clampInt(st.FloorCursor-visible/2, 0, max(0, len(st.Floors)-visible))
+	body := header
+	for i := from; i < min(len(st.Floors), from+visible); i++ {
+		fi := st.Floors[i]
+		label := fmt.Sprintf("%d · %s", fi.Floor, T(m.Lang, "biome."+string(fi.Biome)))
+		mark := "  "
+		if i == st.FloorCursor {
+			mark = s.Accent.Render("▶ ")
+		}
+		body = append(body, mark+truncatePlain(label, max(1, viewW-2)))
+	}
+	body = append(body, readiness...)
+	controls := s.StatText.Render("[↑/↓] [Enter] [Esc] [L][M][Q]")
+	return normalizeLines(strings.Join(body, "\n"), viewW, viewH-1) + "\n" + padRightTruncate(controls, viewW)
+}

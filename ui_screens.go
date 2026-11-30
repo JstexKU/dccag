@@ -146,41 +146,37 @@ func (m Model) renderFallenSection(icon, headerKey, emptyKey string, list []Fall
 func (m Model) armoryBody() string {
 	var sb strings.Builder
 
-	renderSlotInfo := func(slotName string, it *EquipItem) string {
-		if it == nil {
-			return fmt.Sprintf("   • %s: %s\n", padRight(slotName, 7), m.themeStyles().Subtle.Render("-"))
+	width, _ := m.secondaryViewportSize()
+	s := m.themeStyles()
+	if width >= 62 {
+		head := padRightTruncate(T(m.Lang, "char.sec.equipment"), 20)
+		for _, key := range []string{"slot.weapon", "slot.head", "slot.chest", "slot.legs"} {
+			head += " " + padRightTruncate(T(m.Lang, key), 9)
 		}
-		statLabel := T(m.Lang, "ui.def_short")
-		if it.Slot == SlotWeapon {
-			statLabel = T(m.Lang, "ui.atk_short")
+		sb.WriteString(s.Gold.Render(head) + "\n")
+		for _, h := range m.Party {
+			row := padRightTruncate(h.DisplayName(m.Lang), 20)
+			for _, item := range []*EquipItem{h.Weapon, h.Head, h.Chest, h.Legs} {
+				value := "-"
+				if item != nil { value = fmt.Sprint(item.TotalStat()) }
+				row += " " + padRightTruncate(value, 9)
+			}
+			sb.WriteString(row + "\n")
 		}
-		upg := ""
-		if it.UpgradeLevel > 0 {
-			upg = fmt.Sprintf("+%d ", it.UpgradeLevel)
-		}
-		return fmt.Sprintf("   • %s: %s%s (%s %d)\n",
-			padRight(slotName, 7), upg, m.themeStyles().Gold.Render(shortenItemName(T(m.Lang, it.BaseNameKey), 18)), statLabel, it.TotalStat())
-	}
-
-	for _, h := range m.Party {
-		status := m.themeStyles().Heal.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.alive")))
-		if h.IsDead {
-			status = m.themeStyles().Danger.Render(fmt.Sprintf("[%s]", T(m.Lang, "ui.dead")))
-		}
-
-		heroTitle := shortenItemName(h.FullName(m.Lang), 20)
-		if h.TitleKey != "" {
-			heroTitle = m.themeStyles().Title.Render(heroTitle)
-		}
-
-		sb.WriteString(fmt.Sprintf("👤 %s (%s, %s %d) %s\n", heroTitle, h.RaceName(m.Lang), h.ShortClass(m.Lang), h.Level, status))
-		sb.WriteString(renderSlotInfo(T(m.Lang, "slot.weapon"), h.Weapon))
-		sb.WriteString(renderSlotInfo(T(m.Lang, "slot.head"), h.Head))
-		sb.WriteString(renderSlotInfo(T(m.Lang, "slot.chest"), h.Chest))
-		sb.WriteString(renderSlotInfo(T(m.Lang, "slot.legs"), h.Legs))
 		sb.WriteString("\n")
 	}
-
+	for i, h := range m.Party {
+		sb.WriteString(s.Gold.Render(fmt.Sprintf("%d. %s", i+1, h.FullName(m.Lang))) + " " + m.charStatusTag(h) + "\n")
+		for _, pair := range []struct {
+			slot EquipSlot
+			item *EquipItem
+		}{{SlotWeapon, h.Weapon}, {SlotHead, h.Head}, {SlotChest, h.Chest}, {SlotLegs, h.Legs}} {
+			for _, line := range m.charItemLines(pair.slot, pair.item) {
+				sb.WriteString(line + "\n")
+			}
+		}
+		sb.WriteString("\n")
+	}
 	return sb.String()
 }
 
