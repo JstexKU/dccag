@@ -47,20 +47,6 @@ func (m *Model) handleGateKey(key string) bool {
 	return false
 }
 
-// weakMark — пометка бойца, отстающего от рекомендуемого уровня.
-func (m Model) weakMark(h *Hero) string {
-	mark := ""
-	if h.ExpElixirPct > 0 {
-		mark = m.themeStyles().Accent.Render(" 📚") // действует Эликсир Усердия
-	}
-	for _, w := range m.weakHeroes() {
-		if w == h {
-			return mark + m.themeStyles().Danger.Render(" ⚠")
-		}
-	}
-	return mark
-}
-
 func (m Model) renderGateScreen(viewW, viewH int) string {
 	st, s := m.GateState, m.themeStyles()
 	if viewW <= 0 || viewH <= 0 {
@@ -79,7 +65,8 @@ func (m Model) renderGateScreen(viewW, viewH int) string {
 	}
 
 	var readiness []string
-	readiness = append(readiness, "", s.Gold.Render(T(m.Lang, "gate.party_ready", rec)))
+	readiness = append(readiness, "")
+	readiness = append(readiness, wrapScrollableRows([]string{s.Gold.Render(T(m.Lang, "gate.party_ready", rec))}, viewW)...)
 	for _, h := range m.Party {
 		if h.IsDead {
 			continue
@@ -88,7 +75,7 @@ func (m Model) renderGateScreen(viewW, viewH int) string {
 		if h.ExpElixirPct > 0 {
 			mark += " 📚"
 		}
-		if h.Level <= max(1, rec-max(1, m.Tactics.TrainingGap)) && h.Level < rec {
+		if rec-h.Level >= max(1, m.Tactics.TrainingGap) {
 			mark += " ⚠"
 		}
 		value := fmt.Sprintf(" %s.%d%s", T(m.Lang, "ui.level_short"), h.Level, mark)

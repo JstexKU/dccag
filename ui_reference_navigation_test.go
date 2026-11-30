@@ -40,7 +40,7 @@ func TestReferenceNavigationPreservesState(t *testing.T) {
 	m.GateState.Floors = []GateFloorInfo{{Floor: 2, Biome: getBiome(2).Name, RecLevel: 3}, {Floor: 8, Biome: getBiome(8).Name, RecLevel: 9}}
 	press(&m, "down")
 	frame := stripANSI(m.View())
-	if !strings.Contains(frame, "▶ 8") || !strings.Contains(frame, T(m.Lang, "gate.party_ready", 9)) ||
+	if !strings.Contains(frame, "▶ 8") || !strings.Contains(strings.Join(strings.Fields(frame), " "), T(m.Lang, "gate.party_ready", 9)) ||
 		!strings.Contains(frame, "[Enter]") || m.GateState.FloorCursor != 1 {
 		t.Fatalf("gate selection or readiness missing: %q", frame)
 	}
