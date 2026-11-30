@@ -119,3 +119,35 @@ func TestLightDungeonTerrainContrast(t *testing.T) {
 		}
 	}
 }
+
+
+func TestLightDungeonEnemyInk(t *testing.T) {
+	m := Model{}
+	colors := []string{"196", "89", "245", "unknown"}
+	for _, b := range biomeTable {
+		colors = append(colors, b.MiniBoss.Color)
+		for _, mob := range b.Mobs {
+			colors = append(colors, mob.Color)
+		}
+	}
+	for _, color := range colors {
+		m.LightBackground = false
+		want := color
+		if lifted, ok := dungeonEnemyColors[color]; ok {
+			want = lifted
+		}
+		if m.dungeonEnemyInk(color) != want {
+			t.Fatalf("dark enemy ink changed for %s", color)
+		}
+		m.LightBackground = true
+		ink := m.dungeonEnemyInk(color)
+		if color != "unknown" && ink == "#50555A" {
+			t.Errorf("missing explicit ink for %s", color)
+		}
+		for _, bg := range []string{"#F5F3EA", "#FFFFFF"} {
+			if got := referenceContrast(t, ink, bg); got < 4.5 {
+				t.Errorf("enemy %s against %s: %.2f", color, bg, got)
+			}
+		}
+	}
+}
