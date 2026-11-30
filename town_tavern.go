@@ -27,6 +27,11 @@ func (m *Model) GenerateTavernOffers() []TavernOffer {
 	}
 }
 
+// hayloftMana preserves valid current mana and corrects legacy overflow.
+func hayloftMana(current, maximum int) int {
+	return min(maximum, max(current, int(float64(maximum)*0.40)))
+}
+
 func (m *Model) ExecuteTavernRest(offer TavernOffer) bool {
 	if m.Gold < offer.Cost {
 		return false
@@ -50,7 +55,7 @@ func (m *Model) ExecuteTavernRest(offer TavernOffer) bool {
 			if !h.IsDead && !h.IsDowned {
 				// Сарай даёт отдых, но не отнимает силы у тех, кто уже в порядке.
 				h.HP = max(h.HP, max(1, int(float64(h.MaxHP)*0.40)))
-				h.MP = max(h.MP, int(float64(h.MaxHP)*0.40))
+				h.MP = hayloftMana(h.MP, h.MaxMP)
 			}
 		}
 		m.addEvent(logDanger, "town.log.tavern_barn")
