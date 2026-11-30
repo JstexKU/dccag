@@ -206,7 +206,7 @@ func (m *Model) checkAndDrinkPotions(h *Hero) {
 				h.HP = min(h.MaxHP, h.HP+p.Power)
 				m.addEvent(logPotion, "dungeon.log.potion_hp", hName, verb, pName, p.Power)
 			case PotionMP:
-				h.MP = min(h.MaxHP, h.MP+p.Power)
+				h.MP = min(h.MaxMP, h.MP+p.Power)
 				m.addEvent(logPotion, "dungeon.log.potion_mp", hName, verb, pName, p.Power)
 			case PotionStress:
 				h.Stress = max(0, h.Stress-p.Power)
