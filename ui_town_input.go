@@ -215,7 +215,11 @@ func (m *Model) handleGuildKey(key string) (tea.Cmd, bool) {
 		return nil, true
 	case "enter":
 		if len(st.Offers) > 0 && st.Cursor < len(st.Offers) {
-			if m.ExecuteGuildRecruit(st.Offers[st.Cursor]) {
+			offer:=st.Offers[st.Cursor]
+			goldBefore:=m.Gold
+			if m.ExecuteGuildRecruit(offer) {
+				h:=m.Party[offer.SlotIdx]
+				st.ActionSummary=T(m.Lang,"shop.guild.result",h.DisplayName(m.Lang),h.Level,goldBefore-m.Gold)
 				st.Offers = m.GenerateGuildOffers()
 				if st.Cursor >= len(st.Offers) && len(st.Offers) > 0 {
 					st.Cursor = len(st.Offers) - 1
