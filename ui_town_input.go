@@ -110,7 +110,12 @@ func (m *Model) handleMagistrateKey(key string) (tea.Cmd, bool) {
 		return nil, true
 	case "enter":
 		if len(st.Offers) > 0 && st.Cursor < len(st.Offers) {
-			if m.ExecuteMagistrateInvest(st.Offers[st.Cursor]) {
+			offer := st.Offers[st.Cursor]
+			goldBefore := m.Gold
+			if m.ExecuteMagistrateInvest(offer) {
+				name := T(m.Lang,offer.NameKey)
+				if offer.Target == MagistrateTreasuryGrant {name=T(m.Lang,"shop.magistrate.grant_name")}
+				st.ActionSummary=T(m.Lang,"shop.magistrate.result",name,goldBefore-m.Gold)
 				st.Offers = m.GenerateMagistrateOffers()
 			}
 		}
