@@ -163,3 +163,98 @@ func (m Model) renderTownServiceList(width,height int) []string {
 	}
 	return strings.Split(normalizeLines(strings.Join(lines,"\n"),width,height),"\n")
 }
+
+
+// Market forecasts are computed from existing offers and the actual
+// equipped item, never cached StatDiff or a newly generated offer.
+type marketHeroStats struct { atk,def,speed,hp,mp int }
+
+func marketStats(h *Hero) marketHeroStats {
+	return marketHeroStats{h.TotalAtk(),h.TotalDef(),h.TotalSpeed(),h.MaxHP,h.MaxMP}
+}
+
+type marketPreview struct {
+	valid,purchase,replace,overflow,all bool
+	oldName string
+	cost,credit,goldAfter,bagAfter int
+	before,after marketHeroStats
+	oldStat,newStat int
+	slot EquipSlot
+}
+
+func (m Model) marketTradePreview() marketPreview {
+	p:=marketPreview{goldAfter:m.Gold,bagAfter:len(m.Bag)}
+	st:=m.MarketState
+	if st.Section==MarketSectionLoot {
+		switch {
+		case st.LootIdx==len(m.Bag):
+			p.valid,p.all=true,true
+			for _,it:=range m.Bag {p.credit+=it.Value*2}
+			p.bagAfter=0
+		case st.LootIdx>=0 && st.LootIdx<len(m.Bag):
+			p.valid=true
+			p.credit=m.Bag[st.LootIdx].Value*2
+			p.bagAfter--
+		}
+		p.goldAfter+=p.credit
+		return p
+	}
+	if st.ShopIdx<0 || st.ShopIdx>=len(st.Offers) {return p}
+	o:=st.Offers[st.ShopIdx]
+	if o.HeroIdx<0 || o.HeroIdx>=len(m.Party) || m.Party[o.HeroIdx]==nil || m.Party[o.HeroIdx].IsDead {return p}
+	h:=m.Party[o.HeroIdx]
+	p.valid,p.purchase=true,true
+	p.cost,p.slot=o.Cost,o.Slot
+	p.newStat=o.Item.TotalStat()
+	p.goldAfter-=o.Cost
+	if old:=h.GetItemInSlot(o.Slot); old!=nil {
+		p.replace=true
+		p.oldName=old.DisplayName(m.Lang)
+		p.oldStat=old.TotalStat()
+		if len(m.Bag)<m.currentBagCapacity() {p.bagAfter++} else {
+			p.overflow=true
+			p.credit=old.Value // ExecuteMarketBuy credits Value, not the loot-sale 2*Value.
+			p.goldAfter+=p.credit
+		}
+	}
+	p.before=marketStats(h)
+	// SetItemInSlot only assigns a slot and refreshes the scalar gear
+	// bonuses. The copied hero and item leave live equipment untouched.
+	copyHero,copyItem:=*h,o.Item
+	copyHero.SetItemInSlot(o.Slot,&copyItem)
+	p.after=marketStats(&copyHero)
+	return p
+}
+
+// Optional details are appended as whole wrapped groups only. They never
+// displace the authoritative action/recipient/price or resize warning.
+func (m Model) withMarketPreview(plan townTransactionPlan,width,height int) townTransactionPlan {
+	if m.TownPhase!=TownPhaseSellLoot || !plan.fits || width<2 {return plan}
+	p:=m.marketTradePreview()
+	if !p.valid {return plan}
+	add:=func(text string) bool {
+		text=strings.Join(strings.Fields(stripANSI(text))," ")
+		rows:=strings.Split(wrapStyledBlock(text,width),"\n")
+		if len(plan.lines)+len(rows)>height {return false}
+		for _,row:=range rows {if terminalCellWidth(row)>width {return false}}
+		plan.lines=append(plan.lines,rows...)
+		return true
+	}
+	if plan.ready {
+		add(fmt.Sprintf("%s: %dG → %dG",T(m.Lang,"ui.treasury"),m.Gold,p.goldAfter))
+	}
+	add(fmt.Sprintf("%s: %d → %d/%d",T(m.Lang,"ui.bag"),len(m.Bag),p.bagAfter,m.currentBagCapacity()))
+	if !p.purchase {return plan}
+	old:=p.oldName
+	if !p.replace {old=T(m.Lang,"char.empty_slot")}
+	add(T(m.Lang,"shop.market.preview_current",old))
+	if p.replace && !p.overflow {add(T(m.Lang,"shop.market.preview_store"))}
+	stat:=T(m.Lang,"ui.def_short")
+	if p.slot==SlotWeapon {stat=T(m.Lang,"ui.atk_short")}
+	add(fmt.Sprintf("%s %s: %d → %d (%+d)",T(m.Lang,"shop.market.preview_item"),stat,p.oldStat,p.newStat,p.newStat-p.oldStat))
+	diff:=func(label string,before,after int) string {return fmt.Sprintf("%s %d→%d (%+d)",label,before,after,after-before)}
+	add(diff(T(m.Lang,"ui.atk_short"),p.before.atk,p.after.atk)+" | "+diff(T(m.Lang,"ui.def_short"),p.before.def,p.after.def))
+	add(diff(T(m.Lang,"ui.hp_short"),p.before.hp,p.after.hp)+" | "+diff(T(m.Lang,"ui.mp_short"),p.before.mp,p.after.mp))
+	add(diff(T(m.Lang,"char.spd"),p.before.speed,p.after.speed))
+	return plan
+}

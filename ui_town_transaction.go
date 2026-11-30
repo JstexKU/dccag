@@ -147,10 +147,12 @@ func (m Model) planTownTransaction(width, height int) townTransactionPlan {
 		p := m.planTownTransactionChoice(width-listWidth-1, height)
 		if p.fits {
 			p.listWidth = listWidth
-			return p
+			return m.withMarketPreview(p,width-listWidth-1,height)
 		}
 	}
-	return m.planTownTransactionChoice(width,height)
+	p:=m.planTownTransactionChoice(width,height)
+	// Preserve at least a list header and the selected row if possible.
+	return m.withMarketPreview(p,width,max(len(p.lines),height-2))
 }
 
 // Full labels are wrapped, never abbreviated for the authoritative choice.
@@ -170,6 +172,14 @@ func (m Model) planTownTransactionChoice(width,height int) townTransactionPlan {
 	} else {
 		add("> "+c.action)
 		if c.recipient!="" {add(c.recipient)}
+		if m.TownPhase==TownPhaseSellLoot {
+			preview:=m.marketTradePreview()
+			if preview.valid && preview.purchase && preview.overflow {
+				// Automatic disposal of equipped gear is an important
+				// consequence, not optional detail. Fail closed if hidden.
+				add(T(m.Lang,"shop.market.preview_overflow",preview.oldName,preview.credit))
+			}
+		}
 		status:=T(m.Lang,"shop.tx.unavailable")
 		if c.available {status="[Enter] "+T(m.Lang,"shop.tx.confirm")}
 		if !c.credit && !c.noCost && c.cost>m.Gold {status=T(m.Lang,"shop.tx.funds")}
