@@ -20,6 +20,8 @@ func (m Model) withServicePreview(p townTransactionPlan,width,height int) townTr
 		return m.withGuildPreview(p,width,height)
 	case TownPhaseSmithy:
 		return m.withSmithyPreview(p,width,height)
+	case TownPhaseTannery:
+		return m.withTanneryPreview(p,width,height)
 	default:
 		return p
 	}
@@ -199,5 +201,69 @@ func (m Model) withSmithyPreview(plan townTransactionPlan,width,height int) town
 	var names []string
 	for _,k:=range kinds {names=append(names,T(m.Lang,"enchant."+string(k)))}
 	add(T(m.Lang,"shop.forge.available_kinds",strings.Join(names,", ")))
+	return plan
+}
+
+
+// The bag row is synthetic and precedes actual equipment offers while
+// another bag tier exists. Match the existing manual input offset exactly.
+type tanneryBagForecast struct {
+	valid, unlocked bool
+	current, next BagUpgrade
+	occupied, goldAfter, requiredLevel int
+}
+
+func (m Model) tanneryBagPreview() tanneryBagForecast {
+	if m.BagLevel<0 || m.BagLevel>=len(bagUpgrades)-1 {return tanneryBagForecast{}}
+	p:=tanneryBagForecast{valid:true,current:bagUpgrades[m.BagLevel],next:bagUpgrades[m.BagLevel+1],occupied:len(m.Bag)}
+	p.requiredLevel=p.next.Level-1
+	p.unlocked=m.Legacy.TanneryLevel>=p.requiredLevel
+	p.goldAfter=m.Gold-p.next.Cost
+	return p
+}
+
+func (m Model) withTanneryPreview(plan townTransactionPlan,width,height int) townTransactionPlan {
+	if !plan.fits || width<2 {return plan}
+	add:=func(text string) bool {
+		text=strings.Join(strings.Fields(stripANSI(text))," ")
+		rows:=strings.Split(wrapStyledBlock(text,width),"\n")
+		if len(plan.lines)+len(rows)>height {return false}
+		for _,row:=range rows {if terminalCellWidth(row)>width {return false}}
+		plan.lines=append(plan.lines,rows...)
+		return true
+	}
+	st:=m.TanneryState
+	idx:=st.Cursor
+	bag:=m.tanneryBagPreview()
+	if bag.valid && idx==0 {
+		// Put the lock reason before supplementary capacity and price rows.
+		if !bag.unlocked {
+			add(T(m.Lang,"shop.tannery.locked",bag.requiredLevel,m.Legacy.TanneryLevel))
+		}
+		add(T(m.Lang,"shop.tannery.capacity",bag.current.Capacity,bag.next.Capacity,bag.next.Capacity-bag.current.Capacity))
+		add(T(m.Lang,"shop.tannery.occupied",bag.occupied,bag.current.Capacity,bag.next.Capacity))
+		add(T(m.Lang,"shop.tannery.current_bag",T(m.Lang,bag.current.NameKey)))
+		if bag.unlocked {add(T(m.Lang,"shop.tannery.required",bag.requiredLevel,m.Legacy.TanneryLevel))}
+		if plan.ready {add(fmt.Sprintf("%s: %dG → %dG",T(m.Lang,"ui.treasury"),m.Gold,bag.goldAfter))}
+		return plan
+	}
+	if bag.valid {idx--}
+	if idx>=0 && idx<len(st.Offers) {
+		o:=st.Offers[idx]
+		p:=m.forgeItemForecast(o)
+		if p.valid {
+			if p.before.Category==ArmorLight || p.before.Category==ArmorMedium || p.before.Category==ArmorHeavy {
+				add(T(m.Lang,"shop.tannery.category",T(m.Lang,"shop.tannery.armor_"+string(p.before.Category))))
+			}
+			add(T(m.Lang,"shop.tannery.upgrade",p.before.UpgradeLevel,p.after.UpgradeLevel,maxUpgradeLevel))
+			stat:=T(m.Lang,"ui.def_short")
+			if o.Slot==SlotWeapon {stat=T(m.Lang,"ui.atk_short")}
+			add(fmt.Sprintf("%s %s: %d → %d (%+d)",T(m.Lang,"shop.market.preview_item"),stat,p.before.TotalStat(),p.after.TotalStat(),p.after.TotalStat()-p.before.TotalStat()))
+			add(fmt.Sprintf("%s %d→%d (%+d) | %s %d→%d (%+d)",T(m.Lang,"ui.atk_short"),p.heroBefore.atk,p.heroAfter.atk,p.heroAfter.atk-p.heroBefore.atk,T(m.Lang,"ui.def_short"),p.heroBefore.def,p.heroAfter.def,p.heroAfter.def-p.heroBefore.def))
+			if plan.ready {add(fmt.Sprintf("%s: %dG → %dG",T(m.Lang,"ui.treasury"),m.Gold,p.goldAfter))}
+		}
+	} else if len(st.Offers)==0 && !bag.valid {add(T(m.Lang,"shop.forge.no_items"))}
+	add(fmt.Sprintf("%s: %d/%d",T(m.Lang,"ui.bag"),len(m.Bag),m.currentBagCapacity()))
+	if !bag.valid && m.BagLevel==len(bagUpgrades)-1 {add(T(m.Lang,"shop.tannery.max_bag"))}
 	return plan
 }
