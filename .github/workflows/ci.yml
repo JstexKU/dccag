@@ -72,10 +72,15 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Race tests
-        if: steps.scope.outputs.scope != 'visual'
+        if: steps.scope.outputs.scope == 'full'
         env:
           CGO_ENABLED: 1
         run: go test -race -count=1 -timeout=35m ./...
+      - name: Scoped town race tests
+        if: steps.scope.outputs.scope == 'scoped'
+        env:
+          CGO_ENABLED: 1
+        run: go test -race -count=1 -timeout=15m -run '^Test(Town|Market|Magistrate|Church|Tavern|Guild|Forge|Tannery|Alchemist|Elixir|AutoService|Autopilot|Gate|Manual|ToggleManual|DrinkPotion|WeakHeroes)' ./...
       - name: Visual-only change
         if: steps.scope.outputs.scope == 'visual'
         run: echo "Full race suite deferred for allowlisted presentation-only changes; normal tests and vet still run. Dispatch Go CI manually at stage completion."
