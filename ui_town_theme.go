@@ -86,8 +86,56 @@ func (m Model) townThemeStyles() *townThemeStyles {
 	return &classicTownStyles
 }
 
-// The map's existing geometry, roof colors and terrain remain untouched.
-// Only party and sign styles are presentation overrides.
+// Light terminal inks for the city's existing foreground-only materials.
+// Keep road joints, masonry, roof hues and entrances distinct. The paired
+// colors on signs are deliberately excluded from this conversion.
+func lightTownInk(index uint8) lipgloss.Color {
+	switch index {
+	case 59:
+		return "#626A57"
+	case 65:
+		return "#386344"
+	case 101:
+		return "#62663B"
+	case 103:
+		return "#57547E"
+	case 109:
+		return "#376A80"
+	case 131:
+		return "#913F39"
+	case 137:
+		return "#805534"
+	case 138:
+		return "#805564"
+	case 180:
+		return "#805A35"
+	case 220:
+		return "#805500"
+	case 226:
+		return "#705400"
+	case 229:
+		return "#735100"
+	case 238:
+		return "#55514D"
+	case 240:
+		return "#545951"
+	case 245:
+		return "#68625D"
+	case 246:
+		return "#535B61"
+	case 247:
+		return "#776C60"
+	case 249:
+		return "#8B6155"
+	case 250:
+		return "#3F555A"
+	default:
+		return "#50555A"
+	}
+}
+
+// Presentation override only: preserve the generated map, sign pairs,
+// glyphs and the original dark-terminal colors.
 func (m Model) townMapStyle(g townGlyph) lipgloss.Style {
 	if m.LightBackground && g.r == '@' {
 		return m.themeStyles().Party
@@ -104,6 +152,9 @@ func (m Model) townMapStyle(g townGlyph) lipgloss.Style {
 		case g.bg == 238 && g.fg == 244:
 			return s.SignPlaque
 		}
+	}
+	if m.LightBackground && g.bg == 0 && g.fg != 0 {
+		return townStyle(g).Foreground(lightTownInk(g.fg))
 	}
 	return townStyle(g)
 }
