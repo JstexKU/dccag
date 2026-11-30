@@ -80,3 +80,42 @@ func TestMainScreenThemeRoles(t *testing.T) {
 		}
 	}
 }
+
+
+// Light-background terrain is a presentation override shared by the map
+// and its legend. Dense walls and sparse floor marks stay unchanged.
+func TestLightDungeonTerrainContrast(t *testing.T) {
+	for floor := 1; floor <= biomeCount; floor++ {
+		b := getBiome(floor)
+		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+			m := Model{TerminalState: TerminalState{Theme: theme}}
+			if got := m.dungeonPalette(b); got != terrainPalette(b) {
+				t.Fatalf("floor %d: dark terrain changed", floor)
+			}
+			m.LightBackground = true
+			p := m.dungeonPalette(b)
+			for _, background := range []string{"#F5F3EA", "#FFFFFF"} {
+				if got := referenceContrast(t, p.wall, background); got < 4.5 {
+					t.Errorf("floor %d wall against %s: %.2f", floor, background, got)
+				}
+				if got := referenceContrast(t, p.floor, background); got < 4.0 {
+					t.Errorf("floor %d floor against %s: %.2f", floor, background, got)
+				}
+			}
+			m.Floor = floor
+			m.MapWidth, m.MapHeight = 5, 1
+			m.Grid = [][]Tile{{TileFloor, TileWall, TileFloor, TileWall, TileFloor}}
+			m.Explored = [][]bool{{true, true, true, false, false}}
+			m.PartyPos = Point{0, 0}
+			for _, scale := range []int{1, 2} {
+				m.LightBackground = false
+				dark := m.renderDungeonMap(5, 1, scale)
+				m.LightBackground = true
+				light := m.renderDungeonMap(5, 1, scale)
+				if stripANSI(dark) != stripANSI(light) || lipgloss.Width(light) != 5*scale {
+					t.Fatalf("floor %d scale %d: changed glyphs or geometry", floor, scale)
+				}
+			}
+		}
+	}
+}
