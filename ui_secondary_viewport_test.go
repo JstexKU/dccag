@@ -58,9 +58,9 @@ func TestSecondaryViewportGeometry(t *testing.T) {
 								first := 1+style.GetPaddingTop()+1
 								if screen == "defeat" {
 									if !strings.Contains(rows[first], "17") { t.Errorf("%s: hidden countdown",label) }
-									first++
 								}
 								width,visible := m.secondaryViewportSize()
+								if screen != "armory" { first += len(m.statsHeader(width))-1 }
 								body := m.secondaryBodyRows()
 								start := min(scroll,limit)
 								end := min(len(body),start+visible)

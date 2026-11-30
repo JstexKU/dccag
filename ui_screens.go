@@ -10,6 +10,9 @@ import (
 func (m Model) statsBody() string {
 	var sb strings.Builder
 
+	if m.State == StateDefeat {
+		sb.WriteString(m.renderDefeatDowned())
+	}
 	sb.WriteString(m.renderStatsLegacy())
 	sb.WriteString(m.renderStatsAchievements())
 	sb.WriteString(m.renderStatsSurvivors())
@@ -24,18 +27,37 @@ func (m Model) statsBody() string {
 	return sb.String()
 }
 
-func (m Model) renderStatsScreen(title string, titleColor lipgloss.Color) string {
-	width, _ := m.secondaryViewportSize()
+func (m Model) statsHeader(width int) []string {
 	s := m.themeStyles()
-	header := []string{lipgloss.NewStyle().Foreground(titleColor).Bold(true).Render(truncatePlain("═══ "+title+" ═══", width))}
+	title, color := "stats.current_title", s.GoldColor
+	if m.State == StateDefeat {
+		title, color = "stats.defeat_title", s.DangerColor
+	}
+	header := []string{lipgloss.NewStyle().Foreground(color).Bold(true).Render(truncatePlain(T(m.Lang, title), width))}
 	if m.State == StateDefeat {
 		timer := T(m.Lang, "defeat.restart_timer", m.RestartCountdown)
 		if terminalCellWidth(timer) > width {
 			timer = T(m.Lang, "viewport.defeat.timer", m.RestartCountdown)
 		}
 		header = append(header, s.Danger.Render(timer))
+		header = append(header, wrapScrollableRows([]string{s.Danger.Render(T(m.Lang, "stats.defeat_reason"))}, width)...)
 	}
-	return m.renderSecondaryViewport(header, m.secondaryBodyRows(), m.secondaryControls(width))
+	depth := s.StatText.Render(T(m.Lang, "stats.max_depth", max(1, m.MaxFloor, m.Floor)))
+	key := "stats.treasury_preview"
+	if m.State == StateDefeat {
+		key = "stats.treasury_final"
+	}
+	inheritance := s.Gold.Render(T(m.Lang, key, m.partyTreasuryShare()))
+	if terminalCellWidth(depth+" | "+inheritance) <= width {
+		return append(header, depth+" | "+inheritance, "")
+	}
+	header = append(header, wrapScrollableRows([]string{depth, inheritance}, width)...)
+	return append(header, "")
+}
+
+func (m Model) renderStatsScreen() string {
+	width, _ := m.scrollFrameSize(0)
+	return m.renderSecondaryViewport(m.statsHeader(width), m.secondaryBodyRows(), m.secondaryControls(width))
 }
 
 // statsNameColWidth — ширина колонки имён на экране статистики.
@@ -48,8 +70,8 @@ func (m Model) renderStatsLegacy() string {
 	sb.WriteString(lipgloss.NewStyle().Bold(true).Render(T(m.Lang, "stats.legacy_header") + ":"))
 	sb.WriteString("\n")
 	sb.WriteString(fmt.Sprintf(" • %s: %s\n",
-		T(m.Lang, "stats.legacy_treasury"),
-		m.themeStyles().Gold.Render(fmt.Sprintf("%dG", int(float64(m.Gold)*LegacyTaxRate)))))
+		T(m.Lang, "stats.legacy_allocation"),
+		m.themeStyles().Gold.Render(fmt.Sprintf("%dG", m.partyTreasuryShare()))))
 	sb.WriteString(fmt.Sprintf(" • %s «%s»: %s.%d | %s «%s»: %s.%d\n",
 		T(m.Lang, "town.smithy"), T(m.Lang, m.TownEst.SmithyKey), T(m.Lang, "ui.level_short"), m.Legacy.SmithyLevel,
 		T(m.Lang, "town.tannery"), T(m.Lang, m.TownEst.TanneryKey), T(m.Lang, "ui.level_short"), m.Legacy.TanneryLevel))
@@ -95,9 +117,11 @@ func (m Model) renderStatsSurvivors() string {
 	// 3. Выжившие бойцы
 	sb.WriteString(lipgloss.NewStyle().Bold(true).Render(T(m.Lang, "stats.survivors_header") + ":"))
 	sb.WriteString("\n")
+	survivors := 0
 	for _, h := range m.Party {
 		if !h.IsDead && !h.IsDowned {
-			rawName := shortenItemName(h.FullName(m.Lang), statsNameColWidth)
+			survivors++
+			rawName := h.FullName(m.Lang)
 			paddedName := padRight(rawName, statsNameColWidth)
 			raceStr := h.RaceName(m.Lang)
 			sb.WriteString(fmt.Sprintf(" • %s (%s %s %d) [%s] (%s:%2d %s:%2d)\n",
@@ -106,9 +130,30 @@ func (m Model) renderStatsSurvivors() string {
 				T(m.Lang, "ui.atk_short"), h.TotalAtk(), T(m.Lang, "ui.def_short"), h.TotalDef()))
 		}
 	}
+	if survivors == 0 {
+		sb.WriteString("   " + m.themeStyles().StatText.Render(T(m.Lang, "stats.no_survivors")) + "\n")
+	}
 	sb.WriteString("\n")
 
 	return sb.String()
+}
+
+func (m Model) renderDefeatDowned() string {
+	var rows []string
+	for _, h := range m.Party {
+		if h.IsDead || !h.IsDowned || h.LostInAbyss {
+			continue
+		}
+		line := " • " + m.themeStyles().Danger.Render(h.FullName(m.Lang))
+		if h.CauseOfDeath != "" {
+			line += " | " + h.CauseOfDeath
+		}
+		rows = append(rows, line)
+	}
+	if len(rows) == 0 {
+		return ""
+	}
+	return m.themeStyles().Gold.Render(T(m.Lang, "stats.downed_header")) + "\n" + strings.Join(rows, "\n") + "\n\n"
 }
 
 // splitFallenHeroes делит записи о павших на павших навсегда и спасённых (исцелённых).
@@ -135,10 +180,10 @@ func (m Model) renderFallenSection(icon, headerKey, emptyKey string, list []Fall
 	}
 	for _, f := range list {
 		clsStr := TranslateEnum(m.Lang, "class", string(f.Class)+".short")
-		rawName := shortenItemName(f.FullName, statsNameColWidth)
+		rawName := f.FullName
 		sb.WriteString(fmt.Sprintf(" • %s (%s) | %s:%d | %s\n",
 			nameStyle.Render(padRight(rawName, statsNameColWidth)),
-			clsStr, T(m.Lang, "ui.floor"), f.Floor, m.themeStyles().Subtle.Render(cause(f))))
+			clsStr, T(m.Lang, "ui.floor"), f.Floor, m.themeStyles().StatText.Render(cause(f))))
 	}
 	return sb.String()
 }
@@ -158,7 +203,9 @@ func (m Model) armoryBody() string {
 			row := padRightTruncate(h.DisplayName(m.Lang), 20)
 			for _, item := range []*EquipItem{h.Weapon, h.Head, h.Chest, h.Legs} {
 				value := "-"
-				if item != nil { value = fmt.Sprint(item.TotalStat()) }
+				if item != nil {
+					value = fmt.Sprint(item.TotalStat())
+				}
 				row += " " + padRightTruncate(value, 9)
 			}
 			sb.WriteString(row + "\n")

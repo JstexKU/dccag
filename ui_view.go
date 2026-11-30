@@ -84,11 +84,8 @@ func (m Model) renderFrame() string {
 	if m.State == StateMenu {
 		return m.renderMenuScreen()
 	}
-	if m.State == StateDefeat {
-		return m.renderStatsScreen(T(m.Lang, "defeat.title"), m.themeStyles().DangerColor)
-	}
-	if m.State == StateStatsManual {
-		return m.renderStatsScreen(T(m.Lang, "stats.manual_title"), m.themeStyles().GoldColor)
+	if m.State == StateDefeat || m.State == StateStatsManual {
+		return m.renderStatsScreen()
 	}
 	if m.State == StateInfoBook {
 		return m.renderInfoBookScreen()

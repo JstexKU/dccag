@@ -838,6 +838,15 @@ var dictEN = map[string]string{
 	"combat.log.cleric_revive_cause": "Revived by Cleric prayer",
 
 	// --- Stats & Armory ---
+	"stats.current_title": "CURRENT EXPEDITION",
+	"stats.defeat_title": "DEFEAT",
+	"stats.defeat_reason": "Reason: no fighters left standing",
+	"stats.max_depth": "Deepest floor: %d",
+	"stats.treasury_preview": "Projected legacy: +%dG",
+	"stats.treasury_final": "Inherited gold: +%dG",
+	"stats.legacy_allocation": "Contribution from expedition gold",
+	"stats.no_survivors": "No fighters standing",
+	"stats.downed_header": "UNCONSCIOUS FIGHTERS",
 	"stats.manual_title":        "EQUIPMENT, LEGACY AND MEMORIAL BOOK",
 	"stats.legacy_header":       "KINGDOM LEGACY",
 	"stats.legacy_treasury":     "Transferred to next generation's Treasury",

@@ -838,6 +838,15 @@ var dictRU = map[string]string{
 	"combat.log.cleric_revive_cause": "Поднят молитвой Клирика",
 
 	// --- Статистика и арсенал ---
+	"stats.current_title": "ТЕКУЩАЯ ЭКСПЕДИЦИЯ",
+	"stats.defeat_title": "ПОРАЖЕНИЕ",
+	"stats.defeat_reason": "Причина: нет бойцов в строю",
+	"stats.max_depth": "Макс. этаж: %d",
+	"stats.treasury_preview": "Прогноз казны: +%dG",
+	"stats.treasury_final": "В наследство: +%dG",
+	"stats.legacy_allocation": "Взнос из добычи",
+	"stats.no_survivors": "В строю никого нет",
+	"stats.downed_header": "БОЙЦЫ БЕЗ СОЗНАНИЯ",
 	"stats.manual_title":        "ЭКИПИРОВКА, НАСЛЕДИЕ И КНИГА ПАМЯТИ",
 	"stats.legacy_header":       "НАСЛЕДИЕ КОРОЛЕВСТВА",
 	"stats.legacy_treasury":     "В Казну следующего поколения передано",

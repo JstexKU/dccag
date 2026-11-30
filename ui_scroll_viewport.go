@@ -44,7 +44,11 @@ func wrapScrollableRows(logical []string, width int) []string {
 // sheet. A defeat countdown occupies a fixed additional header row.
 func (m Model) secondaryViewportSize() (width, visible int) {
 	fixed := 3 // title and two control rows
-	if m.State == StateDefeat || m.State == StateInfoBook {
+	switch m.State {
+	case StateDefeat, StateStatsManual:
+		width, _ := m.scrollFrameSize(0)
+		fixed = 2 + len(m.statsHeader(width))
+	case StateInfoBook:
 		fixed++
 	}
 	return m.scrollFrameSize(fixed)
@@ -106,7 +110,7 @@ func (m Model) secondaryControls(width int) []string {
 		rows = []string{truncatePlain(hints[0], width), strings.Join(keys, " ")}
 	}
 	for i, row := range rows {
-		rows[i] = m.themeStyles().Subtle.Render(row)
+		rows[i] = m.themeStyles().StatText.Render(row)
 	}
 	return rows
 }
