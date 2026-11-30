@@ -92,6 +92,8 @@ func (m Model) renderBudgetedBody(width, height int) (string, FrameBudget) {
 	var mapContent string
 	if m.manualTownService() {
 		mapContent = m.renderTownTransactionPanel(innerW, innerH)
+	} else if m.autoTownService() {
+		mapContent = m.renderAutoServicePanel(innerW, innerH)
 	} else {
 		mapContent = m.renderPlayingMap(innerW, innerH)
 	}

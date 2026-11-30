@@ -217,3 +217,78 @@ func padTownLines(content string, width, height int) string {
 	}
 	return strings.Join(out, "\n")
 }
+
+// Automatic service presentation uses the recorded action summary, never a
+// regenerated offer at the old cursor. Gate summaries are plans, not results.
+func (m Model) autoTownService() bool {
+	return m.State==StatePlaying && m.InTown && !m.TownWalking && !m.ManualMode &&
+		(m.TownPhase!=TownPhaseDepart || m.TownVisit)
+}
+
+func (m Model) autoServiceSummary() (title, summary string) {
+	for _,a:=range m.townActions() {
+		if a.phase==m.TownPhase {title=a.name;break}
+	}
+	switch m.TownPhase {
+	case TownPhaseSellLoot: summary=m.MarketState.ActionSummary
+	case TownPhaseMagistrate: summary=m.MagistrateState.ActionSummary
+	case TownPhaseChurch: summary=m.ChurchState.ActionSummary
+	case TownPhaseTavern: summary=m.TavernState.ActionSummary
+	case TownPhaseGuild: summary=m.GuildState.ActionSummary
+	case TownPhaseSmithy: summary=m.SmithyState.ActionSummary
+	case TownPhaseTannery: summary=m.TanneryState.ActionSummary
+	case TownPhaseAlchemist: summary=m.AlchemistState.ActionSummary
+	case TownPhaseDepart:
+		title=T(m.Lang,"town.gate")
+		summary=m.GateState.ActionSummary
+	}
+	return
+}
+
+func (m Model) renderAutoServicePanel(width,height int) string {
+	if width<=0 || height<=0 {return ""}
+	s:=m.themeStyles()
+	title,summary:=m.autoServiceSummary()
+	mode:=T(m.Lang,"shop.autopilot_tag")
+	if !m.AutoMode {mode=T(m.Lang,"shop.auto_paused")}
+	label:=T(m.Lang,"shop.auto_waiting")
+	if summary!="" {label=T(m.Lang,"shop.auto_last")}
+	if m.TownPhase==TownPhaseDepart {label=T(m.Lang,"shop.auto_plan")}
+	if m.TownLeaving {label=T(m.Lang,"shop.auto_finished")}
+	lines:=[]string{s.Gold.Render(truncatePlain(title,width))}
+	status:=mode+" | "+label
+	lines=append(lines,s.Accent.Render(truncatePlain(status,width)))
+	// No inferred action from stale or refreshed offers. A blank summary
+	// means no reported action yet, or a completed visit without details.
+	if summary=="" {
+		key:="shop.auto_pending"
+		if m.TownLeaving {key="shop.auto_no_report"}
+		summary=T(m.Lang,key)
+	}
+	// Wrap plain text first so each row has balanced styling. If a very
+	// long report cannot fit, signal truncation instead of implying that
+	// a partial amount/name is the full result.
+	summary=strings.Join(strings.Fields(stripANSI(summary))," ")
+	report:=strings.Split(wrapStyledBlock(summary,width),"\n")
+	room:=max(0,height-len(lines))
+	if len(report)>room && room>0 {
+		report=report[:room]
+		report[room-1]=truncatePlain(report[room-1]+"…",width)
+	}
+	for _,line:=range report[:min(room,len(report))] {
+		lines=append(lines,s.StatText.Render(truncatePlain(line,width)))
+	}
+	if len(lines)<height {
+		lines=append(lines,s.Gold.Render(fmt.Sprintf("%dG",m.Gold)))
+	}
+	// History is secondary, and is explicitly labeled as town-wide.
+	// It must never displace the current visit's reported result.
+	if height-len(lines)>=2 && len(m.TownHistory)>0 {
+		lines=append(lines,s.Subtle.Render(truncatePlain(T(m.Lang,"shop.auto_history"),width)))
+		for _,entry:=range m.TownHistory {
+			if len(lines)>=height {break}
+			lines=append(lines,s.Subtle.Render(truncatePlain("• "+stripANSI(entry),width)))
+		}
+	}
+	return normalizeLines(strings.Join(lines,"\n"),width,height)
+}
