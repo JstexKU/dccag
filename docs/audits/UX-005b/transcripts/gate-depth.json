@@ -1,0 +1,79 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      26098,
+      "key",
+      "31"
+    ],
+    [
+      28555,
+      "key",
+      "0d"
+    ],
+    [
+      33364,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "gate-depth-gate",
+      "screen": "gate",
+      "text": "screenshots/live/gate-depth-gate.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "fixture: настроена глубина 5",
+      "session": "gate-depth",
+      "profile": "rgb",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "gate": true
+      },
+      "symbols": "unicode",
+      "offset": 26098,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": ""
+    },
+    {
+      "frame": "gate-depth-continue",
+      "screen": "continue",
+      "text": "screenshots/live/gate-depth-continue.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "нажатие 1 через настоящие Врата",
+      "session": "gate-depth",
+      "profile": "rgb",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "gate": true
+      },
+      "symbols": "unicode",
+      "offset": 33364,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 5,
+      "scale": "1x"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 683,
+  "sgr_256": 14,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,51 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+	"testing"
+
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
+)
+
+func BenchmarkAudit(b *testing.B) {
+	r := lipgloss.DefaultRenderer()
+	old := r.ColorProfile()
+	b.Cleanup(func() { r.SetColorProfile(old) })
+	for _, profile := range []struct {
+		name  string
+		color termenv.Profile
+	}{{"rgb", termenv.TrueColor}, {"256", termenv.ANSI256}, {"16", termenv.ANSI}, {"mono", termenv.Ascii}} {
+		r.SetColorProfile(profile.color)
+		for _, size := range [][2]int{{120, 40}, {320, 75}} {
+			for stage := 1; stage <= 2; stage++ {
+				for _, scope := range []string{"map-1x", "map-2x", "view-1x", "view-2x"} {
+					b.Run(fmt.Sprintf("%s/%dx%d/%d/%s", profile.name, size[0], size[1], stage, scope), func(b *testing.B) {
+						m := auditModel(5, stage)
+						m.Lang = LangEN
+						m.TermWidth, m.TermHeight = size[0], size[1]
+						scale := 1
+						if strings.HasSuffix(scope, "2x") {
+							scale = 2
+							m.MapScale = MapScaleTwo
+						}
+						render := m.View
+						if strings.HasPrefix(scope, "map") {
+							render = func() string { return m.renderDungeonMap(size[0]/scale, size[1], scale) }
+						}
+						frame := render()
+						b.ReportAllocs()
+						b.ResetTimer()
+						for i := 0; i < b.N; i++ {
+							frame = render()
+						}
+						b.StopTimer()
+						b.ReportMetric(float64(len(frame)), "frame-B")
+						b.ReportMetric(float64(strings.Count(frame, "\x1b[")), "csi/frame")
+					})
+				}
+			}
+		}
+	}
+}

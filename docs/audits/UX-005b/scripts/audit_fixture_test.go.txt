@@ -1,0 +1,142 @@
+package main
+
+import (
+	"crypto/sha256"
+	"fmt"
+	"os"
+	"strconv"
+	"testing"
+
+	tea "github.com/charmbracelet/bubbletea"
+)
+
+func auditModel(floor, stage int) Model {
+	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+	m.Floor = floor
+	m.initDungeonForFloor(floor)
+	m.State = StatePlaying
+	m.ManualMode = true
+	m.AutoMode = false
+	m.CameraPos = m.PartyPos
+	m.TermWidth = 160
+	m.TermHeight = 50
+	m.MapScale = MapScaleOne
+	m.Lang = LangRU
+	m.Theme = ThemeDarkFantasy
+	if os.Getenv("AUDIT_THEME") == "classic" {
+		m.Theme = ThemeClassic
+	}
+	if os.Getenv("AUDIT_SYMBOLS") == "ascii" {
+		m.Symbols = SymbolASCII
+	}
+	if stage == 2 {
+		for y := range m.Explored {
+			for x := range m.Explored[y] {
+				m.Explored[y][x] = true
+			}
+		}
+	} else if stage == 1 {
+		// Explore by a deterministic breadth-first walk, then restore the comparison camera.
+		p := m.PartyPos
+		queue := []Point{p}
+		seen := map[Point]bool{p: true}
+		for i := 0; i < len(queue) && i < 100; i++ {
+			m.PartyPos = queue[i]
+			m.revealFog()
+			for _, d := range []Point{{1, 0}, {0, 1}, {-1, 0}, {0, -1}} {
+				q := Point{m.PartyPos.X + d.X, m.PartyPos.Y + d.Y}
+				if q.X <= 0 || q.Y <= 0 || q.X >= m.MapWidth-1 || q.Y >= m.MapHeight-1 || seen[q] || m.Grid[q.Y][q.X] == TileWall {
+					continue
+				}
+				queue = append(queue, q)
+				seen[q] = true
+			}
+		}
+		m.PartyPos = p
+	}
+	if os.Getenv("AUDIT_OBJECTS") == "1" {
+		// Optical target strip. Place all production types in a known row,
+		// away from the party; include same glyph for normal and mini-boss.
+		tiles := []Tile{TileChest, TileTrappedChest, TileRelic, TileAltar, TileFountain, TileBarrel, TileEvent, TileLore, TileStairs, TileExit, TileFloor, TileFloor, TileFloor}
+		for i, tile := range tiles {
+			p := Point{m.PartyPos.X - 13 + i*2, m.PartyPos.Y + 2}
+			if p.X < 1 || p.X >= m.MapWidth-1 || p.Y >= m.MapHeight-1 {
+				continue
+			}
+			m.Grid[p.Y][p.X] = tile
+			m.Explored[p.Y][p.X] = true
+			delete(m.Packs, p)
+			if i >= 10 {
+				m.Packs[p] = &MonsterPack{IsMiniBoss: i == 11, Chasing: i == 12, Members: []*Monster{{ID: 1, Glyph: 'g', Color: "106", HP: 10, MaxHP: 10}}}
+			}
+		}
+	}
+	if os.Getenv("AUDIT_GATE") == "1" {
+		m.MaxFloor = 5
+		m.enterTown(RetreatNone)
+		m.enterBuilding(m.Town.Gate)
+	}
+	return m
+}
+
+type auditVisual struct {
+	m            Model
+	floor, stage int
+}
+
+func (a auditVisual) Init() tea.Cmd { return nil }
+func (a auditVisual) View() string  { return a.m.View() }
+func (a auditVisual) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	if key, ok := msg.(tea.KeyMsg); ok {
+		n, s := a.floor, a.stage
+		switch key.String() {
+		case "f5":
+			n = n%11 + 1
+			s = 0
+		case "f6":
+			s = (s + 1) % 3
+		}
+		if n != a.floor || s != a.stage {
+			next := auditModel(n, s)
+			next.TermWidth, next.TermHeight = a.m.TermWidth, a.m.TermHeight
+			next.MapScale, next.Lang = a.m.MapScale, a.m.Lang
+			return auditVisual{next, n, s}, nil
+		}
+	}
+	next, cmd := a.m.Update(msg)
+	a.m = next.(Model)
+	return a, cmd
+}
+func TestAuditPTY(t *testing.T) {
+	saveEnabled = false
+	f, _ := strconv.Atoi(os.Getenv("AUDIT_FLOOR"))
+	if f < 1 || f > 11 {
+		f = 1
+	}
+	s, _ := strconv.Atoi(os.Getenv("AUDIT_STAGE"))
+	if _, err := tea.NewProgram(auditVisual{auditModel(f, s), f, s}, tea.WithAltScreen()).Run(); err != nil {
+		t.Fatal(err)
+	}
+}
+func TestAuditTopology(t *testing.T) {
+	for f := 1; f <= 11; f++ {
+		for s := 0; s < 3; s++ {
+			m := auditModel(f, s)
+			n := 0
+			for _, r := range m.Explored {
+				for _, v := range r {
+					if v {
+						n++
+					}
+				}
+			}
+			before := fingerprint(m)
+			_, _ = m.Update(tea.WindowSizeMsg{Width: 160, Height: 50})
+			_ = m.View()
+			if before != fingerprint(m) {
+				t.Fatal("render mutated world")
+			}
+			fmt.Printf("%d,%d,%d,%d,%v,%v,%d,%x,%x\n", f, s, m.MapWidth, m.MapHeight, m.PartyPos, m.CameraPos, n, sha256.Sum256([]byte(before)), sha256.Sum256([]byte(fmt.Sprint(m.Grid, m.Explored))))
+		}
+	}
+}

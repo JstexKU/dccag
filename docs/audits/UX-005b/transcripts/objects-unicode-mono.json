@@ -1,0 +1,894 @@
+{
+  "profile": "mono",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      20813,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      24913,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      34930,
+      "key",
+      "7a"
+    ],
+    [
+      44942,
+      "key",
+      "7a"
+    ],
+    [
+      55033,
+      "key",
+      "7a"
+    ],
+    [
+      55163,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      60166,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      64334,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      64334,
+      "key",
+      "7a"
+    ],
+    [
+      84534,
+      "key",
+      "7a"
+    ],
+    [
+      94752,
+      "key",
+      "7a"
+    ],
+    [
+      94884,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      99895,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      104820,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      114899,
+      "key",
+      "7a"
+    ],
+    [
+      125019,
+      "key",
+      "7a"
+    ],
+    [
+      135170,
+      "key",
+      "7a"
+    ],
+    [
+      135298,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      140312,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      145311,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      155675,
+      "key",
+      "7a"
+    ],
+    [
+      166037,
+      "key",
+      "7a"
+    ],
+    [
+      176483,
+      "key",
+      "7a"
+    ],
+    [
+      176621,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      181636,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      185821,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      195808,
+      "key",
+      "7a"
+    ],
+    [
+      205549,
+      "key",
+      "7a"
+    ],
+    [
+      215625,
+      "key",
+      "7a"
+    ],
+    [
+      215770,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      220765,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      225142,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      235187,
+      "key",
+      "7a"
+    ],
+    [
+      245057,
+      "key",
+      "7a"
+    ],
+    [
+      255168,
+      "key",
+      "7a"
+    ],
+    [
+      255290,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      260291,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      264486,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      274781,
+      "key",
+      "7a"
+    ],
+    [
+      285089,
+      "key",
+      "7a"
+    ],
+    [
+      295454,
+      "key",
+      "7a"
+    ],
+    [
+      295580,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      300589,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      305485,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      315752,
+      "key",
+      "7a"
+    ],
+    [
+      326018,
+      "key",
+      "7a"
+    ],
+    [
+      336363,
+      "key",
+      "7a"
+    ],
+    [
+      336497,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      341514,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      345994,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      355986,
+      "key",
+      "7a"
+    ],
+    [
+      365902,
+      "key",
+      "7a"
+    ],
+    [
+      375982,
+      "key",
+      "7a"
+    ],
+    [
+      376126,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      381133,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      385060,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      395248,
+      "key",
+      "7a"
+    ],
+    [
+      405489,
+      "key",
+      "7a"
+    ],
+    [
+      415754,
+      "key",
+      "7a"
+    ],
+    [
+      415887,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      420881,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      425727,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      435867,
+      "key",
+      "7a"
+    ],
+    [
+      445984,
+      "key",
+      "7a"
+    ],
+    [
+      456189,
+      "key",
+      "7a"
+    ],
+    [
+      456310,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "objects-unicode-mono-01-1x",
+      "screen": "01-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 1, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 34930,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-01-2x",
+      "screen": "01-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 1, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 44942,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-02-1x",
+      "screen": "02-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 2, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 64334,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 2,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-02-2x",
+      "screen": "02-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 2, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 84534,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 2,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-03-1x",
+      "screen": "03-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 3, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 114899,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 3,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-03-2x",
+      "screen": "03-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 3, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 125019,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 3,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-04-1x",
+      "screen": "04-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 4, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 155675,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 4,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-04-2x",
+      "screen": "04-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 4, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 166037,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 4,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-05-1x",
+      "screen": "05-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 5, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 195808,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 5,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-05-2x",
+      "screen": "05-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 5, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 205549,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 5,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-06-1x",
+      "screen": "06-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 6, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 235187,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 6,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-06-2x",
+      "screen": "06-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 6, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 245057,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 6,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-07-1x",
+      "screen": "07-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 7, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 274781,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 7,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-07-2x",
+      "screen": "07-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 7, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 285089,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 7,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-08-1x",
+      "screen": "08-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 8, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 315752,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 8,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-08-2x",
+      "screen": "08-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 8, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 326018,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 8,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-09-1x",
+      "screen": "09-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 9, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 355986,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 9,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-09-2x",
+      "screen": "09-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 9, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 365902,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 9,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-10-1x",
+      "screen": "10-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 10, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 395248,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 10,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-10-2x",
+      "screen": "10-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 10, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 405489,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 10,
+      "scale": "2x"
+    },
+    {
+      "frame": "objects-unicode-mono-11-1x",
+      "screen": "11-1x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 11, выставочная полоса; полный",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 435867,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 11,
+      "scale": "1x"
+    },
+    {
+      "frame": "objects-unicode-mono-11-2x",
+      "screen": "11-2x",
+      "text": null,
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 11, ряд маркеров без дублирования",
+      "session": "objects-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0,
+        "objects": true
+      },
+      "symbols": "unicode",
+      "offset": 445984,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 11,
+      "scale": "2x"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,872 @@
+{
+  "profile": "mono",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      6643,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      9849,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      14634,
+      "key",
+      "7a"
+    ],
+    [
+      19478,
+      "key",
+      "7a"
+    ],
+    [
+      24337,
+      "key",
+      "7a"
+    ],
+    [
+      24457,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      27045,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      30073,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      34989,
+      "key",
+      "7a"
+    ],
+    [
+      39979,
+      "key",
+      "7a"
+    ],
+    [
+      44971,
+      "key",
+      "7a"
+    ],
+    [
+      45093,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      47691,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      50730,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      55615,
+      "key",
+      "7a"
+    ],
+    [
+      60629,
+      "key",
+      "7a"
+    ],
+    [
+      65586,
+      "key",
+      "7a"
+    ],
+    [
+      65704,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      68305,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      71333,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      76276,
+      "key",
+      "7a"
+    ],
+    [
+      81406,
+      "key",
+      "7a"
+    ],
+    [
+      86431,
+      "key",
+      "7a"
+    ],
+    [
+      86559,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      89159,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      92186,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      96934,
+      "key",
+      "7a"
+    ],
+    [
+      101757,
+      "key",
+      "7a"
+    ],
+    [
+      106594,
+      "key",
+      "7a"
+    ],
+    [
+      106729,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      109310,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      112353,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      117137,
+      "key",
+      "7a"
+    ],
+    [
+      121969,
+      "key",
+      "7a"
+    ],
+    [
+      126819,
+      "key",
+      "7a"
+    ],
+    [
+      126931,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      129518,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      132566,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      137451,
+      "key",
+      "7a"
+    ],
+    [
+      142341,
+      "key",
+      "7a"
+    ],
+    [
+      147296,
+      "key",
+      "7a"
+    ],
+    [
+      147412,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      150007,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      153025,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      158110,
+      "key",
+      "7a"
+    ],
+    [
+      163110,
+      "key",
+      "7a"
+    ],
+    [
+      168273,
+      "key",
+      "7a"
+    ],
+    [
+      168397,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      171000,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      173984,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      178723,
+      "key",
+      "7a"
+    ],
+    [
+      183389,
+      "key",
+      "7a"
+    ],
+    [
+      188216,
+      "key",
+      "7a"
+    ],
+    [
+      188350,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      190943,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      193987,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      198879,
+      "key",
+      "7a"
+    ],
+    [
+      203880,
+      "key",
+      "7a"
+    ],
+    [
+      208849,
+      "key",
+      "7a"
+    ],
+    [
+      208972,
+      "key",
+      "1b5b31357e"
+    ],
+    [
+      211552,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      214593,
+      "key",
+      "1b5b31377e"
+    ],
+    [
+      219398,
+      "key",
+      "7a"
+    ],
+    [
+      224267,
+      "key",
+      "7a"
+    ],
+    [
+      229137,
+      "key",
+      "7a"
+    ],
+    [
+      229248,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-01-full-1x",
+      "screen": "01-full-1x",
+      "text": "screenshots/profile/profile-dark-fantasy-unicode-mono-01-full-1x.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 1, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 14634,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-01-full-2x",
+      "screen": "01-full-2x",
+      "text": "screenshots/profile/profile-dark-fantasy-unicode-mono-01-full-2x.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 1, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 19478,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 1,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-02-full-1x",
+      "screen": "02-full-1x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 2, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 34989,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 2,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-02-full-2x",
+      "screen": "02-full-2x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 2, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 39979,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 2,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-03-full-1x",
+      "screen": "03-full-1x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 3, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 55615,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 3,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-03-full-2x",
+      "screen": "03-full-2x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 3, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 60629,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 3,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-04-full-1x",
+      "screen": "04-full-1x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 4, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 76276,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 4,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-04-full-2x",
+      "screen": "04-full-2x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 4, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 81406,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 4,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-05-full-1x",
+      "screen": "05-full-1x",
+      "text": "screenshots/profile/profile-dark-fantasy-unicode-mono-05-full-1x.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 5, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 96934,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 5,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-05-full-2x",
+      "screen": "05-full-2x",
+      "text": "screenshots/profile/profile-dark-fantasy-unicode-mono-05-full-2x.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 5, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 101757,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 5,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-06-full-1x",
+      "screen": "06-full-1x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 6, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 117137,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 6,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-06-full-2x",
+      "screen": "06-full-2x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 6, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 121969,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 6,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-07-full-1x",
+      "screen": "07-full-1x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 7, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 137451,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 7,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-07-full-2x",
+      "screen": "07-full-2x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 7, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 142341,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 7,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-08-full-1x",
+      "screen": "08-full-1x",
+      "text": "screenshots/profile/profile-dark-fantasy-unicode-mono-08-full-1x.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 8, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 158110,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 8,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-08-full-2x",
+      "screen": "08-full-2x",
+      "text": "screenshots/profile/profile-dark-fantasy-unicode-mono-08-full-2x.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 8, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 163110,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 8,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-09-full-1x",
+      "screen": "09-full-1x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 9, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 178723,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 9,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-09-full-2x",
+      "screen": "09-full-2x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 9, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 183389,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 9,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-10-full-1x",
+      "screen": "10-full-1x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 10, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 198879,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 10,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-10-full-2x",
+      "screen": "10-full-2x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 10, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 203880,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 10,
+      "scale": "2x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-11-full-1x",
+      "screen": "11-full-1x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 11, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 219398,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 11,
+      "scale": "1x"
+    },
+    {
+      "frame": "profile-dark-fantasy-unicode-mono-11-full-2x",
+      "screen": "11-full-2x",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "этаж 11, полный fixture",
+      "session": "profile-dark-fantasy-unicode-mono",
+      "profile": "mono",
+      "source": "8186da8-fixture",
+      "fixture": {
+        "floor": 1,
+        "stage": 0
+      },
+      "symbols": "unicode",
+      "offset": 224267,
+      "sha": "8186da89aeb18b2717b233a77257d7625a349fa1",
+      "floor": 11,
+      "scale": "2x"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

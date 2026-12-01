@@ -1,0 +1,50 @@
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                                                                                              ║
+║  ═══ DCCAG KNOWLEDGE BASE & CODEX [I] ═══                                                                                                                    ║
+║   1.World   2.Classes   3.Bestiary   4.Affixes   5.Crafts   6.Alchemy   7.Titles                                                                             ║
+║  Map legend                                                                                                                                                  ║
+║  @ party · ▒ wall · · floor · < exit · > downstairs                                                                                                          ║
+║  $ chest · * relic · [ trapped chest · ] barrel · " fountain · _ altar · & lore · ? event                                                                    ║
+║  Letters mark enemies. Inverse color marks pursuit. Blank cells are hidden by fog.                                                                           ║
+║                                                                                                                                                              ║
+║  1. CYCLICAL DUNGEON BIOMES:                                                                                                                                 ║
+║   • Floors 1, 12... (Rotting Catacombs): Basic monsters, damp and decay.                                                                                     ║
+║   • Floors 2, 13... (Flooded Grottos): Slimes, drowned, lizards (-2 party speed).                                                                            ║
+║   • Floors 3, 14... (Ashen Deeps): Ash imps, orcs, salamanders (+fire damage).                                                                               ║
+║   • Floors 4, 15... (Crystal Labyrinth): Golems, gargoyles (+3 MP skill cost).                                                                               ║
+║   • Floors 5, 16... (Sunken Deadwood): Dryads, overgrown skeletons & treants.                                                                                ║
+║   • Floors 6, 17... (Fungal Depths): Sporlings, tentacles & basilisks (poison).                                                                              ║
+║   • Floors 7, 18... (Forgotten Archives): Living tomes, mimics & keepers (mana drain).                                                                       ║
+║   • Floors 8, 19... (Obsidian Mines): Armored beetles & deep trolls (darkness).                                                                              ║
+║   • Floors 9, 20... (Corrupted Sanctuary): Cultists & fallen crusaders (high stress).                                                                        ║
+║   • Floors 10, 21... (Astral Rift): Weavers, chrono-phantoms and devourers.                                                                                  ║
+║   • Floors 11, 22... (Throne of the Void): Demons, Death Knights and the Dragon.                                                                             ║
+║                                                                                                                                                              ║
+║  2. RACES & INNATE BONUSES:                                                                                                                                  ║
+║   • Human: +15% bonus EXP, 'Adaptation' clears stress on level-up.                                                                                           ║
+║   • Elf: +4 Speed, +2% Crit, 'Aether Bond' regenerates +2 MP per round.                                                                                      ║
+║   • Beast: +2 Speed, 10% lifesteal on hit, -10% Base Def.                                                                                                    ║
+║   • Olongr: +20% Def, +15% Max HP, 'Monolith' stun immunity.                                                                                                 ║
+║   • Dwarf: +12% Def, -15% stress taken, +30% virtue chance, 55% block.                                                                                       ║
+║   • Demonkin: +1 Speed, +2% Crit, +4 Atk at HP < 50%, +3 MP on kill.                                                                                         ║
+║   • Dragonkin: +12% Max HP, +8% Def, fire immunity, 4 fire retaliation damage.                                                                               ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+║  [Tab/Shift+Tab] Tabs | [1-7] Jump to tab | [↑/↓/PgUp/PgDn] Scroll | [I/Esc] Back | [L] Lang | [Q] Quit                                                      ║
+║                                                                                                                                                              ║
+║                                                                                                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
