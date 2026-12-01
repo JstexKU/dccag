@@ -35,9 +35,6 @@ func TestMenuViewportAtLayoutBoundaries(t *testing.T) {
 						t.Fatalf("%v %v: missing %q", lang, size, text)
 					}
 				}
-				if size[0] == 40 && !strings.Contains(frame, "◖║◗") && !strings.Contains(frame, strings.TrimSpace(compactMenuArt[3])) {
-					t.Fatal("configured party hid the compact illustration")
-				}
 				if !confirm && !strings.Contains(frame, "[C]") {
 					t.Fatalf("%v %v: edit shortcut missing", lang, size)
 				}
@@ -46,24 +43,20 @@ func TestMenuViewportAtLayoutBoundaries(t *testing.T) {
 	}
 }
 
-func TestMenuArtUsesResponsiveVariants(t *testing.T) {
+func TestASCIIMenuKeepsControlsWithoutArt(t *testing.T) {
 	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
-	for _, tc := range []struct {
-		width, height int
-		art           []string
-	}{{40, 24, compactMenuArt}, {65, 24, compactMenuArt}, {66, 24, mediumMenuArt},
-		{120, 27, mediumMenuArt}, {120, 28, wideMenuArt}, {160, 50, wideMenuArt}} {
-		m.TermWidth, m.TermHeight = tc.width, tc.height
-		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
-			m.Theme = theme
-			m.Symbols = SymbolASCII
-			plain := stripANSI(m.View())
-			for _, row := range tc.art {
-				if !strings.Contains(plain, strings.TrimSpace(row)) {
-					t.Fatalf("%dx%d %s/%s: missing illustration row %q", tc.width, tc.height, theme, m.Symbols, row)
-				}
+	m.Symbols = SymbolASCII
+	for _, size := range [][2]int{{40, 24}, {80, 24}, {160, 50}} {
+		m.TermWidth, m.TermHeight = size[0], size[1]
+		if art := m.menuArt(size[0], size[1]); len(art) != 0 {
+			t.Fatalf("%dx%d: ASCII menu returned %d art rows", size[0], size[1], len(art))
+		}
+		frame := stripANSI(m.View())
+		assertASCIIGraphics(t, "menu", frame)
+		for _, shortcut := range []string{"[C]", "[U]", "[Q]"} {
+			if !strings.Contains(frame, shortcut) {
+				t.Fatalf("%dx%d: missing %s: %q", size[0], size[1], shortcut, frame)
 			}
-			assertASCIIGraphics(t, "menu", plain)
 		}
 	}
 }
