@@ -1,0 +1,248 @@
+{
+  "profile": "rgb",
+  "manual": false,
+  "command": "-no-save -seed 42 -theme dark-fantasy",
+  "events": [
+    [
+      8474,
+      "key",
+      "0d"
+    ],
+    [
+      22291,
+      "key",
+      "32"
+    ],
+    [
+      22291,
+      "key",
+      "2b"
+    ],
+    [
+      22291,
+      "key",
+      "2b"
+    ],
+    [
+      22291,
+      "key",
+      "2b"
+    ],
+    [
+      22291,
+      "key",
+      "2b"
+    ],
+    [
+      27337,
+      "key",
+      "2b"
+    ],
+    [
+      32592,
+      "key",
+      "2b"
+    ],
+    [
+      38049,
+      "key",
+      "2b"
+    ],
+    [
+      67100,
+      "key",
+      "6d"
+    ],
+    [
+      81132,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      86145,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      101927,
+      "key",
+      "61"
+    ],
+    [
+      108181,
+      "key",
+      "6d"
+    ],
+    [
+      1963459,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-auto-early",
+      "screen": "early",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-early.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-early.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "авто, ускорение 60 мс",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 38049
+    },
+    {
+      "frame": "dark-fantasy-auto-combat",
+      "screen": "combat",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-combat.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-combat.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый обнаруженный автобой",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 67100
+    },
+    {
+      "frame": "dark-fantasy-auto-manual",
+      "screen": "manual",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-manual.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-manual.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "автобой переключён M; ожидание команды",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 81132
+    },
+    {
+      "frame": "dark-fantasy-auto-manual-40x24",
+      "screen": "manual-40x24",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-manual-40x24.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-manual-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "команда ещё не отправлена",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 86145
+    },
+    {
+      "frame": "dark-fantasy-auto-manual-restored",
+      "screen": "manual-restored",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-manual-restored.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-manual-restored.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "размер восстановлен",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 101927
+    },
+    {
+      "frame": "dark-fantasy-auto-manual-attack",
+      "screen": "manual-attack",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-manual-attack.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-manual-attack.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "отправлена A",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 108181
+    },
+    {
+      "frame": "dark-fantasy-auto-town",
+      "screen": "town",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-town.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-town.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "быстрый автопилот",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 1443028
+    },
+    {
+      "frame": "dark-fantasy-auto-market",
+      "screen": "market",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-market.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-market.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "быстрый автопилот",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 1704134
+    },
+    {
+      "frame": "dark-fantasy-auto-later",
+      "screen": "later",
+      "text": "screenshots/dark-fantasy/dark-fantasy-auto-later.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-auto-later.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "после продолжительного быстрого автопилота",
+      "session": "dark-fantasy-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 1963459
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 20798,
+  "sgr_256": 59630,
+  "sgr_16": 3122,
+  "replacement_characters": 0
+}

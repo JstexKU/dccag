@@ -1,0 +1,107 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic",
+  "events": [
+    [
+      3811,
+      "key",
+      "63"
+    ],
+    [
+      7382,
+      "key",
+      "1b"
+    ],
+    [
+      11065,
+      "key",
+      "0d"
+    ],
+    [
+      16727,
+      "key",
+      "69"
+    ],
+    [
+      20836,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-80x24-menu",
+      "screen": "menu",
+      "text": "screenshots/responsive/classic-80x24-menu.txt",
+      "png": "screenshots/responsive/classic-80x24-menu.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "заставка до старта",
+      "session": "classic-80x24",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 3811
+    },
+    {
+      "frame": "classic-80x24-creator",
+      "screen": "creator",
+      "text": "screenshots/responsive/classic-80x24-creator.txt",
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "исходный редактор",
+      "session": "classic-80x24",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 7382
+    },
+    {
+      "frame": "classic-80x24-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/responsive/classic-80x24-dungeon.txt",
+      "png": "screenshots/responsive/classic-80x24-dungeon.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый кадр разведки",
+      "session": "classic-80x24",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 16727
+    },
+    {
+      "frame": "classic-80x24-codex",
+      "screen": "codex",
+      "text": "screenshots/responsive/classic-80x24-codex.txt",
+      "png": "screenshots/responsive/classic-80x24-codex.png",
+      "width": 80,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первая вкладка",
+      "session": "classic-80x24",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 20836
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 389,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

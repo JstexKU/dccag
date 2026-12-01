@@ -1,0 +1,312 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic",
+  "events": [
+    [
+      7719,
+      "key",
+      "63"
+    ],
+    [
+      14844,
+      "key",
+      "1b"
+    ],
+    [
+      22395,
+      "key",
+      "0d"
+    ],
+    [
+      34023,
+      "key",
+      "69"
+    ],
+    [
+      42186,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      44822,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      53321,
+      "resize",
+      [
+        160,
+        50
+      ]
+    ],
+    [
+      64948,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      73115,
+      "key",
+      "1b"
+    ],
+    [
+      84743,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      88450,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      101624,
+      "resize",
+      [
+        160,
+        50
+      ]
+    ],
+    [
+      117650,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      129282,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-120x40-menu",
+      "screen": "menu",
+      "text": "screenshots/responsive/classic-120x40-menu.txt",
+      "png": "screenshots/responsive/classic-120x40-menu.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "заставка до старта",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 7719
+    },
+    {
+      "frame": "classic-120x40-creator",
+      "screen": "creator",
+      "text": "screenshots/responsive/classic-120x40-creator.txt",
+      "png": "screenshots/responsive/classic-120x40-creator.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "исходный редактор",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 14844
+    },
+    {
+      "frame": "classic-120x40-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/responsive/classic-120x40-dungeon.txt",
+      "png": "screenshots/responsive/classic-120x40-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый кадр разведки",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 34023
+    },
+    {
+      "frame": "classic-120x40-codex",
+      "screen": "codex",
+      "text": "screenshots/responsive/classic-120x40-codex.txt",
+      "png": "screenshots/responsive/classic-120x40-codex.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первая вкладка",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 42186
+    },
+    {
+      "frame": "classic-120x40-codex-resize-40x24",
+      "screen": "codex-resize-40x24",
+      "text": "screenshots/responsive/classic-120x40-codex-resize-40x24.txt",
+      "png": "screenshots/responsive/classic-120x40-codex-resize-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же процесс и экран",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 44822
+    },
+    {
+      "frame": "classic-120x40-codex-resize-60x80",
+      "screen": "codex-resize-60x80",
+      "text": "screenshots/responsive/classic-120x40-codex-resize-60x80.txt",
+      "png": "screenshots/responsive/classic-120x40-codex-resize-60x80.png",
+      "width": 60,
+      "height": 80,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же процесс и экран",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 53321
+    },
+    {
+      "frame": "classic-120x40-codex-resize-160x50",
+      "screen": "codex-resize-160x50",
+      "text": "screenshots/responsive/classic-120x40-codex-resize-160x50.txt",
+      "png": "screenshots/responsive/classic-120x40-codex-resize-160x50.png",
+      "width": 160,
+      "height": 50,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же процесс и экран",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 64948
+    },
+    {
+      "frame": "classic-120x40-codex-resize-120x40",
+      "screen": "codex-resize-120x40",
+      "text": "screenshots/responsive/classic-120x40-codex-resize-120x40.txt",
+      "png": "screenshots/responsive/classic-120x40-codex-resize-120x40.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же процесс и экран",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 73115
+    },
+    {
+      "frame": "classic-120x40-dungeon-resize-40x24",
+      "screen": "dungeon-resize-40x24",
+      "text": "screenshots/responsive/classic-120x40-dungeon-resize-40x24.txt",
+      "png": "screenshots/responsive/classic-120x40-dungeon-resize-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же процесс и экран",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 88450
+    },
+    {
+      "frame": "classic-120x40-dungeon-resize-60x80",
+      "screen": "dungeon-resize-60x80",
+      "text": "screenshots/responsive/classic-120x40-dungeon-resize-60x80.txt",
+      "png": "screenshots/responsive/classic-120x40-dungeon-resize-60x80.png",
+      "width": 60,
+      "height": 80,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же процесс и экран",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 101624
+    },
+    {
+      "frame": "classic-120x40-dungeon-resize-160x50",
+      "screen": "dungeon-resize-160x50",
+      "text": "screenshots/responsive/classic-120x40-dungeon-resize-160x50.txt",
+      "png": "screenshots/responsive/classic-120x40-dungeon-resize-160x50.png",
+      "width": 160,
+      "height": 50,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же процесс и экран",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 117650
+    },
+    {
+      "frame": "classic-120x40-dungeon-resize-120x40",
+      "screen": "dungeon-resize-120x40",
+      "text": "screenshots/responsive/classic-120x40-dungeon-resize-120x40.txt",
+      "png": "screenshots/responsive/classic-120x40-dungeon-resize-120x40.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же процесс и экран",
+      "session": "classic-120x40",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 129282
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 2566,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

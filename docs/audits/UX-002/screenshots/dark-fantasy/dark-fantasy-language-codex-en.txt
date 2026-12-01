@@ -1,0 +1,24 @@
+ ╔════════════════════════════════════════════════════════════════════════════╗
+ ║                                                                            ║
+ ║  ═══ DCCAG KNOWLEDGE BASE & CODEX [I] ═══                                  ║
+ ║   1.World   2.Classes   3.Bestiary   4.Affixes   5.Crafts   6.Alchemy   …  ║
+ ║  ────────────────────────────────────────────────────────────────────────  ║
+ ║                                                                            ║
+ ║  1. CYCLICAL DUNGEON BIOMES:                                               ║
+ ║   • Floors 1, 12... (Rotting Catacombs): Basic monsters, damp and decay.   ║
+ ║   • Floors 2, 13... (Flooded Grottos): Slimes, drowned, lizards (-2 party  ║
+ ║  speed).                                                                   ║
+ ║   • Floors 3, 14... (Ashen Deeps): Ash imps, orcs, salamanders (+fire      ║
+ ║  damage).                                                                  ║
+ ║   • Floors 4, 15... (Crystal Labyrinth): Golems, gargoyles (+3 MP skill    ║
+ ║  cost).                                                                    ║
+ ║   • Floors 5, 16... (Sunken Deadwood): Dryads, overgrown skeletons &       ║
+ ║  treants.                                                                  ║
+ ║   • Floors 6, 17... (Fungal Depths): Sporlings, tentacles & basilisks      ║
+ ║  (poison).                                                                 ║
+ ║   • Floors 7, 18... (Forgotten Archives): Living tomes, mimics & keepers   ║
+ ║  (mana drain).                                                             ║
+ ║   • Floors 8, 19... (Obsidian Mines): Armored beetles & deep trolls        ║
+ ║  (darkness).                                                               ║
+ ║                                                                            ║
+ ╚════════════════════════════════════════════════════════════════════════════╝

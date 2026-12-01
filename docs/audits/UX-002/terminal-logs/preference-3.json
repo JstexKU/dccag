@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-seed 42 -manual -theme classic",
+  "events": [
+    [
+      7719,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "preference-3-startup",
+      "screen": "startup",
+      "text": "screenshots/preferences/preference-3-startup.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "переопределение -theme classic",
+      "session": "preference-3",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 7719
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 104,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

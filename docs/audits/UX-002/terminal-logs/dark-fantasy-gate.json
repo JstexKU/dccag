@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      14317,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-gate-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/dark-fantasy-gate-start.txt",
+      "png": "screenshots/fixtures/dark-fantasy-gate-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "dark-fantasy-gate",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "gate",
+      "offset": 14317
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 282,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,23 @@
+ ╔════════════════════════════════════════════════════════════════════════════╗
+ ║                                                                            ║
+ ║  ═══ CREATE YOUR PARTY                                                     ║
+ ║    Hero         ◀ [1★ —] 2 — 3 — 4 — 5 — ▶                                 ║
+ ║  ▶ Name         [ _                 ]                                      ║
+ ║    Gender       ◀ Male ▶                                                   ║
+ ║    Race         ◀ Human ▶  +15% experience                                 ║
+ ║    Class        ◀ Warrior ▶  Rage State                                    ║
+ ║    Calling      ◀ Inspirer ▶  allies take 15% less stress                  ║
+ ║    Free points: 6 of 6                                                     ║
+ ║    Health       ◀ 0/4 ▶  48                                                ║
+ ║    Mana         ◀ 0/4 ▶  25                                                ║
+ ║    Attack       ◀ 0/3 ▶  6                                                 ║
+ ║    Defense      ◀ 0/3 ▶  2                                                 ║
+ ║    Speed        ◀ 0/3 ▶  10                                                ║
+ ║    [ Done — save the hero ]                                                ║
+ ║  Heroes defined: 0 of 5 (random fighters fill the rest)                    ║
+ ║  Skill: Rage State (10 MP)                                                 ║
+ ║  Role: aggro 35, shields allies                                            ║
+ ║  [↑/↓] Row | [←/→] Change | [PgUp/PgDn] Hero | [Ctrl+R] Random | [Ctrl+T]  ║
+ ║  Party | [Del] Clear | [Esc] Back                                          ║
+ ║                                                                            ║
+ ╚════════════════════════════════════════════════════════════════════════════╝

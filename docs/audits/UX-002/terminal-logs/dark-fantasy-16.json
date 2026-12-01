@@ -1,0 +1,80 @@
+{
+  "profile": "16",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy",
+  "events": [
+    [
+      7102,
+      "key",
+      "0d"
+    ],
+    [
+      17163,
+      "key",
+      "68"
+    ],
+    [
+      24300,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-16-menu",
+      "screen": "menu",
+      "text": "screenshots/color-profiles/dark-fantasy-16-menu.txt",
+      "png": "screenshots/color-profiles/dark-fantasy-16-menu.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-16",
+      "profile": "16",
+      "source": "subject",
+      "fixture": null,
+      "offset": 7102
+    },
+    {
+      "frame": "dark-fantasy-16-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/color-profiles/dark-fantasy-16-dungeon.txt",
+      "png": "screenshots/color-profiles/dark-fantasy-16-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-16",
+      "profile": "16",
+      "source": "subject",
+      "fixture": null,
+      "offset": 17163
+    },
+    {
+      "frame": "dark-fantasy-16-character",
+      "screen": "character",
+      "text": "screenshots/color-profiles/dark-fantasy-16-character.txt",
+      "png": "screenshots/color-profiles/dark-fantasy-16-character.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-16",
+      "profile": "16",
+      "source": "subject",
+      "fixture": null,
+      "offset": 24300
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 532,
+  "replacement_characters": 0
+}

@@ -1,0 +1,200 @@
+{
+  "profile": "rgb",
+  "manual": false,
+  "command": "-no-save -seed 42 -theme classic",
+  "events": [
+    [
+      15253,
+      "key",
+      "0d"
+    ],
+    [
+      26877,
+      "key",
+      "20"
+    ],
+    [
+      26877,
+      "key",
+      "6e"
+    ],
+    [
+      31422,
+      "key",
+      "6e"
+    ],
+    [
+      36169,
+      "key",
+      "6e"
+    ],
+    [
+      41118,
+      "key",
+      "6e"
+    ],
+    [
+      46270,
+      "key",
+      "6e"
+    ],
+    [
+      51624,
+      "key",
+      "6e"
+    ],
+    [
+      57401,
+      "key",
+      "6e"
+    ],
+    [
+      66763,
+      "key",
+      "6d"
+    ],
+    [
+      67725,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      71739,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      86598,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      100053,
+      "key",
+      "61"
+    ],
+    [
+      104352,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-step-auto",
+      "screen": "auto",
+      "text": "screenshots/classic/classic-step-auto.txt",
+      "png": "screenshots/classic/classic-step-auto.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый бой, автопилот на паузе; вход пошагово через N",
+      "session": "classic-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 66763
+    },
+    {
+      "frame": "classic-step-manual",
+      "screen": "manual",
+      "text": "screenshots/classic/classic-step-manual.txt",
+      "png": "screenshots/classic/classic-step-manual.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же бой, первый доступный ручной ход",
+      "session": "classic-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 67725
+    },
+    {
+      "frame": "classic-step-manual-40x24",
+      "screen": "manual-40x24",
+      "text": "screenshots/classic/classic-step-manual-40x24.txt",
+      "png": "screenshots/classic/classic-step-manual-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "classic-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 71739
+    },
+    {
+      "frame": "classic-step-manual-60x80",
+      "screen": "manual-60x80",
+      "text": "screenshots/classic/classic-step-manual-60x80.txt",
+      "png": "screenshots/classic/classic-step-manual-60x80.png",
+      "width": 60,
+      "height": 80,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "classic-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 86598
+    },
+    {
+      "frame": "classic-step-manual-120x40",
+      "screen": "manual-120x40",
+      "text": "screenshots/classic/classic-step-manual-120x40.txt",
+      "png": "screenshots/classic/classic-step-manual-120x40.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "classic-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 100053
+    },
+    {
+      "frame": "classic-step-after-a",
+      "screen": "after-a",
+      "text": "screenshots/classic/classic-step-after-a.txt",
+      "png": "screenshots/classic/classic-step-after-a.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выполнена ручная атака",
+      "session": "classic-step",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 104352
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 3361,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

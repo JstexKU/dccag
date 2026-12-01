@@ -1,0 +1,274 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual ",
+  "events": [
+    [
+      15025,
+      "key",
+      "63"
+    ],
+    [
+      22287,
+      "key",
+      "14"
+    ],
+    [
+      25179,
+      "key",
+      "0e"
+    ],
+    [
+      27470,
+      "key",
+      "1b"
+    ],
+    [
+      34839,
+      "key",
+      "0d"
+    ],
+    [
+      46467,
+      "key",
+      "68"
+    ],
+    [
+      54177,
+      "key",
+      "1b"
+    ],
+    [
+      65805,
+      "key",
+      "65"
+    ],
+    [
+      73483,
+      "key",
+      "1b"
+    ],
+    [
+      85111,
+      "key",
+      "69"
+    ],
+    [
+      93236,
+      "key",
+      "1b"
+    ],
+    [
+      104864,
+      "key",
+      "62"
+    ],
+    [
+      112416,
+      "key",
+      "1b"
+    ],
+    [
+      124044,
+      "key",
+      "74"
+    ],
+    [
+      131318,
+      "key",
+      "1b"
+    ],
+    [
+      142946,
+      "key",
+      "73"
+    ],
+    [
+      150483,
+      "key",
+      "1b"
+    ],
+    [
+      162111,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "v350-menu",
+      "screen": "menu",
+      "text": "screenshots/comparisons/v350-menu.txt",
+      "png": "screenshots/comparisons/v350-menu.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной режим выбран",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 15025
+    },
+    {
+      "frame": "v350-creator",
+      "screen": "creator",
+      "text": "screenshots/comparisons/v350-creator.txt",
+      "png": "screenshots/comparisons/v350-creator.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "лидер, исходный редактор",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 22287
+    },
+    {
+      "frame": "v350-creator-party",
+      "screen": "creator-party",
+      "text": "screenshots/comparisons/v350-creator-party.txt",
+      "png": "screenshots/comparisons/v350-creator-party.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "случайный отряд, слот спутника",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 27470
+    },
+    {
+      "frame": "v350-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/comparisons/v350-dungeon.txt",
+      "png": "screenshots/comparisons/v350-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый кадр ручной разведки",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 46467
+    },
+    {
+      "frame": "v350-character",
+      "screen": "character",
+      "text": "screenshots/comparisons/v350-character.txt",
+      "png": "screenshots/comparisons/v350-character.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 54177
+    },
+    {
+      "frame": "v350-armory",
+      "screen": "armory",
+      "text": "screenshots/comparisons/v350-armory.txt",
+      "png": "screenshots/comparisons/v350-armory.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 73483
+    },
+    {
+      "frame": "v350-codex",
+      "screen": "codex",
+      "text": "screenshots/comparisons/v350-codex.txt",
+      "png": "screenshots/comparisons/v350-codex.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 93236
+    },
+    {
+      "frame": "v350-library",
+      "screen": "library",
+      "text": "screenshots/comparisons/v350-library.txt",
+      "png": "screenshots/comparisons/v350-library.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 112416
+    },
+    {
+      "frame": "v350-tactics",
+      "screen": "tactics",
+      "text": "screenshots/comparisons/v350-tactics.txt",
+      "png": "screenshots/comparisons/v350-tactics.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 131318
+    },
+    {
+      "frame": "v350-stats",
+      "screen": "stats",
+      "text": "screenshots/comparisons/v350-stats.txt",
+      "png": "screenshots/comparisons/v350-stats.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "v350",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 150483
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 3192,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

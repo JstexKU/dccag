@@ -1,0 +1,23 @@
+File: profile-BenchmarkViewDarkFantasy-bin
+Build ID: 794a7ec73636903301c56d4e5207fec2c61164c0
+Type: alloc_objects
+Time: 2026-11-29 02:13:45 MSK
+Showing nodes accounting for 4354455, 96.57% of 4509318 total
+Dropped 39 nodes (cum <= 22546)
+Showing top 15 nodes out of 46
+      flat  flat%   sum%        cum   cum%
+    720904 15.99% 15.99%    1015820 22.53%  github.com/muesli/termenv.Style.Styled
+    650433 14.42% 30.41%     650433 14.42%  strings.genSplit
+    568632 12.61% 43.02%     568632 12.61%  strings.(*Builder).WriteString (inline)
+    469681 10.42% 53.44%     469681 10.42%  fmt.Sprintf
+    425990  9.45% 62.88%     589832 13.08%  github.com/muesli/termenv.ANSI256Color.Sequence
+    393219  8.72% 71.60%     681311 15.11%  github.com/lucasb-eyer/go-colorful.Hex
+    236753  5.25% 76.85%     371923  8.25%  unicode/utf8.AppendRune (inline)
+    218460  4.84% 81.70%     222556  4.94%  fmt.newScanState
+    212993  4.72% 86.42%    1036301 22.98%  github.com/muesli/termenv.Style.Foreground (inline)
+    135170  3.00% 89.42%     135170  3.00%  unicode/utf8.appendRuneNonASCII
+    131072  2.91% 92.33%     578907 12.84%  github.com/muesli/termenv.Profile.Convert
+     65536  1.45% 93.78%      65536  1.45%  fmt.(*ss).scanNumber
+     49153  1.09% 94.87%      49153  1.09%  strings.(*Builder).WriteByte
+     43691  0.97% 95.84%     180225  4.00%  dungeon-auto.renderCompactHeroCard
+     32768  0.73% 96.57%      77825  1.73%  github.com/charmbracelet/lipgloss.renderHorizontalEdge

@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      13511,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-magistrate-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/dark-fantasy-magistrate-start.txt",
+      "png": "screenshots/fixtures/dark-fantasy-magistrate-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "dark-fantasy-magistrate",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "magistrate",
+      "offset": 13511
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 253,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

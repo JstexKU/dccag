@@ -1,0 +1,269 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy",
+  "events": [
+    [
+      12549,
+      "key",
+      "63"
+    ],
+    [
+      16540,
+      "key",
+      "0c"
+    ],
+    [
+      19422,
+      "key",
+      "0c"
+    ],
+    [
+      23140,
+      "key",
+      "0c"
+    ],
+    [
+      26556,
+      "key",
+      "09"
+    ],
+    [
+      26890,
+      "key",
+      "d09cd0b0d0bad181e6bca265cc81f09f91a9e2808df09f9a80d091d0b5d0bbd0b0d180d183d181d0bad0b0d18f"
+    ],
+    [
+      26890,
+      "key",
+      "1b"
+    ],
+    [
+      30995,
+      "key",
+      "0d"
+    ],
+    [
+      37882,
+      "key",
+      "69"
+    ],
+    [
+      42466,
+      "key",
+      "1b"
+    ],
+    [
+      49353,
+      "key",
+      "6c"
+    ],
+    [
+      52429,
+      "key",
+      "69"
+    ],
+    [
+      56428,
+      "key",
+      "1b"
+    ],
+    [
+      63161,
+      "key",
+      "6c"
+    ],
+    [
+      66389,
+      "key",
+      "69"
+    ],
+    [
+      70911,
+      "key",
+      "1b"
+    ],
+    [
+      77796,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-language-creator-ru",
+      "screen": "creator-ru",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-creator-ru.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-creator-ru.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 16540
+    },
+    {
+      "frame": "dark-fantasy-language-creator-en",
+      "screen": "creator-en",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-creator-en.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-creator-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 19422
+    },
+    {
+      "frame": "dark-fantasy-language-creator-be",
+      "screen": "creator-be",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-creator-be.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-creator-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 23140
+    },
+    {
+      "frame": "dark-fantasy-language-menu-ru",
+      "screen": "menu-ru",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-menu-ru.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-menu-ru.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 30995
+    },
+    {
+      "frame": "dark-fantasy-language-dungeon-ru",
+      "screen": "dungeon-ru",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-dungeon-ru.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-dungeon-ru.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 37882
+    },
+    {
+      "frame": "dark-fantasy-language-codex-ru",
+      "screen": "codex-ru",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-codex-ru.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-codex-ru.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 42466
+    },
+    {
+      "frame": "dark-fantasy-language-dungeon-en",
+      "screen": "dungeon-en",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-dungeon-en.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-dungeon-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 52429
+    },
+    {
+      "frame": "dark-fantasy-language-codex-en",
+      "screen": "codex-en",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-codex-en.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-codex-en.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "en",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 56428
+    },
+    {
+      "frame": "dark-fantasy-language-dungeon-be",
+      "screen": "dungeon-be",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-dungeon-be.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-dungeon-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 66389
+    },
+    {
+      "frame": "dark-fantasy-language-codex-be",
+      "screen": "codex-be",
+      "text": "screenshots/dark-fantasy/dark-fantasy-language-codex-be.txt",
+      "png": "screenshots/dark-fantasy/dark-fantasy-language-codex-be.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "be",
+      "seed": 42,
+      "state": "",
+      "session": "dark-fantasy-language",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 70911
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 1222,
+  "sgr_256": 264,
+  "sgr_16": 462,
+  "replacement_characters": 0
+}

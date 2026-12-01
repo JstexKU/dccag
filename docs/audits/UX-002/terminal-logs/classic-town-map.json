@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      18594,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-town-map-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/classic-town-map-start.txt",
+      "png": "screenshots/fixtures/classic-town-map-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "classic-town-map",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "town-map",
+      "offset": 18594
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 694,
+  "sgr_16": 87,
+  "replacement_characters": 0
+}

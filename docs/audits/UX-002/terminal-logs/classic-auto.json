@@ -1,0 +1,248 @@
+{
+  "profile": "rgb",
+  "manual": false,
+  "command": "-no-save -seed 42 -theme classic",
+  "events": [
+    [
+      7711,
+      "key",
+      "0d"
+    ],
+    [
+      19335,
+      "key",
+      "32"
+    ],
+    [
+      19335,
+      "key",
+      "2b"
+    ],
+    [
+      19335,
+      "key",
+      "2b"
+    ],
+    [
+      19335,
+      "key",
+      "2b"
+    ],
+    [
+      19335,
+      "key",
+      "2b"
+    ],
+    [
+      23880,
+      "key",
+      "2b"
+    ],
+    [
+      28627,
+      "key",
+      "2b"
+    ],
+    [
+      33576,
+      "key",
+      "2b"
+    ],
+    [
+      59221,
+      "key",
+      "6d"
+    ],
+    [
+      77618,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      81630,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      95119,
+      "key",
+      "61"
+    ],
+    [
+      99976,
+      "key",
+      "6d"
+    ],
+    [
+      1458786,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-auto-early",
+      "screen": "early",
+      "text": "screenshots/classic/classic-auto-early.txt",
+      "png": "screenshots/classic/classic-auto-early.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "авто, ускорение 60 мс",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 38728
+    },
+    {
+      "frame": "classic-auto-combat",
+      "screen": "combat",
+      "text": "screenshots/classic/classic-auto-combat.txt",
+      "png": "screenshots/classic/classic-auto-combat.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый обнаруженный автобой",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 59221
+    },
+    {
+      "frame": "classic-auto-manual",
+      "screen": "manual",
+      "text": "screenshots/classic/classic-auto-manual.txt",
+      "png": "screenshots/classic/classic-auto-manual.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "автобой переключён M; ожидание команды",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 77618
+    },
+    {
+      "frame": "classic-auto-manual-40x24",
+      "screen": "manual-40x24",
+      "text": "screenshots/classic/classic-auto-manual-40x24.txt",
+      "png": "screenshots/classic/classic-auto-manual-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "команда ещё не отправлена",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 81630
+    },
+    {
+      "frame": "classic-auto-manual-restored",
+      "screen": "manual-restored",
+      "text": "screenshots/classic/classic-auto-manual-restored.txt",
+      "png": "screenshots/classic/classic-auto-manual-restored.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "размер восстановлен",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 95119
+    },
+    {
+      "frame": "classic-auto-manual-attack",
+      "screen": "manual-attack",
+      "text": "screenshots/classic/classic-auto-manual-attack.txt",
+      "png": "screenshots/classic/classic-auto-manual-attack.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "отправлена A",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 99976
+    },
+    {
+      "frame": "classic-auto-town",
+      "screen": "town",
+      "text": "screenshots/classic/classic-auto-town.txt",
+      "png": "screenshots/classic/classic-auto-town.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "быстрый автопилот",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 1070121
+    },
+    {
+      "frame": "classic-auto-market",
+      "screen": "market",
+      "text": "screenshots/classic/classic-auto-market.txt",
+      "png": "screenshots/classic/classic-auto-market.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "быстрый автопилот",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 1287005
+    },
+    {
+      "frame": "classic-auto-later",
+      "screen": "later",
+      "text": "screenshots/classic/classic-auto-later.txt",
+      "png": "screenshots/classic/classic-auto-later.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "после продолжительного быстрого автопилота",
+      "session": "classic-auto",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 1458786
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 60865,
+  "sgr_16": 2411,
+  "replacement_characters": 0
+}

@@ -1,0 +1,58 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      8556,
+      "key",
+      "0d"
+    ],
+    [
+      8787,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-library-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/dark-fantasy-library-start.txt",
+      "png": "screenshots/fixtures/dark-fantasy-library-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "dark-fantasy-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "offset": 8556
+    },
+    {
+      "frame": "dark-fantasy-library-detail",
+      "screen": "detail",
+      "text": "screenshots/fixtures/dark-fantasy-library-detail.txt",
+      "png": "screenshots/fixtures/dark-fantasy-library-detail.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "открытый том, Enter",
+      "session": "dark-fantasy-library",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "library",
+      "offset": 8787
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 80,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

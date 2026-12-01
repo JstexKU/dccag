@@ -1,0 +1,602 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic",
+  "events": [
+    [
+      7719,
+      "key",
+      "76"
+    ],
+    [
+      16571,
+      "key",
+      "76"
+    ],
+    [
+      24122,
+      "key",
+      "63"
+    ],
+    [
+      31247,
+      "key",
+      "14"
+    ],
+    [
+      34139,
+      "key",
+      "0e"
+    ],
+    [
+      36430,
+      "key",
+      "1b"
+    ],
+    [
+      43981,
+      "key",
+      "0d"
+    ],
+    [
+      55609,
+      "key",
+      "68"
+    ],
+    [
+      63319,
+      "key",
+      "1b"
+    ],
+    [
+      74947,
+      "key",
+      "65"
+    ],
+    [
+      82625,
+      "key",
+      "1b"
+    ],
+    [
+      94253,
+      "key",
+      "69"
+    ],
+    [
+      102416,
+      "key",
+      "31"
+    ],
+    [
+      102416,
+      "key",
+      "32"
+    ],
+    [
+      108895,
+      "key",
+      "33"
+    ],
+    [
+      118975,
+      "key",
+      "34"
+    ],
+    [
+      125634,
+      "key",
+      "35"
+    ],
+    [
+      136446,
+      "key",
+      "36"
+    ],
+    [
+      144882,
+      "key",
+      "37"
+    ],
+    [
+      152786,
+      "key",
+      "1b"
+    ],
+    [
+      164414,
+      "key",
+      "62"
+    ],
+    [
+      171966,
+      "key",
+      "31"
+    ],
+    [
+      171966,
+      "key",
+      "32"
+    ],
+    [
+      174946,
+      "key",
+      "33"
+    ],
+    [
+      175385,
+      "key",
+      "34"
+    ],
+    [
+      175872,
+      "key",
+      "35"
+    ],
+    [
+      176697,
+      "key",
+      "36"
+    ],
+    [
+      177257,
+      "key",
+      "31"
+    ],
+    [
+      181100,
+      "key",
+      "0d"
+    ],
+    [
+      181323,
+      "key",
+      "1b"
+    ],
+    [
+      181546,
+      "key",
+      "1b"
+    ],
+    [
+      193174,
+      "key",
+      "74"
+    ],
+    [
+      200448,
+      "key",
+      "1b"
+    ],
+    [
+      212076,
+      "key",
+      "73"
+    ],
+    [
+      219613,
+      "key",
+      "1b"
+    ],
+    [
+      231241,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-menu",
+      "screen": "menu",
+      "text": "screenshots/classic/classic-menu.txt",
+      "png": "screenshots/classic/classic-menu.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной режим выбран",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 7719
+    },
+    {
+      "frame": "classic-toggle",
+      "screen": "toggle",
+      "text": "screenshots/classic/classic-toggle.txt",
+      "png": "screenshots/classic/classic-toggle.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "после V",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 16571
+    },
+    {
+      "frame": "classic-restore",
+      "screen": "restore",
+      "text": "screenshots/classic/classic-restore.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "повторное V",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 24122
+    },
+    {
+      "frame": "classic-creator",
+      "screen": "creator",
+      "text": "screenshots/classic/classic-creator.txt",
+      "png": "screenshots/classic/classic-creator.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "лидер, исходный редактор",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 31247
+    },
+    {
+      "frame": "classic-creator-party",
+      "screen": "creator-party",
+      "text": "screenshots/classic/classic-creator-party.txt",
+      "png": "screenshots/classic/classic-creator-party.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "случайный отряд, слот спутника",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 36430
+    },
+    {
+      "frame": "classic-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/classic/classic-dungeon.txt",
+      "png": "screenshots/classic/classic-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый кадр ручной разведки",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 55609
+    },
+    {
+      "frame": "classic-character",
+      "screen": "character",
+      "text": "screenshots/classic/classic-character.txt",
+      "png": "screenshots/classic/classic-character.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 63319
+    },
+    {
+      "frame": "classic-armory",
+      "screen": "armory",
+      "text": "screenshots/classic/classic-armory.txt",
+      "png": "screenshots/classic/classic-armory.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 82625
+    },
+    {
+      "frame": "classic-codex-1",
+      "screen": "codex-1",
+      "text": "screenshots/classic/classic-codex-1.txt",
+      "png": "screenshots/classic/classic-codex-1.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 1",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 102416
+    },
+    {
+      "frame": "classic-codex-2",
+      "screen": "codex-2",
+      "text": "screenshots/classic/classic-codex-2.txt",
+      "png": "screenshots/classic/classic-codex-2.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 2",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 108895
+    },
+    {
+      "frame": "classic-codex-3",
+      "screen": "codex-3",
+      "text": "screenshots/classic/classic-codex-3.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 3",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 118975
+    },
+    {
+      "frame": "classic-codex-4",
+      "screen": "codex-4",
+      "text": "screenshots/classic/classic-codex-4.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 4",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 125634
+    },
+    {
+      "frame": "classic-codex-5",
+      "screen": "codex-5",
+      "text": "screenshots/classic/classic-codex-5.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 5",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 136446
+    },
+    {
+      "frame": "classic-codex-6",
+      "screen": "codex-6",
+      "text": "screenshots/classic/classic-codex-6.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 6",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 144882
+    },
+    {
+      "frame": "classic-codex-7",
+      "screen": "codex-7",
+      "text": "screenshots/classic/classic-codex-7.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 7",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 152786
+    },
+    {
+      "frame": "classic-library-1",
+      "screen": "library-1",
+      "text": "screenshots/classic/classic-library-1.txt",
+      "png": "screenshots/classic/classic-library-1.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 1",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 171966
+    },
+    {
+      "frame": "classic-library-2",
+      "screen": "library-2",
+      "text": "screenshots/classic/classic-library-2.txt",
+      "png": "screenshots/classic/classic-library-2.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 2",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 174946
+    },
+    {
+      "frame": "classic-library-3",
+      "screen": "library-3",
+      "text": "screenshots/classic/classic-library-3.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 3",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 175385
+    },
+    {
+      "frame": "classic-library-4",
+      "screen": "library-4",
+      "text": "screenshots/classic/classic-library-4.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 4",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 175872
+    },
+    {
+      "frame": "classic-library-5",
+      "screen": "library-5",
+      "text": "screenshots/classic/classic-library-5.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 5",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 176697
+    },
+    {
+      "frame": "classic-library-6",
+      "screen": "library-6",
+      "text": "screenshots/classic/classic-library-6.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "вкладка 6",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 177257
+    },
+    {
+      "frame": "classic-library-locked",
+      "screen": "library-locked",
+      "text": "screenshots/classic/classic-library-locked.txt",
+      "png": "screenshots/classic/classic-library-locked.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ввод на закрытом томе",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 181323
+    },
+    {
+      "frame": "classic-tactics",
+      "screen": "tactics",
+      "text": "screenshots/classic/classic-tactics.txt",
+      "png": "screenshots/classic/classic-tactics.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 200448
+    },
+    {
+      "frame": "classic-stats",
+      "screen": "stats",
+      "text": "screenshots/classic/classic-stats.txt",
+      "png": "screenshots/classic/classic-stats.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 219613
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 107,
+  "sgr_256": 4093,
+  "sgr_16": 78,
+  "replacement_characters": 0
+}

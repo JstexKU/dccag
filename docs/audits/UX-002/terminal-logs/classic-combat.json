@@ -1,0 +1,61 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      35861,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      39944,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-combat-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/classic-combat-start.txt",
+      "png": "screenshots/fixtures/classic-combat-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "classic-combat",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "offset": 35861
+    },
+    {
+      "frame": "classic-combat-compact",
+      "screen": "compact",
+      "text": "screenshots/fixtures/classic-combat-compact.txt",
+      "png": "screenshots/fixtures/classic-combat-compact.png",
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же бой, после resize",
+      "session": "classic-combat",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "offset": 39944
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 2028,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

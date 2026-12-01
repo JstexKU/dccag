@@ -1,0 +1,73 @@
+classic/menu: 7719 bytes, marker='[V] Тема: Классика'
+║   [V] Тема: Классика                                                                                       ║
+classic/toggle: 8314 bytes, marker='[V] Тема: Тёмное фэнтези'
+║   [V] Тема: Тёмное фэнтези                                                                                 ║
+classic/restore: 7551 bytes, marker='[V] Тема: Классика'
+║   [V] Тема: Классика                                                                                       ║
+classic/creator: 7125 bytes, marker='СОЗДАНИЕ ОТРЯДА'
+║  ═══ СОЗДАНИЕ ОТРЯДА                                                                                               ║
+classic/menu-return: 7551 bytes, marker='[V] Тема: Классика'
+║   [V] Тема: Классика                                                                                       ║
+classic/dungeon: 11628 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+classic/character: 7710 bytes, marker='ПЕРСОНАЖИ [P]'
+║  ПЕРСОНАЖИ [P]   ◄ 1/5 ►                                                                                           ║
+classic/character-return: 11628 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+classic/armory: 7678 bytes, marker='АРСЕНАЛ ОТРЯДА'
+║  ═══ АРСЕНАЛ ОТРЯДА И АЛХИМИЧЕСКИЕ МУТАЦИИ [E]                                                                     ║
+classic/armory-return: 11628 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+classic/codex: 8163 bytes, marker='КОДЕКС ЗНАНИЙ'
+║  ═══ КОДЕКС ЗНАНИЙ И БАЗА ДАННЫХ DCCAG [I] ═══                                                                     ║
+classic/codex-return: 11628 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+classic/library: 7552 bytes, marker='БИБЛИОТЕКА СТОЛИЦЫ'
+📖 БИБЛИОТЕКА СТОЛИЦЫ  |  Собрано фолиантов: 0 / 80
+classic/library-return: 11628 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+classic/tactics: 7274 bytes, marker='ТАКТИКА АВТОПИЛОТА'
+║  ═══ ТАКТИКА АВТОПИЛОТА [T]                                                                                        ║
+classic/tactics-return: 11628 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+classic/stats: 7537 bytes, marker='ЭКИПИРОВКА, НАСЛЕДИЕ'
+║  ═══ ЭКИПИРОВКА, НАСЛЕДИЕ И КНИГА ПАМЯТИ ═══                                                                       ║
+classic/stats-return: 11628 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+dark-fantasy/menu: 8482 bytes, marker='[V] Тема: Тёмное фэнтези'
+║   [V] Тема: Тёмное фэнтези                                                                                 ║
+dark-fantasy/toggle: 7551 bytes, marker='[V] Тема: Классика'
+║   [V] Тема: Классика                                                                                       ║
+dark-fantasy/restore: 8314 bytes, marker='[V] Тема: Тёмное фэнтези'
+║   [V] Тема: Тёмное фэнтези                                                                                 ║
+dark-fantasy/creator: 7681 bytes, marker='СОЗДАНИЕ ОТРЯДА'
+║  ═══ СОЗДАНИЕ ОТРЯДА                                                                                               ║
+dark-fantasy/menu-return: 8314 bytes, marker='[V] Тема: Тёмное фэнтези'
+║   [V] Тема: Тёмное фэнтези                                                                                 ║
+dark-fantasy/dungeon: 13821 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+dark-fantasy/character: 8407 bytes, marker='ПЕРСОНАЖИ [P]'
+║  ПЕРСОНАЖИ [P]   ◄ 1/5 ►                                                                                           ║
+dark-fantasy/character-return: 13821 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+dark-fantasy/armory: 8403 bytes, marker='АРСЕНАЛ ОТРЯДА'
+║  ═══ АРСЕНАЛ ОТРЯДА И АЛХИМИЧЕСКИЕ МУТАЦИИ [E]                                                                     ║
+dark-fantasy/armory-return: 13821 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+dark-fantasy/codex: 8825 bytes, marker='КОДЕКС ЗНАНИЙ'
+║  ═══ КОДЕКС ЗНАНИЙ И БАЗА ДАННЫХ DCCAG [I] ═══                                                                     ║
+dark-fantasy/codex-return: 13821 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+dark-fantasy/library: 8168 bytes, marker='БИБЛИОТЕКА СТОЛИЦЫ'
+📖 БИБЛИОТЕКА СТОЛИЦЫ  |  Собрано фолиантов: 0 / 80
+dark-fantasy/library-return: 13821 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+dark-fantasy/tactics: 7776 bytes, marker='ТАКТИКА АВТОПИЛОТА'
+║  ═══ ТАКТИКА АВТОПИЛОТА [T]                                                                                        ║
+dark-fantasy/tactics-return: 13821 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+dark-fantasy/stats: 8164 bytes, marker='ЭКИПИРОВКА, НАСЛЕДИЕ'
+║  ═══ ЭКИПИРОВКА, НАСЛЕДИЕ И КНИГА ПАМЯТИ ═══                                                                       ║
+dark-fantasy/stats-return: 13821 bytes, marker='РАЗВЕДКА ТЕРРИТОРИИ'
+│                                      #######                                      ││РАЗВЕДКА ТЕРРИТОРИИ:           │
+Both executable sessions passed.

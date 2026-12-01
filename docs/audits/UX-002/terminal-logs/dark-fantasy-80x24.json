@@ -1,0 +1,107 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy",
+  "events": [
+    [
+      4233,
+      "key",
+      "63"
+    ],
+    [
+      8224,
+      "key",
+      "1b"
+    ],
+    [
+      12329,
+      "key",
+      "0d"
+    ],
+    [
+      19216,
+      "key",
+      "69"
+    ],
+    [
+      23800,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-80x24-menu",
+      "screen": "menu",
+      "text": "screenshots/responsive/dark-fantasy-80x24-menu.txt",
+      "png": "screenshots/responsive/dark-fantasy-80x24-menu.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "заставка до старта",
+      "session": "dark-fantasy-80x24",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 4233
+    },
+    {
+      "frame": "dark-fantasy-80x24-creator",
+      "screen": "creator",
+      "text": "screenshots/responsive/dark-fantasy-80x24-creator.txt",
+      "png": null,
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "исходный редактор",
+      "session": "dark-fantasy-80x24",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 8224
+    },
+    {
+      "frame": "dark-fantasy-80x24-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/responsive/dark-fantasy-80x24-dungeon.txt",
+      "png": "screenshots/responsive/dark-fantasy-80x24-dungeon.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый кадр разведки",
+      "session": "dark-fantasy-80x24",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 19216
+    },
+    {
+      "frame": "dark-fantasy-80x24-codex",
+      "screen": "codex",
+      "text": "screenshots/responsive/dark-fantasy-80x24-codex.txt",
+      "png": "screenshots/responsive/dark-fantasy-80x24-codex.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первая вкладка",
+      "session": "dark-fantasy-80x24",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 23800
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 356,
+  "sgr_256": 44,
+  "sgr_16": 170,
+  "replacement_characters": 0
+}

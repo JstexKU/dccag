@@ -1,0 +1,154 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy",
+  "events": [
+    [
+      8482,
+      "key",
+      "0d"
+    ],
+    [
+      22303,
+      "key",
+      "62"
+    ],
+    [
+      30471,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      30471,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      34363,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      35995,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      44241,
+      "resize",
+      [
+        160,
+        50
+      ]
+    ],
+    [
+      56331,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-library-resize-120x40",
+      "screen": "120x40",
+      "text": "screenshots/responsive/dark-fantasy-library-resize-120x40.txt",
+      "png": "screenshots/responsive/dark-fantasy-library-resize-120x40.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "dark-fantasy-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 30471
+    },
+    {
+      "frame": "dark-fantasy-library-resize-80x24",
+      "screen": "80x24",
+      "text": "screenshots/responsive/dark-fantasy-library-resize-80x24.txt",
+      "png": "screenshots/responsive/dark-fantasy-library-resize-80x24.png",
+      "width": 80,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "dark-fantasy-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 34363
+    },
+    {
+      "frame": "dark-fantasy-library-resize-40x24",
+      "screen": "40x24",
+      "text": "screenshots/responsive/dark-fantasy-library-resize-40x24.txt",
+      "png": "screenshots/responsive/dark-fantasy-library-resize-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "dark-fantasy-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 35995
+    },
+    {
+      "frame": "dark-fantasy-library-resize-60x80",
+      "screen": "60x80",
+      "text": "screenshots/responsive/dark-fantasy-library-resize-60x80.txt",
+      "png": "screenshots/responsive/dark-fantasy-library-resize-60x80.png",
+      "width": 60,
+      "height": 80,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "dark-fantasy-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 44241
+    },
+    {
+      "frame": "dark-fantasy-library-resize-160x50",
+      "screen": "160x50",
+      "text": "screenshots/responsive/dark-fantasy-library-resize-160x50.txt",
+      "png": "screenshots/responsive/dark-fantasy-library-resize-160x50.png",
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый раздел, все тома закрыты",
+      "session": "dark-fantasy-library-resize",
+      "profile": "rgb",
+      "source": "subject",
+      "fixture": null,
+      "offset": 56331
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 622,
+  "sgr_256": 111,
+  "sgr_16": 76,
+  "replacement_characters": 0
+}

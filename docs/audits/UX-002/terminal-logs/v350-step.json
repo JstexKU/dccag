@@ -1,0 +1,200 @@
+{
+  "profile": "rgb",
+  "manual": false,
+  "command": "-no-save -seed 42 ",
+  "events": [
+    [
+      7650,
+      "key",
+      "0d"
+    ],
+    [
+      19274,
+      "key",
+      "20"
+    ],
+    [
+      19274,
+      "key",
+      "6e"
+    ],
+    [
+      23819,
+      "key",
+      "6e"
+    ],
+    [
+      28566,
+      "key",
+      "6e"
+    ],
+    [
+      33515,
+      "key",
+      "6e"
+    ],
+    [
+      38667,
+      "key",
+      "6e"
+    ],
+    [
+      44021,
+      "key",
+      "6e"
+    ],
+    [
+      49798,
+      "key",
+      "6e"
+    ],
+    [
+      59160,
+      "key",
+      "6d"
+    ],
+    [
+      60122,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      64109,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      78952,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      92407,
+      "key",
+      "61"
+    ],
+    [
+      96706,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "v350-step-auto",
+      "screen": "auto",
+      "text": "screenshots/comparisons/v350-step-auto.txt",
+      "png": "screenshots/comparisons/v350-step-auto.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый бой, автопилот на паузе; вход пошагово через N",
+      "session": "v350-step",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 59160
+    },
+    {
+      "frame": "v350-step-manual",
+      "screen": "manual",
+      "text": "screenshots/comparisons/v350-step-manual.txt",
+      "png": "screenshots/comparisons/v350-step-manual.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же бой, первый доступный ручной ход",
+      "session": "v350-step",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 60122
+    },
+    {
+      "frame": "v350-step-manual-40x24",
+      "screen": "manual-40x24",
+      "text": "screenshots/comparisons/v350-step-manual-40x24.txt",
+      "png": "screenshots/comparisons/v350-step-manual-40x24.png",
+      "width": 40,
+      "height": 24,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "v350-step",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 64109
+    },
+    {
+      "frame": "v350-step-manual-60x80",
+      "screen": "manual-60x80",
+      "text": "screenshots/comparisons/v350-step-manual-60x80.txt",
+      "png": "screenshots/comparisons/v350-step-manual-60x80.png",
+      "width": 60,
+      "height": 80,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "v350-step",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 78952
+    },
+    {
+      "frame": "v350-step-manual-120x40",
+      "screen": "manual-120x40",
+      "text": "screenshots/comparisons/v350-step-manual-120x40.txt",
+      "png": "screenshots/comparisons/v350-step-manual-120x40.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "ручной ход, без игрового тика",
+      "session": "v350-step",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 92407
+    },
+    {
+      "frame": "v350-step-after-a",
+      "screen": "after-a",
+      "text": "screenshots/comparisons/v350-step-after-a.txt",
+      "png": "screenshots/comparisons/v350-step-after-a.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выполнена ручная атака",
+      "session": "v350-step",
+      "profile": "rgb",
+      "source": "baseline",
+      "fixture": null,
+      "offset": 96706
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 3253,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,36 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      14305,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-smithy-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/dark-fantasy-smithy-start.txt",
+      "png": "screenshots/fixtures/dark-fantasy-smithy-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние",
+      "session": "dark-fantasy-smithy",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "smithy",
+      "offset": 14305
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 275,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

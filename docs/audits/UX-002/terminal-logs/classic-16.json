@@ -1,0 +1,80 @@
+{
+  "profile": "16",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic",
+  "events": [
+    [
+      7097,
+      "key",
+      "0d"
+    ],
+    [
+      16993,
+      "key",
+      "68"
+    ],
+    [
+      24130,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-16-menu",
+      "screen": "menu",
+      "text": "screenshots/color-profiles/classic-16-menu.txt",
+      "png": "screenshots/color-profiles/classic-16-menu.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-16",
+      "profile": "16",
+      "source": "subject",
+      "fixture": null,
+      "offset": 7097
+    },
+    {
+      "frame": "classic-16-dungeon",
+      "screen": "dungeon",
+      "text": "screenshots/color-profiles/classic-16-dungeon.txt",
+      "png": "screenshots/color-profiles/classic-16-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-16",
+      "profile": "16",
+      "source": "subject",
+      "fixture": null,
+      "offset": 16993
+    },
+    {
+      "frame": "classic-16-character",
+      "screen": "character",
+      "text": "screenshots/color-profiles/classic-16-character.txt",
+      "png": "screenshots/color-profiles/classic-16-character.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-16",
+      "profile": "16",
+      "source": "subject",
+      "fixture": null,
+      "offset": 24130
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 517,
+  "replacement_characters": 0
+}
