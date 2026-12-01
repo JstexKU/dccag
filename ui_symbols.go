@@ -55,6 +55,39 @@ func (m Model) dungeonMonsterSymbol(g rune) rune {
 	return g
 }
 
+// Reserved ASCII markers work in every color and symbol profile.
+// At 1x each threat state has its own cell. At 2x the extra column
+// retains the ordinary monster letter or the boss class.
+func (m Model) dungeonPackMarker(pack *MonsterPack, first *Monster, scale int) string {
+	glyph := string(m.dungeonMonsterSymbol(first.Glyph))
+	kind := ""
+	if pack.IsBoss {
+		kind = "Q"
+	} else if pack.IsMiniBoss {
+		kind = "B"
+	}
+	if pack.Chasing {
+		if scale == 2 {
+			if kind != "" {
+				return kind + "!"
+			}
+			return glyph + "!"
+		}
+		switch kind {
+		case "Q":
+			return "Z"
+		case "B":
+			return "H"
+		default:
+			return "!"
+		}
+	}
+	if kind != "" {
+		return kind
+	}
+	return glyph
+}
+
 // Keep town coordinates, collision flags and sign text intact. Substitute
 // graphical runes only at the rendering boundary, before writing style runs.
 func (m Model) townDisplaySymbol(g rune) rune {
