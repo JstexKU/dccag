@@ -149,19 +149,40 @@ func (m Model) renderBudgetedContext(width, height int) string {
 		Render(normalizeLines(strings.Join(lines, "\n"), innerW, innerH))
 }
 
-func (m Model) renderFullPartyRows(p playingFramePlan) string {
-	cards := make([]string, 0, len(m.Party)+1)
-	for _, hero := range m.Party {
-		cards = append(cards, m.renderHeroCard(hero, p.CardWidth, p.CardMode))
+// Keep the existing adaptive columns and row-major order. Every populated
+// row divides the same outer budget, including the final partial row.
+// The renderer has no explicit horizontal gap; the card's padding is inside
+// its border, so no additional separator is introduced.
+func partyCardRowWidths(width, count int) []int {
+	if count <= 0 {
+		return nil
 	}
-	// The last card can use the unused columns of its row without
-	// changing hero card widths, map space or the fixed row height.
-	bannerWidth := min(max(p.CardWidth, 56), p.Budget.Width-(len(m.Party)%p.Columns)*p.CardWidth)
-	cards = append(cards, m.renderPartyBanner(bannerWidth, p.CardMode))
+	out := make([]int, count)
+	for i := range out {
+		out[i] = width / count
+		if i < width%count {
+			out[i]++
+		}
+	}
+	return out
+}
+
+func (m Model) renderFullPartyRows(p playingFramePlan) string {
+	count := len(m.Party) + 1
 	var rows []string
-	for i := 0; i < len(cards); i += p.Columns {
-		rows = append(rows, lipgloss.JoinHorizontal(lipgloss.Top, cards[i:min(len(cards), i+p.Columns)]...))
+	for start := 0; start < count; start += p.Columns {
+		n := min(p.Columns, count-start)
+		widths := partyCardRowWidths(p.Budget.Width, n)
+		cards := make([]string, 0, n)
+		for j, width := range widths {
+			index := start + j
+			if index < len(m.Party) {
+				cards = append(cards, m.renderHeroCard(m.Party[index], width, p.CardMode))
+			} else {
+				cards = append(cards, m.renderPartyBanner(width, p.CardMode))
+			}
+		}
+		rows = append(rows, lipgloss.JoinHorizontal(lipgloss.Top, cards...))
 	}
 	return strings.Join(rows, "\n")
 }
-

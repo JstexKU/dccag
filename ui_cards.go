@@ -7,12 +7,13 @@ import (
 
 var heroCardDowned = classicStyles.HeroDowned
 
-// resolveCardMode считает внутреннюю ширину карточки, ширину текста и режим отображения;
-// явно переданный режим (forceMode) главнее автоопределения по ширине.
+// Lip Gloss Width includes horizontal padding, but excludes borders.
+// Subtract the two border cells once, then reserve the two padding cells
+// only in the text budget. Preserve the existing automatic breakpoints.
 func resolveCardMode(cardWidth int, forceMode []CardMode) (innerWidth, textWidth int, mode CardMode) {
-	innerWidth = max(14, cardWidth-4)
+	innerWidth = max(14, cardWidth-2)
 	textWidth = max(12, innerWidth-2)
-	mode = detectCardMode(innerWidth)
+	mode = detectCardMode(max(14, cardWidth-4))
 	if len(forceMode) > 0 {
 		mode = forceMode[0]
 	}
@@ -63,8 +64,18 @@ func (m Model) renderHeroCard(h *Hero, cardWidth int, forceMode ...CardMode) str
 
 func (m Model) renderHeroCardVitals(h *Hero, textWidth int, mode CardMode) string {
 	styles := m.themeStyles()
+	effects := heroEffectCount(h)
+	badge := ""
+	if effects > 0 {
+		badge = fmt.Sprintf(" +%d", effects)
+	}
+	infoWidth := max(1, textWidth-terminalCellWidth(badge))
 	info := fmt.Sprintf("[%s %d]", h.ShortClass(m.Lang), h.Level)
-	if mode == CardWide && terminalCellWidth(h.RaceName(m.Lang)+" "+info) <= textWidth {
+	fullClass := fmt.Sprintf("[%s %d]", T(m.Lang, "class."+string(h.Class)+".name"), h.Level)
+	if terminalCellWidth(fullClass) <= infoWidth {
+		info = fullClass
+	}
+	if mode != CardCompact && terminalCellWidth(h.RaceName(m.Lang)+" "+info) <= infoWidth {
 		info = h.RaceName(m.Lang) + " " + info
 	}
 	status := styles.Subtle.Render(info)
@@ -74,15 +85,19 @@ func (m Model) renderHeroCardVitals(h *Hero, textWidth int, mode CardMode) strin
 	case h.IsDowned:
 		status = styles.Gold.Render("! " + stripANSI(m.charStatusTag(h)))
 	}
-	if effects := heroEffectCount(h); effects > 0 {
-		badge := fmt.Sprintf(" +%d", effects)
-		status = truncateStyledLine(status, textWidth-terminalCellWidth(badge)) + badge
+	if effects > 0 {
+		status = truncateStyledLine(status, infoWidth) + badge
 	}
 	rows := []string{status}
-	// Reserve the same bar width for the usual values on every resource.
-	// Very narrow cards prioritize the complete current/maximum numbers.
-	barWidth := min(16, max(0, textWidth-15))
-	for _, resource := range heroResources(h, styles) {
+	// Align every resource bar within this card, expanding to its actual
+	// text budget while reserving the longest current/maximum value.
+	resources := heroResources(h, styles)
+	numberWidth := 0
+	for _, resource := range resources {
+		numberWidth = max(numberWidth, terminalCellWidth(resource.number()))
+	}
+	barWidth := max(0, textWidth-6-numberWidth)
+	for _, resource := range resources {
 		rows = append(rows, resource.render(textWidth, barWidth, styles))
 	}
 	if mode != CardCompact && (h.IsDead || h.IsDowned || h.LostInAbyss) {
@@ -92,6 +107,22 @@ func (m Model) renderHeroCardVitals(h *Hero, textWidth int, mode CardMode) strin
 	} else if mode != CardCompact {
 		rows = append(rows, "["+beltSymbols(h, m.MaxPotionSlots())+"] "+buffBadgeThemed(h, styles))
 		rows = append(rows, styles.StatText.Render(fmt.Sprintf("A:%d D:%d", h.TotalAtk(), h.TotalDef())))
+		if mode == CardWide {
+			// The wide card already has two spare rows. Show existing
+			// equipment names only when the complete localized line fits.
+			for _, entry := range []struct {
+				key string
+				item *EquipItem
+			}{{"slot.weapon", h.Weapon}, {"slot.chest", h.Chest}} {
+				if entry.item == nil || len(rows) >= cardContentHeight(mode)-1 {
+					continue
+				}
+				line := T(m.Lang, entry.key) + ": " + entry.item.DisplayName(m.Lang)
+				if terminalCellWidth(line) <= textWidth {
+					rows = append(rows, styles.StatText.Render(line))
+				}
+			}
+		}
 	}
 	return strings.Join(rows, "\n")
 }
@@ -179,24 +210,84 @@ func (m Model) renderPartyBanner(cardWidth int, forceMode ...CardMode) string {
 	if terminalCellWidth("[H] "+heading) > textWidth {
 		heading = T(m.Lang, "char.btn_back_details")
 	}
-	rows := wrapScrollableRows([]string{styles.Gold.Render("[H] " + heading)}, textWidth)
+	// Work with plain rows first. The card width is fixed by the grid.
+	// Keep the full name (including its level) ahead of the decorative
+	// heading and description when the compact card is short on rows.
 	bag := fmt.Sprintf("%s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity())
-	rows = append(rows, wrapScrollableRows([]string{bag}, textWidth)...)
 	treasury := fmt.Sprintf("🏛 %dG +%dG", m.Legacy.TreasuryGold, m.partyTreasuryShare())
-	name := T(m.Lang, "ui.relic_short") + ": " + m.partyRelicName()
-	remaining := max(1, targetLines-len(rows)-1)
-	nameRows := wrapScrollableRows([]string{name}, textWidth)
-	if len(nameRows) > remaining {
-		// The map and Codex already use '*' for a relic. Prefer the
-		// complete name to a long label when the card is narrow.
-		nameRows = wrapScrollableRows([]string{"* " + m.partyRelicName()}, textWidth)
+	headingLine := truncatePlain("[H] "+heading, textWidth)
+	type bannerLayout struct {
+		head []string
+		tail []string
 	}
-	if len(nameRows) > remaining {
-		nameRows = nameRows[:remaining]
-		nameRows[remaining-1] = truncatePlain(nameRows[remaining-1], textWidth-1) + "…"
+	wrap := func(line string) []string {
+		return wrapScrollableRows([]string{line}, textWidth)
 	}
-	rows = append(rows, nameRows...)
-	rows = append(rows, treasury)
+	layouts := []bannerLayout{
+		{append([]string{headingLine}, wrap(bag)...), wrap(treasury)},
+	}
+	if terminalCellWidth("[H] "+bag) <= textWidth {
+		layouts = append(layouts, bannerLayout{[]string{"[H] "+bag}, wrap(treasury)})
+	}
+	if terminalCellWidth("[H] "+treasury) <= textWidth {
+		layouts = append(layouts, bannerLayout{wrap(bag), []string{"[H] "+treasury}})
+	}
+	name := m.partyRelicName()
+	names := [][]string{
+		wrap(T(m.Lang, "ui.relic_short")+": "+name),
+		wrap("* "+name),
+		wrap(name),
+	}
+	chosen, chosenName := layouts[0], names[0]
+	found := false
+	for _, layout := range layouts {
+		for _, candidate := range names {
+			if len(layout.head)+len(candidate)+len(layout.tail) <= targetLines {
+				chosen, chosenName = layout, candidate
+				found = true
+				break
+			}
+		}
+		if found {
+			break
+		}
+	}
+	if !found {
+		// Choose the layout with the most room and the shortest intact
+		// name representation before resorting to visible truncation.
+		for _, layout := range layouts {
+			if len(layout.head)+len(layout.tail) < len(chosen.head)+len(chosen.tail) {
+				chosen = layout
+			}
+		}
+		chosenName = names[0]
+		for _, candidate := range names[1:] {
+			if len(candidate) < len(chosenName) {
+				chosenName = candidate
+			}
+		}
+		room := max(0, targetLines-len(chosen.head)-len(chosen.tail))
+		if len(chosenName) > room {
+			chosenName = chosenName[:room]
+			if room > 0 {
+				chosenName[room-1] = strings.TrimSuffix(truncatePlain(chosenName[room-1], textWidth-1), "…") + "…"
+			}
+		}
+	}
+	var rows []string
+	for _, line := range chosen.head {
+		if strings.HasPrefix(line, "[H]") {
+			line = styles.Gold.Render(line)
+		}
+		rows = append(rows, line)
+	}
+	rows = append(rows, chosenName...)
+	for _, line := range chosen.tail {
+		if strings.HasPrefix(line, "[H]") {
+			line = styles.Gold.Render(line)
+		}
+		rows = append(rows, line)
+	}
 	if m.Relic != nil && len(rows) < targetLines {
 		for _, line := range boundedRelicDescription(T(m.Lang, m.Relic.DescKey), textWidth, targetLines-len(rows)) {
 			rows = append(rows, styles.Subtle.Render(line))

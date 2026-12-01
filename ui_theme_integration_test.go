@@ -239,3 +239,142 @@ func TestAuditRelicDescriptionMarksOmittedRows(t *testing.T) {
 		}
 	}
 }
+
+
+func TestPartyGridFillsExactOuterBudget(t *testing.T) {
+	r := lipgloss.DefaultRenderer()
+	old := r.ColorProfile()
+	t.Cleanup(func() { r.SetColorProfile(old) })
+	for _, profile := range []termenv.Profile{termenv.Ascii, termenv.ANSI, termenv.ANSI256, termenv.TrueColor} {
+		r.SetColorProfile(profile)
+		for _, size := range [][2]int{{40, 24}, {80, 24}, {100, 35}, {116, 41}, {120, 40}, {160, 50}, {240, 65}, {320, 75}, {60, 80}} {
+			m := benchmarkViewModel(t, "dungeon", size[0], size[1])
+			for _, lang := range SupportedLanguages {
+				m.Lang = lang
+				for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+					m.Theme = theme
+					p := m.planPlayingFrame(size[0], size[1])
+					if p.CompactParty {
+						continue
+					}
+					before := fingerprint(m)
+					frame := m.renderFullPartyRows(p)
+					lines := strings.Split(stripANSI(frame), "\n")
+					wantHeight := ((len(m.Party)+1+p.Columns-1)/p.Columns)*cardOuterHeight(p.CardMode)
+					if len(lines) != wantHeight {
+						t.Fatalf("%v: party height %d, want %d", size, len(lines), wantHeight)
+					}
+					for _, row := range lines {
+						if terminalCellWidth(row) != p.Budget.Width {
+							t.Fatalf("%v/%s/%v: party row %d, want %d: %q", size, lang, theme, terminalCellWidth(row), p.Budget.Width, row)
+						}
+					}
+					for start := 0; start < len(m.Party)+1; start += p.Columns {
+						n := min(p.Columns, len(m.Party)+1-start)
+						widths := partyCardRowWidths(p.Budget.Width, n)
+						offset := 0
+						top := []rune(lines[(start/p.Columns)*cardOuterHeight(p.CardMode)])
+						for j, w := range widths {
+							if w < p.Budget.Width/n || w > p.Budget.Width/n+1 ||
+								top[offset] != '╭' || top[offset+w-1] != '╮' {
+								t.Fatalf("%v: card %d not at allocated boundary", size, start+j)
+							}
+							var want string
+							if start+j < len(m.Party) {
+								want = m.renderHeroCard(m.Party[start+j], w, p.CardMode)
+							} else {
+								want = m.renderPartyBanner(w, p.CardMode)
+							}
+							if lipgloss.Width(want) != w {
+								t.Fatalf("%v: actual card width %d, allocated %d", size, lipgloss.Width(want), w)
+							}
+							// The joined name row must contain the same card
+							// text in the same position, including the banner.
+							actualRow := lines[(start/p.Columns)*cardOuterHeight(p.CardMode)+1]
+							wantRow := strings.Split(stripANSI(want), "\n")[1]
+							if !strings.Contains(actualRow, wantRow) {
+								t.Fatalf("%v: card %d contents lost", size, start+j)
+							}
+							offset += w
+						}
+						if offset != p.Budget.Width {
+							t.Fatal("unallocated right edge")
+						}
+					}
+					if fingerprint(m) != before {
+						t.Fatal("party view changed expedition")
+					}
+				}
+			}
+		}
+	}
+}
+
+func TestPartyCardAdaptiveBarAndClass(t *testing.T) {
+	m := benchmarkViewModel(t, "dungeon", 116, 41)
+	h := m.Party[0]
+	h.Class = ClassPaladin
+	h.HP, h.MaxHP, h.MP, h.MaxMP = 35, 35, 20, 35
+	h.Stress = 185
+	for _, lang := range SupportedLanguages {
+		m.Lang = lang
+		last := 0
+		for _, width := range []int{20, 30, 38, 56, 90} {
+			frame := stripANSI(m.renderHeroCard(h, width, CardCompact))
+			rows := strings.Split(frame, "\n")
+			if len(rows) != cardOuterHeight(CardCompact) || lipgloss.Width(frame) != width {
+				t.Fatalf("%s/%d: invalid dimensions", lang, width)
+			}
+			barCells := 0
+			for _, row := range rows {
+				if strings.Contains(row, "HP [") {
+					left, right := strings.Index(row, "["), strings.Index(row, "]")
+					if left >= 0 && right > left {
+						barCells = terminalCellWidth(row[left+1:right])
+					}
+				}
+			}
+			if barCells <= last && width > 20 {
+				t.Fatalf("%s/%d: HP bar did not grow: %d <= %d", lang, width, barCells, last)
+			}
+			last = barCells
+			if !strings.Contains(frame, "35/35") || !strings.Contains(frame, "20/35") || !strings.Contains(frame, "185/200!") {
+				t.Fatalf("%s/%d: resource value lost", lang, width)
+			}
+			if width >= 38 && !strings.Contains(frame, T(lang, "class.paladin.name")) {
+				t.Fatalf("%s/%d: full class omitted", lang, width)
+			}
+		}
+	}
+}
+
+
+// Reproduce the compact six-column banner regression at the exact
+// allocated widths, rather than relying only on the overall frame width.
+func TestEqualWidthCompactBannerKeepsRelicLevel(t *testing.T) {
+	m := benchmarkViewModel(t, "dungeon", 120, 40)
+	m.Relic = &PartyRelic{Type: RelicObsidianAnvil, NameKey: "relic.obsidian_anvil.name.1", DescKey: "codex.relic_anvil_desc"}
+	m.Legacy.TreasuryGold, m.Gold = 321, 100
+	for _, lang := range SupportedLanguages {
+		m.Lang = lang
+		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+			m.Theme = theme
+			for _, width := range []int{19, 20, 38} {
+				for _, count := range []int{0, m.currentBagCapacity(), m.currentBagCapacity()+3} {
+					m.Bag = make([]EquipItem, count)
+					frame := m.renderPartyBanner(width, CardCompact)
+					plain := stripANSI(frame)
+					for _, want := range append(strings.Fields(m.partyRelicName()),
+						"[H]", fmt.Sprintf("%s: %d/%d", T(lang, "ui.bag"), count, m.currentBagCapacity()), "321G", "+15G") {
+						if !strings.Contains(plain, want) {
+							t.Fatalf("%s/%d: missing %q in %q", lang, width, want, plain)
+						}
+					}
+					if lipgloss.Width(frame) != width || lipgloss.Height(frame) != cardOuterHeight(CardCompact) {
+						t.Fatalf("%s/%d: banner dimensions changed", lang, width)
+					}
+				}
+			}
+		}
+	}
+}

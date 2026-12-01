@@ -150,7 +150,7 @@ func TestWordWrapUsesDisplayWidth(t *testing.T) {
 // Ширина и режим карточки определяются в одном месте; явный режим главнее автоопределения.
 func TestResolveCardMode(t *testing.T) {
 	inner, text, auto := resolveCardMode(40, nil)
-	if inner != 36 || text != 34 {
+	if inner != 38 || text != 36 {
 		t.Errorf("inner=%d text=%d", inner, text)
 	}
 	if auto != detectCardMode(inner) {
