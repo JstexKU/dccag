@@ -429,6 +429,10 @@ func (m *Model) handleLibraryKey(key string) (tea.Cmd, bool) {
 	}
 
 	switch key {
+	case "l":
+		m.changeLibraryLanguage()
+		return nil, true
+
 	case "b", "esc":
 		if st.ViewingDetails {
 			st.ViewingDetails = false
