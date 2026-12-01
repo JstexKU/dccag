@@ -7,12 +7,13 @@ import (
 
 var heroCardDowned = classicStyles.HeroDowned
 
-// resolveCardMode считает внутреннюю ширину карточки, ширину текста и режим отображения;
-// явно переданный режим (forceMode) главнее автоопределения по ширине.
+// Lip Gloss Width includes horizontal padding, but excludes borders.
+// Subtract the two border cells once, then reserve the two padding cells
+// only in the text budget. Preserve the existing automatic breakpoints.
 func resolveCardMode(cardWidth int, forceMode []CardMode) (innerWidth, textWidth int, mode CardMode) {
-	innerWidth = max(14, cardWidth-4)
+	innerWidth = max(14, cardWidth-2)
 	textWidth = max(12, innerWidth-2)
-	mode = detectCardMode(innerWidth)
+	mode = detectCardMode(max(14, cardWidth-4))
 	if len(forceMode) > 0 {
 		mode = forceMode[0]
 	}
@@ -63,8 +64,18 @@ func (m Model) renderHeroCard(h *Hero, cardWidth int, forceMode ...CardMode) str
 
 func (m Model) renderHeroCardVitals(h *Hero, textWidth int, mode CardMode) string {
 	styles := m.themeStyles()
+	effects := heroEffectCount(h)
+	badge := ""
+	if effects > 0 {
+		badge = fmt.Sprintf(" +%d", effects)
+	}
+	infoWidth := max(1, textWidth-terminalCellWidth(badge))
 	info := fmt.Sprintf("[%s %d]", h.ShortClass(m.Lang), h.Level)
-	if mode == CardWide && terminalCellWidth(h.RaceName(m.Lang)+" "+info) <= textWidth {
+	fullClass := fmt.Sprintf("[%s %d]", T(m.Lang, "class."+string(h.Class)+".name"), h.Level)
+	if terminalCellWidth(fullClass) <= infoWidth {
+		info = fullClass
+	}
+	if mode != CardCompact && terminalCellWidth(h.RaceName(m.Lang)+" "+info) <= infoWidth {
 		info = h.RaceName(m.Lang) + " " + info
 	}
 	status := styles.Subtle.Render(info)
@@ -74,15 +85,19 @@ func (m Model) renderHeroCardVitals(h *Hero, textWidth int, mode CardMode) strin
 	case h.IsDowned:
 		status = styles.Gold.Render("! " + stripANSI(m.charStatusTag(h)))
 	}
-	if effects := heroEffectCount(h); effects > 0 {
-		badge := fmt.Sprintf(" +%d", effects)
-		status = truncateStyledLine(status, textWidth-terminalCellWidth(badge)) + badge
+	if effects > 0 {
+		status = truncateStyledLine(status, infoWidth) + badge
 	}
 	rows := []string{status}
-	// Reserve the same bar width for the usual values on every resource.
-	// Very narrow cards prioritize the complete current/maximum numbers.
-	barWidth := min(16, max(0, textWidth-15))
-	for _, resource := range heroResources(h, styles) {
+	// Align every resource bar within this card, expanding to its actual
+	// text budget while reserving the longest current/maximum value.
+	resources := heroResources(h, styles)
+	numberWidth := 0
+	for _, resource := range resources {
+		numberWidth = max(numberWidth, terminalCellWidth(resource.number()))
+	}
+	barWidth := max(0, textWidth-6-numberWidth)
+	for _, resource := range resources {
 		rows = append(rows, resource.render(textWidth, barWidth, styles))
 	}
 	if mode != CardCompact && (h.IsDead || h.IsDowned || h.LostInAbyss) {
@@ -92,6 +107,22 @@ func (m Model) renderHeroCardVitals(h *Hero, textWidth int, mode CardMode) strin
 	} else if mode != CardCompact {
 		rows = append(rows, "["+beltSymbols(h, m.MaxPotionSlots())+"] "+buffBadgeThemed(h, styles))
 		rows = append(rows, styles.StatText.Render(fmt.Sprintf("A:%d D:%d", h.TotalAtk(), h.TotalDef())))
+		if mode == CardWide {
+			// The wide card already has two spare rows. Show existing
+			// equipment names only when the complete localized line fits.
+			for _, entry := range []struct {
+				key string
+				item *EquipItem
+			}{{"slot.weapon", h.Weapon}, {"slot.chest", h.Chest}} {
+				if entry.item == nil || len(rows) >= cardContentHeight(mode)-1 {
+					continue
+				}
+				line := T(m.Lang, entry.key) + ": " + entry.item.DisplayName(m.Lang)
+				if terminalCellWidth(line) <= textWidth {
+					rows = append(rows, styles.StatText.Render(line))
+				}
+			}
+		}
 	}
 	return strings.Join(rows, "\n")
 }
