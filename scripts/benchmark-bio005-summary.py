@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 out = Path(sys.argv[1])
-labels = ("release", "pre005b", "phase01", "current")
+labels = ("release", "pre005b", "phase01", "before-opt", "current")
 units = ("ns/op", "B/op", "allocs/op", "frame-B", "csi/frame")
 data = {}
 for label in labels:
@@ -49,5 +49,5 @@ print("Validated three samples per scenario:", {k: len(v) for k,v in data.items(
 print("Current vs previous, large full-fog-revealed 2x (ns/op):")
 for key, current in sorted(data["current"].items()):
     if "/320x75/full/" in key and key.endswith("-2x"):
-        base = data["phase01"][key]
-        print(key, f"phase01={base['ns/op']:.0f} current={current['ns/op']:.0f} delta={(current['ns/op']/base['ns/op']-1)*100:+.1f}%")
+        base = data["before-opt"][key]
+        print(key, f"before-opt={base['ns/op']:.0f} current={current['ns/op']:.0f} delta={(current['ns/op']/base['ns/op']-1)*100:+.1f}%")

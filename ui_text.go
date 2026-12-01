@@ -22,10 +22,15 @@ func padRightTruncate(s string, targetWidth int) string {
 	if targetWidth <= 0 {
 		return ""
 	}
-	if terminalCellWidth(s) > targetWidth {
+	width := terminalCellWidth(s)
+	if width > targetWidth {
 		s = truncateStyledLine(s, targetWidth)
+		width = terminalCellWidth(s)
 	}
-	return padRight(s, targetWidth)
+	if width < targetWidth {
+		return s + strings.Repeat(" ", targetWidth-width)
+	}
+	return s
 }
 
 // stripANSI removes terminal escape sequences for plain-text comparisons.

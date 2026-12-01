@@ -169,7 +169,7 @@ func dungeonWallMotif(b BiomeType, x,y int) bool {
 // Never use an unexplored neighbor's terrain to draw a visible motif.
 // Keep boundary cells and narrow corridors in the base glyph; accents
 // only occur in the interior of a known, continuous material.
-func (m Model) dungeonMaterialInterior(p Point, tile Tile) bool {
+func (m *Model) dungeonMaterialInterior(p Point, tile Tile) bool {
 	if p.X<=0 || p.Y<=0 || p.X>=m.MapWidth-1 || p.Y>=m.MapHeight-1 {return false}
 	for _,q:=range [4]Point{{p.X-1,p.Y},{p.X+1,p.Y},{p.X,p.Y-1},{p.X,p.Y+1}} {
 		if !m.Explored[q.Y][q.X] || m.Grid[q.Y][q.X]!=tile {return false}
@@ -335,11 +335,19 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 
 	startX, startY := m.updateCamera(viewW, viewH)
 
-	out := make([]string, viewH)
+	// One buffer per frame avoids allocating a buffer for every row and
+	// then copying all rows again during the final join.
+	var sb strings.Builder
+	sb.Grow(viewW * scale * viewH)
+	blankCell := strings.Repeat(" ", scale)
+	type enemyStyleKey struct {
+		color, marker string
+		chasing bool
+	}
+	enemyGlyphs := make(map[enemyStyleKey]string)
 	for y := 0; y < viewH; y++ {
+		if y > 0 {sb.WriteByte('\n')}
 		mapY := startY + y
-		var sb strings.Builder
-		sb.Grow(viewW*scale)
 		var terrain *dungeonTerrain
 		writeTerrain := func(next *dungeonTerrain) {
 			if terrain != next {
@@ -359,7 +367,7 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 			mapX := startX + x
 			if mapX >= m.MapWidth || mapY >= m.MapHeight {
 				writeTerrain(nil)
-				for i:=0;i<scale;i++ {sb.WriteByte(' ')}
+				sb.WriteString(blankCell)
 				continue
 			}
 			if mapX == m.PartyPos.X && mapY == m.PartyPos.Y {
@@ -369,7 +377,7 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 			}
 			if !m.Explored[mapY][mapX] {
 				writeTerrain(nil)
-				for i:=0;i<scale;i++ {sb.WriteByte(' ')}
+				sb.WriteString(blankCell)
 				continue
 			}
 			pos := Point{mapX, mapY}
@@ -377,12 +385,18 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 				first := pack.GetFirstLiving()
 				if first != nil {
 					writeTerrain(nil)
-					color := m.dungeonEnemyInk(first.Color)
-					packStyle := lipgloss.NewStyle().Foreground(lipgloss.Color(color)).Bold(true)
-					if pack.Chasing {
-						packStyle = packStyle.Reverse(true) // стая заметила отряд и преследует его
+					key := enemyStyleKey{m.dungeonEnemyInk(first.Color), m.dungeonPackMarker(pack, first, scale), pack.Chasing}
+					glyph, ok := enemyGlyphs[key]
+					if !ok {
+						packStyle := lipgloss.NewStyle().Foreground(lipgloss.Color(key.color)).Bold(true)
+						if key.chasing {
+							packStyle = packStyle.Reverse(true)
+						}
+						glyph = packStyle.Render(key.marker)
+						if scale != 1 {glyph = padRightTruncate(glyph, scale)}
+						enemyGlyphs[key] = glyph
 					}
-					writeObject(&sb,packStyle.Render(m.dungeonPackMarker(pack, first, scale)))
+					sb.WriteString(glyph)
 				} else {
 					writeTerrain(terrainAt(pos,TileFloor))
 				}
@@ -404,7 +418,6 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 			}
 		}
 		writeTerrain(nil)
-		out[y] = sb.String()
 	}
-	return strings.Join(out, "\n")
+	return sb.String()
 }
