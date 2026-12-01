@@ -61,3 +61,46 @@ func TestTacticsViewportKeepsSelectionAndControlsVisible(t *testing.T) {
 		}
 	}
 }
+
+func TestTacticsControlsReachEveryLimit(t *testing.T) {
+	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+	m.State = StateTactics
+	resizeTransaction(&m, 40, 24)
+
+	for i, limits := range tacticRanges {
+		if m.TacticsSel != i {
+			t.Fatalf("selected row %d, want %d", m.TacticsSel, i)
+		}
+		if limits.isBool {
+			initial := m.Tactics.value(i)
+			press(&m, "enter")
+			if got := m.Tactics.value(i); got != 1-initial {
+				t.Fatalf("%s: toggle yielded %d", limits.labelKey, got)
+			}
+			press(&m, "enter")
+			if got := m.Tactics.value(i); got != initial {
+				t.Fatalf("%s: second toggle yielded %d", limits.labelKey, got)
+			}
+		} else {
+			for range (limits.max-limits.min)/limits.step + 2 {
+				press(&m, "left")
+			}
+			if got := m.Tactics.value(i); got != limits.min {
+				t.Fatalf("%s: lower bound = %d, want %d", limits.labelKey, got, limits.min)
+			}
+			for range (limits.max-limits.min)/limits.step + 2 {
+				press(&m, "right")
+			}
+			if got := m.Tactics.value(i); got != limits.max {
+				t.Fatalf("%s: upper bound = %d, want %d", limits.labelKey, got, limits.max)
+			}
+		}
+		press(&m, "down")
+	}
+	chosen := m.Tactics
+	press(&m, "esc")
+	press(&m, "t")
+	if m.State != StateTactics || m.Tactics != chosen {
+		t.Fatal("tactics settings were lost after reopening the screen")
+	}
+}
