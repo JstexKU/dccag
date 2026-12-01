@@ -1,0 +1,78 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      19178,
+      "key",
+      "6a"
+    ],
+    [
+      23830,
+      "key",
+      "6a"
+    ],
+    [
+      28099,
+      "key",
+      "0d0d"
+    ],
+    [
+      40227,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "alchemist-ru-generated-repeat-before",
+      "screen": "before",
+      "text": "screenshots/fixtures/alchemist-ru-generated-repeat-before.txt",
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "normal generated list, balance prepared",
+      "session": "alchemist-ru-generated-repeat",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": {
+        "phase": "alchemist",
+        "state": "normal",
+        "lang": "ru"
+      },
+      "symbols": "unicode",
+      "offset": 28099
+    },
+    {
+      "frame": "alchemist-ru-generated-repeat-after",
+      "screen": "after",
+      "text": "screenshots/fixtures/alchemist-ru-generated-repeat-after.txt",
+      "png": null,
+      "width": 160,
+      "height": 50,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "normal generated list, one write containing two Enter keys",
+      "session": "alchemist-ru-generated-repeat",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": {
+        "phase": "alchemist",
+        "state": "normal",
+        "lang": "ru"
+      },
+      "symbols": "unicode",
+      "offset": 40227
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 867,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

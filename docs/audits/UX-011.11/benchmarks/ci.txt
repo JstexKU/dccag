@@ -1,0 +1,14 @@
+{"event":"pull_request","head_sha":"ff7253d3ebe66b416380471b3558db19263adf4b","html_url":"https://github.com/JstexKU/dccag/actions/runs/46368859035"}
+{"conclusion":"success","name":"Go race detector","steps":[{"conclusion":"success","name":"Set up job"},{"conclusion":"success","name":"Run actions/checkout@v4"},{"conclusion":"success","name":"Determine race test scope"},{"conclusion":"skipped","name":"Run actions/setup-go@v5"},{"conclusion":"skipped","name":"Race tests"},{"conclusion":"success","name":"Visual-only change"},{"conclusion":"success","name":"Post Run actions/checkout@v4"},{"conclusion":"success","name":"Complete job"}]}
+docs/UX_ROADMAP.md
+i18n_be.go
+i18n_en.go
+i18n_ru.go
+ui_alchemist_preview_test.go
+ui_town_service_preview.go
+visual
+full
+
+Контрольные diff во временном репозитории, тот же классификатор (новых запусков CI нет):
+ui_gate.go: handleGateKey, удаление Space из ветки gateConfirm -> visual
+ui_gate.go + ui_town_input.go -> full (non-allowlisted path ui_town_input.go)

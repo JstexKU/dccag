@@ -1,0 +1,40 @@
+=== RUN   TestAuditChoices
+--- PASS: TestAuditChoices (0.24s)
+=== RUN   TestAuditAlchemy
+alchemy chimera: gold=2800 hp=25/43 mp=22/40 potions=0 xp=0
+alchemy fury: gold=2800 hp=19/37 mp=17/35 potions=0 xp=0
+alchemy titan: gold=2800 hp=37/55 mp=17/35 potions=0 xp=0
+alchemy aether: gold=2800 hp=17/35 mp=31/49 potions=0 xp=0
+alchemy bastion: gold=2800 hp=23/41 mp=17/35 potions=0 xp=0
+alchemy hp: gold=2963 hp=17/35 mp=17/35 potions=1 xp=0
+alchemy mp: gold=2963 hp=17/35 mp=17/35 potions=1 xp=0
+alchemy stress: gold=2963 hp=17/35 mp=17/35 potions=1 xp=0
+alchemy elixir: gold=2730 hp=17/35 mp=17/35 potions=0 xp=25
+stale MP: ready=true cap=1 slots=1→2 gold=3000→2963 cost=37
+repeat Enter: original 270G; new choice "Titan Blood" 248G; gold 2730→2482
+--- PASS: TestAuditAlchemy (0.00s)
+=== RUN   TestAuditAutopilotAndMana
+town switch: manual/stale gold=3000; first active tick gold=2752
+MP auto=40 manual=21 MaxMP=21 MaxHP=101
+--- PASS: TestAuditAutopilotAndMana (0.00s)
+=== RUN   TestAuditPrimaryReceipts
+market: Buy Rawhide Hunting Knives of the Titan, 3000→2952, visit=true
+magistrate: Blacksmith Workshop / Dragon's Breath 0 → 1, 3000→2850, visit=true
+church: Cleansing (ST 80→20), 3000→2950, visit=true
+tavern: Inn rooms, 3000→2960, visit=false
+guild: Veteran Monk, 3000→2915, visit=true
+smithy: Rawhide Dual Stilettos / 🔥 Flame 1, 3000→2650, visit=true
+tannery: Leather Satchel (8), 3000→2850, visit=true
+alchemist: Titan Blood, 3000→2752, visit=true
+gate: Continue the descent → floor 1 (recommended level 1), 3000→3000, visit=false
+--- PASS: TestAuditPrimaryReceipts (0.00s)
+=== RUN   TestAuditRetention
+retention warmup: bytes=5195032 objects=2003 goroutines=2
+retention 600: bytes=5195032 objects=2003 goroutines=2
+retention 1200: bytes=5195080 objects=2004 goroutines=2
+retention 1800: bytes=5195080 objects=2004 goroutines=2
+--- PASS: TestAuditRetention (1.98s)
+=== RUN   TestAuditHayloft
+hayloft preview=40 actual=40 maximum MP=21
+--- PASS: TestAuditHayloft (0.00s)
+PASS
