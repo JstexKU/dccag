@@ -67,9 +67,22 @@ func TestStatsScreenMatchesGolden(t *testing.T) {
 					got = append(got, strings.Join(fields, " "))
 				}
 			}
-			if strings.Join(got, "\n") != strings.Join(want, "\n") {
-				t.Fatalf("%s defeat=%v: historical statistics content changed\nwant:\n%s\ngot:\n%s",
-					lang, defeat, strings.Join(want, "\n"), strings.Join(got, "\n"))
+			// Preserve every historical row and explicitly verify the new
+			// trailing section against independent fixture values.
+			// Gold 1234 at 15% yields 185, initial gold is 50, investment 450.
+			expected := append([]string(nil), want...)
+			expected = append(expected,
+				T(lang, "stats.next.title"),
+				T(lang, "stats.next.gold", 185, 235, 635),
+				T(lang, "stats.next.kept"),
+				T(lang, "stats.next.reset"),
+			)
+			for i := range expected {
+				expected[i] = strings.Join(strings.Fields(expected[i]), " ")
+			}
+			if strings.Join(got, "\n") != strings.Join(expected, "\n") {
+				t.Fatalf("%s defeat=%v: historical statistics or next expedition content changed\nwant:\n%s\ngot:\n%s",
+					lang, defeat, strings.Join(expected, "\n"), strings.Join(got, "\n"))
 			}
 
 			// Verify the old fixture at wide and narrow supported sizes,
