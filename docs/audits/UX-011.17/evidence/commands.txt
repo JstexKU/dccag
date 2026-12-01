@@ -1,0 +1,2 @@
+go vet ./...: exit 0, no diagnostics
+go build -buildvcs=false ./...: exit 0, no diagnostics

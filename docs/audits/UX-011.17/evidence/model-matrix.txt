@@ -1,0 +1,5 @@
+=== RUN   TestAuditMatrix
+matrix frames: 6912
+--- PASS: TestAuditMatrix (24.52s)
+PASS
+ok  	dungeon-auto	24.534s
