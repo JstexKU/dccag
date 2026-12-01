@@ -13,7 +13,7 @@ var dictEN = map[string]string{
 	"map.legend.title": "Map legend",
 	"map.legend.terrain": "%s party · %s wall · %s floor · %s exit · %s downstairs",
 	"map.legend.objects": "%s chest · %s relic · %s trapped chest · %s barrel · %s fountain · %s altar · %s lore · %s event",
-	"map.legend.enemies": "Letters mark enemies. Inverse color marks pursuit. Blank cells are hidden by fog.",
+	"map.legend.enemies": "Letters mark ordinary enemies; B is a miniboss, Q a boss. At 1x: ! means pursuit, H a pursuing miniboss, Z a pursuing boss. At 2x: ! after a marker means pursuit. Blank cells are hidden by fog.",
 	"viewport.small.title": "Window too small",
 	"viewport.small.resize": "Resize to at least %dx%d",
 	"viewport.small.auto": "Automatic play may continue",
