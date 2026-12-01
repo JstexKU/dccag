@@ -20,9 +20,9 @@
 | VIS-003 | Pending | Библиотека открывается, но чтение длинной книги, перенос и позиция на 40×24/80×24 требуют отдельного состояния. [PTY](evidence/editor-and-reference.txt) |
 | VIS-004 | Partial | Меню и заставка проверены на восьми основных размерах по PTY. Снимки в 116×41, точный 120×28 не пройден в реальном окне. [Снимки](SCREENSHOT_INDEX.md) |
 | VIS-005 | Partial | Шкала ST с максимумом 200 видна в естественной игре, точные 185/200 и пороги не повторены. [Герои](screenshots/02-heroes.jpg) |
-| VIS-006 | Partial | Имя Arin и курсор пережили resize. Штатный ввод принял Арын漢字é, курсор сохранился; HP в редакторе меняется в 0–4, дополнительные нажатия не меняют значение. Максимальная длина и составная диакритика ещё открыты. [PTY](evidence/reference-followup.ansi.gz) [PTY](evidence/editor-and-reference.txt) |
+| VIS-006 | Partial | Имя Arin и курсор пережили resize. Штатный ввод принял Арын漢字é, курсор сохранился; HP в редакторе меняется в 0–4, дополнительные нажатия не меняют значение. Максимальная длина и составная диакритика ещё открыты. [PTY](evidence/reference-followup-summary.txt) [PTY](evidence/editor-and-reference.txt) |
 | VIS-007 | Partial | Стены и пол Catacombs, стартовый fog и масштаб проверены. В Grotto, Inferno, Crystal, Deadwood, Fungal, Archives, Mines, Sanctuary, Astral и Abyss самостоятельных визуальных проходов нет. [1×](screenshots/01-dungeon.jpg) · [2×](screenshots/07-dungeon-2x.jpg) |
-| VIS-008 | Partial | Кодекс открыт в Xfce. Целевой BE resize бестиария подтверждён fixture в native CI. В BE через штатный бинарник открыты все семь вкладок и циклически пройдены 11 биомов бестиария с 40×24 → 80×24. Полнота мини-боссов остаётся. [PTY](evidence/reference-followup.ansi.gz) [Кодекс](screenshots/04-codex.jpg) · [CI](CI_RESULTS.md) |
+| VIS-008 | Partial | Кодекс открыт в Xfce. Целевой BE resize бестиария подтверждён fixture в native CI. В BE через штатный бинарник открыты все семь вкладок и циклически пройдены 11 биомов бестиария с 40×24 → 80×24. Полнота мини-боссов остаётся. [PTY](evidence/reference-followup-summary.txt) [Кодекс](screenshots/04-codex.jpg) · [CI](CI_RESULTS.md) |
 | VIS-009 | Partial | Вход во Врата подтвердился в Unicode. Физический ASCII/No Color маршрут по дверям не проверен. [Город](screenshots/20-town-start.jpg) |
 | VIS-010 | Partial | Блокировка Enter/Space на слишком маленьком экране подтверждена у Врат, видимое подтверждение на 40×24 сработало. Рынок с реальным подтверждением и остальные услуги ожидают проверки. [Врата](evidence/town-gate-seed-42.txt) |
 | VIS-011 | Partial | Запуск с light и реальный тёмный кадр выполнены. Сравнение на #111416/#F5F3EA и xterm не выполнено. [Среда](evidence/ENVIRONMENT.txt) |
@@ -47,7 +47,7 @@
 | UX-011 L/M | Verified | Все девять заведений показали L/M после возврата к 40×24. [Протокол](evidence/nine-manual-services-summary.txt) |
 | ACC-GATE | Partial | Обычное продолжение, недоступная тренировка и блокировка невидимого выбора. Доступный специализированный список проверен fixture, несколько реальных тренировочных этажей не наблюдались. [Врата](evidence/town-gate-seed-42.txt) |
 | ACC-READ | Pending | Длинная открытая книга, смена языка и возврат из 39×23 не пройдены. [Остаток](ROADMAP_STATUS.md) |
-| ACC-TACT | Partial | Видны таблица и диапазон выбранной тактики. В BE все девять изменены в обе стороны с чередующимся resize 40×24 и 60×30. Крайние значения каждого параметра не перебраны. [PTY](evidence/reference-followup.ansi.gz) [Тактика](screenshots/05-tactics.jpg) |
+| ACC-TACT | Partial | Видны таблица и диапазон выбранной тактики. В BE все девять изменены в обе стороны с чередующимся resize 40×24 и 60×30. Крайние значения каждого параметра не перебраны. [PTY](evidence/reference-followup-summary.txt) [Тактика](screenshots/05-tactics.jpg) |
 | ACC-STATS | Defect | Этажи, счётчики и прогноз показаны. На части заголовков правый край рамки смещён. История с большими числами не пройдена. [Находка](FINDINGS.md) |
 
 ## Оставшиеся группы проверок

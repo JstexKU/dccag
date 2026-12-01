@@ -1,0 +1,130 @@
+Нативный PTY, seed 42, Dark Fantasy Unicode, переход RU → EN → BE.
+Выдержки по вводу, вкладкам, бестиарию, тактике и героям.
+
+### startup bytes 0:5831
+### editor bytes 5831:11958
+### unicode draft bytes 11958:12467
+║  ▶ Имя          [ Арын漢字é_        ]                                                                                ║
+### down to first stat 1 bytes 12467:12791
+║    Имя          [ Арын漢字é         ]                                                                                ║
+### down to first stat 2 bytes 12791:13126
+### down to first stat 3 bytes 13126:13475
+### down to first stat 4 bytes 13475:13859
+### down to first stat 5 bytes 13859:14227
+║  ▶ Здоровье     ◀ 0/4 ▶  48                                                                                          ║
+### increase first stat 1 bytes 14227:14680
+║  ▶ Здоровье     ◀ 1/4 ▶  53 (+5)                                                                                     ║
+### increase first stat 2 bytes 14680:15133
+║  ▶ Здоровье     ◀ 2/4 ▶  58 (+10)                                                                                    ║
+### increase first stat 3 bytes 15133:15586
+║  ▶ Здоровье     ◀ 3/4 ▶  63 (+15)                                                                                    ║
+### increase first stat 4 bytes 15586:16039
+║  ▶ Здоровье     ◀ 4/4 ▶  68 (+20)                                                                                    ║
+### increase first stat 5 bytes 16039:16039
+### increase first stat 6 bytes 16039:16039
+### decrease first stat 1 bytes 16039:16492
+║  ▶ Здоровье     ◀ 3/4 ▶  63 (+15)                                                                                    ║
+### decrease first stat 2 bytes 16492:16945
+║  ▶ Здоровье     ◀ 2/4 ▶  58 (+10)                                                                                    ║
+### decrease first stat 3 bytes 16945:17398
+║  ▶ Здоровье     ◀ 1/4 ▶  53 (+5)                                                                                     ║
+### decrease first stat 4 bytes 17398:17851
+║  ▶ Здоровье     ◀ 0/4 ▶  48                                                                                          ║
+### decrease first stat 5 bytes 17851:17851
+### decrease first stat 6 bytes 17851:17851
+### editor locale change bytes 17851:20858
+║    Name         [ Арын漢字é         ]                                                                                ║
+║  ▶ Health       ◀ 0/4 ▶  48                                                                                          ║
+### editor locale change again bytes 20858:24313
+║    Імя          [ Арын漢字é         ]                                                                                ║
+║  ▶ Здароўе      ◀ 0/4 ▶  48                                                                                          ║
+### cancel bytes 24313:30022
+### expedition bytes 30022:36706
+### codex bytes 36706:43662
+║   1.Свет   2.Класы   3.Бестыярый   4.Афіксы   5.Рамёствы   6.Алхімія   7.Тытулы                                      ║
+### codex tab 1 bytes 43662:43662
+### codex tab 2 bytes 43662:47803
+### codex tab 3 bytes 47803:51948
+### codex tab 4 bytes 51948:55646
+### codex tab 5 bytes 55646:61222
+### codex tab 6 bytes 61222:66384
+### codex tab 7 bytes 66384:70686
+### bestiary bytes 70686:72129
+║  [3/7] Бестыярый                     ║
+### bestiary next biome 1 bytes 72129:72995
+### bestiary next biome 2 bytes 72995:73896
+### bestiary next biome 3 bytes 73896:74783
+### bestiary next biome 4 bytes 74783:75660
+### bestiary next biome 5 bytes 75660:76467
+### bestiary next biome 6 bytes 76467:77356
+### bestiary next biome 7 bytes 77356:78239
+### bestiary next biome 8 bytes 78239:79098
+### bestiary next biome 9 bytes 79098:80003
+### bestiary next biome 10 bytes 80003:80900
+### bestiary next biome 11 bytes 80900:81793
+### bestiary persists at 80x24 bytes 81793:84513
+║  [3/7] Бестыярый                                                             ║
+### close bytes 84513:87406
+### tactics bytes 87406:90260
+║  Дыяпазон 10–70% · крок 5%                                                   ║
+### tactics 1 decrement bytes 90260:90414
+### tactics 1 increment bytes 90414:90568
+### tactics 1 redraw bytes 90568:93259
+║  Дыяпазон 10–70% · крок 5%                               ║
+### choose tactic 2 bytes 93259:93735
+║  Дыяпазон 0–4 · крок 1                                   ║
+### tactics 2 decrement bytes 93735:93871
+### tactics 2 increment bytes 93871:94007
+### tactics 2 redraw bytes 94007:95569
+║  Дыяпазон 0–4 · крок 1               ║
+### choose tactic 3 bytes 95569:95913
+║  Дыяпазон 10–50% · крок 5%           ║
+### tactics 3 decrement bytes 95913:96010
+### tactics 3 increment bytes 96010:96107
+### tactics 3 redraw bytes 96107:98778
+║  Дыяпазон 10–50% · крок 5%                               ║
+### choose tactic 4 bytes 98778:99264
+║  Дыяпазон 10–80% · крок 5%                               ║
+### tactics 4 decrement bytes 99264:99399
+### tactics 4 increment bytes 99399:99534
+### tactics 4 redraw bytes 99534:101111
+║  Дыяпазон 10–80% · крок 5%           ║
+### choose tactic 5 bytes 101111:101458
+### tactics 5 decrement bytes 101458:101561
+### tactics 5 increment bytes 101561:101665
+### tactics 5 redraw bytes 101665:104333
+### choose tactic 6 bytes 104333:104653
+### tactics 6 decrement bytes 104653:104785
+### tactics 6 increment bytes 104785:104918
+### tactics 6 redraw bytes 104918:106476
+### choose tactic 7 bytes 106476:106787
+### tactics 7 decrement bytes 106787:106892
+### tactics 7 increment bytes 106892:106996
+### tactics 7 redraw bytes 106996:109674
+### choose tactic 8 bytes 109674:110088
+### tactics 8 decrement bytes 110088:110230
+### tactics 8 increment bytes 110230:110371
+### tactics 8 redraw bytes 110371:111932
+### choose tactic 9 bytes 111932:112904
+║  Дыяпазон 1–6 · крок 1               ║
+### tactics 9 decrement bytes 112904:113002
+### tactics 9 increment bytes 113002:113100
+### tactics 9 redraw bytes 113100:115822
+║  Дыяпазон 1–6 · крок 1                                   ║
+### choose tactic 1 bytes 115822:116320
+║  Дыяпазон 10–70% · крок 5%                               ║
+### return to dungeon bytes 116320:118852
+### hero bytes 118852:121590
+║  ПЕРСАНАЖЫ [P] ◄ 1/5 ►                                   ║
+### hero 1 bytes 121590:121590
+### hero 2 bytes 121590:122523
+║  ПЕРСАНАЖЫ [P] ◄ 2/5 ►                                   ║
+### hero 3 bytes 122523:123447
+║  ПЕРСАНАЖЫ [P] ◄ 3/5 ►                                   ║
+### hero 4 bytes 123447:124268
+║  ПЕРСАНАЖЫ [P] ◄ 4/5 ►                                   ║
+### hero 5 bytes 124268:125092
+║  ПЕРСАНАЖЫ [P] ◄ 5/5 ►                                   ║
+### hero 5 remains active while resized bytes 125092:131846
+║  ПЕРСАНАЖЫ [P] ◄ 5/5 ►                                                                                               ║
+### return to dungeon bytes 131846:138530
