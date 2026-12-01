@@ -347,3 +347,34 @@ func TestPartyCardAdaptiveBarAndClass(t *testing.T) {
 		}
 	}
 }
+
+
+// Reproduce the compact six-column banner regression at the exact
+// allocated widths, rather than relying only on the overall frame width.
+func TestEqualWidthCompactBannerKeepsRelicLevel(t *testing.T) {
+	m := benchmarkViewModel(t, "dungeon", 120, 40)
+	m.Relic = &PartyRelic{Type: RelicObsidianAnvil, NameKey: "relic.obsidian_anvil.name.1", DescKey: "codex.relic_anvil_desc"}
+	m.Legacy.TreasuryGold, m.Gold = 321, 100
+	for _, lang := range SupportedLanguages {
+		m.Lang = lang
+		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+			m.Theme = theme
+			for _, width := range []int{19, 20, 38} {
+				for _, count := range []int{0, m.currentBagCapacity(), m.currentBagCapacity()+3} {
+					m.Bag = make([]EquipItem, count)
+					frame := m.renderPartyBanner(width, CardCompact)
+					plain := stripANSI(frame)
+					for _, want := range append(strings.Fields(m.partyRelicName()),
+						"[H]", fmt.Sprintf("%s: %d/%d", T(lang, "ui.bag"), count, m.currentBagCapacity()), "321G", "+15G") {
+						if !strings.Contains(plain, want) {
+							t.Fatalf("%s/%d: missing %q in %q", lang, width, want, plain)
+						}
+					}
+					if lipgloss.Width(frame) != width || lipgloss.Height(frame) != cardOuterHeight(CardCompact) {
+						t.Fatalf("%s/%d: banner dimensions changed", lang, width)
+					}
+				}
+			}
+		}
+	}
+}

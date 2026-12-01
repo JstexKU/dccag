@@ -210,24 +210,84 @@ func (m Model) renderPartyBanner(cardWidth int, forceMode ...CardMode) string {
 	if terminalCellWidth("[H] "+heading) > textWidth {
 		heading = T(m.Lang, "char.btn_back_details")
 	}
-	rows := wrapScrollableRows([]string{styles.Gold.Render("[H] " + heading)}, textWidth)
+	// Work with plain rows first. The card width is fixed by the grid.
+	// Keep the full name (including its level) ahead of the decorative
+	// heading and description when the compact card is short on rows.
 	bag := fmt.Sprintf("%s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity())
-	rows = append(rows, wrapScrollableRows([]string{bag}, textWidth)...)
 	treasury := fmt.Sprintf("🏛 %dG +%dG", m.Legacy.TreasuryGold, m.partyTreasuryShare())
-	name := T(m.Lang, "ui.relic_short") + ": " + m.partyRelicName()
-	remaining := max(1, targetLines-len(rows)-1)
-	nameRows := wrapScrollableRows([]string{name}, textWidth)
-	if len(nameRows) > remaining {
-		// The map and Codex already use '*' for a relic. Prefer the
-		// complete name to a long label when the card is narrow.
-		nameRows = wrapScrollableRows([]string{"* " + m.partyRelicName()}, textWidth)
+	headingLine := truncatePlain("[H] "+heading, textWidth)
+	type bannerLayout struct {
+		head []string
+		tail []string
 	}
-	if len(nameRows) > remaining {
-		nameRows = nameRows[:remaining]
-		nameRows[remaining-1] = truncatePlain(nameRows[remaining-1], textWidth-1) + "…"
+	wrap := func(line string) []string {
+		return wrapScrollableRows([]string{line}, textWidth)
 	}
-	rows = append(rows, nameRows...)
-	rows = append(rows, treasury)
+	layouts := []bannerLayout{
+		{append([]string{headingLine}, wrap(bag)...), wrap(treasury)},
+	}
+	if terminalCellWidth("[H] "+bag) <= textWidth {
+		layouts = append(layouts, bannerLayout{[]string{"[H] "+bag}, wrap(treasury)})
+	}
+	if terminalCellWidth("[H] "+treasury) <= textWidth {
+		layouts = append(layouts, bannerLayout{wrap(bag), []string{"[H] "+treasury}})
+	}
+	name := m.partyRelicName()
+	names := [][]string{
+		wrap(T(m.Lang, "ui.relic_short")+": "+name),
+		wrap("* "+name),
+		wrap(name),
+	}
+	chosen, chosenName := layouts[0], names[0]
+	found := false
+	for _, layout := range layouts {
+		for _, candidate := range names {
+			if len(layout.head)+len(candidate)+len(layout.tail) <= targetLines {
+				chosen, chosenName = layout, candidate
+				found = true
+				break
+			}
+		}
+		if found {
+			break
+		}
+	}
+	if !found {
+		// Choose the layout with the most room and the shortest intact
+		// name representation before resorting to visible truncation.
+		for _, layout := range layouts {
+			if len(layout.head)+len(layout.tail) < len(chosen.head)+len(chosen.tail) {
+				chosen = layout
+			}
+		}
+		chosenName = names[0]
+		for _, candidate := range names[1:] {
+			if len(candidate) < len(chosenName) {
+				chosenName = candidate
+			}
+		}
+		room := max(0, targetLines-len(chosen.head)-len(chosen.tail))
+		if len(chosenName) > room {
+			chosenName = chosenName[:room]
+			if room > 0 {
+				chosenName[room-1] = strings.TrimSuffix(truncatePlain(chosenName[room-1], textWidth-1), "…") + "…"
+			}
+		}
+	}
+	var rows []string
+	for _, line := range chosen.head {
+		if strings.HasPrefix(line, "[H]") {
+			line = styles.Gold.Render(line)
+		}
+		rows = append(rows, line)
+	}
+	rows = append(rows, chosenName...)
+	for _, line := range chosen.tail {
+		if strings.HasPrefix(line, "[H]") {
+			line = styles.Gold.Render(line)
+		}
+		rows = append(rows, line)
+	}
 	if m.Relic != nil && len(rows) < targetLines {
 		for _, line := range boundedRelicDescription(T(m.Lang, m.Relic.DescKey), textWidth, targetLines-len(rows)) {
 			rows = append(rows, styles.Subtle.Render(line))
