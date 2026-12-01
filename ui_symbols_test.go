@@ -56,7 +56,7 @@ func TestASCIIDungeonSymbolsAndFog(t *testing.T) {
 			biome := getBiome(floor)
 			for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
 				m.Theme = theme
-				want := `@#$*_"[]&?><  g..`
+				want := `@#$*_"[]&?><  !..`
 				frame := m.renderMap(len(grid), 1)
 				if stripANSI(frame) != want || terminalCellWidth(frame) != len(grid) {
 					t.Errorf("%v/%s floor %d: %q want %q", profile, theme, floor, frame, want)
