@@ -35,7 +35,7 @@ func TestMenuViewportAtLayoutBoundaries(t *testing.T) {
 						t.Fatalf("%v %v: missing %q", lang, size, text)
 					}
 				}
-				if size[0] == 40 && !strings.Contains(frame, strings.TrimSpace(compactMenuArt[3])) {
+				if size[0] == 40 && !strings.Contains(frame, "◖║◗") && !strings.Contains(frame, strings.TrimSpace(compactMenuArt[3])) {
 					t.Fatal("configured party hid the compact illustration")
 				}
 				if !confirm && !strings.Contains(frame, "[C]") {
@@ -56,16 +56,44 @@ func TestMenuArtUsesResponsiveVariants(t *testing.T) {
 		m.TermWidth, m.TermHeight = tc.width, tc.height
 		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
 			m.Theme = theme
-			for _, symbols := range []SymbolProfile{SymbolUnicode, SymbolASCII} {
-				m.Symbols = symbols
-				plain := stripANSI(m.View())
-				for _, row := range tc.art {
-					if !strings.Contains(plain, strings.TrimSpace(row)) {
-						t.Fatalf("%dx%d %s/%s: missing illustration row %q", tc.width, tc.height, theme, symbols, row)
-					}
+			m.Symbols = SymbolASCII
+			plain := stripANSI(m.View())
+			for _, row := range tc.art {
+				if !strings.Contains(plain, strings.TrimSpace(row)) {
+					t.Fatalf("%dx%d %s/%s: missing illustration row %q", tc.width, tc.height, theme, m.Symbols, row)
 				}
-				if symbols == SymbolASCII {
-					assertASCIIGraphics(t, "menu", plain)
+			}
+			assertASCIIGraphics(t, "menu", plain)
+		}
+	}
+}
+
+func TestUnicodeMenuGateFitsAvailableSpace(t *testing.T) {
+	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+	m.Symbols = SymbolUnicode
+	m.TermWidth, m.TermHeight = 40, 24
+	for _, tc := range []struct {
+		width, height int
+		artWidth      int
+		art           []string
+	}{
+		{19, 12, 19, compactUnicodeMenuArt},
+		{60, 22, 35, mediumUnicodeMenuArt},
+		{61, 21, 35, mediumUnicodeMenuArt},
+		{61, 22, 61, largeUnicodeMenuArt},
+		{18, 22, 0, nil},
+		{61, 4, 0, nil},
+	} {
+		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+			m.Theme = theme
+			art := m.menuArt(tc.width, tc.height)
+			if len(art) != len(tc.art) {
+				t.Fatalf("%dx%d %s: got %d art rows, want %d", tc.width, tc.height, theme, len(art), len(tc.art))
+			}
+			for i, row := range art {
+				plain := stripANSI(row)
+				if terminalCellWidth(plain) != tc.artWidth || strings.TrimRight(plain, " ") != tc.art[i] {
+					t.Fatalf("%dx%d %s: wrong art row %q", tc.width, tc.height, theme, plain)
 				}
 			}
 		}
