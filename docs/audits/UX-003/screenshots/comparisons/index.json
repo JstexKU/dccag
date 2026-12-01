@@ -1,0 +1,22 @@
+[
+  {
+    "screen": "battle60x80",
+    "png": "screenshots/comparisons/battle60x80.png",
+    "method": "Составной кадр",
+    "sources": [
+      "screenshots/comparisons/old-dark-fantasy-unicode-combat-60x80.png",
+      "screenshots/unicode/current-dark-fantasy-unicode-combat-60x80.png",
+      "screenshots/ascii/current-dark-fantasy-ascii-combat-60x80.png"
+    ]
+  },
+  {
+    "screen": "library40x24",
+    "png": "screenshots/comparisons/library40x24.png",
+    "method": "Составной кадр",
+    "sources": [
+      "screenshots/xterm/old-dark-fantasy-unicode-40x24-library.png",
+      "screenshots/xterm/current-dark-fantasy-unicode-40x24-library.png",
+      "screenshots/xterm/current-dark-fantasy-ascii-40x24-library.png"
+    ]
+  }
+]

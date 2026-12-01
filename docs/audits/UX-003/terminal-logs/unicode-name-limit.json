@@ -1,0 +1,132 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      8512,
+      "key",
+      "63"
+    ],
+    [
+      16193,
+      "key",
+      "e6bca2e5ad97e794b2e4b999e4b899e4b881e6888ae5b7b1e5ba9ae8be9be5a3ace799b8e698a5e5a48fe7a78be586ace69cab"
+    ],
+    [
+      16976,
+      "key",
+      "7f"
+    ],
+    [
+      17232,
+      "key",
+      "09"
+    ],
+    [
+      17672,
+      "key",
+      "1b5b41"
+    ],
+    [
+      18111,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "unicode-name-limit-limit",
+      "screen": "limit",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "17 CJK рун вставлено, видимая последняя — 16-я 冬",
+      "session": "unicode-name-limit",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 16976,
+      "visible_lines": 31,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/unicode-name-limit.ansi.gz"
+    },
+    {
+      "frame": "unicode-name-limit-backspace",
+      "screen": "backspace",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "удалена 16-я руна 冬, последняя теперь 秋",
+      "session": "unicode-name-limit",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 17232,
+      "visible_lines": 31,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/unicode-name-limit.ansi.gz"
+    },
+    {
+      "frame": "unicode-name-limit-inactive",
+      "screen": "inactive",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "начало, ширина 21",
+      "session": "unicode-name-limit",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 17672,
+      "visible_lines": 31,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/unicode-name-limit.ansi.gz"
+    },
+    {
+      "frame": "unicode-name-limit-restored",
+      "screen": "restored",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "суффикс и курсор снова видны",
+      "session": "unicode-name-limit",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 18111,
+      "visible_lines": 31,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/unicode-name-limit.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 207,
+  "sgr_256": 0,
+  "sgr_16": 152,
+  "replacement_characters": 0
+}

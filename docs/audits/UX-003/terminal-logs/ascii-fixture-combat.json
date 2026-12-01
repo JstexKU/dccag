@@ -1,0 +1,111 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      71313,
+      "key",
+      "1b5b43"
+    ],
+    [
+      74453,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      117283,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      152979,
+      "key",
+      "68"
+    ],
+    [
+      160549,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "ascii-fixture-combat-start",
+      "screen": "start",
+      "text": null,
+      "png": "screenshots/ascii/ascii-fixture-combat-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "fixture",
+      "session": "ascii-fixture-combat",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "symbols": "ascii",
+      "offset": 71313,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-combat.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-combat-target",
+      "screen": "target",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "другая цель",
+      "session": "ascii-fixture-combat",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "symbols": "ascii",
+      "offset": 117283,
+      "visible_lines": 80,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-combat.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-combat-hero",
+      "screen": "hero",
+      "text": null,
+      "png": "screenshots/ascii/ascii-fixture-combat-hero.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "шкалы и опыт",
+      "session": "ascii-fixture-combat",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat",
+      "symbols": "ascii",
+      "offset": 160549,
+      "visible_lines": 38,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-combat.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 1135,
+  "sgr_256": 7138,
+  "sgr_16": 74,
+  "replacement_characters": 0
+}

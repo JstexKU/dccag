@@ -1,0 +1,34 @@
+=== RUN   TestAuditTextAndMap
+w=1 right="\x1b[38;2;128;172;131m…\x1b[0m\x1b[1;38;2;215;121;109m\x1b[0m" left="…" padded="\x1b[38;2;128;172;131m…\x1b[0m\x1b[1;38;2;215;121;109m\x1b[0m"
+w=2 right="\x1b[38;2;128;172;131mA…\x1b[0m\x1b[1;38;2;215;121;109m\x1b[0m" left="…" padded="\x1b[38;2;128;172;131mA…\x1b[0m\x1b[1;38;2;215;121;109m\x1b[0m"
+w=3 right="\x1b[38;2;128;172;131mA…\x1b[0m\x1b[1;38;2;215;121;109m\x1b[0m" left="…終" padded="\x1b[38;2;128;172;131mA…\x1b[0m\x1b[1;38;2;215;121;109m\x1b[0m "
+w=4 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109m…\x1b[0m" left="…é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109m…\x1b[0m"
+w=5 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB…\x1b[0m" left="…é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB…\x1b[0m"
+w=6 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB…\x1b[0m" left="…✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB…\x1b[0m "
+w=7 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀…\x1b[0m" left="…✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀…\x1b[0m"
+w=8 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀…\x1b[0m" left="…🇧🇾✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀…\x1b[0m "
+w=9 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾…\x1b[0m" left="…🇧🇾✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾…\x1b[0m"
+w=10 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾…\x1b[0m" left="…👩\u200d🚀🇧🇾✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾…\x1b[0m "
+w=11 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾✈️…\x1b[0m" left="…B👩\u200d🚀🇧🇾✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾✈️…\x1b[0m"
+w=12 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾✈️é…\x1b[0m" left="…B👩\u200d🚀🇧🇾✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾✈️é…\x1b[0m"
+w=13 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾✈️é終\x1b[0m" left="A漢B👩\u200d🚀🇧🇾✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾✈️é終\x1b[0m"
+w=14 right="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾✈️é終\x1b[0m" left="A漢B👩\u200d🚀🇧🇾✈️é終" padded="\x1b[38;2;128;172;131mA漢\x1b[0m\x1b[1;38;2;215;121;109mB👩\u200d🚀🇧🇾✈️é終\x1b[0m "
+wrap "漢": ["漢漢" "漢漢" "漢漢" "漢漢"]
+wrap "👩\u200d🚀": ["👩\u200d🚀👩\u200d🚀" "👩\u200d🚀👩\u200d🚀" "👩\u200d🚀👩\u200d🚀" "👩\u200d🚀👩\u200d🚀"]
+wrap "🇧🇾": ["🇧🇾🇧🇾" "🇧🇾🇧🇾" "🇧🇾🇧🇾" "🇧🇾🇧🇾"]
+wrap "✈️": ["✈️✈️" "✈️✈️" "✈️✈️" "✈️✈️"]
+wrap "é": ["ééééé" "ééé"]
+floor=1 biome=catacombs unicode=· ascii=. visible=113 spaces=1274 party={135 9}
+floor=2 biome=grotto unicode=~ ascii=- visible=113 spaces=1274 party={188 32}
+floor=3 biome=inferno unicode=≈ ascii=^ visible=113 spaces=1274 party={171 24}
+floor=4 biome=crystal unicode=◊ ascii=: visible=113 spaces=1274 party={199 11}
+floor=5 biome=deadwood unicode=♣ ascii=; visible=113 spaces=1274 party={230 28}
+floor=6 biome=fungal unicode=§ ascii=% visible=113 spaces=1274 party={46 28}
+floor=7 biome=archives unicode=≡ ascii== visible=113 spaces=1274 party={263 48}
+floor=8 biome=mines unicode=• ascii=, visible=113 spaces=1274 party={58 29}
+floor=9 biome=sanctuary unicode=† ascii=+ visible=113 spaces=1274 party={240 18}
+floor=10 biome=astral unicode=¤ ascii=` visible=113 spaces=1274 party={208 8}
+floor=11 biome=abyss unicode=× ascii=! visible=113 spaces=1274 party={81 24}
+--- PASS: TestAuditTextAndMap (0.06s)
+PASS
+ok  	dungeon-auto	0.061s

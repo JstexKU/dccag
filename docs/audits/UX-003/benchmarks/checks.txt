@@ -1,0 +1,6 @@
+test=0
+vet=0
+race=0
+ok  	dungeon-auto	27.542s
+ok  	dungeon-auto	262.487s
+Bad flag: 2 invalid -symbols "invalid": use unicode or ascii

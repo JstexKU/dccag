@@ -1,0 +1,95 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic -symbols unicode",
+  "events": [
+    [
+      7787,
+      "key",
+      "0d"
+    ],
+    [
+      19415,
+      "key",
+      "68"
+    ],
+    [
+      27125,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-unicode-rgb-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-rgb",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 7787,
+      "visible_lines": 39,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-rgb.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-rgb-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-rgb",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 19415,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-rgb.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-rgb-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-rgb",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 27125,
+      "visible_lines": 38,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-rgb.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 518,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

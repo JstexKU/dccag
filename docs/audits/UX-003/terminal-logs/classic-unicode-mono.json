@@ -1,0 +1,95 @@
+{
+  "profile": "mono",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic -symbols unicode",
+  "events": [
+    [
+      6104,
+      "key",
+      "0d"
+    ],
+    [
+      13133,
+      "key",
+      "68"
+    ],
+    [
+      19378,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-unicode-mono-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 6104,
+      "visible_lines": 39,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-mono.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-mono-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 13133,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-mono.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-mono-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-mono",
+      "profile": "mono",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 19378,
+      "visible_lines": 38,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-mono.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

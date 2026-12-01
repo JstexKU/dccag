@@ -1,0 +1,188 @@
+{
+  "profile": "rgb",
+  "manual": false,
+  "command": "-no-save -seed 42 -theme classic -symbols ascii",
+  "events": [
+    [
+      7012,
+      "key",
+      "0d"
+    ],
+    [
+      16808,
+      "key",
+      "20"
+    ],
+    [
+      16808,
+      "key",
+      "6e"
+    ],
+    [
+      21130,
+      "key",
+      "6e"
+    ],
+    [
+      25649,
+      "key",
+      "6e"
+    ],
+    [
+      30363,
+      "key",
+      "6e"
+    ],
+    [
+      35274,
+      "key",
+      "6e"
+    ],
+    [
+      40380,
+      "key",
+      "6e"
+    ],
+    [
+      45893,
+      "key",
+      "6e"
+    ],
+    [
+      54372,
+      "key",
+      "6d"
+    ],
+    [
+      55296,
+      "key",
+      "1b5b43"
+    ],
+    [
+      56322,
+      "key",
+      "1b5b43"
+    ],
+    [
+      57373,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      70067,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      81598,
+      "key",
+      "61"
+    ],
+    [
+      85295,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-ascii-tail-before",
+      "screen": "before",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "фокус на последнем скелете",
+      "session": "classic-ascii-tail",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 57373,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-ascii-tail.ansi.gz"
+    },
+    {
+      "frame": "classic-ascii-tail-hidden",
+      "screen": "hidden",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "скелет остаётся выбран, полосе не хватает ширины",
+      "session": "classic-ascii-tail",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 70067,
+      "visible_lines": 80,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-ascii-tail.ansi.gz"
+    },
+    {
+      "frame": "classic-ascii-tail-restored",
+      "screen": "restored",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбранный скелет снова виден",
+      "session": "classic-ascii-tail",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 81598,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-ascii-tail.ansi.gz"
+    },
+    {
+      "frame": "classic-ascii-tail-after-a",
+      "screen": "after-a",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "игра приняла команду",
+      "session": "classic-ascii-tail",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 85295,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-ascii-tail.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 3209,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

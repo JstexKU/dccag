@@ -1,0 +1,254 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols ascii",
+  "events": [
+    [
+      7793,
+      "key",
+      "0d"
+    ],
+    [
+      19778,
+      "key",
+      "69"
+    ],
+    [
+      27739,
+      "key",
+      "1b"
+    ],
+    [
+      39724,
+      "key",
+      "69"
+    ],
+    [
+      47685,
+      "key",
+      "1b"
+    ],
+    [
+      59670,
+      "key",
+      "69"
+    ],
+    [
+      67631,
+      "key",
+      "1b"
+    ],
+    [
+      79616,
+      "key",
+      "69"
+    ],
+    [
+      87577,
+      "key",
+      "1b"
+    ],
+    [
+      99562,
+      "key",
+      "69"
+    ],
+    [
+      107523,
+      "key",
+      "1b"
+    ],
+    [
+      119508,
+      "key",
+      "69"
+    ],
+    [
+      127469,
+      "key",
+      "1b"
+    ],
+    [
+      139454,
+      "key",
+      "69"
+    ],
+    [
+      147415,
+      "key",
+      "1b"
+    ],
+    [
+      159400,
+      "key",
+      "69"
+    ],
+    [
+      167361,
+      "key",
+      "1b"
+    ],
+    [
+      179346,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      184974,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      196960,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      202588,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      214574,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      220202,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      232188,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      237816,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      249802,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      255430,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      267416,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      273044,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      285030,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      290658,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      302644,
+      "resize",
+      [
+        80,
+        24
+      ]
+    ],
+    [
+      308272,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      308272,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "latency-dark-ascii-end",
+      "screen": "end",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "замер PTY, без визуального таймера",
+      "session": "latency-dark-ascii",
+      "profile": "rgb",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 308272,
+      "visible_lines": 24,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/latency-dark-ascii.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 5534,
+  "sgr_256": 2239,
+  "sgr_16": 556,
+  "replacement_characters": 0
+}

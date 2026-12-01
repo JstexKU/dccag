@@ -1,0 +1,101 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      35758,
+      "resize",
+      [
+        60,
+        80
+      ]
+    ],
+    [
+      78600,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      114314,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "ascii-fixture-long-target-120x40",
+      "screen": "120x40",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "последний участник длинной стаи — выбран",
+      "session": "ascii-fixture-long-target",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat-long",
+      "symbols": "ascii",
+      "offset": 35758,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-long-target.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-long-target-60x80",
+      "screen": "60x80",
+      "text": null,
+      "png": null,
+      "width": 60,
+      "height": 80,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же фокус",
+      "session": "ascii-fixture-long-target",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat-long",
+      "symbols": "ascii",
+      "offset": 78600,
+      "visible_lines": 80,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-long-target.ansi.gz"
+    },
+    {
+      "frame": "ascii-fixture-long-target-returned",
+      "screen": "returned",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же фокус",
+      "session": "ascii-fixture-long-target",
+      "profile": "rgb",
+      "source": "fixture",
+      "fixture": "combat-long",
+      "symbols": "ascii",
+      "offset": 114314,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/ascii-fixture-long-target.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 775,
+  "sgr_256": 5332,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,95 @@
+{
+  "profile": "16",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic -symbols unicode",
+  "events": [
+    [
+      7113,
+      "key",
+      "0d"
+    ],
+    [
+      17009,
+      "key",
+      "68"
+    ],
+    [
+      24146,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-unicode-16-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-16",
+      "profile": "16",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 7113,
+      "visible_lines": 39,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-16.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-16-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-16",
+      "profile": "16",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 17009,
+      "visible_lines": 40,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-16.ansi.gz"
+    },
+    {
+      "frame": "classic-unicode-16-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "",
+      "session": "classic-unicode-16",
+      "profile": "16",
+      "source": "current",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 24146,
+      "visible_lines": 38,
+      "method": "Linux PTY / pyte",
+      "sha": "a1fa3b5335c3950157f5547e87d2fd6973fd4736",
+      "raw": "terminal-logs/classic-unicode-16.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 518,
+  "replacement_characters": 0
+}
