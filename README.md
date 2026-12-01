@@ -19,6 +19,26 @@ Each expedition connects two parts of the game:
 
 The default mode is an **auto-roguelike**: the party makes its own decisions and the run progresses automatically. Manual mode is available when you want direct control.
 
+## Screenshots
+
+Captured in the published [v3.6.0](https://github.com/JstexKU/dccag/releases/tag/v3.6.0) Linux build in Xfce Terminal at 120 × 40 cells.
+
+![The Dungeon Gate stands between the Alchemist and Tavern, with five party cards below the Capital map.](assets/screenshots/v3.6.0/capital.png)
+
+*The Capital. Walk through the Dungeon Gate to resume the expedition.*
+
+![The Rotting Catacombs map shows dotted passages, solid walls, the party marker and the exit beside the exploration counters.](assets/screenshots/v3.6.0/exploration.png)
+
+*Exploration. The party reveals passages in the Rotting Catacombs as it moves.*
+
+![In manual combat, Agnes is highlighted as the active hero and a Plague Rat is selected in the enemy list.](assets/screenshots/v3.6.0/combat.png)
+
+*Manual combat. Choose a target and see its HP, the active hero and the available commands.*
+
+![Freya’s hero sheet uses ASCII borders and displays health, mana, stress, experience, abilities and equipment.](assets/screenshots/v3.6.0/hero-sheet.png)
+
+*Hero sheet in Classic with ASCII symbols. Review a hero’s resources, abilities and gear.*
+
 ## Characters
 
 - **7 playable races:** Human, Elf, Beastman, Olongr, Dwarf, Demonkin and Dragonkin.
