@@ -1,0 +1,39 @@
+name: BIO-005 rendering comparison
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/benchmark-bio005*'
+      - '.github/workflows/bio005-benchmark.yml'
+      - 'ui_map.go'
+      - 'ui_map_presentation.go'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Validate scripts
+        run: |
+          bash -n scripts/benchmark-bio005.sh
+          python3 -m py_compile scripts/benchmark-bio005-summary.py
+      - name: Compare and profile same-runner rendering
+        run: bash scripts/benchmark-bio005.sh "$RUNNER_TEMP/bio005"
+      - name: Upload raw results and profiles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bio005-rendering
+          path: ${{ runner.temp }}/bio005/

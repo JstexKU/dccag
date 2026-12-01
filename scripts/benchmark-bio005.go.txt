@@ -1,0 +1,87 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+	"testing"
+
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
+)
+
+// Identical synthetic map on every version. Seed 42 initializes the party;
+// geometry, fog and packs below are fixed independently of the generator.
+func bio005Fixture(w, h int, full bool) Model {
+	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+	m.State, m.Lang = StatePlaying, LangEN
+	m.InTown, m.TownWalking = false, false
+	m.Combat = nil
+	m.Floor, m.MaxFloor = 5, 5
+	m.TermWidth, m.TermHeight = w, h
+	m.MapWidth, m.MapHeight = 320, 75
+	m.PartyPos = Point{160, 37}
+	m.CameraPos = m.PartyPos
+	m.Grid = make([][]Tile, m.MapHeight)
+	m.Explored = make([][]bool, m.MapHeight)
+	m.Packs = make(map[Point]*MonsterPack)
+	for y := 0; y < m.MapHeight; y++ {
+		m.Grid[y] = make([]Tile, m.MapWidth)
+		m.Explored[y] = make([]bool, m.MapWidth)
+		for x := 0; x < m.MapWidth; x++ {
+			tile := TileWall
+			if (x%24 >= 3 && x%24 <= 19 && y%15 >= 3 && y%15 <= 11) || x%24 == 12 || y%15 == 7 {
+				tile = TileFloor
+				if (x*17+y*23)%97 == 0 {
+					tile = TileChest
+				} else if (x*13+y*11)%101 == 0 {
+					m.Packs[Point{x,y}] = &MonsterPack{Members: []*Monster{{Glyph:'g', Color:"118", HP:10, MaxHP:10}}, Chasing: (x+y)%2==0, IsMiniBoss: (x+y)%7==0}
+				}
+			}
+			m.Grid[y][x] = tile
+			m.Explored[y][x] = full || (x>=110 && x<210 && y>=23 && y<52)
+		}
+	}
+	m.Grid[37][160] = TileFloor
+	delete(m.Packs,m.PartyPos)
+	return m
+}
+
+func BenchmarkBIO005(b *testing.B) {
+	r := lipgloss.DefaultRenderer()
+	old := r.ColorProfile()
+	b.Cleanup(func(){r.SetColorProfile(old)})
+	for _, profile := range []struct{name string; color termenv.Profile}{
+		{"rgb",termenv.TrueColor},{"256",termenv.ANSI256},{"16",termenv.ANSI},{"mono",termenv.Ascii},
+	} {
+		for _, theme := range bio005Themes() {
+			for _, size := range [][2]int{{120,40},{320,75}} {
+				for _, fog := range []string{"partial","full"} {
+					for _, scale := range bio005Scales() {
+						for _, scope := range []string{"map","view"} {
+							name := fmt.Sprintf("%s/%s/%dx%d/%s/%s-%dx",profile.name,theme,size[0],size[1],fog,scope,scale)
+							b.Run(name,func(b *testing.B){
+								r.SetColorProfile(profile.color)
+								m:=bio005Fixture(size[0],size[1],fog=="full")
+								bio005Configure(&m,theme,scale)
+								render:=m.View
+								if scope=="map" {
+									render=func()string{return bio005Map(m,size[0]/scale,size[1],scale)}
+								}
+								frame:=render()
+								if len(frame)==0 || (scope=="map" && strings.Count(frame,"@")!=1) {
+									b.Fatalf("invalid fixture: %s",name)
+								}
+								b.ReportAllocs()
+								b.ResetTimer()
+								for i:=0;i<b.N;i++ {frame=render()}
+								b.StopTimer()
+								b.ReportMetric(float64(len(frame)),"frame-B")
+								b.ReportMetric(float64(strings.Count(frame,"\x1b[")),"csi/frame")
+							})
+						}
+					}
+				}
+			}
+		}
+	}
+}
