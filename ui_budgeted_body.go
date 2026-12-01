@@ -154,7 +154,10 @@ func (m Model) renderFullPartyRows(p playingFramePlan) string {
 	for _, hero := range m.Party {
 		cards = append(cards, m.renderHeroCard(hero, p.CardWidth, p.CardMode))
 	}
-	cards = append(cards, m.renderPartyBanner(p.CardWidth, p.CardMode))
+	// The last card can use the unused columns of its row without
+	// changing hero card widths, map space or the fixed row height.
+	bannerWidth := min(max(p.CardWidth, 56), p.Budget.Width-(len(m.Party)%p.Columns)*p.CardWidth)
+	cards = append(cards, m.renderPartyBanner(bannerWidth, p.CardMode))
 	var rows []string
 	for i := 0; i < len(cards); i += p.Columns {
 		rows = append(rows, lipgloss.JoinHorizontal(lipgloss.Top, cards[i:min(len(cards), i+p.Columns)]...))

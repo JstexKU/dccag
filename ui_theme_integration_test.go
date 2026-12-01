@@ -108,3 +108,46 @@ func TestLightBackgroundViewPreservesTextAndGameState(t *testing.T) {
 		}
 	}
 }
+
+
+func TestPolishedPartyBannerAndTacticsDetails(t *testing.T) {
+	m := benchmarkViewModel(t, "dungeon", 120, 40)
+	m.Relic = &PartyRelic{Type: RelicObsidianAnvil, NameKey: "relic.obsidian_anvil.name.1", DescKey: "codex.relic_anvil_desc"}
+	for _, lang := range SupportedLanguages {
+		m.Lang = lang
+		for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+			m.Theme = theme
+			for _, count := range []int{0, m.currentBagCapacity(), m.currentBagCapacity()+3} {
+				m.Bag = make([]EquipItem, count)
+				for _, size := range [][2]int{{120,40},{160,50}} {
+					p := m.planPlayingFrame(size[0], size[1])
+					frame := m.renderFullPartyRows(p)
+					if lipgloss.Width(frame)>p.Budget.Width || lipgloss.Height(frame)>p.Budget.PartyRows {
+						t.Fatalf("%s %v: party exceeds budget", lang,size)
+					}
+					plain := stripANSI(frame)
+					if !strings.Contains(plain, "[H]") || !strings.Contains(plain, fmt.Sprintf("%d/%d",count,m.currentBagCapacity())) {
+						t.Fatalf("%s %v: missing inventory capacity or details",lang,size)
+					}
+					for _, word := range strings.Fields(m.partyRelicName()) {
+						if !strings.Contains(plain,word) {
+							t.Fatalf("%s %v: missing relic name part %q",lang,size,word)
+						}
+					}
+				}
+			}
+			m.State, m.TermWidth, m.TermHeight = StateTactics, 40, 24
+			for i,r := range tacticRanges {
+				if r.isBool {continue}
+				m.TacticsSel=i
+				before:=m.Tactics
+				unit:=""
+				if r.isPct {unit="%"}
+				want:=T(lang,"tactics.range",r.min,r.max,unit,r.step,unit)
+				if !strings.Contains(stripANSI(m.renderTacticsScreen()),want) || m.Tactics!=before {
+					t.Fatalf("%s tactic %d: missing bounds or mutated settings",lang,i)
+				}
+			}
+		}
+	}
+}
