@@ -69,7 +69,18 @@ func (m Model) secondaryBodyRows() []string {
 	case StateArmory:
 		content = m.armoryBody()
 	default:
+		// Substitute only decorative section markers before physical
+		// wrapping. Keep the historical statistics body and its data
+		// unchanged; emoji presentation widths differ across terminals.
 		content = m.statsBody()
+		for _, heading := range []struct{ icon, key string }{
+			{"☠️", "stats.fallen_heroes"},
+			{"✨", "stats.saved_heroes"},
+		} {
+			label := " " + T(m.Lang, heading.key)
+			content = strings.ReplaceAll(content, heading.icon+label,
+				journalPictograms.Replace(heading.icon)+label)
+		}
 	}
 	return wrapScrollableRows(strings.Split(strings.TrimRight(content, "\n"), "\n"), width)
 }

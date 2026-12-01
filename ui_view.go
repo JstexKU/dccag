@@ -15,10 +15,12 @@ func (m Model) renderRightContentLines(innerRightW, maxLines int) []string {
 		lines = append(lines, m.combatEnemyRows(innerRightW, shown)...)
 	} else if m.InTown {
 		lines = append(lines, m.themeStyles().TownArt.Render(shortenItemName(T(m.Lang, "town.management")+":", innerRightW)))
-		lines = append(lines, shortenItemName(fmt.Sprintf("⚒ %s: %s.%d", T(m.Lang, m.TownEst.SmithyKey), T(m.Lang, "ui.level_short"), m.Legacy.SmithyLevel), innerRightW))
-		lines = append(lines, shortenItemName(fmt.Sprintf("🎒 %s: %s.%d", T(m.Lang, m.TownEst.TanneryKey), T(m.Lang, "ui.level_short"), m.Legacy.TanneryLevel), innerRightW))
-		lines = append(lines, shortenItemName(fmt.Sprintf("🏛️ %s: %s.%d", T(m.Lang, m.TownEst.ChurchKey), T(m.Lang, "ui.level_short"), m.Legacy.ChurchLevel), innerRightW))
-		lines = append(lines, shortenItemName(fmt.Sprintf("🍻 %s: %s.%d", T(m.Lang, m.TownEst.TavernKey), T(m.Lang, "ui.level_short"), m.Legacy.TavernLevel), innerRightW))
+		// Fixed-cell decorative markers, consistent with the journal:
+		// do not rely on emoji/fallback font widths inside this frame.
+		lines = append(lines, shortenItemName(fmt.Sprintf("F %s: %s.%d", T(m.Lang, m.TownEst.SmithyKey), T(m.Lang, "ui.level_short"), m.Legacy.SmithyLevel), innerRightW))
+		lines = append(lines, shortenItemName(fmt.Sprintf("B %s: %s.%d", T(m.Lang, m.TownEst.TanneryKey), T(m.Lang, "ui.level_short"), m.Legacy.TanneryLevel), innerRightW))
+		lines = append(lines, shortenItemName(fmt.Sprintf("+ %s: %s.%d", T(m.Lang, m.TownEst.ChurchKey), T(m.Lang, "ui.level_short"), m.Legacy.ChurchLevel), innerRightW))
+		lines = append(lines, shortenItemName(fmt.Sprintf("T %s: %s.%d", T(m.Lang, m.TownEst.TavernKey), T(m.Lang, "ui.level_short"), m.Legacy.TavernLevel), innerRightW))
 		lines = append(lines, shortenItemName(fmt.Sprintf("%s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity()), innerRightW))
 	} else {
 		lines = append(lines, m.themeStyles().Accent.Render(shortenItemName(T(m.Lang, "ui.scouting")+":", innerRightW)))
@@ -32,7 +34,7 @@ func (m Model) renderEnemyStrip(width int) string {
 	if m.Combat == nil {
 		if m.InTown {
 			return m.themeStyles().Subtle.Render(shortenItemName(T(m.Lang, "town.management")+
-				fmt.Sprintf(" | ⚒%d 🎒%d 🏛%d 🍻%d",
+				fmt.Sprintf(" | F%d B%d +%d T%d",
 					m.Legacy.SmithyLevel, m.Legacy.TanneryLevel,
 					m.Legacy.ChurchLevel, m.Legacy.TavernLevel), width))
 		}

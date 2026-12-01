@@ -198,8 +198,29 @@ func (m Model) renderPartyBanner(cardWidth int, forceMode ...CardMode) string {
 	rows = append(rows, nameRows...)
 	rows = append(rows, treasury)
 	if m.Relic != nil && len(rows) < targetLines {
-		rows = append(rows, wrapScrollableRows([]string{styles.Subtle.Render(T(m.Lang, m.Relic.DescKey))}, textWidth)...)
+		for _, line := range boundedRelicDescription(T(m.Lang, m.Relic.DescKey), textWidth, targetLines-len(rows)) {
+			rows = append(rows, styles.Subtle.Render(line))
+		}
 	}
 	body := normalizeLines(strings.Join(rows, "\n"), textWidth, targetLines)
 	return styles.HeroCard.Width(innerWidth).Height(targetLines).MaxHeight(targetLines + 2).Render(body)
+}
+
+
+// Wrap before styling; reserve cells for a visible ASCII ellipsis when
+// physical rows are omitted. The full description is still available via H.
+func boundedRelicDescription(description string, width, room int) []string {
+	if width <= 0 || room <= 0 {
+		return nil
+	}
+	rows := wrapScrollableRows([]string{description}, width)
+	if len(rows) <= room {
+		return rows
+	}
+	rows = rows[:room]
+	marker := strings.Repeat(".", min(3, width))
+	last := strings.TrimSpace(rows[room-1])
+	last = strings.TrimSuffix(truncatePlain(last, width-terminalCellWidth(marker)), "…")
+	rows[room-1] = strings.TrimRight(last, " ") + marker
+	return rows
 }
