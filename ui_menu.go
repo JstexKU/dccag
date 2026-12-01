@@ -7,41 +7,66 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// All three illustrations depict the same entrance and use terminal-safe
-// characters in both symbol profiles.
-var compactMenuArt = []string{
-	"        /\\       /\\",
-	"   ____/  \\_____/  \\____",
-	"  | []       ___      [] |",
-	"  |_________/ * \\________|",
-	"             |_|",
+var compactUnicodeMenuArt = []string{
+	"    ▄▄▄█████▄▄▄",
+	"  ▄█▓▒░▐███▌░▒▓█▄",
+	"▄███▄╔═══╦═══╗▄███▄",
+	"█▓▒░█║═╪═╫═╪═║█░▒▓█",
+	"█▓▒░█║▒│▒║▒│▒║█░▒▓█",
+	"█▓▒░█║▒│◖║◗│▒║█░▒▓█",
+	"█▓▒░█║▒│▒║▒│▒║█░▒▓█",
+	"█▓▒░█║═╪═╫═╪═║█░▒▓█",
+	"▄███▄╚═══╩═══╝▄███▄",
+	"  ▐▓▓▓▓▓▓▓▓▓▓▓▓▓▌",
+	"▐▒▒▒ D C C A G ▒▒▒▌",
+	"▐░░░░░░░░░░░░░░░░░▌",
 }
 
-var mediumMenuArt = []string{
-	"           /\\                     /\\",
-	"          /  \\       .           /  \\",
-	"      ___/____\\_________________/____\\___",
-	"     |  []   []       _____       []   []  |",
-	"     |       _____   /     \\   _____       |",
-	"     |______|     |_|   *   |_|     |______|",
-	"                     |  _  |",
-	"                ____/___|___\\____",
+var mediumUnicodeMenuArt = []string{
+	"            ▄▄▄█████▄▄▄",
+	"       ▄▄██▓▒░ ▐███▌ ░▒▓██▄▄",
+	"     ▄█▓▒░░░░▄▀▀▐█▌▀▀▄░░░░▒▓█▄",
+	"  ▄█▓▒░░░▐▓▒░░░░░░░░░░░▒▓▌░░░▒▓█▄",
+	" ▄█▓▒░░░░▐▓▒░░░░░░░░░░░▒▓▌░░░░▒▓█▄",
+	"▄███████▄╔═══════╦═══════╗▄███████▄",
+	"▐▒░▒░▒░▒▌║▒│▒▒▒│▒║▒│▒▒▒│▒║▐▒░▒░▒░▒▌",
+	"▐█▓▒▓█▓▒▌║═╪═══╪═╫═╪═══╪═║▐▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▌║▒│▒▒▒│▒║▒│▒▒▒│▒║▐▓█▓▒▓█▓▌",
+	"▐█▓▒▓█▓▒▌║▒│▒▒▒│▒║▒│▒▒▒│▒║▐▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▌║▒│▒▒▒│◖║◗│▒▒▒│▒║▐▓█▓▒▓█▓▌",
+	"▐█▓▒▓█▓▒▌║▒│▒▒▒│▒║▒│▒▒▒│▒║▐▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▌║▒│▒▒▒│▒║▒│▒▒▒│▒║▐▓█▓▒▓█▓▌",
+	"▐█▓▒▓█▓▒▌║═╪═══╪═╫═╪═══╪═║▐▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▌║▒│▒▒▒│▒║▒│▒▒▒│▒║▐▓█▓▒▓█▓▌",
+	"▄███████▄╚═══════╩═══════╝▄███████▄",
+	"   ▐▓▓▓ █▀▄ █▀▀ █▀▀ ▄▀▄ ▄▀▀ ▓▓▓▌",
+	" ▐▒▒▒▒▒ █ █ █   █   █▀█ █▀█ ▒▒▒▒▒▌",
+	"▐░░░░░░ █▄▀ █▄▄ █▄▄ █ █ ▀▄█ ░░░░░░▌",
 }
 
-var wideMenuArt = []string{
-	"                      .                      .",
-	"            /\\                                            /\\",
-	"           /  \\               .----.                    /  \\",
-	"      ____/____\\_____________/|    |\\__________________/____\\____",
-	"     | []    []   []    []    ||____||    []    []   []    [] |",
-	"     |                         ______                         |",
-	"     |  .---.          .------/      \\------.          .---.  |",
-	"     |  |   |          |     /        \\     |          |   |  |",
-	"  ___|__|___|__________|____/          \\____|__________|___|__|___",
-	"                        |    *    *    |",
-	"                        |      __      |",
-	"                   _____|_____|  |_____|_____",
-	"                  /___________|__|___________\\",
+var largeUnicodeMenuArt = []string{
+	"                      ▄▄▄▄█████████▄▄▄▄",
+	"                  ▄▄▄██▓▒░ ▐█████▌ ░▒▓██▄▄▄",
+	"          ▄██▓▓▒▒░░░░░░▄▀▀▀▀▀▐█▌▀▀▀▀▀▄░░░░░░▒▒▓▓██▄",
+	"       ▄██▓▓▒▒░░░░░░▐▓▒░░░░░░░░░░░░░░░▒▓▌░░░░░░▒▒▓▓██▄",
+	"    ▄██▓▓▒▒░░░░░░░▐▓▒░░░░░░░░░░░░░░░░░░░▒▓▌░░░░░░░▒▒▓▓██▄",
+	" ▄██▓▓▒▒░░░░░░░▐▓▒░░░░░░░░░░░░░░░░░░░░░░░░░▒▓▌░░░░░░░▒▒▓▓██▄",
+	"▄██████████▄╔═════════════════╦═════════════════╗▄██████████▄",
+	"▐▒░▒░▒░▒░▒░▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐░▒░▒░▒░▒░▒▌",
+	"▐█▓▒▓█▓▒▓█▓▌║══╪═══════════╪══╫══╪═══════════╪══║▐▓█▓▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▒▓█▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐█▓▒▓█▓▒▓█▓▌",
+	"▐█▓▒▓█▓▒▓█▓▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐▓█▓▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▒▓█▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐█▓▒▓█▓▒▓█▓▌",
+	"▐█▓▒▓█▓▒▓█▓▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒◖║◗▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐▓█▓▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▒▓█▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐█▓▒▓█▓▒▓█▓▌",
+	"▐█▓▒▓█▓▒▓█▓▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐▓█▓▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▒▓█▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐█▓▒▓█▓▒▓█▓▌",
+	"▐█▓▒▓█▓▒▓█▓▌║══╪═══════════╪══╫══╪═══════════╪══║▐▓█▓▒▓█▓▒▓█▌",
+	"▐▓█▓▒▓█▓▒▓█▌║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▒▒│▒▒▒│▒▒▒│▒▒▒│▒▒║▐█▓▒▓█▓▒▓█▓▌",
+	"▄██████████▄╚═════════════════╩═════════════════╝▄██████████▄",
+	"      ▐▓▓▓▓▓▓▓▓▓  █▀▀▄ ▄▀▀▀ ▄▀▀▀ ▄▀▀▄ ▄▀▀▀  ▓▓▓▓▓▓▓▓▓▌",
+	"   ▐▒▒▒▒▒▒▒▒▒▒▒▒  █  █ █    █    █▀▀█ █ ▀█  ▒▒▒▒▒▒▒▒▒▒▒▒▌",
+	"▐░░░░░░░░░░░░░░░  █▄▄▀ ▀▄▄▄ ▀▄▄▄ █  █ ▀▄▄▀  ░░░░░░░░░░░░░░░▌",
 }
 
 func (m Model) renderMenuModeToggle() string {
@@ -99,7 +124,7 @@ func (m Model) renderMenuScreen() string {
 	rows = wrapScrollableRows(rows, width)
 
 	art := m.menuArt(width, height-len(rows)-1)
-	if len(art) == 0 {
+	if len(rows) > height || (len(art) == 0 && m.Symbols != SymbolASCII) {
 		// A long localized summary can use the blank separators at the minimum size.
 		rows = slices.DeleteFunc(rows, func(row string) bool { return row == "" })
 		art = m.menuArt(width, height-len(rows)-1)
@@ -124,33 +149,38 @@ func (m Model) renderMenuScreen() string {
 		}
 	}
 
+	if len(art) > 0 {
+		contentWidth := lipgloss.Width(strings.Join(rows, "\n"))
+		indent := (contentWidth - terminalCellWidth(art[0])) / 2
+		for i := range art {
+			rows[i] = strings.Repeat(" ", indent) + rows[i]
+		}
+	}
+
 	box := s.MenuBox.Render(strings.Join(rows, "\n"))
 	return lipgloss.Place(m.TermWidth, m.TermHeight, lipgloss.Center, lipgloss.Center, box)
 }
 
 func (m Model) menuArt(width, height int) []string {
+	if m.Symbols == SymbolASCII {
+		return nil
+	}
+
 	s := m.themeStyles()
-	choices := []struct {
-		minWidth, minHeight int
-		lines               []string
-	}{{120, 28, wideMenuArt}, {66, 24, mediumMenuArt}, {40, 24, compactMenuArt}}
-	light := s.Gold.Render("*")
-	for _, choice := range choices {
-		if m.TermWidth < choice.minWidth || m.TermHeight < choice.minHeight {
-			continue
-		}
-		art := choice.lines
+	for _, art := range [...][]string{largeUnicodeMenuArt, mediumUnicodeMenuArt, compactUnicodeMenuArt} {
 		artWidth := lipgloss.Width(strings.Join(art, "\n"))
 		if len(art) > height || artWidth > width {
 			continue
 		}
 		styled := make([]string, len(art))
 		for i, line := range art {
-			parts := strings.Split(padRight(line, artWidth), "*")
-			for j, part := range parts {
-				parts[j] = s.TownArt.Render(part)
+			left, right, handles := strings.Cut(line, "◖║◗")
+			styled[i] = s.TownArt.Render(padRight(line, artWidth))
+			if handles {
+				styled[i] = s.TownArt.Render(left) + s.Gold.Render("◖") +
+					s.TownArt.Render("║") + s.Gold.Render("◗") +
+					s.TownArt.Render(padRight(right, artWidth-terminalCellWidth(left)-3))
 			}
-			styled[i] = strings.Join(parts, light)
 		}
 		return styled
 	}
