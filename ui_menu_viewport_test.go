@@ -93,6 +93,49 @@ func TestUnicodeMenuGateFitsAvailableSpace(t *testing.T) {
 	}
 }
 
+func TestMenuGateSurvivesResizeWithControls(t *testing.T) {
+	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
+	m.Symbols = SymbolUnicode
+
+	for _, theme := range []ThemeID{ThemeClassic, ThemeDarkFantasy} {
+		m.Theme = theme
+		for _, lang := range SupportedLanguages {
+			m.Lang = lang
+			for _, viewport := range []struct {
+				width, height int
+				gateTop       string
+			}{
+				{40, 24, ""},
+				{60, 30, "▄███▄╔═══╦═══╗▄███▄"},
+				{100, 35, "▄███████▄╔═══════╦═══════╗▄███████▄"},
+				{116, 41, "▄██████████▄╔═════════════════╦═════════════════╗▄██████████▄"},
+				{40, 24, ""},
+			} {
+				m.TermWidth, m.TermHeight = viewport.width, viewport.height
+				frame := stripANSI(m.View())
+				if strings.Contains(frame, "◖║◗") != (viewport.gateTop != "") ||
+					!strings.Contains(frame, viewport.gateTop) {
+					t.Fatalf("%s/%s at %dx%d: unexpected gate variant", theme, lang, viewport.width, viewport.height)
+				}
+				lines := strings.Split(frame, "\n")
+				if len(lines) != viewport.height {
+					t.Fatalf("%s/%s at %dx%d: frame has %d rows", theme, lang, viewport.width, viewport.height, len(lines))
+				}
+				for _, line := range lines {
+					if terminalCellWidth(line) != viewport.width {
+						t.Fatalf("%s/%s at %dx%d: frame has a misaligned row: %q", theme, lang, viewport.width, viewport.height, line)
+					}
+				}
+				for _, label := range []string{T(lang, "menu.launch"), T(lang, "menu.countdown", m.MenuCountdown), "[C]", "[U]", "[Q]"} {
+					if !strings.Contains(frame, label) {
+						t.Fatalf("%s/%s at %dx%d: missing %q", theme, lang, viewport.width, viewport.height, label)
+					}
+				}
+			}
+		}
+	}
+}
+
 func TestMenuRefreshesSettingsWithoutRestartingCountdown(t *testing.T) {
 	m := initialModelWithRNG(newSessionRNG(42), TownLegacy{}, nil)
 	m.TermWidth, m.TermHeight = 40, 24
