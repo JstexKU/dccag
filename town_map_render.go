@@ -274,6 +274,7 @@ func townScaleGlyphPair(t *TownMap,c TownCell,p Point,g townGlyph) (townGlyph,to
 		a.r='─'
 	case '┴','┬':
 		b.r='─'
+		if right {a.r,b.r=b.r,a.r}
 	case '╧','╠','╣','╡','╞':
 		b.r='═'
 		if right {a.r,b.r=b.r,a.r}
@@ -281,8 +282,34 @@ func townScaleGlyphPair(t *TownMap,c TownCell,p Point,g townGlyph) (townGlyph,to
 		a.r=' '
 	case '\\':
 		b.r=' '
-	case '◘','□','o','%','X','*','┼','▲','$','◉','†','♣':
+	case '◘','□','o','%','X','*','┼','▲','
+	}
+	return a,b
+}
+
+
+// Gate signage belongs above the arch, never across the passage. Return
+// a copy of the existing cell with a different display slot; collision,
+// coordinates, Bld, Door and the generated TownCell are untouched.
+func townRenderCell(t *TownMap,p Point) TownCell {
+	c:=t.Cells[p.Y][p.X]
+	if int(c.Bld)<0 || int(c.Bld)>=len(t.Buildings) {return c}
+	b:=t.Buildings[c.Bld]
+	if b.Phase!=TownPhaseDepart {return c}
+	c.Slot,c.SlotX=0,0
+	x,y:=p.X-b.X,p.Y-b.Y
+	if x<townSignFrom || x>=townSignFrom+townSignLen {return c}
+	switch y {
+	case 0: c.Slot=3
+	case 1: c.Slot=1
+	case 2: c.Slot=2
+	}
+	if c.Slot!=0 {c.SlotX=uint8(x-townSignFrom)}
+	return c
+}
+,'◉','†','♣':
 		b.r=' '
+		if c.Bld>=0 && int(c.Bld)<len(t.Buildings) && right && p.X>t.Buildings[c.Bld].X+t.Buildings[c.Bld].W/2 {a.r,b.r=b.r,a.r}
 	}
 	return a,b
 }
