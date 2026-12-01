@@ -169,6 +169,26 @@ func (m *Model) resizeLibraryReading(previous Model) {
 	m.LibraryState.TextScrollY = min(start, max(0, len(rows)-newPane.pageSize()))
 }
 
+func (m *Model) changeLibraryLanguage() {
+	previous := *m
+	m.Lang = NextLanguage(m.Lang)
+	if !m.LibraryState.ViewingDetails || m.LibraryState.TextScrollY == 0 {
+		return
+	}
+
+	pane := planLibraryViewport(m.TermWidth, m.TermHeight)
+	volumes := m.libraryVolumes()
+	oldLimit := previous.libraryTextLimit(pane, volumes)
+	newLimit := m.libraryTextLimit(pane, volumes)
+	start := min(m.LibraryState.TextScrollY, oldLimit)
+	m.LibraryState.TextScrollY = 0
+	if oldLimit > 0 {
+		// Translations wrap differently. Keep the same fraction of the
+		// scrollable range, including the end of the book.
+		m.LibraryState.TextScrollY = (start*newLimit + oldLimit/2) / oldLimit
+	}
+}
+
 func (m Model) libraryReading(p libraryViewport, volumes []LoreVolume) []string {
 	s := m.themeStyles()
 	header := "📖 " + T(m.Lang, "library.reading_room")

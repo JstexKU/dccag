@@ -142,3 +142,52 @@ func TestLibraryReadingSurvivesLanguageChange(t *testing.T) {
 		t.Fatal("Escape did not return to the volume list")
 	}
 }
+
+func TestLibraryLanguageRetainsReadingProgress(t *testing.T) {
+	m := benchmarkViewModel(t, "dungeon", 40, 24)
+	m.State, m.Lang = StateLibrary, LangEN
+	m.LibraryState = LibraryState{ActiveCategory: LoreCatMastery}
+	volumes := m.libraryVolumes()
+	m.Legacy.UnlockedLore.Unlock(volumes[0].ID)
+	key := volumes[0].ContentKey
+	for i, dict := range []map[string]string{dictEN, dictBE, dictRU} {
+		original := dict[key]
+		t.Cleanup(func() { dict[key] = original })
+		dict[key] = strings.Repeat(original+" ", 4+i)
+	}
+	press(&m, "enter")
+
+	pane := planLibraryViewport(m.TermWidth, m.TermHeight)
+	for range 3 {
+		oldLimit := m.libraryTextLimit(pane, volumes)
+		if oldLimit < 2 {
+			t.Fatalf("volume is too short to test scrolling in %v", m.Lang)
+		}
+		for range oldLimit / 2 {
+			press(&m, "down")
+		}
+		start := m.LibraryState.TextScrollY
+		nextLang := NextLanguage(m.Lang)
+		press(&m, "l")
+		newLimit := m.libraryTextLimit(pane, volumes)
+		delta := m.LibraryState.TextScrollY*oldLimit - start*newLimit
+		if m.Lang != nextLang || !m.LibraryState.ViewingDetails || m.LibraryState.Cursor != 0 ||
+			start == 0 || delta < -oldLimit/2 || delta > oldLimit/2 {
+			t.Fatalf("reading progress changed from %d/%d to %d/%d in %v", start, oldLimit, m.LibraryState.TextScrollY, newLimit, m.Lang)
+		}
+		for range newLimit {
+			press(&m, "down")
+		}
+		press(&m, "l")
+		if m.LibraryState.TextScrollY != m.libraryTextLimit(pane, volumes) {
+			t.Fatal("changing language from the end of the book moved away from the end")
+		}
+		for range m.LibraryState.TextScrollY {
+			press(&m, "up")
+		}
+		press(&m, "l")
+		if m.LibraryState.TextScrollY != 0 {
+			t.Fatal("changing language from the start moved away from the start")
+		}
+	}
+}
