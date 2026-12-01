@@ -129,3 +129,34 @@ func TestDungeonMaterialMotifsKeepTerrainAndObjectsDistinct(t *testing.T) {
 		}
 	}
 }
+
+
+// Distinct material marks must not be confused with the common passage
+// dot, another targeted material, or the reserved pursuit marker.
+func TestDungeonDistinctBiomeFloorAccents(t *testing.T) {
+	for _,symbols:=range []SymbolProfile{SymbolUnicode,SymbolASCII} {
+		m:=Model{TerminalState:TerminalState{Symbols:symbols}}
+		seen:=map[rune]bool{}
+		for _,b:=range []BiomeType{BiomeCatacombs,BiomeDeadwood,BiomeFungal,BiomeMines,BiomeAbyss} {
+			mat:=biomeMaterial(b)
+			g:=m.symbolRune(mat.floor,mat.asciiFloor)
+			if seen[g] || g=='!' || g==m.symbolRune('·','.') || terminalCellWidth(string(g))!=1 {
+				t.Fatalf("%s biome %v: ambiguous material %q",symbols,b,g)
+			}
+			seen[g]=true
+		}
+	}
+	// The mine's old modular formula yielded very sparse details.
+	// Keep its replacement visible but subordinate to the base passage.
+	mat:=biomeMaterial(BiomeMines)
+	count:=0
+	const size=128
+	for y:=0;y<size;y++ {
+		for x:=0;x<size;x++ {
+			if dungeonFloorMotif(mat,x,y) {count++}
+		}
+	}
+	if count*16<size*size || count*4>=size*size {
+		t.Fatalf("mine floor detail density %d/%d",count,size*size)
+	}
+}
