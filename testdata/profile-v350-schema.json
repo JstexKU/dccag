@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "lang": "en",
+  "legacy": {
+    "TreasuryGold": 123,
+    "SmithyLevel": 2,
+    "TanneryLevel": 1,
+    "ChurchLevel": 3,
+    "TavernLevel": 2,
+    "TotalInvested": 800
+  },
+  "tactics": {
+    "retreat_hp_pct": 50,
+    "retreat_min_alive": 2,
+    "flee_hp_pct": 25,
+    "potion_hp_pct": 40,
+    "skip_traps": true,
+    "skip_altars": false,
+    "gamble_events": true,
+    "disable_training": false,
+    "training_gap": 2
+  },
+  "hero": {
+    "name": "Arin",
+    "gender": 0,
+    "race": "human",
+    "class": "warrior",
+    "calling": "inspirer",
+    "points": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "companions": []
+}
