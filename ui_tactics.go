@@ -60,7 +60,15 @@ func (m Model) renderTacticsScreen() string {
 		controls = []string{"[↑/↓] [←/→/Enter]", "[T/Esc] [L] [Q]"}
 	}
 	footer := []string{""}
-	for _, row := range wordWrap(T(m.Lang, tacticRanges[selected].descKey), width) {
+	setting := tacticRanges[selected]
+	if !setting.isBool {
+		unit := ""
+		if setting.isPct {
+			unit = "%"
+		}
+		footer[0] = styles.Subtle.Render(T(m.Lang, "tactics.range", setting.min, setting.max, unit, setting.step, unit))
+	}
+	for _, row := range wordWrap(T(m.Lang, setting.descKey), width) {
 		footer = append(footer, styles.Subtle.Render(row))
 	}
 	for _, row := range controls {

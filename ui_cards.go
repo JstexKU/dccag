@@ -179,13 +179,24 @@ func (m Model) renderPartyBanner(cardWidth int, forceMode ...CardMode) string {
 	if terminalCellWidth("[H] "+heading) > textWidth {
 		heading = T(m.Lang, "char.btn_back_details")
 	}
-	rows := []string{
-		styles.Gold.Render("[H] " + heading),
-		fmt.Sprintf("🎒 %s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity()),
-		fmt.Sprintf("🏛 %dG +%dG", m.Legacy.TreasuryGold, m.partyTreasuryShare()),
-	}
+	rows := wrapScrollableRows([]string{styles.Gold.Render("[H] " + heading)}, textWidth)
+	bag := fmt.Sprintf("%s: %d/%d", T(m.Lang, "ui.bag"), len(m.Bag), m.currentBagCapacity())
+	rows = append(rows, wrapScrollableRows([]string{bag}, textWidth)...)
+	treasury := fmt.Sprintf("🏛 %dG +%dG", m.Legacy.TreasuryGold, m.partyTreasuryShare())
 	name := T(m.Lang, "ui.relic_short") + ": " + m.partyRelicName()
-	rows = append(rows, wrapScrollableRows([]string{name}, textWidth)...)
+	remaining := max(1, targetLines-len(rows)-1)
+	nameRows := wrapScrollableRows([]string{name}, textWidth)
+	if len(nameRows) > remaining {
+		// The map and Codex already use '*' for a relic. Prefer the
+		// complete name to a long label when the card is narrow.
+		nameRows = wrapScrollableRows([]string{"* " + m.partyRelicName()}, textWidth)
+	}
+	if len(nameRows) > remaining {
+		nameRows = nameRows[:remaining]
+		nameRows[remaining-1] = truncatePlain(nameRows[remaining-1], textWidth-1) + "…"
+	}
+	rows = append(rows, nameRows...)
+	rows = append(rows, treasury)
 	if m.Relic != nil && len(rows) < targetLines {
 		rows = append(rows, wrapScrollableRows([]string{styles.Subtle.Render(T(m.Lang, m.Relic.DescKey))}, textWidth)...)
 	}
