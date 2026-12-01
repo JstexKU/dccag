@@ -1,0 +1,15 @@
+Date UTC: 2026-12-01
+Candidate main c8beb5026cb677a4427dbb6191f4a4f4ecdaf88c
+Producer SHA 182397b73c5dd3ba98c9b7d4210d913d73d053fd
+Identical Git tree fcf5fff4eb5d2eb6e70b8062e97612185e2abfe0
+Debian GNU/Linux 13 (trixie), x86_64
+Go 1.24.0 embedded in upstream CI executable, local rebuild later completed with Go 1.24.0
+Current artifact 15476465071 from run 46627329442
+Current binary SHA256 958460569f1e11515e959cbd2ba36989b7500f98569c72e1953358ef74791566
+Old artifact 15281004124 from release run 46189836340
+Old embedded SHA 9173d58ba5cffff5ce002e363e6481209677774e
+Old binary SHA256 3eb380312a910b00884ebc08816700facd307445ee2b172ea9ae71ce1252c45b
+Xfce Terminal 1.1.4 (Xfce 4.20), VTE, Monospace 10 (fc-match: DejaVu Sans Mono Book, emoji fallback unspecified)
+Actual visible terminal grid 116x41, window capture 1177x808 pixels, C.UTF-8
+Xfce terminal background black; xterm, Kitty and Xvfb executables absent
+PTY parameters recorded in tools/ and CSV; emulator replies for foreground/background/cursor are synthetic.

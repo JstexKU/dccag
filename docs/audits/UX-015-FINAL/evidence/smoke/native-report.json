@@ -1,0 +1,24 @@
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "binary": "dccag-linux-amd64",
+  "cli": {
+    "version": "pass",
+    "help": "pass",
+    "invalid-theme": "pass",
+    "invalid-background": "pass"
+  },
+  "pty": [
+    {
+      "theme": "classic",
+      "symbols": "unicode",
+      "result": "pass"
+    },
+    {
+      "theme": "dark-fantasy",
+      "symbols": "ascii",
+      "result": "pass"
+    }
+  ],
+  "status": "pass"
+}
