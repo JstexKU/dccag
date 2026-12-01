@@ -114,3 +114,31 @@ func TestLibraryViewportInput(t *testing.T) {
 	next,_=m.Update(tea.KeyMsg{Type:tea.KeyEsc})
 	if next.(Model).State!=StatePlaying { t.Fatal("library exit failed") }
 }
+
+func TestLibraryReadingSurvivesLanguageChange(t *testing.T) {
+	m := benchmarkViewModel(t, "dungeon", 40, 24)
+	m.State, m.Lang = StateLibrary, LangEN
+	m.LibraryState = LibraryState{ActiveCategory: LoreCatMastery}
+	volumes := m.libraryVolumes()
+	volume := volumes[0]
+	m.Legacy.UnlockedLore.Unlock(volume.ID)
+
+	press(&m, "enter")
+	before := m.LibraryState
+	if !before.ViewingDetails {
+		t.Fatal("Enter did not open the volume")
+	}
+
+	press(&m, "l")
+	if m.Lang != NextLanguage(LangEN) || m.LibraryState != before {
+		t.Fatal("changing language lost the open volume")
+	}
+	resizeTransaction(&m, 120, 40)
+	if !strings.Contains(stripANSI(m.View()), T(m.Lang, volume.TitleKey)) {
+		t.Fatal("translated volume title is missing after resizing")
+	}
+	press(&m, "esc")
+	if m.State != StateLibrary || m.LibraryState.ViewingDetails {
+		t.Fatal("Escape did not return to the volume list")
+	}
+}
