@@ -52,12 +52,31 @@ func journalCategory(e logEntry) string {
 	}
 }
 
+// Journal pictograms are decorative: their event text already carries the
+// meaning. Use fixed-cell substitutes before wrapping or padding, rather
+// than relying on a terminal to agree with emoji presentation widths.
+// Leave ordinary Unicode letters, punctuation and stored events intact.
+var journalPictograms = newJournalPictogramReplacer()
+
+func newJournalPictogramReplacer() *strings.Replacer {
+	var pairs []string
+	for _, pair := range graphicSymbolPairs {
+		if []rune(pair[0])[0] < '★' {
+			continue
+		}
+		for _, suffix := range []string{"\ufe0f", "\ufe0e", ""} {
+			pairs = append(pairs, pair[0]+suffix, pair[1])
+		}
+	}
+	return strings.NewReplacer(pairs...)
+}
+
 func (g journalGroup) text() string {
 	tag := "[" + T(g.entry.Language, "journal.cat."+journalCategory(g.entry)) + "] "
 	if g.count > 1 {
 		tag += fmt.Sprintf("x%d ", g.count)
 	}
-	return tag + g.entry.text()
+	return tag + journalPictograms.Replace(g.entry.text())
 }
 
 func (m Model) logAnchor() int {

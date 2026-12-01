@@ -168,3 +168,38 @@ func TestJournalRepeatedEventCannotCrossReadingAnchor(t *testing.T) {
 		t.Fatal("returning to latest did not regroup identical events")
 	}
 }
+
+
+func TestJournalPictogramsBeforeLayout(t *testing.T) {
+	m := benchmarkViewModel(t, "dungeon", 120, 40)
+	m.Logs = nil
+	const raw = "🏃 Бег 🛡️ Броня ⚔️ Удар 💀 Победа"
+	m.addLog(raw)
+	for _, symbols := range []SymbolProfile{SymbolUnicode, SymbolASCII} {
+		m.Symbols = symbols
+		for _, width := range []int{38, 78, 118} {
+			rows, _ := m.journalRows(width)
+			var joined string
+			for _, row := range rows {
+				joined += row.text + " "
+			}
+			for _, word := range []string{"R Бег", "D Броня", "S Удар", "X Победа"} {
+				if !strings.Contains(joined, word) && width == 118 {
+					t.Fatalf("missing journal text %q in %q", word, joined)
+				}
+			}
+			frame := stripANSI(m.applySymbolProfile(m.renderLogBox(width, 8)))
+			for _, row := range strings.Split(frame, "\n") {
+				if terminalCellWidth(row) != width+2 {
+					t.Fatalf("wrong journal row width: %q", row)
+				}
+				if strings.ContainsAny(row, "🏃🛡⚔💀\ufe0f\ufe0e") {
+					t.Fatalf("variable-width pictogram remains: %q", row)
+				}
+			}
+		}
+	}
+	if m.Logs[0].text() != raw {
+		t.Fatal("presentation modified stored event")
+	}
+}
