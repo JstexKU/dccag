@@ -129,19 +129,19 @@ func biomeMaterial(b BiomeType) dungeonMaterial {
 	case BiomeCrystal:
 		return dungeonMaterial{'▓', '◊', ':', 13} // crystal facets
 	case BiomeDeadwood:
-		return dungeonMaterial{'▓', ',', ';', 9} // roots and leaf litter
+		return dungeonMaterial{'▓', ',', '\'', 9} // roots and leaf litter
 	case BiomeFungal:
-		return dungeonMaterial{'▓', '§', ';', 12} // spores
+		return dungeonMaterial{'▓', '∷', ';', 11} // spore clusters
 	case BiomeArchives:
 		return dungeonMaterial{'█', '≡', '=', 11} // shelves and inlaid slabs
 	case BiomeMines:
-		return dungeonMaterial{'▓', '∙', ',', 10} // ore flecks and gravel
+		return dungeonMaterial{'▓', '∴', ',', 9} // ore clusters and gravel
 	case BiomeSanctuary:
 		return dungeonMaterial{'█', '†', '+', 15} // carved masonry
 	case BiomeAstral:
 		return dungeonMaterial{'▓', '¤', ':', 13} // astral motes
 	case BiomeAbyss:
-		return dungeonMaterial{'█', '×', ';', 12} // cracks
+		return dungeonMaterial{'█', '╱', '/', 13} // fractured ground
 	default:
 		return dungeonMaterial{'▓', ',', ',', 13}
 	}
@@ -155,7 +155,7 @@ func dungeonWallMotif(b BiomeType, x,y int) bool {
 	case BiomeGrotto: return (y+(x/4)%2)%5==0
 	case BiomeInferno: return (x+2*y)%9==0 || (x+3*y)%17==0
 	case BiomeCrystal: return (x-y+100000)%7==0 || (x+y)%13==0
-	case BiomeDeadwood: return (x+(y/3)%2)%5==0
+	case BiomeDeadwood: return (x+y/3+(y*y+3*y)%7+(x/11)*2)%7==0 || (x*17+y*13+x*y)%29==1
 	case BiomeFungal: return (x*13+y*7+x*y)%11<2
 	case BiomeArchives: return y%4==1 && x%6<5
 	case BiomeMines: return (y+x/5)%6==0 || (x*7+y*11)%19==0
