@@ -1,0 +1,137 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      12742,
+      "key",
+      "09"
+    ],
+    [
+      13884,
+      "resize",
+      [
+        40,
+        24
+      ]
+    ],
+    [
+      16978,
+      "key",
+      "0d"
+    ],
+    [
+      17671,
+      "resize",
+      [
+        120,
+        40
+      ]
+    ],
+    [
+      30252,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "unicode-market-narrow-purchase-selected-wide",
+      "screen": "selected-wide",
+      "text": "screenshots/fixtures/unicode-market-narrow-purchase-selected-wide.txt",
+      "png": "screenshots/fixtures/unicode-market-narrow-purchase-selected-wide.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "первый товар выбран; до сделки",
+      "session": "unicode-market-narrow-purchase",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "goods",
+      "symbols": "unicode",
+      "offset": 13884,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-market-narrow-purchase.ansi.gz"
+    },
+    {
+      "frame": "unicode-market-narrow-purchase-selected-narrow",
+      "screen": "selected-narrow",
+      "text": "screenshots/fixtures/unicode-market-narrow-purchase-selected-narrow.txt",
+      "png": "screenshots/fixtures/unicode-market-narrow-purchase-selected-narrow.png",
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "тот же выбор, без покупки",
+      "session": "unicode-market-narrow-purchase",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "goods",
+      "symbols": "unicode",
+      "offset": 16978,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-market-narrow-purchase.ansi.gz"
+    },
+    {
+      "frame": "unicode-market-narrow-purchase-purchase",
+      "screen": "purchase",
+      "text": "screenshots/fixtures/unicode-market-narrow-purchase-purchase.txt",
+      "png": "screenshots/fixtures/unicode-market-narrow-purchase-purchase.png",
+      "width": 40,
+      "height": 24,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "нажат Enter при скрытом товаре",
+      "session": "unicode-market-narrow-purchase",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "goods",
+      "symbols": "unicode",
+      "offset": 17671,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-market-narrow-purchase.ansi.gz"
+    },
+    {
+      "frame": "unicode-market-narrow-purchase-returned",
+      "screen": "returned",
+      "text": "screenshots/fixtures/unicode-market-narrow-purchase-returned.txt",
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "после сделки и resize",
+      "session": "unicode-market-narrow-purchase",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "goods",
+      "symbols": "unicode",
+      "offset": 30252,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-market-narrow-purchase.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 583,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

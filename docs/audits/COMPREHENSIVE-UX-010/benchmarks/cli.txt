@@ -1,0 +1,23 @@
+dccag v3.5.0
+Usage of ./current-bin:
+  -manual
+        Start in manual control mode (toggle with M)
+  -no-save
+        Do not read or write the save file
+  -report
+        Collect telemetry and write dccag_report.json
+  -reset-save
+        Delete the save file and exit
+  -seed int
+        Random seed for reproducible runs (0 = random)
+  -symbols string
+        Graphic symbol profile: unicode or ascii (default "unicode")
+  -theme string
+        Terminal theme: classic or dark-fantasy (overrides preference for this session)
+  -version
+        Show version and exit
+invalid -symbols "unknown": use unicode or ascii
+invalid symbols exit=2
+invalid -theme "unknown": use classic or dark-fantasy
+invalid theme exit=2
+./current-bin: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=7b8a1d9a4f64387185040107b02bf046880c19cb, with debug_info, not stripped

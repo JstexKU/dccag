@@ -1,0 +1,75 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      14865,
+      "key",
+      "7a"
+    ],
+    [
+      15035,
+      "key",
+      "7a"
+    ],
+    [
+      21173,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "unicode-fixture-biome-1-start",
+      "screen": "start",
+      "text": null,
+      "png": "screenshots/fixtures/unicode-fixture-biome-1-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние; источник в scripts/",
+      "session": "unicode-fixture-biome-1",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "biome-1",
+      "symbols": "unicode",
+      "offset": 14865,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-fixture-biome-1.ansi.gz"
+    },
+    {
+      "frame": "unicode-fixture-biome-1-2x",
+      "screen": "2x",
+      "text": null,
+      "png": "screenshots/fixtures/unicode-fixture-biome-1-2x.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленная открытая карта в режиме 2×",
+      "session": "unicode-fixture-biome-1",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "biome-1",
+      "symbols": "unicode",
+      "offset": 21173,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-fixture-biome-1.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 304,
+  "sgr_256": 271,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

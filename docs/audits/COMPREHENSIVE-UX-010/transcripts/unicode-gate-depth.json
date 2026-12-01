@@ -1,0 +1,103 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      13187,
+      "key",
+      "32"
+    ],
+    [
+      16282,
+      "key",
+      "1b"
+    ],
+    [
+      21201,
+      "key",
+      "31"
+    ],
+    [
+      25895,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "unicode-gate-depth-gate",
+      "screen": "gate",
+      "text": "screenshots/fixtures/unicode-gate-depth-gate.txt",
+      "png": "screenshots/fixtures/unicode-gate-depth-gate.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "MaxFloor=3",
+      "session": "unicode-gate-depth",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "gate-depth",
+      "symbols": "unicode",
+      "offset": 13187,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-gate-depth.ansi.gz"
+    },
+    {
+      "frame": "unicode-gate-depth-training",
+      "screen": "training",
+      "text": "screenshots/fixtures/unicode-gate-depth-training.txt",
+      "png": "screenshots/fixtures/unicode-gate-depth-training.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбор пройденного этажа",
+      "session": "unicode-gate-depth",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "gate-depth",
+      "symbols": "unicode",
+      "offset": 16282,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-gate-depth.ansi.gz"
+    },
+    {
+      "frame": "unicode-gate-depth-continue",
+      "screen": "continue",
+      "text": "screenshots/fixtures/unicode-gate-depth-continue.txt",
+      "png": "screenshots/fixtures/unicode-gate-depth-continue.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "обычное действие Врат на подготовленном прогрессе",
+      "session": "unicode-gate-depth",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "gate-depth",
+      "symbols": "unicode",
+      "offset": 25895,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-gate-depth.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 510,
+  "sgr_256": 19,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

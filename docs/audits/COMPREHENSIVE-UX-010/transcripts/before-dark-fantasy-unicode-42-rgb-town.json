@@ -1,0 +1,113 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols unicode",
+  "events": [
+    [
+      26349,
+      "key",
+      "0d"
+    ],
+    [
+      54849,
+      "key",
+      "1b5b44"
+    ],
+    [
+      59868,
+      "key",
+      "78"
+    ],
+    [
+      92738,
+      "key",
+      "7a"
+    ],
+    [
+      122836,
+      "key",
+      "7a"
+    ],
+    [
+      145359,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "before-dark-fantasy-unicode-42-rgb-town-auto",
+      "screen": "auto",
+      "text": null,
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "автоматический масштаб",
+      "session": "before-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "before",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 92738,
+      "sha": "a6eec6d5f585f80873d5f96087c6644a9962bd64",
+      "scale": "Auto 2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/before-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "before-dark-fantasy-unicode-42-rgb-town-1x",
+      "screen": "1x",
+      "text": "screenshots/town/before-dark-fantasy-unicode-42-rgb-town-1x.txt",
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "город с подхода к Вратам, масштаб 1×",
+      "session": "before-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "before",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 122836,
+      "sha": "a6eec6d5f585f80873d5f96087c6644a9962bd64",
+      "scale": "1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/before-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    },
+    {
+      "frame": "before-dark-fantasy-unicode-42-rgb-town-2x",
+      "screen": "2x",
+      "text": "screenshots/town/before-dark-fantasy-unicode-42-rgb-town-2x.txt",
+      "png": null,
+      "width": 240,
+      "height": 65,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "город с подхода к Вратам, масштаб 2×",
+      "session": "before-dark-fantasy-unicode-42-rgb-town",
+      "profile": "TrueColor",
+      "source": "before",
+      "fixture": null,
+      "symbols": "unicode",
+      "offset": 145359,
+      "sha": "a6eec6d5f585f80873d5f96087c6644a9962bd64",
+      "scale": "2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/before-dark-fantasy-unicode-42-rgb-town.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 1188,
+  "sgr_256": 2715,
+  "sgr_16": 157,
+  "replacement_characters": 0
+}

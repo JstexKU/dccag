@@ -1,0 +1,113 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 44 -manual -theme dark-fantasy -symbols ascii",
+  "events": [
+    [
+      26814,
+      "key",
+      "0d"
+    ],
+    [
+      60013,
+      "key",
+      "1b5b44"
+    ],
+    [
+      66146,
+      "key",
+      "78"
+    ],
+    [
+      101141,
+      "key",
+      "7a"
+    ],
+    [
+      135415,
+      "key",
+      "7a"
+    ],
+    [
+      169689,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "wide-44-ascii-auto",
+      "screen": "auto",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 44,
+      "state": "широкий город Auto",
+      "session": "wide-44-ascii",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 101141,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/wide-44-ascii.ansi.gz"
+    },
+    {
+      "frame": "wide-44-ascii-1x",
+      "screen": "1x",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 44,
+      "state": "город 1×",
+      "session": "wide-44-ascii",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 135415,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/wide-44-ascii.ansi.gz"
+    },
+    {
+      "frame": "wide-44-ascii-2x",
+      "screen": "2x",
+      "text": null,
+      "png": null,
+      "width": 320,
+      "height": 75,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 44,
+      "state": "город 2×",
+      "session": "wide-44-ascii",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 169689,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "2×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/wide-44-ascii.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 1216,
+  "sgr_256": 2971,
+  "sgr_16": 89,
+  "replacement_characters": 0
+}

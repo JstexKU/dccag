@@ -1,0 +1,98 @@
+{
+  "profile": "mono",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme classic -symbols ascii",
+  "events": [
+    [
+      5344,
+      "key",
+      "0d"
+    ],
+    [
+      10040,
+      "key",
+      "68"
+    ],
+    [
+      15449,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "classic-ascii-mono-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "classic-ascii-mono",
+      "profile": "No Color",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 5344,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-ascii-mono.ansi.gz"
+    },
+    {
+      "frame": "classic-ascii-mono-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": "screenshots/profiles/classic-ascii-mono-dungeon.png",
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "classic-ascii-mono",
+      "profile": "No Color",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 10040,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-ascii-mono.ansi.gz"
+    },
+    {
+      "frame": "classic-ascii-mono-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "classic",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "classic-ascii-mono",
+      "profile": "No Color",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 15449,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/classic-ascii-mono.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 0,
+  "sgr_256": 0,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

@@ -1,0 +1,98 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "-no-save -seed 42 -manual -theme dark-fantasy -symbols ascii",
+  "events": [
+    [
+      7547,
+      "key",
+      "0d"
+    ],
+    [
+      17325,
+      "key",
+      "68"
+    ],
+    [
+      25099,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "dark-fantasy-ascii-rgb-menu",
+      "screen": "menu",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-ascii-rgb",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 7547,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-rgb.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-rgb-dungeon",
+      "screen": "dungeon",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-ascii-rgb",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 17325,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-rgb.ansi.gz"
+    },
+    {
+      "frame": "dark-fantasy-ascii-rgb-character",
+      "screen": "character",
+      "text": null,
+      "png": null,
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "профиль",
+      "session": "dark-fantasy-ascii-rgb",
+      "profile": "TrueColor",
+      "source": "current",
+      "fixture": null,
+      "symbols": "ascii",
+      "offset": 25099,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/dark-fantasy-ascii-rgb.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 407,
+  "sgr_256": 22,
+  "sgr_16": 146,
+  "replacement_characters": 0
+}

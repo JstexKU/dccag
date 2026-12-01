@@ -1,0 +1,150 @@
+package main
+
+import (
+ "os"
+ "fmt"
+ "strings"
+ "unicode/utf8"
+ "github.com/charmbracelet/lipgloss"
+ "github.com/muesli/termenv"
+ "runtime"
+ "strconv"
+ "testing"
+
+ tea "github.com/charmbracelet/bubbletea"
+)
+
+func TestAuditPTY(t *testing.T) {
+ runtime.GOMAXPROCS(1)
+ saveEnabled = false
+ scenario := os.Getenv("AUDIT_FIXTURE")
+ m := benchmarkViewModel(t, mapScenario(scenario), 120, 40)
+ m.Lang = LangRU
+ m.Symbols=SymbolProfile(os.Getenv("AUDIT_SYMBOLS"))
+ m.ManualMode = true
+ m.AutoMode = false
+ if os.Getenv("AUDIT_THEME") == "dark-fantasy" {
+  m.Theme = ThemeDarkFantasy
+ }
+ phases := map[string]TownPhase{"market":TownPhaseSellLoot, "magistrate":TownPhaseMagistrate, "church":TownPhaseChurch, "tavern":TownPhaseTavern, "guild":TownPhaseGuild, "smithy":TownPhaseSmithy, "tannery":TownPhaseTannery, "alchemist":TownPhaseAlchemist, "gate":TownPhaseDepart}
+ if floor,err:=strconv.Atoi(strings.TrimPrefix(scenario,"biome-"));strings.HasPrefix(scenario,"biome-") && err==nil {
+  m.Floor=floor
+  m.initDungeonForFloor(floor)
+  for i:=range m.Explored {for j:=range m.Explored[i] {m.Explored[i][j]=true}}
+  scenario="full"
+ }
+ switch scenario {
+ case "town-map":
+  m.enterTown(RetreatNone)
+ case "full":
+ case "stress":
+  m.Party[0].Stress=99
+  m.Party[1].Stress=100
+  m.Party[2].Stress=199
+  m.Party[3].Stress=200
+ case "logs":
+  for i:=0;i<16;i++ {
+   m.addTextLog(logGold,fmt.Sprintf("Награда %d: очень длинное сообщение, которое должно переноситься или читаться в истории",i))
+   m.addTextLog(logDanger,"Стая замечает отряд и бросается в погоню!")
+   m.addTextLog(logDanger,"Стая замечает отряд и бросается в погоню!")
+  }
+ case "gate-depth":
+  m.MaxFloor=3
+  m.enterTown(RetreatNone)
+  m.enterBuilding(m.Town.Gate)
+ case "goods":
+  m.Gold=2000
+  m.enterTown(RetreatNone)
+  m.enterBuilding(m.Town.buildingFor(TownPhaseSellLoot))
+
+ case "biomes":
+  for floor:=1;floor<=11;floor++ {
+   m.Floor=floor; m.initDungeonForFloor(floor); m.initDungeonForFloor(floor)
+  }
+ case "combat", "combat-long":
+  if scenario=="combat-long" {
+   for i,mob:=range m.Combat.Pack.Members {
+    key:=fmt.Sprintf("audit.mob.%d",i)
+    dictRU[key]=[]string{"Глубинный королевский кровопийца","Разъярённый скелет-воевода","Проклятый разоритель подземелий"}[i%3]
+    mob.NameKey=key
+   }
+   m.Combat.Focus=m.Combat.Pack.Members[len(m.Combat.Pack.Members)-1]
+  }
+  m.Party[0].HP = m.Party[0].MaxHP/4
+  m.Party[0].MP = m.Party[0].MaxMP/2
+  m.Party[0].Stress = 185
+  m.Party[0].Exp = 9
+  m.Party[1].HP = 0
+  m.Party[1].IsDowned = true
+  m.Party[2].HP = 0
+  m.Party[2].IsDead = true
+  m.Party[2].CauseOfDeath = "Смертельное ранение"
+  m.addTextLog(logDanger, "Опасность: отряд под ударом, раненому требуется помощь. "+m.Party[0].DisplayName(m.Lang))
+  m.addTextLog(logHeal, "Исцеление: восстановлено здоровье")
+ case "defeat":
+  m.State = StateDefeat
+  m.RestartCountdown = 12
+  m.Stats.FallenHeroes = append(m.Stats.FallenHeroes, FallenHeroRecord{FullName:"Лидер отряда", Floor:1, Cause:"Смертельное ранение"})
+ case "library":
+  m.State = StateLibrary
+  m.Legacy.UnlockedLore = NewUnlockedLoreStore()
+  volumes := GetVolumesByCategory(m.LibraryState.ActiveCategory)
+  m.Legacy.UnlockedLore.Unlock(volumes[0].ID)
+  if os.Getenv("AUDIT_LONG_LORE")=="1" { dictRU[volumes[0].ContentKey] = strings.Repeat("Длинноеслово漢", 15)+" конец главы" }
+ default:
+  p,ok := phases[scenario]
+  if !ok { t.Fatalf("invalid fixture %q",scenario) }
+  m.Gold = 350
+  m.Party[0].HP = m.Party[0].MaxHP / 2
+  m.Party[0].Stress = 100
+  m.enterTown(RetreatNone)
+  m.enterBuilding(m.Town.buildingFor(p))
+ }
+ if _,err:=tea.NewProgram(m,tea.WithAltScreen()).Run();err!=nil { t.Fatal(err) }
+}
+func mapScenario(s string) string {
+ if s=="combat" || s=="combat-long" { return "combat" }
+ return "dungeon"
+}
+
+func TestAuditTextAndMap(t *testing.T) {
+ lipgloss.SetColorProfile(termenv.TrueColor)
+ colored := lipgloss.NewStyle().Foreground(lipgloss.Color("#80ac83")).Render("A漢")+lipgloss.NewStyle().Foreground(lipgloss.Color("#d7796d")).Bold(true).Render("B👩‍🚀🇧🇾✈️é終")
+ if terminalCellWidth(colored)!=13 { t.Fatal(terminalCellWidth(colored)) }
+ for w:=1; w<=terminalCellWidth(colored)+1;w++ {
+  right:=truncateStyledLine(colored,w)
+  left:=truncatePlainLeft(stripANSI(colored),w)
+  padded:=padRightTruncate(colored,w)
+  if terminalCellWidth(right)>w || terminalCellWidth(left)>w || terminalCellWidth(padded)!=w || !utf8.ValidString(right) || !utf8.ValidString(left) {t.Fatal(w,right,left)}
+  fmt.Printf("w=%d right=%q left=%q padded=%q\n",w,right,left,padded)
+ }
+ for _,g:=range []string{"漢","👩‍🚀","🇧🇾","✈️","é"} {
+  word:=strings.Repeat(g,8)
+  wrapped:=wordWrap(word,5)
+  for _,row:=range wrapped {if terminalCellWidth(row)>5 {t.Fatal(row)} }
+  if strings.Join(wrapped,"")!=word { t.Fatal(wrapped) }
+  fmt.Printf("wrap %q: %q\n",g,wrapped)
+ }
+ r:=lipgloss.DefaultRenderer();r.SetColorProfile(termenv.Ascii)
+ seen:=map[rune]bool{}
+ for floor:=1;floor<=11;floor++ {
+  m:=initialModelWithRNG(newSessionRNG(42),TownLegacy{},nil)
+  m.Floor=floor; m.initDungeonForFloor(floor)
+  before:=fingerprint(m); party:=m.PartyPos
+  w,h:=73,19
+  u:=m.renderMap(w,h); m.Symbols=SymbolASCII; a:=m.renderMap(w,h)
+  ur, ar:=strings.Split(u,"\n"), strings.Split(a,"\n")
+  if len(ur)!=len(ar)||len(ar)!=h {t.Fatal(floor,"map height")}
+  for y,line:=range ur {
+   for x,g:=range []rune(line) {
+    ag:=[]rune(ar[y])[x]
+    if (g==' ')!=(ag==' ')||(g=='@')!=(ag=='@') {t.Fatal(floor,x,y,g,ag)}
+   }
+  }
+  b:=getBiome(floor); floorGlyph:=m.dungeonFloorSymbol(b)
+  if seen[floorGlyph]||fingerprint(m)!=before||m.PartyPos!=party {t.Fatal(floor,"changed map state/duplicate floor")}
+  seen[floorGlyph]=true
+  for _,p:=range m.Packs {for _,mon:=range p.Members {if m.dungeonMonsterSymbol(mon.Glyph)==floorGlyph { t.Fatal(floor,"monster collision",floorGlyph)}}}
+  fmt.Printf("floor=%d biome=%s unicode=%c ascii=%c visible=%d spaces=%d party=%v\n",floor,b.Name,b.FloorRune,floorGlyph,w*h-strings.Count(a," "),strings.Count(a," "),party)
+ }
+}

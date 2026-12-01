@@ -1,0 +1,13 @@
+Дата проверки 29 ноября 2026, Europe/Moscow.
+Репозиторий JstexKU/dccag. SHA аудита 9a1e8b85f2785b918c792409b2facde057f7c4d0, PR #72.
+На старте main a6eec6d5f585f80873d5f96087c6644a9962bd64, PR #72 открыт, Go CI и race прошли.
+База бенчмарка и узкой библиотеки a1fa3b5335c3950157f5547e87d2fd6973fd4736.
+Go 1.24.13, Linux amd64, Debian 13. Сборка go build -buildvcs=false -trimpath.
+xterm 398, Xvfb 21.1.16, DejaVu Sans Mono 11 pt. Фоны #111416, #f5f3ea и #111a24.
+Собственная ANSI-палитра в xterm, color1=#e27878, color7=#b8cfca, color8=#768288.
+Linux PTY и pyte 0.8.2, Pillow, LANG=C.UTF-8, изолированный XDG_CONFIG_HOME.
+TERM=xterm-256color COLORTERM=truecolor для RGB; без COLORTERM для ANSI256.
+TERM=xterm без COLORTERM для ANSI16; TERM=dumb NO_COLOR=1 для монохрома.
+Визуальный seed 42; город дополнительно 43, 44. Бенчмарк EN, seed 42, Dark Fantasy, Unicode, TrueColor, GOMAXPROCS=1, CPU 1.
+Дополнительные нативные шрифты при 120×40: JetBrains Mono, Fira Code, Cascadia Mono.
+Локальный race выполнен один раз с -timeout 25m, бенчмарк закреплён на отдельном CPU.

@@ -1,0 +1,103 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      11252,
+      "key",
+      "32"
+    ],
+    [
+      14176,
+      "key",
+      "1b"
+    ],
+    [
+      18928,
+      "key",
+      "31"
+    ],
+    [
+      23249,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "ascii-gate-depth-gate",
+      "screen": "gate",
+      "text": "screenshots/fixtures/ascii-gate-depth-gate.txt",
+      "png": "screenshots/fixtures/ascii-gate-depth-gate.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "MaxFloor=3",
+      "session": "ascii-gate-depth",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "gate-depth",
+      "symbols": "ascii",
+      "offset": 11252,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/ascii-gate-depth.ansi.gz"
+    },
+    {
+      "frame": "ascii-gate-depth-training",
+      "screen": "training",
+      "text": "screenshots/fixtures/ascii-gate-depth-training.txt",
+      "png": "screenshots/fixtures/ascii-gate-depth-training.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "выбор пройденного этажа",
+      "session": "ascii-gate-depth",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "gate-depth",
+      "symbols": "ascii",
+      "offset": 14176,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": null,
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/ascii-gate-depth.ansi.gz"
+    },
+    {
+      "frame": "ascii-gate-depth-continue",
+      "screen": "continue",
+      "text": "screenshots/fixtures/ascii-gate-depth-continue.txt",
+      "png": "screenshots/fixtures/ascii-gate-depth-continue.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "обычное действие Врат на подготовленном прогрессе",
+      "session": "ascii-gate-depth",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "gate-depth",
+      "symbols": "ascii",
+      "offset": 23249,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/ascii-gate-depth.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 510,
+  "sgr_256": 19,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}

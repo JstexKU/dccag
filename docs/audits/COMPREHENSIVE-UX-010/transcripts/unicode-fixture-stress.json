@@ -1,0 +1,42 @@
+{
+  "profile": "rgb",
+  "manual": true,
+  "command": "fixture",
+  "events": [
+    [
+      14865,
+      "key",
+      "03"
+    ]
+  ],
+  "frames": [
+    {
+      "frame": "unicode-fixture-stress-start",
+      "screen": "start",
+      "text": "screenshots/fixtures/unicode-fixture-stress-start.txt",
+      "png": "screenshots/fixtures/unicode-fixture-stress-start.png",
+      "width": 120,
+      "height": 40,
+      "theme": "dark-fantasy",
+      "language": "ru",
+      "seed": 42,
+      "state": "подготовленное состояние; источник в scripts/",
+      "session": "unicode-fixture-stress",
+      "profile": "TrueColor",
+      "source": "fixture",
+      "fixture": "stress",
+      "symbols": "unicode",
+      "offset": 14865,
+      "sha": "9a1e8b85f2785b918c792409b2facde057f7c4d0",
+      "scale": "Auto 1×",
+      "method": "Linux PTY / pyte",
+      "background": "#111416",
+      "raw": "transcripts/unicode-fixture-stress.ansi.gz"
+    }
+  ],
+  "exit_status": 0,
+  "sgr_rgb": 221,
+  "sgr_256": 183,
+  "sgr_16": 0,
+  "replacement_characters": 0
+}
