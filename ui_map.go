@@ -291,6 +291,18 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 	mat := biomeMaterial(biome.Name)
 	wallAccent := newDungeonTerrain(string(m.symbolRune(mat.wall,'%')),palette.wall)
 	floorAccent := newDungeonTerrain(string(m.symbolRune(mat.floor,mat.asciiFloor)),palette.floor)
+	// Project each interior accent as base + accent at double width.
+	// Keep the base silhouette and the existing shared SGR runs.
+	if scale == 2 {
+		wallAccent.glyph = wall.glyph + wallAccent.glyph
+		floorAccent.glyph = floor.glyph + floorAccent.glyph
+	}
+	wall.glyph = strings.Repeat(wall.glyph, scale)
+	floor.glyph = strings.Repeat(floor.glyph, scale)
+	if scale != 2 {
+		wallAccent.glyph = strings.Repeat(wallAccent.glyph, scale)
+		floorAccent.glyph = strings.Repeat(floorAccent.glyph, scale)
+	}
 	terrainAt:=func(p Point,tile Tile) *dungeonTerrain {
 		if tile==TileWall {
 			if dungeonWallMotif(biome.Name,p.X,p.Y) && m.dungeonMaterialInterior(p,tile) {return &wallAccent}
@@ -340,7 +352,7 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 				terrain = next
 			}
 			if terrain != nil {
-				for i:=0;i<scale;i++ {sb.WriteString(terrain.glyph)}
+				sb.WriteString(terrain.glyph)
 			}
 		}
 		for x := 0; x < viewW; x++ {
