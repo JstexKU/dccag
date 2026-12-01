@@ -95,7 +95,7 @@ func TestDungeonMaterialMotifsKeepTerrainAndObjectsDistinct(t *testing.T) {
 				if len(rr)!=w || len(rr2)!=2*w {t.Fatal("material changed map dimensions")}
 				for x,g:=range rr {
 					p:=Point{x,y}
-					second:=g
+					first,second:=g,g
 					switch {
 					case p==m.PartyPos: if g!='@' {t.Fatal("party overwritten")};second=' '
 					case !m.Explored[y][x]: if g!=' ' {t.Fatal("fog leak")}
@@ -104,13 +104,13 @@ func TestDungeonMaterialMotifsKeepTerrainAndObjectsDistinct(t *testing.T) {
 					case m.Grid[y][x]==TileWall:
 						wallCount++
 						if g!=wall && g!=wa {t.Fatal("wall became floor")}
-						if g==wa {wallAccents++;if !m.dungeonMaterialInterior(p,TileWall) {t.Fatal("wall boundary lost")}}
+						if g==wa {first=wall;wallAccents++;if !m.dungeonMaterialInterior(p,TileWall) {t.Fatal("wall boundary lost")}}
 					default:
 						floorCount++
 						if g!=floor && g!=fa {t.Fatal("floor became wall")}
-						if g==fa {floorAccents++;if !m.dungeonMaterialInterior(p,TileFloor) {t.Fatal("passage boundary lost")}}
+						if g==fa {first=floor;floorAccents++;if !m.dungeonMaterialInterior(p,TileFloor) {t.Fatal("passage boundary lost")}}
 					}
-					if rr2[2*x]!=g || rr2[2*x+1]!=second {t.Fatalf("scale changed material or duplicated object at %v",p)}
+					if rr2[2*x]!=first || rr2[2*x+1]!=second {t.Fatalf("scale changed material or duplicated object at %v",p)}
 				}
 			}
 			if wallAccents==0 || wallAccents*2>=wallCount || floorAccents==0 || floorAccents*4>=floorCount {t.Fatalf("biome %d accent density %d/%d walls %d/%d floors",n,wallAccents,wallCount,floorAccents,floorCount)}
