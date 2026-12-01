@@ -1,0 +1,16 @@
+scenario,requested_profile,observed_sgr,case_count
+dungeon,16,16,96
+dungeon,256,16+256,96
+dungeon,mono,none,96
+dungeon,rgb,16+256,48
+dungeon,rgb,16+256+rgb,48
+menu,16,16,96
+menu,256,256,96
+menu,mono,none,96
+menu,rgb,16+rgb,48
+menu,rgb,256,48
+stats,16,16,96
+stats,256,256,96
+stats,mono,none,96
+stats,rgb,16+rgb,48
+stats,rgb,256,48

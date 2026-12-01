@@ -1,0 +1,308 @@
+### startup bytes 0:5831
+
+
+### expedition bytes 5831:12504
+🏰 Этаж 1: Гнилые Катакомбы | 💰 50G | [Z] A:1x
+
+### go to stairs bytes 12504:14485
+
+
+### enter city bytes 14485:18266
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] A:1x
+
+### force scale 1x bytes 18266:18369
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### large city bytes 18369:49777
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### market visible 120x40 bytes 79467:86056
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│                                  │0G | [Enter] Подтвердить                            ││🎒 Северный Олень: Ур.0     │
+│                                  │Казна: 50G → 50G                                    ││🏛️ Храм Вечного Рассвета: У…│
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### market blocked screen 39x23 bytes 86056:86234
+Окно слишком маленькое
+
+### market Enter below minimum bytes 86234:86234
+
+
+### market Space below minimum bytes 86234:86234
+
+
+### market restored 40x24 bytes 86234:87761
+🏰 Этаж 1: [Лагерь] | 💰 50G
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### market selected option bytes 87761:87761
+
+
+### market option language EN bytes 87761:88467
+🏰 Floor 1: [Camp] | 💰 50G
+[Esc] Back | [Q] Quit | [L] [M]
+
+### market option language BE bytes 88467:89388
+🏰 Паверх 1: [Лагер] | 💰 50G
+[Esc] Назад | [Q] Выхад | [L] [M]
+
+### market option language RU bytes 89388:90257
+🏰 Этаж 1: [Лагерь] | 💰 50G
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### market manual cancel bytes 90257:90793
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### market city after return bytes 90793:122195
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### magistrate visible 120x40 bytes 145167:152012
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                    1/5│Магистрат Столицы                                   ││📜 Освоение глубин [0/2]    │
+│▶ Мастерская кузнеца / Др… -150G !│> Мастерская кузнеца / Драконий Вздох 0 → 1         ││────────────────────────────│
+│  Мастерская кожевника / … -150G !│-150G | Мало золота                                 ││СТОЛИЧНОЕ УПРАВЛЕНИЕ:       │
+│  Храм / Храм Вечного Рас… -150G !│Вычет из цены улучшения (до нижнего порога): 0G →   ││⚒ Драконий Вздох: Ур.0      │
+│  Таверна / Золотой Кубок… -150G !│18G                                                 ││🎒 Северный Олень: Ур.0     │
+│                                  │Всего вложений: 0G → 150G                           ││                            │
+│                                  │До ступени Городской стражник: 50G после вложения   ││                            │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### magistrate blocked screen 39x23 bytes 152012:152190
+Окно слишком маленькое
+
+### magistrate Enter below minimum bytes 152190:152190
+
+
+### magistrate Space below minimum bytes 152190:152190
+
+
+### magistrate restored 40x24 bytes 152190:153670
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│-150G | Мало золота                   │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### magistrate manual cancel bytes 153670:154222
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### magistrate city after return bytes 154222:185628
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### temple visible 120x40 bytes 206838:213338
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                    0/0│Храм Вечного Рассвета                               ││📜 Освоение глубин [0/2]    │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### temple blocked screen 39x23 bytes 213338:213516
+Окно слишком маленькое
+
+### temple Enter below minimum bytes 213516:213516
+
+
+### temple Space below minimum bytes 213516:213516
+
+
+### temple restored 40x24 bytes 213516:214993
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                        0/0│
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### temple manual cancel bytes 214993:215534
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### temple city after return bytes 215534:246935
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### alchemist visible 120x40 bytes 280518:287270
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                   1/15│Капля Света                                         ││📜 Освоение глубин [0/2]    │
+│  📚 Эликсир Усердия (+25… -270G !│-248G | Мало золота                                 ││⚒ Драконий Вздох: Ур.0      │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### alchemist blocked screen 39x23 bytes 287270:287448
+Окно слишком маленькое
+
+### alchemist Enter below minimum bytes 287448:287448
+
+
+### alchemist Space below minimum bytes 287448:287448
+
+
+### alchemist restored 40x24 bytes 287448:288906
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│-248G | Мало золота                   │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### alchemist selected option bytes 288906:289051
+│-37G | [Enter] Подтвердить            │
+
+### alchemist option language EN bytes 289051:289738
+🏰 Floor 1: [Camp] | 💰 50G
+[Esc] Back | [Q] Quit | [L] [M]
+
+### alchemist option language BE bytes 289738:290592
+🏰 Паверх 1: [Лагер] | 💰 50G
+[Esc] Назад | [Q] Выхад | [L] [M]
+
+### alchemist option language RU bytes 290592:291394
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│-37G | [Enter] Подтвердить            │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### alchemist manual cancel bytes 291394:291940
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### alchemist city after return bytes 291940:323344
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### gate visible 120x40 bytes 348585:355153
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                    1/2│Врата                                               ││📜 Освоение глубин [0/2]    │
+│                                  │[Enter] Подтвердить                                 ││⚒ Драконий Вздох: Ур.0      │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### gate blocked screen 39x23 bytes 355153:355331
+Окно слишком маленькое
+
+### gate Enter below minimum bytes 355331:355331
+
+
+### gate Space below minimum bytes 355331:355331
+
+
+### gate restored 40x24 bytes 355331:356984
+Окно слишком маленькое
+[Q] Выход🏰 Этаж 1: [Лагерь] | 💰 50G
+│[Enter] Подтвердить                   │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### gate manual cancel bytes 356984:357548
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### gate city after return bytes 357548:388956
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### tavern visible 120x40 bytes 410840:417431
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                    1/2│Золотой Кубок                                       ││📜 Освоение глубин [0/2]    │
+│  Сеновал                     -10G│-40G | [Enter] Подтвердить                          ││СТОЛИЧНОЕ УПРАВЛЕНИЕ:       │
+│                                  │Казна: 50G → 10G                                    ││🏛️ Храм Вечного Рассвета: У…│
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### tavern blocked screen 39x23 bytes 417431:417609
+Окно слишком маленькое
+
+### tavern Enter below minimum bytes 417609:417609
+
+
+### tavern Space below minimum bytes 417609:417609
+
+
+### tavern restored 40x24 bytes 417609:419059
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│-40G | [Enter] Подтвердить            │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### tavern selected option bytes 419059:419199
+│-10G | [Enter] Подтвердить            │
+
+### tavern option language EN bytes 419199:419839
+🏰 Floor 1: [Camp] | 💰 50G
+[Esc] Back | [Q] Quit | [L] [M]
+
+### tavern option language BE bytes 419839:420634
+🏰 Паверх 1: [Лагер] | 💰 50G
+[Esc] Назад | [Q] Выхад | [L] [M]
+
+### tavern option language RU bytes 420634:421383
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│-10G | [Enter] Подтвердить            │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### tavern manual cancel bytes 421383:421929
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### tavern city after return bytes 421929:453333
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### tannery visible 120x40 bytes 483526:490437
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                   1/17│Северный Олень                                      ││📜 Освоение глубин [0/2]    │
+│▶ Кожаный ранец (8)        -150G !│> Кожаный ранец (8)                                 ││────────────────────────────│
+│  Закаленный Сыромятн. Капюш… -38G│-150G | Мало золота                                 ││СТОЛИЧНОЕ УПРАВЛЕНИЕ:       │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### tannery blocked screen 39x23 bytes 490437:490615
+Окно слишком маленькое
+
+### tannery Enter below minimum bytes 490615:490615
+
+
+### tannery Space below minimum bytes 490615:490615
+
+
+### tannery restored 40x24 bytes 490615:492072
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│-150G | Мало золота                   │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### tannery manual cancel bytes 492072:492619
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### tannery city after return bytes 492619:524024
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### smithy visible 120x40 bytes 547414:554259
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                    1/9│Драконий Вздох                                      ││📜 Освоение глубин [0/2]    │
+│  Леденящий Железн. Латы хра… -45G│-45G | [Enter] Подтвердить                          ││⚒ Драконий Вздох: Ур.0      │
+│  Сыромятн. Парные стилет… -350G !│Заточка: +0 → +1 (предел +6)                        ││🏛️ Храм Вечного Рассвета: У…│
+│  Закаленный Железн. Освя… -350G !│Предмет Атк: 6 → 8 (+2)                             ││🍻 Золотой Кубок: Ур.0      │
+│  Пылающий Льнян. Костяны… -350G !│Атк 12→14 (+2) | Защ 28→30 (+2)                     ││Рюкзак: 0/5                 │
+│  Тисов. Костяной жезл / … -350G !│Эффекты оружия: Нет → Нет                           ││                            │
+│  Сыромятн. Охотничий лук… -350G !│Казна: 50G → 5G                                     ││                            │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### smithy blocked screen 39x23 bytes 554259:554437
+Окно слишком маленькое
+
+### smithy Enter below minimum bytes 554437:554437
+
+
+### smithy Space below minimum bytes 554437:554437
+
+
+### smithy restored 40x24 bytes 554437:555935
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│-45G | [Enter] Подтвердить            │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### smithy manual cancel bytes 555935:556485
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### smithy city after return bytes 556485:587887
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### guild visible 120x40 bytes 608783:615312
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                    0/0│Орден Рассвета                                      ││📜 Освоение глубин [0/2]    │
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### guild blocked screen 39x23 bytes 615312:615490
+Окно слишком маленькое
+
+### guild Enter below minimum bytes 615490:615490
+
+
+### guild Space below minimum bytes 615490:615490
+
+
+### guild restored 40x24 bytes 615490:616967
+🏰 Этаж 1: [Лагерь] | 💰 50G
+│Предложения                        0/0│
+[Esc] Назад | [Q] Выход | [L] [M]
+
+### guild manual cancel bytes 616967:617513
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
+
+### guild city after return bytes 617513:648917
+🏰 Этаж 1: [Лагерь] | 💰 50G | [Z] 1x
