@@ -5,8 +5,8 @@ root="$(git rev-parse --show-toplevel)"
 out="$(realpath -m "${1:?output directory required}")"
 mkdir -p "$out"
 tmp="$(mktemp -d)"
-labels=(release pre005b phase01 current)
-refs=(9173d58ba5cffff5ce002e363e6481209677774e 4ce4457c91e0053353b9168825b88ae07af26b88 2b0c9f720137d1ecd60282d29643966871526ca1 "$(git -C "$root" rev-parse HEAD)")
+labels=(release pre005b phase01 before-opt current)
+refs=(9173d58ba5cffff5ce002e363e6481209677774e 4ce4457c91e0053353b9168825b88ae07af26b88 2b0c9f720137d1ecd60282d29643966871526ca1 6bf8b35f96772bf74a65d6555a3ebf5955cd6b0f "$(git -C "$root" rev-parse HEAD)")
 cleanup() {
   for label in "${labels[@]}"; do git -C "$root" worktree remove --force "$tmp/$label" >/dev/null 2>&1 || true; done
   rm -rf "$tmp"
@@ -50,10 +50,18 @@ GO
   (cd "$dir"; go test -c -o "$tmp/$label.test" .)
 done
 
+# Require identical bytes for both map and complete View before timing.
+for label in before-opt current; do
+  (cd "$tmp/$label"; "$tmp/$label.test" -test.run='^TestBIO005FrameParity$' -test.v) | tee "$out/$label-frames.txt"
+  grep '^BIO005-FRAME ' "$out/$label-frames.txt" | sort > "$out/$label-frame-hashes.txt"
+  test "$(wc -l < "$out/$label-frame-hashes.txt")" -eq 128
+done
+diff -u "$out/before-opt-frame-hashes.txt" "$out/current-frame-hashes.txt"
+
 # Alternate version order; never compare samples from different runners.
 for round in 1 2 3; do
-  order=(release pre005b phase01 current)
-  if (( round % 2 == 0 )); then order=(current phase01 pre005b release); fi
+  order=(release pre005b phase01 before-opt current)
+  if (( round % 2 == 0 )); then order=(current before-opt phase01 pre005b release); fi
   for label in "${order[@]}"; do
     (cd "$tmp/$label"; "$tmp/$label.test" -test.run='^$' -test.bench='^BenchmarkBIO005$' -test.benchmem -test.benchtime=80ms -test.count=1 -test.cpu=1) | tee "$out/$label-$round.txt"
   done

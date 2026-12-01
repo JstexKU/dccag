@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/sha256"
 	"fmt"
 	"strings"
 	"testing"
@@ -79,6 +80,33 @@ func BenchmarkBIO005(b *testing.B) {
 								b.ReportMetric(float64(strings.Count(frame,"\x1b[")),"csi/frame")
 							})
 						}
+					}
+				}
+			}
+		}
+	}
+}
+
+
+// Compare the raw frames, including ANSI, for the optimization baseline
+// and candidate. Hash outside timed samples.
+func TestBIO005FrameParity(t *testing.T) {
+	r := lipgloss.DefaultRenderer()
+	old := r.ColorProfile()
+	t.Cleanup(func(){r.SetColorProfile(old)})
+	for _, profile := range []struct{name string; color termenv.Profile}{
+		{"rgb",termenv.TrueColor},{"256",termenv.ANSI256},{"16",termenv.ANSI},{"mono",termenv.Ascii},
+	} {
+		r.SetColorProfile(profile.color)
+		for _, theme := range bio005Themes() {
+			for _, size := range [][2]int{{120,40},{320,75}} {
+				for _, fog := range []string{"partial","full"} {
+					for _, scale := range bio005Scales() {
+						m := bio005Fixture(size[0],size[1],fog=="full")
+						bio005Configure(&m,theme,scale)
+						prefix:=fmt.Sprintf("%s/%s/%dx%d/%s",profile.name,theme,size[0],size[1],fog)
+						fmt.Printf("BIO005-FRAME %s/map-%dx %x\n",prefix,scale,sha256.Sum256([]byte(bio005Map(m,size[0]/scale,size[1],scale))))
+						fmt.Printf("BIO005-FRAME %s/view-%dx %x\n",prefix,scale,sha256.Sum256([]byte(m.View())))
 					}
 				}
 			}
