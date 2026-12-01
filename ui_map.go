@@ -141,7 +141,7 @@ func biomeMaterial(b BiomeType) dungeonMaterial {
 	case BiomeAstral:
 		return dungeonMaterial{'▓', '¤', ':', 13} // astral motes
 	case BiomeAbyss:
-		return dungeonMaterial{'█', '×', '!', 12} // cracks
+		return dungeonMaterial{'█', '×', ';', 12} // cracks
 	default:
 		return dungeonMaterial{'▓', ',', ',', 13}
 	}
@@ -370,7 +370,7 @@ func (m Model) renderDungeonMap(viewW,viewH,scale int) string {
 					if pack.Chasing {
 						packStyle = packStyle.Reverse(true) // стая заметила отряд и преследует его
 					}
-					writeObject(&sb,packStyle.Render(string(m.dungeonMonsterSymbol(first.Glyph))))
+					writeObject(&sb,packStyle.Render(m.dungeonPackMarker(pack, first, scale)))
 				} else {
 					writeTerrain(terrainAt(pos,TileFloor))
 				}
