@@ -173,6 +173,16 @@ func marketStats(h *Hero) marketHeroStats {
 	return marketHeroStats{h.TotalAtk(),h.TotalDef(),h.TotalSpeed(),h.MaxHP,h.MaxMP}
 }
 
+// Compare a proposed replacement without mutating the live hero or item.
+// The market and armory share the actual gear and derived-stat formulas.
+func gearComparison(h *Hero, slot EquipSlot, item EquipItem) (before, after marketHeroStats) {
+	before = marketStats(h)
+	copyHero, copyItem := *h, item
+	copyHero.SetItemInSlot(slot, &copyItem)
+	after = marketStats(&copyHero)
+	return
+}
+
 type marketPreview struct {
 	valid,purchase,replace,overflow,all bool
 	oldName string
@@ -217,12 +227,7 @@ func (m Model) marketTradePreview() marketPreview {
 			p.goldAfter+=p.credit
 		}
 	}
-	p.before=marketStats(h)
-	// SetItemInSlot only assigns a slot and refreshes the scalar gear
-	// bonuses. The copied hero and item leave live equipment untouched.
-	copyHero,copyItem:=*h,o.Item
-	copyHero.SetItemInSlot(o.Slot,&copyItem)
-	p.after=marketStats(&copyHero)
+	p.before,p.after=gearComparison(h,o.Slot,o.Item)
 	return p
 }
 

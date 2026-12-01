@@ -15,6 +15,7 @@ func (m Model) statsBody() string {
 	}
 	sb.WriteString(m.renderStatsLegacy())
 	sb.WriteString(m.renderStatsAchievements())
+
 	sb.WriteString(m.renderStatsSurvivors())
 
 	deadForever, savedList := splitFallenHeroes(m.Stats.FallenHeroes)
@@ -24,7 +25,18 @@ func (m Model) statsBody() string {
 	sb.WriteString(m.renderFallenSection("✨", "stats.saved_heroes", "stats.no_saved", savedList, m.themeStyles().Heal,
 		func(FallenHeroRecord) string { return T(m.Lang, "ui.stabilized") }))
 
+	sb.WriteString("\n")
+	sb.WriteString(m.renderNextExpedition())
 	return sb.String()
+}
+
+// Explain the existing reset contract; this is a preview, not a reset.
+func (m Model) renderNextExpedition() string {
+	legacy := legacyAfterRun(m)
+	return m.themeStyles().Gold.Render(T(m.Lang,"stats.next.title")) + "\n" +
+		T(m.Lang,"stats.next.gold",legacy.TreasuryGold,50+legacy.TreasuryGold,legacy.TotalInvested) + "\n" +
+		T(m.Lang,"stats.next.kept") + "\n" +
+		T(m.Lang,"stats.next.reset") + "\n"
 }
 
 func (m Model) statsHeader(width int) []string {
@@ -226,6 +238,47 @@ func (m Model) armoryBody() string {
 			}
 		}
 		sb.WriteString("\n")
+	}
+	sb.WriteString(m.armoryBagBody())
+	return sb.String()
+}
+
+// Read-only inventory comparison. Match the eligibility and primary
+// item-stat ranking of equipOrBag without performing an equipment action.
+func (m Model) armoryBagBody() string {
+	var sb strings.Builder
+	fmt.Fprintf(&sb,"%s: %d/%d\n",T(m.Lang,"ui.bag"),len(m.Bag),m.currentBagCapacity())
+	if len(m.Bag)==0 {
+		sb.WriteString(T(m.Lang,"ui.none")+"\n")
+		return sb.String()
+	}
+	sb.WriteString(T(m.Lang,"armory.bag.preview")+"\n")
+	for i,item:=range m.Bag {
+		fmt.Fprintf(&sb,"%d. ",i+1)
+		sb.WriteString(strings.Join(m.charItemLines(item.Slot,&item),"\n")+"\n")
+		switch item.Slot {
+		case SlotWeapon, SlotHead, SlotChest, SlotLegs:
+		default:
+			continue
+		}
+		var best *Hero
+		bestDiff:=0
+		for _,h:=range m.Party {
+			if h==nil || h.IsDead || h.IsDowned || (item.AllowedClass!="" && item.AllowedClass!=h.Class) {continue}
+			current:=0
+			if old:=h.GetItemInSlot(item.Slot);old!=nil {current=old.TotalStat()}
+			diff:=item.TotalStat()-current
+			if best==nil || diff>bestDiff {best,bestDiff=h,diff}
+		}
+		if best==nil {
+			sb.WriteString("   "+T(m.Lang,"armory.bag.no_match")+"\n")
+			continue
+		}
+		before,after:=gearComparison(best,item.Slot,item)
+		fmt.Fprintf(&sb,"   %s: %s (%+d)\n",best.DisplayName(m.Lang),T(m.Lang,"armory.bag.item_delta"),bestDiff)
+		fmt.Fprintf(&sb,"   %s %+d | %s %+d | HP %+d | MP %+d | %s %+d\n",
+			T(m.Lang,"ui.atk_short"),after.atk-before.atk,T(m.Lang,"ui.def_short"),after.def-before.def,
+			after.hp-before.hp,after.mp-before.mp,T(m.Lang,"char.spd"),after.speed-before.speed)
 	}
 	return sb.String()
 }
