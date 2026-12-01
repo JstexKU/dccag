@@ -58,6 +58,10 @@ The game is keyboard-driven. The on-screen hints show the controls available in 
 | `Z` | Cycle map scale Auto / 1x / 2x while exploring (two terminal columns per tile at 2x; auto fits the whole world width, narrow terminals fall back to 1x) |
 | `L` | Switch interface language |
 | `B` | Open the Capital Library |
+| `I` | Open the codex and bestiary |
+| `T` | Open tactics |
+| `E` | Open the armory |
+| `S` | Open expedition statistics |
 | `P` | Open the heroes window |
 | `H` | Open the heroes window while manual combat controls use `P` for potions |
 | Arrow keys | Move in the Capital or, in manual mode, through the dungeon |
@@ -73,7 +77,8 @@ In manual mode, the player also moves through the Capital and chooses actions in
 
 ### Requirements
 
-- Go 1.24 or newer to build from source.
+- A keyboard and a terminal at least 40 columns wide and 24 rows high for gameplay.
+- Go 1.24 or newer to build from source. Downloaded release binaries run without Go.
 
 ### Build and start
 
@@ -98,7 +103,23 @@ For a reproducible fresh run, use the same game version, seed and tactics and di
 
 ### Release binaries
 
-The [Releases page](https://github.com/JstexKU/dccag/releases) provides Linux (amd64, arm64), Windows (amd64) and macOS (amd64, arm64) binaries. Download the appropriate binary and verify it against the accompanying `sha256sums.txt` (for example, with `sha256sum -c --ignore-missing sha256sums.txt` on Linux). On Linux or macOS, make the downloaded binary executable before running it.
+Download the binary and `sha256sums.txt` from the same [release](https://github.com/JstexKU/dccag/releases).
+
+| Platform | Binary | Verify the SHA256 hash |
+| --- | --- | --- |
+| Linux x86-64 or ARM64 | `dccag-linux-amd64` or `dccag-linux-arm64` | `sha256sum <binary>` |
+| macOS Intel or Apple Silicon | `dccag-darwin-amd64` or `dccag-darwin-arm64` | `shasum -a 256 <binary>` |
+| Windows x86-64 | `dccag-windows-amd64.exe` | `Get-FileHash .\dccag-windows-amd64.exe -Algorithm SHA256` in PowerShell |
+
+Compare the hash against the entry for your binary in `sha256sums.txt`. On Linux and macOS, run `chmod +x <binary>` and then `./<binary>`. On Windows, open PowerShell in the download directory and run `.\dccag-windows-amd64.exe`. Run the same command with `-version` to confirm the installed version.
+
+### Upgrade from v3.5.0
+
+1. Close the game and copy your existing `dccag/save.json` and `save.json.bak`, if present, from the OS user configuration directory to a separate location.
+2. Download and verify the new binary and run it from your terminal. The game reads the existing version-1 profile from the same configuration directory.
+3. For an isolated smoke test, add `-seed 42 -no-save` to start a fresh run without loading or writing the profile.
+
+If the screen reports a small viewport, enlarge the window or reduce the terminal font size. If Unicode art appears misaligned, try `-symbols ascii`. If foreground text is hard to read, match `-background light` or `-background dark` to your terminal background.
 
 Pull requests and pushes to main run Go CI (dependency verification, vet, tests, race detector, benchmarks, and a Linux amd64 build with version/help smoke checks). The separate **Build Release Binaries** workflow runs on release tags or manually through Actions → Build Release Binaries → Run workflow. It builds the five targets, verifies the native Linux executable, and packages a checksum-verified bundle. Manual runs never publish releases; only a tag push can publish, after Go CI and all release builds pass. The published binary's version is injected from the tag. Run the full matrix manually for changes to dependencies, Go versions or platform-specific code and before a release when needed.
 
@@ -112,6 +133,9 @@ Pull requests and pushes to main run Go CI (dependency verification, vet, tests,
 | `-no-save` | Disable reading and writing the optional save file |
 | `-reset-save` | Remove the save file and exit |
 | `-report` | Write an expedition telemetry report to `dccag_report.json` on exit |
+| `-theme <name>` | Override the theme with `classic` or `dark-fantasy` |
+| `-symbols <profile>` | Choose `unicode` or `ascii` graphics |
+| `-background <mode>` | Choose `auto`, `dark`, or `light` foreground colors for your terminal background |
 
 With `-report`, telemetry aggregates expeditions in the current process (including the final expedition on exit). `max_floor_reached` is the deepest floor visited, including runs that end during training. `total_gold_spent` is gross recorded outflow, including retreat penalties and dungeon merchant purchases; the category breakdown sums to that total. `death_causes` uses stable identifiers rather than translated labels and excludes revived heroes. `flee_attempts` and `flee_successes` refer to regular escape attempts; forced combat retreats are counted separately in `emergency_retreats`. The report is replaced on each successful write; write failures are printed to stderr.
 

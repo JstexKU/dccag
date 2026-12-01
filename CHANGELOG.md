@@ -7,7 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [3.5.0] - Pending release
+### Added
+
+- Classic and Dark Fantasy themes, light-background palettes, and an ASCII graphics profile for terminals with limited glyph support.
+- Auto, 1× and 2× dungeon map scaling, with biome materials and a map legend.
+
+### Changed
+
+- Reworked the main menu, Capital map and buildings, and Dungeon Gate for different terminal sizes.
+- Reworked party cards, character sheets, equipment comparisons and the party creator to prioritize active controls and key stats in narrow windows.
+- Adapted the library, codex, tactics, journal, statistics and defeat screens to available terminal space.
+
+### Upgrade notes
+
+- The profile format is still version 1. See [Upgrade from v3.5.0](README.md#upgrade-from-v350) for backup and smoke-test steps.
+- Unicode glyph alignment and color contrast depend on the terminal font and palette. The README lists available fallbacks.
+
+## [3.5.0] - 2026-11-28
 
 ### Added
 - Automated Go CI with vet, coverage, race detection, replay checks and navigation benchmarks; releases require the CI gate.
