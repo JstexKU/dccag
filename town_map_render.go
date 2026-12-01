@@ -274,6 +274,7 @@ func townScaleGlyphPair(t *TownMap,c TownCell,p Point,g townGlyph) (townGlyph,to
 		a.r='─'
 	case '┴','┬':
 		b.r='─'
+		if right {a.r,b.r=b.r,a.r}
 	case '╧','╠','╣','╡','╞':
 		b.r='═'
 		if right {a.r,b.r=b.r,a.r}
@@ -283,6 +284,7 @@ func townScaleGlyphPair(t *TownMap,c TownCell,p Point,g townGlyph) (townGlyph,to
 		b.r=' '
 	case '◘','□','o','%','X','*','┼','▲','$','◉','†','♣':
 		b.r=' '
+		if c.Bld>=0 && int(c.Bld)<len(t.Buildings) && right && p.X>t.Buildings[c.Bld].X+t.Buildings[c.Bld].W/2 {a.r,b.r=b.r,a.r}
 	}
 	return a,b
 }

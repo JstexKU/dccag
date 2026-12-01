@@ -123,7 +123,7 @@ func TestTownScalePairUsesSingleVerticalAndConnectedCorners(t *testing.T) {
 	for _,tc:=range []struct{ r rune; right bool; want string }{
 		{'║',false,"║ "},{'║',true," ║"},{'│',false,"│ "},{'│',true," │"},
 		{'╔',false,"╔═"},{'╗',true,"═╗"},{'╚',false,"╚═"},{'╝',true,"═╝"},
-		{'└',false,"└─"},{'┘',true,"─┘"},{'□',false,"□ "},{'X',true,"X "},
+		{'└',false,"└─"},{'┘',true,"─┘"},{'□',false,"□ "},{'X',true," X"},{'┴',false,"┴─"},{'┴',true,"─┴"},{'┬',false,"┬─"},{'┬',true,"─┬"},{'/',false," /"},{'\\',true,"\\ "},
 		{'█',false,"██"},{'═',true,"══"},
 	} {
 		x:=b.X+1
